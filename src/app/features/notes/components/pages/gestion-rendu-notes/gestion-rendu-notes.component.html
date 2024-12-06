@@ -1,0 +1,29 @@
+<table>
+<tr>
+  <th>Matière</th>
+  <th>Description</th>
+  <th>Date du devoir</th>
+  <th>Date limite dépôt</th>
+  <th>Lien du dépôt TOMUSS</th>
+  <th>Déposé ?</th>
+  <th>Modifier</th>
+</tr>
+
+@for (note of notes; track note) {
+  <tr>
+    <td>{{note.nomMatiere}}</td>
+    <td>{{note.description}}</td>
+    <td>{{note.dateDevoir | date : 'dd MMMM YYYY'}}</td>
+    <td>{{note.dateLimiteDepot | date : 'dd MMMM YYYY'}}</td>
+    <td><a [href]="note.lienDepotTommuss">Lien du dépot</a></td>
+
+    @if (note.estDepose) {
+      <td>✅</td>
+    } @else {
+      <td>❌</td>
+    }
+
+    <td>MODIFIER</td>
+  </tr>
+}
+</table>
