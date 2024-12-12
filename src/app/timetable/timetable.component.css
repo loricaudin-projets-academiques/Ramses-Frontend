@@ -1,0 +1,66 @@
+.timetable-container {
+    width: 90%;
+    margin: 30px auto;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background-color: #cac4d0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  h1 {
+    color: #333;
+    font-size: 26px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  thead {
+    background-color: #ffcc00;
+    color: #333;
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+  
+  th, td {
+    padding: 12px 15px;
+    border: 1px solid #cac4d0;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  td {
+    color: #555;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  tr:nth-child(odd) {
+    background-color: #ffffff;
+  }
+  
+  tr:hover {
+    background-color: #ffcc00;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  td[colspan] {
+    font-weight: bold;
+    color: #666;
+  }
+  
