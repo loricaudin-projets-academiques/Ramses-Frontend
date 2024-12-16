@@ -1,0 +1,28 @@
+<div class="calendar-container">
+    <h2>Calendrier des Disponibilités</h2>
+    <p>Utilisateur connecté : <strong>{{ currentUser }}</strong></p>
+    <full-calendar [options]="calendarOptions"></full-calendar>
+</div>
+
+<!-- Popup custom -->
+<div class="popup" *ngIf="isPopupVisible">
+    <div class="popup-content">
+        <h3>Ajouter une Disponibilité</h3>
+        <label>
+            Titre :
+            <input type="text" [(ngModel)]="popupData.title" placeholder="Nom de la disponibilité" />
+        </label>
+        <label>
+            Type :
+            <select [(ngModel)]="popupData.type">
+                <option value="FULLY_AVAILABLE">100% Disponible</option>
+                <option value="PARTIALLY_AVAILABLE">Partiellement Disponible</option>
+                <option value="NOT_AVAILABLE">Indisponible</option>
+            </select>
+        </label>
+        <div class="popup-actions">
+            <button (click)="closePopup()">Annuler</button>
+            <button (click)="saveEvent()">Enregistrer</button>
+        </div>
+    </div>
+</div>
