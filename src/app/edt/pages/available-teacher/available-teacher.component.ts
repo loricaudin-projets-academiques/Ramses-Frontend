@@ -15,7 +15,7 @@ import { FullCalendarModule } from '@fullcalendar/angular';
   imports: [CommonModule, FormsModule, FullCalendarModule],
 })
 export class AvailableTeacherComponent {
-  currentUser = 'zissure'; // Nom d'utilisateur par défaut
+  currentUser = 'zissure'; // Nom d'utilisateur par défaut recuperer le user actuel
   availabilityTypes = {
     FULLY_AVAILABLE: { label: '100% Disponible', color: '#28a745' },
     PARTIALLY_AVAILABLE: { label: 'Partiellement Disponible', color: '#ffc107' },
