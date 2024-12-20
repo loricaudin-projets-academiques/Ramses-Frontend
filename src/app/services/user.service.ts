@@ -13,13 +13,24 @@ export class UserService extends ApiService{
   }
   private userUrl = this.baseUrl + "/user"
 
-  getUserByCasId(casId:string): Observable<User> {
-    return this.http.get<User>(`${this.userUrl}/casId/${casId}`, {
+  getUserBySession(): Observable<User> {
+    return this.http.get<User>(`${this.userUrl}/session`, {
       headers: this.headers
     })
   }
-  createUser(user: any): Observable<User> {
-    return this.http.post<User>(this.userUrl, user, {
+
+  removeUserInSession(casUrl:string): void {
+    this.http.delete(`${this.userUrl}/session_remove`, {
+      headers: this.headers
+    }).subscribe(res => {
+      const currentUrl = new URL(window.location.href);
+      currentUrl.searchParams.delete('ticket');
+      window.location.href = `${casUrl}/logout?service=${encodeURIComponent(`${currentUrl}`)}`;
+    });
+  }
+
+  getOrCreateUser(user: any): Observable<User> {
+    return this.http.post<User>(`${this.userUrl}/getorcreate`, user, {
       headers: this.headers
     });
   }
