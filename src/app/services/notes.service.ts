@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
 
@@ -8,33 +7,44 @@ import { ApiService } from './api.service';
 })
 export class NotesService extends ApiService {
 
-  constructor(private httpClient: HttpClient) {
-    super(httpClient);
+  constructor() {
+    super();
   }
 
   private noteUrl = this.baseUrl + '/notes';
 
   getNotes(): Observable<any> {
-    return this.httpClient.get(this.noteUrl);
+    return this.http.get(this.noteUrl, {
+      headers: this.headers
+    });
   }
-
   getNoteById(id: number): Observable<any> {
-    return this.httpClient.get(`${this.noteUrl}/${id}/details`);
+    return this.http.get(`${this.noteUrl}/${id}/details`,{
+        headers: this.headers
+    });
   }
 
   getNotesOfTeacher(teacherId: number): Observable<any> {
-    return this.httpClient.get(`${this.noteUrl}/teacher/${teacherId}`);
+    return this.http.get(`${this.noteUrl}/teacher/${teacherId}`,{
+      headers: this.headers
+    });
   }
 
   getMyNotes(): Observable<any> {
-    return this.httpClient.get(`${this.noteUrl}/teacher`);
+    return this.http.get(`${this.noteUrl}/teacher`,{
+      headers: this.headers
+    });
   }
 
   createNote(note: any): Observable<any> {
-    return this.httpClient.post(this.noteUrl, note);
+    return this.http.post(this.noteUrl, note, {
+      headers: this.headers
+    });
   }
 
   deleteNoteById(id: number): Observable<any> {
-    return this.httpClient.delete(`${this.noteUrl}/${id}`);
+    return this.http.delete(`${this.noteUrl}/${id}`,{
+      headers: this.headers
+    });
   }
 }
