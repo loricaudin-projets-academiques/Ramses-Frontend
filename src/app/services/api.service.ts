@@ -1,11 +1,14 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {inject, Injectable} from '@angular/core';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
-
-  protected baseUrl= 'http://localhost:3000';
-  constructor(protected http: HttpClient) { }
+  protected http = inject(HttpClient);
+  protected baseUrl= '/api';
+  protected headers = new HttpHeaders({
+    'Access-Control-Allow-Origin': [this.baseUrl, 'https://cas.univ-lyon1.fr', 'http://localhost:4200'],
+  })
+  constructor() { }
 }
