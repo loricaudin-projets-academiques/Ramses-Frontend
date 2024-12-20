@@ -3,6 +3,7 @@ import {ApiService} from "./api.service";
 import {catchError, map, Observable, throwError} from "rxjs";
 import { parseString } from 'xml2js';
 import {UserService} from "./user.service";
+import {User} from "../models/user";
 @Injectable({
   providedIn: 'root'
 })
@@ -18,8 +19,9 @@ export class AuthService extends ApiService {
   constructor(private userService: UserService) {
     super();
   }
-  validateTicket(casUrl: string, ticket: string, service: string): Observable<any> {
+  validateTicket(casUrl: string, ticket: string, service: string): Observable<User> {
     const params = { ticket, service };
+    // @ts-ignore
     return this.http.get(casUrl, { params, responseType: 'text' }).pipe(
       map((data) => this.parseXml(data)),
       map((parsedData) => {
@@ -31,19 +33,14 @@ export class AuthService extends ApiService {
           throw new Error(`CAS Authentication Failed | ${parsedData.serviceresponse.authenticationfailure['_']}`);
         }
         const { user, attributes } = success;
-        const test = this.userService.getUserByCasId(user);
-        test.subscribe(value => {
-          if (!value) {
-              this.userService.createUser({
-                casId: user,
-                name: `${attributes.firstname} ${attributes.name}`,
-                email: attributes.email,
-                role: attributes.affiliation,
-              })
-          }
-          console.log(value)
+        this.userService.getOrCreateUser({
+          casId: user,
+          name: `${attributes.firstname} ${attributes.name}`,
+          email: attributes.email,
+          role: attributes.affiliation,
+        }).subscribe(user => {
+          return user
         })
-        return { user, attributes };
       }),
       catchError((error) => {
         console.error('Error validating CAS ticket:', error);
@@ -62,20 +59,19 @@ export class AuthService extends ApiService {
     return parsedResult;
   }
 
-  login() {
-    const currentUrl = new URL(window.location.href)
+  // @ts-ignore
+  login(): Observable<User> | undefined {
+    const currentUrl = new URL(window.location.href);
     const ticket = currentUrl.searchParams.get('ticket');
     if (ticket) {
       currentUrl.searchParams.delete('ticket');
-      this.validateTicket(`${this.casUrl}/serviceValidate`, ticket, currentUrl.toString()).subscribe(value => {
-        console.log(value);
-      })
+      return this.validateTicket(`${this.casUrl}/serviceValidate`, ticket, currentUrl.toString());
     } else {
-      window.location.href = `${this.casUrl}/login?service=${encodeURIComponent(`${window.location}`)}`
+      window.location.href = `${this.casUrl}/login?service=${encodeURIComponent(`${window.location}`)}`;
     }
   }
   logout() {
-    window.location.href = `${this.casUrl}/logout?service=${encodeURIComponent(`${window.location}`)}`
+    this.userService.removeUserInSession(this.casUrl);
   }
 
 }

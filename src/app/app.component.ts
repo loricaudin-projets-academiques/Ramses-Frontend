@@ -3,6 +3,8 @@ import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { NotesService } from './services/notes.service';
 import {AuthService} from "./services/auth.service";
+import {UserService} from "./services/user.service";
+import {User} from "./models/user";
 
 @Component({
   selector: 'app-root',
@@ -15,15 +17,35 @@ import {AuthService} from "./services/auth.service";
 export class AppComponent implements OnInit {
   title = 'erp-temp';
   teacherId: number = 1;
+  currentUser:User | undefined
 
-  constructor(private notesService: NotesService, private authService: AuthService) {}
+  constructor(private notesService: NotesService, private userService: UserService, private authService: AuthService) {}
 
   ngOnInit(): void {
-    this.authService.login();
+    this.userService.getUserBySession().subscribe(user => {
+      if (!user) {
+        const login = this.authService.login()
+        if (login) {
+          login.subscribe(user => {
+            this.currentUser = user
+            console.log(this.currentUser)
+          });
+        }
+
+      } else {
+        this.currentUser = user
+        console.log(this.currentUser)
+      }
+    })
   }
 
   login(): void {
-    this.authService.login()
+    const login = this.authService.login()
+    if (login) {
+      login.subscribe(user => {
+        this.currentUser = user
+      });
+    }
   }
   logout(): void {
     this.authService.logout()
