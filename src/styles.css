@@ -1,37 +1,41 @@
-@font-face {
-    font-family: Lubalin-Regular;
-        src: url(../public/font/Lubalin/Lubalin_Graph_Regular.ttf);
+@import url('https://fonts.googleapis.com/css2?family=Lexend&display=swap');
 
-    font-family: Lubalin-Italic;
-        src: url(../public/font/Lubalin/Lubalin_Graph_Italic.ttf);
+@font-face {
+  font-family: Lubalin-Regular;
+  src: url(../public/font/Lubalin/Lubalin_Graph_Regular.ttf);
 }
 
 @font-face {
-    font-family: Lubalin-Bold-Italic;
-    src: url(../public/font/Lubalin/Lubalin_Graph_Bold_Italic.ttf);
+  font-family: Lubalin-Italic;
+  src: url(../public/font/Lubalin/Lubalin_Graph_Italic.ttf);
+}
+
+@font-face {
+  font-family: Lubalin-Bold-Italic;
+  src: url(../public/font/Lubalin/Lubalin_Graph_Bold_Italic.ttf);
 }
 
 .light {
-    --main-color-light: #F2BB05;
-    --main-color-dark: #F25305;
-    --main-bg-color: #FFFFFF;
-    --main-color-text: #000000;
-  }
-  
+  --main-color-light: #F2BB05;
+  --main-color-dark: #F25305;
+  --main-bg-color: #FFFFFF;
+  --main-color-text: #000000;
+}
+
 .dark {
-    /*TODO un jour ou PAS*/
+  /*TODO un jour ou PAS*/
 }
 
 .text-font {
-  font-family: "Lexend", serif;
+  font-family: "Lexend", sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
 }
 
 .title-font {
-    font-family: "Lubalin-Regular","Lexend", serif;
-    font-optical-sizing: auto;
-    font-weight: auto;
-    font-style: italic;
+  font-family: "Lubalin-Regular", "Lexend", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: auto;
+  font-style: normal;
 }
