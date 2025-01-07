@@ -1,0 +1,40 @@
+.rgpd-logs {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.loading {
+    font-size: 18px;
+    color: blue;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+.logs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.logs-table th,
+.logs-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.logs-table th {
+    background-color: #f2f2f2;
+    text-align: left;
+}
+
+.no-logs {
+    font-size: 16px;
+    color: #555;
+    margin-top: 20px;
+}

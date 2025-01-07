@@ -1,0 +1,36 @@
+<div class="rgpd-logs">
+    <h1>Logs RGPD</h1>
+
+    <div *ngIf="isLoading" class="loading">
+        Chargement des logs...
+    </div>
+
+    <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+    </div>
+
+    <table *ngIf="!isLoading && !errorMessage && logs.length > 0" class="logs-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Utilisateur</th>
+                <th>Action</th>
+                <th>Détails</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let log of logs">
+                <td>{{ log.id }}</td>
+                <td>{{ log.user?.name || 'Utilisateur inconnu' }}</td>
+                <td>{{ log.action }}</td>
+                <td>{{ log.details || 'N/A' }}</td>
+                <td>{{ log.createdAt || "Douze" }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div *ngIf="!isLoading && logs.length === 0" class="no-logs">
+        Aucun log RGPD trouvé.
+    </div>
+</div>
