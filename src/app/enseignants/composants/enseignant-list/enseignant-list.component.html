@@ -1,0 +1,22 @@
+<p>enseignant-list works!</p>
+<div *ngIf="loading">
+    <p>Chargement des enseignants...</p>
+  </div>
+  
+  <div *ngIf="!loading && error">
+    <p class="error">{{ error }}</p>
+  </div>
+  
+  <div *ngIf="!loading && !error && enseignants.length > 0">
+    <h2>Liste des Enseignants</h2>
+    <ul>
+      <li *ngFor="let enseignant of enseignants">
+        <strong>{{ enseignant.nom }} {{ enseignant.prenom }}</strong> - {{ enseignant.type }}
+      </li>
+    </ul>
+  </div>
+  
+  <div *ngIf="!loading && !error && enseignants.length === 0">
+    <p>Aucun enseignant trouvé.</p>
+  </div>
+  
