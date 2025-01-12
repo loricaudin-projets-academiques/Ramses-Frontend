@@ -1,0 +1,26 @@
+.containerButton {
+    min-width: 130px;
+    width: auto;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    cursor: pointer;
+    padding-inline: 15px;
+    box-sizing: border-box;
+
+    p {
+        margin: 0;
+        font-weight: bold;
+        font-size: 15px;
+    }
+}
+
+.backgroundGrey {
+    background-color: #F4F4F4;
+}
+
+.backgroundYellow {
+    background-color: #FFE48A;
+}

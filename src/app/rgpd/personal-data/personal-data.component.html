@@ -1,0 +1,23 @@
+<div class="containerPersonalData">
+    <div class="containerTitle">
+        <p>Vos Données</p>
+    </div>
+    @if(isLoading) {
+    <div class="containerLoading">
+        <p>Loading ...</p>
+    </div>
+    }@else {
+    <div class="containerData">
+        <p class="id"> Identifiant : {{personalData.id}}</p>
+        <p>Nom : {{personalData.firsName}}</p>
+        <p>Prénom : {{personalData.lastName}}</p>
+        <p>Email : {{personalData.email}}</p>
+        <p>Né(e) le : {{personalData.dateBorn | date:'dd/MM/yyyy'}}</p>
+        <p>CasId : {{personalData.casId}}</p>
+        <p>Statut : {{personalData.role}}</p>
+    </div>
+    }
+
+
+    <div class="containerHollow"></div>
+</div>

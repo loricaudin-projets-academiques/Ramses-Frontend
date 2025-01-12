@@ -1,0 +1,15 @@
+<div class="containerRgpdLog">
+    <div class="containerTitle"
+        [ngClass]="{'darkYellowBackground': rgpdLog.type === 1, 'clearYellowBackground' : rgpdLog.type === 2, 'greyYellowBackground' : rgpdLog.type != 1 && rgpdLog.type != 2} ">
+        <p>{{ rgpdLog.title }}</p>
+    </div>
+    <div class="containerInfoLog">
+        <div class="containerDescription">
+            <p> {{ rgpdLog.description }}</p>
+        </div>
+        <div class="containerDate">
+            <img [src]="srcImageDate">
+            <p> {{ rgpdLog.date | customDate }}</p>
+        </div>
+    </div>
+</div>

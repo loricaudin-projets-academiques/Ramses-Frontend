@@ -1,0 +1,67 @@
+<div class="containerManagementRgpd">
+
+    <div class="containerCenter" [ngClass]="{'title' : true, 'headerColor' : true}">
+        <p>Gérer vos consentements</p>
+    </div>
+
+    <div class="containerTextRgpd">
+        @if(isLoading) {
+        <div class="containerCenter">
+            <div class="containerLoading">
+                <p>Chargement ...</p>
+            </div>
+        </div>
+        } @else {
+        @if(consentList.length > 0) {
+        <div class="containerAllConsent">
+            @for(consent of consentList; track consent.id) {
+            <div class="containerConsent"
+                [ngClass]="{'color-class-1': consent.id % 2 === 0, 'color-class-2': consent.id % 2 !== 0}">
+                <div class="containerConsentText">
+                    <p (click)="openPopConsent(consent.id)">{{consent.purpose}}</p>
+                </div>
+                <form>
+                    <div class="radio-group">
+                        @if(consent.value) {
+                        <input type="radio" [id]="findIdConsentRadioButton(consent.id)" [name]="consent.purpose" checked
+                            (click)="consentAccepted(consent.id)">
+                        }@else {
+                        <input type="radio" [id]="findIdConsentRadioButton(consent.id)" [name]="consent.purpose"
+                            (click)="consentAccepted(consent.id)">
+                        }
+                        <label [for]="findIdConsentRadioButton(consent.id)"> Consentir </label>
+
+                        @if(!consent.value) {
+                        <input type="radio" [id]="findIdNoConsentRadioButton(consent.id)" [name]="consent.purpose"
+                            checked (click)="consentRefused(consent.id)">
+                        }@else {
+                        <input type="radio" [id]="findIdNoConsentRadioButton(consent.id)" [name]="consent.purpose"
+                            (click)="consentRefused(consent.id)">
+                        }
+                        <label [for]="findIdNoConsentRadioButton(consent.id)"> Ne pas Consentir </label>
+                    </div>
+                </form>
+            </div>
+            }
+        </div>
+        } @else {
+        <div class="containerCenter">
+            <div class="containerLoading">
+                <p>Aucun consentement n'est disponible</p>
+            </div>
+        </div>
+        }
+        }
+        <div class="darkYellowCercleDecoration"></div>
+        <div class="clearGreyCercleDecoration"></div>
+
+    </div>
+
+    <div class="containerCenter" [ngClass]="{'borderButton' : true}">
+        <app-rgpd-button [name]="'Retour'" [color]="false" (click)="onClickBack()"></app-rgpd-button>
+        <div class="containerButton">
+            <app-rgpd-button [name]="'Annuler Modification'" [color]="true" (click)="onClickReset()"></app-rgpd-button>
+            <app-rgpd-button [name]="'Enregistrer'" [color]="true" (click)="onClickSave()"></app-rgpd-button>
+        </div>
+    </div>
+</div>

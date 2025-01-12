@@ -1,0 +1,51 @@
+.containerPopupMessage {
+    height: 200px;
+    width: 300px;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 10px 10px 15px rgb(0, 0, 0, 0.5), -10px -10px 15px rgb(0, 0, 0, 0.5);
+    animation: 0.3s animationEnter ease-in;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: fixed;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes animationEnter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -30%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+p {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 15px;
+    height: 15px;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.4s;
+
+    &:hover {
+        transform: scale(0.9);
+    }
+}

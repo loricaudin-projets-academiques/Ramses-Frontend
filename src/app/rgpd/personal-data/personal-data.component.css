@@ -1,0 +1,63 @@
+.containerPersonalData {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    display: flex;
+    gap: 70px;
+    cursor: pointer;
+
+    p {
+        margin: 0;
+    }
+}
+
+.containerTitle {
+    height: 100%;
+    width: 170px;
+    font-weight: bold;
+    font-size: 20px;
+    position: relative;
+
+    p {
+        width: auto;
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding-block: 10px;
+        padding-inline: 20px;
+        border-radius: 0 0 5px 0;
+        border-bottom: solid black 1px;
+        border-right: solid black 1px;
+    }
+}
+
+.containerData {
+    padding-block: 10px;
+    display: grid;
+    grid-template: repeat(3, auto) / repeat(3, auto);
+    font-weight: bold;
+    font-size: 16px;
+    align-items: center;
+    column-gap: 120px;
+}
+
+.id {
+    grid-column: 1/4;
+}
+
+.containerHollow {
+    flex: 1;
+    background: linear-gradient(to bottom right, #ffffff 50%, #f8e391 50%);
+    border: 5px;
+}
+
+.containerLoading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    p {
+        font-size: 20px;
+        font-weight: bold;
+    }
+}
