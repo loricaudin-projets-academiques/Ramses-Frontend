@@ -4,6 +4,7 @@ import {catchError, map, Observable, throwError} from "rxjs";
 import { parseString } from 'xml2js';
 import {UserService} from "./user.service";
 import {User} from "../models/user";
+import {LocalStorageService} from "./local-storage.service";
 @Injectable({
   providedIn: 'root'
 })
@@ -16,7 +17,10 @@ export class AuthService extends ApiService {
     tagNameProcessors: [(name: string) => name.toLowerCase().replace('cas:','')],
     stripPrefix: true,
   };
-  constructor(private userService: UserService) {
+  constructor(
+    private userService: UserService,
+    private localStorageService: LocalStorageService,
+  ) {
     super();
   }
   validateTicket(casUrl: string, ticket: string, service: string): Observable<User> {
@@ -61,14 +65,20 @@ export class AuthService extends ApiService {
 
   // @ts-ignore
   login(): Observable<User> | undefined {
-    const currentUrl = new URL(window.location.href);
-    const ticket = currentUrl.searchParams.get('ticket');
-    if (ticket) {
-      currentUrl.searchParams.delete('ticket');
-      return this.validateTicket(`${this.casUrl}/serviceValidate`, ticket, currentUrl.toString());
+    const casId = this.localStorageService.getItem('casId');
+    if (casId) {
+      this.userService.getUserByCasId(casId);
     } else {
-      window.location.href = `${this.casUrl}/login?service=${encodeURIComponent(`${window.location}`)}`;
+      const currentUrl = new URL(window.location.href);
+      const ticket = currentUrl.searchParams.get('ticket');
+      if (ticket) {
+        currentUrl.searchParams.delete('ticket');
+        return this.validateTicket(`${this.casUrl}/serviceValidate`, ticket, currentUrl.toString());
+      } else {
+        window.location.href = `${this.casUrl}/login?service=${encodeURIComponent(`${window.location}`)}`;
+      }
     }
+
   }
   logout() {
     this.userService.removeUserInSession(this.casUrl);
