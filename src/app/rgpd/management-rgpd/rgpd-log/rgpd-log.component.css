@@ -9,6 +9,8 @@
     gap: 20px;
     padding: 20px;
     overflow: hidden;
+    cursor: pointer;
+    position: relative;
 
     p {
         margin: 0;
@@ -68,4 +70,31 @@
     flex-direction: column;
     gap: 8px;
     justify-content: baseline;
+}
+
+.imgDelete {
+    position: absolute;
+    height: 15px;
+    width: 15px;
+    top: 0;
+    right: 0;
+    padding: 15px;
+    animation: enter 0.2s ease-in;
+    transition: transform 0.3s;
+
+    &:hover {
+        transform: scale(0.8);
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

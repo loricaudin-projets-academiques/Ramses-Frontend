@@ -1,1 +1,5 @@
-<p>cancel-operation-interface works!</p>
+<div class="containerRgpdLog">
+    @for(rgpfLog of rgpdLogList; track rgpfLog.id) {
+        <app-rgpd-log [rgpdLog]="rgpfLog" [displayDeleteButton]="true"></app-rgpd-log>
+        }
+</div>

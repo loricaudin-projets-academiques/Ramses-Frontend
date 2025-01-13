@@ -15,6 +15,20 @@ export class RgpdLogComponent {
   @Input()
   rgpdLog !: RgpdLogModel;
 
+  @Input()
+  displayDeleteButton : boolean = false; 
+
+  isHover : boolean = false; 
+  srcImageDelete : String = 'icon/delete.png'; 
   srcImageDate: String = 'icon/date.png'
+
+  onMouseEnter() : void {
+    this.isHover = true; 
+  }
+
+  onMouseLeave() : void {
+    this.isHover = false; 
+  }
+
 
 }
