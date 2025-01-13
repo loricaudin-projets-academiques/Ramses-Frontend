@@ -26,6 +26,8 @@
     width: 100%;
     display: grid;
     grid-template: 100% / 34.5% 0.5% 65%;
+    position: relative;
+    z-index: 100;
 }
 
 .containerParameters {

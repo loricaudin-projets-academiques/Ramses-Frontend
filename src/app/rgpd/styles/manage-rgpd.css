@@ -1,6 +1,7 @@
 .containerManagementRgpd {
-    height: 90%;
+    height: 95%;
     width: 60%;
+    min-width: 1160px;
     background-color: white;
     display: grid;
     grid-template: 7% 86% 7% / 100%;
@@ -63,7 +64,7 @@ h2 {
 .title {
     font-weight: bold;
     text-align: center;
-    font-size: 22px;
+    font-size: 20px;
     box-shadow: 0 4px 4px rgb(0, 0, 0, 0.25);
 }
 
