@@ -323,6 +323,15 @@
     </div>
   </div>
 </main>
+<div>
+  <input type="number" [(ngModel)]="teacherId" placeholder="Enter Teacher ID" />
+  <button (click)="fetchNotesOfTeacher()">Get Notes of Teacher</button>
+  <button (click)="login()">Login</button>
+  <button (click)="logout()">Logout</button>
+  @if (currentUser) {
+    <p>{{currentUser.casId}} {{currentUser.name}}</p>
+  }
+</div>
 
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
