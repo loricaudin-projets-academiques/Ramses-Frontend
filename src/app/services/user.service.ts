@@ -19,12 +19,6 @@ export class UserService extends ApiService{
     })
   }
 
-  getUserByCasId(casId: unknown): Observable<User> {
-    return this.http.get<User>(`${this.userUrl}/casId/${casId}`, {
-      headers: this.headers
-    })
-  }
-
   removeUserInSession(casUrl:string): void {
     this.http.delete(`${this.userUrl}/session_remove`, {
       headers: this.headers
