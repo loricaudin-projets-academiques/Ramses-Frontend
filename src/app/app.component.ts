@@ -28,13 +28,11 @@ export class AppComponent implements OnInit {
         if (login) {
           login.subscribe(user => {
             this.currentUser = user
-            console.log(this.currentUser)
           });
         }
 
       } else {
         this.currentUser = user
-        console.log(this.currentUser)
       }
     })
   }
