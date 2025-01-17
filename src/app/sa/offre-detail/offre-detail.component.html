@@ -1,0 +1,15 @@
+@if (offre!=undefined) {
+    <h1>{{offre.titre}}</h1>
+    <div>
+        <label>id: </label>{{offre.id_offre_sa}}
+        <label>description: </label>{{offre.description}}
+        <label>date: </label>{{offre.debut | date: 'dd/MM/yyyy'}}
+        <label>lieu: </label>{{offre.fin | date: 'dd/MM/yyyy'}}
+        <label>type: </label>{{offre.type}}
+        <label>statut: </label>{{offre.statut}}
+    </div>
+}@else {
+    <h1>Offre not found!</h1>
+}
+
+<button (click)="goBack()">Back</button>
