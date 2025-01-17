@@ -1,13 +1,5 @@
 <header>
-  <div style="display: flex; justify-content: start; gap: 10px">
-    <input type="number" [(ngModel)]="teacherId" placeholder="Enter Teacher ID" />
-    <button (click)="fetchNotesOfTeacher()">Get Notes of Teacher</button>
-    <button (click)="login()">Login</button>
-    <button (click)="logout()">Logout</button>
-    @if (currentUser) {
-      <span>{{currentUser.casId}} {{currentUser.name}}</span>
-    }
-  </div>
+  <app-header [currentUser]="currentUser" />
 </header>
 <main>
   <router-outlet />
