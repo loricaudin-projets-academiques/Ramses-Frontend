@@ -1,23 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import { IcalService } from '../../../ical.service'; 
+import { CalendarService } from '../../../services/calendar.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FullCalendarModule } from '@fullcalendar/angular';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-edit-edt',
   standalone: true,
-  imports: [CommonModule, FormsModule, FullCalendarModule, HttpClientModule],
+  imports: [CommonModule, FormsModule, FullCalendarModule],
   templateUrl: './edit-edt.component.html',
-  styleUrl: './edit-edt.component.css'
+  styleUrl: './edit-edt.component.css',
 })
-export class EditEdtComponent {
-  currentUser = 'zissure'; 
+export class EditEdtComponent implements OnInit {
+  currentUser = 'zissure';
   modificationTypes = {
     MOVE: { label: 'Déplacer le cours' },
     CHANGE: { label: 'Modifier le cours' },
@@ -28,18 +27,20 @@ export class EditEdtComponent {
     'Pas de préférence',
     'Salle sans ordinateur',
     '040',
-    ...Array.from({ length: 27 }, (_, i) => `S${(i + 1).toString().padStart(2, '0')}`)
+    ...Array.from({ length: 27 }, (_, i) => `S${(i + 1).toString().padStart(2, '0')}`),
   ];
 
-  hours = [
-    '8h à 10h',
-    '10h à 12h',
-    '14h à 16h',
-    '16h à 18h'
-  ];
+  hours = ['8h à 10h', '10h à 12h', '14h à 16h', '16h à 18h'];
 
-  
   events: EventInput[] = [];
+  isPopupVisible = false;
+  popupData = {
+    title: '',
+    type: '' as keyof typeof this.modificationTypes,
+    hour: '',
+    room: '',
+  };
+
   calendarOptions: CalendarOptions = {
     initialView: 'timeGridWeek',
     headerToolbar: {
@@ -49,58 +50,47 @@ export class EditEdtComponent {
     },
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     events: this.events,
-    selectable: true,
     editable: true,
-    eventClick: this.handleEventClick.bind(this),
+    selectable: true,
     slotMinTime: '08:00:00',
     slotMaxTime: '18:00:00',
-    scrollTime: '08:00:00',
     hiddenDays: [0],
     allDaySlot: false,
+    eventClick: this.handleEventClick.bind(this),
     eventContent: (eventInfo) => {
       return {
         html: `
-          <div class="event-schedule">${eventInfo.event.extendedProps['schedule']}</div>
           <div class="event-title">${eventInfo.event.title}</div>
           <div class="event-location">${eventInfo.event.extendedProps['location']}</div>
           <div class="event-description">${eventInfo.event.extendedProps['description']}</div>
-        `
+        `,
       };
     },
   };
 
-  isPopupVisible = false;
-  popupData = {
-    title: '',
-    type: '' as keyof typeof this.modificationTypes,
-    hour: '',
-    room: ''
-  };
-
-  constructor(private icalService: IcalService) {}
+  constructor(private calendarService: CalendarService) {}
 
   ngOnInit() {
-    this.loadICSFile('jsp/custom/modules/plannings/anonymous_cal.jsp?resources=6168&projectId=0&calType=ical&firstDate=2024-08-19&lastDate=2025-08-01');
-  }
+    const icsUrl =
+      'https://adelb.univ-lyon1.fr/jsp/custom/modules/plannings/anonymous_cal.jsp?resources=6168&projectId=0&calType=ical&firstDate=2024-08-19&lastDate=2025-08-01';
 
-  loadICSFile(url: string) {
-    this.icalService.loadICSFile(url).subscribe({
-      next: (icsData) => {
-        const events = this.icalService.parseICS(icsData);
-        this.events = events;
+    this.calendarService.getCalendarEvents(icsUrl).subscribe({
+      next: (events) => {
+        this.events = this.assignEventColors(events);
         this.calendarOptions.events = [...this.events];
       },
-      error: (err) => {
-        console.error('Erreur lors du chargement du fichier ICS:', err);
-      }
+      error: (err) => console.error('Erreur lors de la récupération des événements:', err),
     });
   }
 
-  handleEventClick(arg: any) {
-    console.log('Event clicked:', arg);
+  handleEventClick(info: any) {
     this.isPopupVisible = true;
-    this.popupData.title = arg.event.title;
-    this.popupData.type = "MOVE";
+    this.popupData = {
+      title: info.event.title,
+      type: 'MOVE',
+      hour: info.event.start ? info.event.start.toTimeString().slice(0, 5) : '',
+      room: info.event.extendedProps?.location || '',
+    };
   }
 
   closePopup() {
@@ -112,7 +102,29 @@ export class EditEdtComponent {
       room: '',
     };
   }
-  
+
+  generateRandomColor(): string {
+    const letters = '0123456789ABCDEF';
+    let color = '#';
+    for (let i = 0; i < 6; i++) {
+      color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
+  }
+
+  assignEventColors(events: EventInput[]): EventInput[] {
+    const colorCache: { [title: string]: string } = {};
+
+    return events.map((event) => {
+      if (!colorCache[event.title as string]) {
+        colorCache[event.title as string] = this.generateRandomColor();
+      }
+
+      return {
+        ...event,
+        backgroundColor: colorCache[event.title as string],
+        borderColor: colorCache[event.title as string],
+      };
+    });
+  }
 }
-
-
