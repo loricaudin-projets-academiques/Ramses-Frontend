@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import {BaseapiService} from "../../../shared/services/baseapi.service";
 import {EMPTY, Observable} from "rxjs";
-import {Note} from "../../users/models/note";
-import {User} from "../../users/models/user";
+import {Note} from "../models/note";
 
 @Injectable({
   providedIn: 'root'
@@ -33,7 +32,6 @@ export class NoteService extends BaseapiService{
     } else {
       return EMPTY;
     }
-
   }
 
   getErrorMessage(error: any): string {

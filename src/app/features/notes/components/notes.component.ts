@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {Note} from "../../users/models/note";
+import {Note} from "../models/note";
 import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {NoteService} from "../services/note.service";
 import {NoteComponent} from "./note/note.component";
@@ -10,7 +10,6 @@ import {DatePipe, TitleCasePipe} from "@angular/common";
   selector: 'app-notes',
   standalone: true,
   imports: [
-    NoteComponent,
     LoadingComponent,
     DatePipe,
     RouterLink,

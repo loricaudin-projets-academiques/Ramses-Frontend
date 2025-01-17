@@ -1,4 +1,4 @@
-import {User} from "./user";
+import {User} from "../../users/models/user";
 
 export interface Note {
   id: number

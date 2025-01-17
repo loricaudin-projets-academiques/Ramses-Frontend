@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 import {NoteService} from "../../services/note.service";
-import {Note} from "../../../users/models/note";
+import {Note} from "../../models/note";
 import {LoadingComponent} from "../../../../shared/components/loading/loading.component";
 import {NoteComponent} from "../note/note.component";
 
