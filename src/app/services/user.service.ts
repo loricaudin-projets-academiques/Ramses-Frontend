@@ -7,12 +7,21 @@ import {User} from "../models/user";
   providedIn: 'root'
 })
 export class UserService extends ApiService{
+  private currentUser:User | undefined
 
   constructor() {
     super();
   }
   private userUrl = this.baseUrl + "/user"
-
+  getCurrentUser() {
+    return this.currentUser;
+  }
+  setCurrentUser(user:User | undefined) {
+    this.currentUser = user;
+  }
+  removeCurrentUser(): void {
+    this.currentUser = undefined;
+  }
   getUserBySession(): Observable<User> {
     return this.http.get<User>(`${this.userUrl}/session`, {
       headers: this.headers

@@ -1,0 +1,51 @@
+@if (currentUser) {
+  <div id="top-header" class="p-3 flex justify-between">
+    <div class="flex justify-center gap-2 items-center">
+      <p class="text-cyan-700">{{currentUser.name | titlecase}}</p>
+      <p class="text-gray-500">[{{currentUser.role | titlecase}}]</p>
+      <button
+        class="text-gray-700 hover:text-red-500 flex items-center space-x-2"
+        (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+    <div class="flex justify-center items-center gap-3">
+      RAMSES 2
+      <img src="icon.svg" width="30" alt="icon du site">
+    </div>
+  </div>
+  <div id="bot-header" class="bg-zinc-800 p-2">
+    <button
+      id="dropdownHeaderButton"
+      class="mb-2 text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center"
+      type="button"
+      (click)="toggleDropdown()">
+      <i class="fas fa-caret-down"></i>
+    </button>
+
+    <div
+      id="dropdownHeader"
+      [class.hidden]="!isDropdownOpen">
+      <div class="flex justify-center gap-3 w-full py-2 text-white">
+        @if (currentUser.role != Role.ETUDIANT) {
+          <div class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200">
+            <a href="javascript:void(0);">
+                Notes
+            </a>
+          </div>
+        } @else {
+          <div class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200">
+            <a href="javascript:void(0);">
+              Aller sur Tomuss
+            </a>
+          </div>
+        }
+        <div class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200">
+          <a href="javascript:void(0);">
+            Exemple
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+}

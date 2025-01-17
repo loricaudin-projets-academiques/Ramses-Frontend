@@ -1,9 +1,10 @@
 import {Injectable} from '@angular/core';
 import {ApiService} from "./api.service";
-import {catchError, EMPTY, map, Observable, switchMap, throwError} from "rxjs";
+import {catchError, EMPTY, map, Observable, of, switchMap, tap, throwError} from "rxjs";
 import { parseString } from 'xml2js';
 import {UserService} from "./user.service";
 import {User} from "../models/user";
+import {Router} from "@angular/router";
 @Injectable({
   providedIn: 'root'
 })
@@ -18,6 +19,7 @@ export class AuthService extends ApiService {
   };
   constructor(
     private userService: UserService,
+    private router: Router
   ) {
     super();
   }
@@ -53,7 +55,38 @@ export class AuthService extends ApiService {
     return parsedResult;
   }
 
-  login(): Observable<User> {
+  login(): Observable<User | undefined> {
+    return this.userService.getUserBySession().pipe(
+      switchMap(user => {
+        if (!user) {
+          const login = this.checkTicket();
+          if (login) {
+            return login.pipe(
+              tap(loggedInUser => this.userService.setCurrentUser(loggedInUser)),
+              map(loggedInUser => loggedInUser),
+              catchError(() => {
+                this.userService.setCurrentUser(undefined);
+                return of(undefined);
+              })
+            );
+          } else {
+            this.userService.setCurrentUser(undefined);
+            return of(undefined);
+          }
+        } else {
+          this.userService.setCurrentUser(user);
+          return of(user);
+        }
+      }),
+      catchError(() => {
+        this.userService.setCurrentUser(undefined);
+        return of(undefined);
+      })
+    );
+  }
+
+
+  checkTicket(): Observable<User> {
     const currentUrl = new URL(window.location.href);
     const ticket = currentUrl.searchParams.get('ticket');
 
@@ -71,12 +104,14 @@ export class AuthService extends ApiService {
         })
       );
     } else {
+      this.router.navigate(['/redirection']);
       window.location.href = `${this.casUrl}/login?service=${encodeURIComponent(currentUrl.toString())}`;
       return EMPTY;
     }
   }
 
   logout() {
+    this.userService.removeCurrentUser();
     this.userService.removeUserInSession(this.casUrl);
   }
 
