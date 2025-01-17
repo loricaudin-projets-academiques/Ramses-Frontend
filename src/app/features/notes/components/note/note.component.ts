@@ -16,5 +16,6 @@ import {DatePipe, TitleCasePipe} from "@angular/common";
 })
 export class NoteComponent {
     @Input() note?: Note;
-    @Input() details: boolean = false;
+    @Input() details?: boolean;
+    @Input() editing?: boolean;
 }
