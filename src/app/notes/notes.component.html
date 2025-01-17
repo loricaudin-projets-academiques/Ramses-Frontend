@@ -1,0 +1,17 @@
+@if (!loading) {
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  } @else {
+    <div id="notes" class="mt-3 flex justify-center gap-3">
+      @for (note of notes; track note.id) {
+        <app-note [note]="note" />
+      }
+    </div>
+  }
+} @else {
+    <app-loading />
+}
+
+

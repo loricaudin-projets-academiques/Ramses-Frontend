@@ -1,3 +1,36 @@
-@for (note of notes; track note.id) {
-    <p>{{note.description}}</p>
+@if (note) {
+  <div class="max-w-3xl mx-auto bg-white shadow-lg rounded-lg overflow-hidden p-6">
+    <h2 class="text-3xl font-semibold text-gray-800">Note pour le sujet : <span class="text-blue-500">{{ note.subject }}</span></h2>
+
+    <div class="mt-4">
+      <p class="text-gray-600">Date du test : <span class="font-semibold">{{ note.testDateTime | date }}</span></p>
+      <p class="text-gray-600">Date de dépôt : <span class="font-semibold">{{ note.depositDateTime | date }}</span></p>
+
+      <div class="mt-2">
+        <p class="text-gray-600">Description : <span class="font-medium">{{ note.description || 'Aucune description' }}</span></p>
+      </div>
+
+      <div class="mt-4">
+        <p class="text-gray-600">Statut de la remise :
+          @if (!note.isDeposited) {
+            <span class="font-semibold text-red-500">Non déposé</span>
+          } @else {
+            <span class="font-semibold text-green-500">Dépôt effectué</span>
+          }
+        </p>
+      </div>
+
+      <div class="mt-4 items-center">
+        <span class="text-gray-600">Professeur assigné : </span>
+        <span class="text-gray-800">{{ note.assignedTeacher.name | titlecase }}</span>
+      </div>
+
+      <div class="mt-4">
+        @if (note.linkTomuss) {
+          <a [href]="note.linkTomuss" class="text-blue-500 hover:text-blue-700" target="_blank">Voir sur Tomuss</a>
+        }
+      </div>
+    </div>
+  </div>
+
 }

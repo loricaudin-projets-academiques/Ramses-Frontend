@@ -1,8 +1,3 @@
-#dropdownHeader {
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  pointer-events: none;
-}
-
-#dropdownHeader.show {
-  pointer-events: all;
+.group {
+  pointer-events: auto; /* Permet les clics */
 }
