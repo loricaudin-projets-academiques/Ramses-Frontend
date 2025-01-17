@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import {ApiService} from "../api.service";
+import {BaseapiService} from "../../../shared/services/baseapi.service";
 import {EMPTY, Observable} from "rxjs";
-import {Note} from "../../models/note";
-import {User} from "../../models/user";
+import {Note} from "../../users/models/note";
+import {User} from "../../users/models/user";
 
 @Injectable({
   providedIn: 'root'
 })
-export class NoteService extends ApiService{
+export class NoteService extends BaseapiService{
 
   constructor() {
     super();

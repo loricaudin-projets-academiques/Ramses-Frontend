@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import {RedirectionComponent} from "./redirection/redirection.component";
-import {NotesComponent} from "./notes/notes.component";
-import {NoteDetailsComponent} from "./notes/details/details.component";
+import {RedirectionComponent} from "./shared/components/redirection/redirection.component";
+import {NotesComponent} from "./features/notes/components/notes.component";
+import {NoteDetailsComponent} from "./features/notes/components/details/details.component";
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },

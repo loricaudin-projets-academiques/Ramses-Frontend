@@ -1,14 +1,14 @@
 import {Injectable} from '@angular/core';
-import {ApiService} from "./api.service";
+import {BaseapiService} from "../../shared/services/baseapi.service";
 import {catchError, EMPTY, map, Observable, of, switchMap, tap, throwError} from "rxjs";
 import { parseString } from 'xml2js';
-import {UserService} from "./user.service";
-import {User} from "../models/user";
+import {UserService} from "../../features/users/services/user.service";
+import {User} from "../../features/users/models/user";
 import {Router} from "@angular/router";
 @Injectable({
   providedIn: 'root'
 })
-export class AuthService extends ApiService {
+export class AuthService extends BaseapiService {
   private casUrl = "/cas"
   private xmlOptions = {
     trim: true,

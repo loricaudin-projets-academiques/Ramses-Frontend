@@ -4,7 +4,7 @@ import {HttpClient, HttpHeaders} from '@angular/common/http';
 @Injectable({
   providedIn: 'root'
 })
-export class ApiService {
+export class BaseapiService {
   protected http = inject(HttpClient);
   protected baseUrl= '/api';
   protected headers = new HttpHeaders({

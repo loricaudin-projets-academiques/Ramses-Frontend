@@ -1,7 +1,7 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
-import {NoteService} from "../../services/notes/note.service";
-import {Note} from "../../models/note";
+import {NoteService} from "../../services/note.service";
+import {Note} from "../../../users/models/note";
 import {DatePipe, TitleCasePipe} from "@angular/common";
 
 @Component({

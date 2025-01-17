@@ -1,9 +1,9 @@
 import {Component, OnInit} from '@angular/core';
-import {Note} from "../models/note";
+import {Note} from "../../users/models/note";
 import {ActivatedRoute, Router, RouterLink} from "@angular/router";
-import {NoteService} from "../services/notes/note.service";
+import {NoteService} from "../services/note.service";
 import {NoteComponent} from "./note/note.component";
-import {LoadingComponent} from "../loading/loading.component";
+import {LoadingComponent} from "../../../shared/components/loading/loading.component";
 import {DatePipe} from "@angular/common";
 
 @Component({

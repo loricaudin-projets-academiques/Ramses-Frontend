@@ -1,9 +1,9 @@
 import {Component, Input} from '@angular/core';
 import {ReactiveFormsModule} from "@angular/forms";
-import { AuthService} from "../services/auth.service";
-import {User} from "../models/user";
+import { AuthService} from "../../../core/services/auth.service";
+import {User} from "../../../features/users/models/user";
 import {TitleCasePipe} from "@angular/common";
-import {Role} from "../models/role";
+import {Role} from "../../../features/users/models/role";
 import {RouterLink} from "@angular/router";
 
 @Component({

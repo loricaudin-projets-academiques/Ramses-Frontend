@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import {AuthService} from "./services/auth.service";
-import {UserService} from "./services/user.service";
-import {User} from "./models/user";
-import {HeaderComponent} from "./header/header.component";
+import {AuthService} from "./core/services/auth.service";
+import {UserService} from "./features/users/services/user.service";
+import {User} from "./features/users/models/user";
+import {HeaderComponent} from "./shared/components/header/header.component";
 
 @Component({
   selector: 'app-root',
