@@ -1,68 +1,44 @@
 
 @if (note && editing) {
-  <form>
-  <div class="max-w-3xl mx-auto bg-yellow-50 border border-yellow-200 shadow-md rounded-lg overflow-hidden p-6 m-6">
-    <h2 class="text-2xl font-semibold text-gray-800">
-      <!--TODO USE ANGULAR FORM CONTROL-->
-      Note pour le sujet : <input class="text-yellow-600" type="text" name="" id="noteEdit-Title" [value]="note.subject"> 
-    </h2>
-
-    <div class="mt-4">
-      <p class="text-gray-700">
-        <!--TODO USE ANGULAR FORM CONTROL-->
-        <span class="font-semibold">Date du test :</span> <input type="date" name="" id="" [value]="note.testDateTime | date">
-
-        <!-- ANCIEN
-        <span class="font-semibold">Date du test :</span> {{ note.testDateTime | date }}
-        -->
-      </p>
-      <p class="text-gray-700">
-        <!--TODO USE ANGULAR FORM CONTROL-->
-        <span class="font-semibold">Date de dépôt :</span> <input type="date" name="" id="" [value]="note.depositDateTime | date">
-      </p>
-
-      @if (details) {
-        <div class="mt-4 bg-yellow-100 border-l-4 border-yellow-300 p-3 rounded">
-          <p class="text-gray-700">
-            <span class="font-medium">Description :</span> 
-            <input type="text" class="w-full sm:w-auto flex-grow border border-gray-300 rounded p-2" name="" id="" [value]="note.description" size="50">
-            <!-- {{ note.description || 'Aucune description' }} -->
-          </p>
-        </div>
-      }
+  <form [formGroup]="noteEditFormGroup" (ngSubmit)="onSubmit()">
+    <div class="max-w-3xl mx-auto bg-yellow-50 border border-yellow-200 shadow-md rounded-lg overflow-hidden p-6 m-6">
+      <h2 class="text-2xl font-semibold text-gray-800">
+        <!-- Note Title -->
+        Note pour le sujet : 
+        <input class="text-yellow-600" type="text" formControlName="subject" id="noteEdit-Title">
+      </h2>
 
       <div class="mt-4">
         <p class="text-gray-700">
-          <span class="font-semibold">Statut de la remise :</span>
-          @if (!note.isDeposited) {
-            <span class="text-red-500 font-bold">Non déposé</span>
-          } @else {
-            <span class="text-green-500 font-bold">Dépôt effectué</span>
-          }
+          <span class="font-semibold">Date du test :</span> 
+          <input type="date" formControlName="dateStart" id="noteEdit-DateStart">
         </p>
-      </div>
-
-      <div class="mt-4">
         <p class="text-gray-700">
-          <span class="font-semibold">Professeur assigné :</span>
-          <span class="text-gray-800">{{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }}</span>
+          <span class="font-semibold">Date de dépôt :</span> 
+          <input type="date" formControlName="dateDepot" id="noteEdit-DateDepot">
         </p>
-      </div>
 
-      <div class="mt-6 flex items-center gap-4">
-        @if (note.linkTomuss) {
-          <a [href]="note.linkTomuss"
-             class="text-yellow-600 hover:text-yellow-800 underline"
-             target="_blank">
-            Voir sur Tomuss
-          </a>
+        @if (details) {
+          <div class="mt-4 bg-yellow-100 border-l-4 border-yellow-300 p-3 rounded">
+            <p class="text-gray-700">
+              <span class="font-medium">Description :</span> 
+              <input type="text" class="w-full sm:w-auto flex-grow border border-gray-300 rounded p-2" formControlName="description" id="noteEdit-Description" size="50">
+            </p>
+          </div>
         }
-      </div>
-    </div>
 
-    <button type="button" (click)="onSubmit()" value="" class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200">Modifier</button>
-  </div>
-</form>
+        <div class="mt-6 flex items-center gap-4">
+          @if (note.linkTomuss) {
+            <a [href]="note.linkTomuss" class="text-yellow-600 hover:text-yellow-800 underline" target="_blank">Voir sur Tomuss</a>
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200">
+        Modifier
+      </button>
+    </div>
+  </form>
 }
 
 
