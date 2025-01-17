@@ -1,7 +1,10 @@
-<app-header></app-header>
-
-<body>
+<header>
+  <app-header [currentUser]="currentUser" />
+</header>
+<main>
   <router-outlet />
-</body>
+</main>
+<footer>
+  <app-footer></app-footer>
+</footer>
 
-<app-footer></app-footer>

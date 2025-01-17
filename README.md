@@ -1,4 +1,28 @@
-# ErpTemp
+# Frontend
+
+## Branches
+
+- Main : Branche principale du projet.
+- Develop : Branche du projet mis en communs.
+- SA/dev : Branch du module Stages et Alternances.
+- Notes/dev : Branches du Module de notes.
+- EDT/dev : Branche du module des Emplois Du Temps.
+- Mails/dev : Branche du module de Mails.
+- Users/dev : Nranche  du module de gestion des utilisateurs.
+- Absences/dev : Branche du module d'Absences.
+- RE/dev : Branche du module Ressources Enseignants.
+
+## Installation
+
+```
+npm install
+ng serve
+```
+
+
+## Getting started
+
+To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.4.
 
