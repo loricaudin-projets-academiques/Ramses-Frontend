@@ -1,23 +1,32 @@
 @if (currentUser) {
-  <div id="top-header" class="p-3 flex justify-between">
-    <div class="flex justify-center gap-2 items-center">
-      <p class="text-cyan-700">{{currentUser.firstName | titlecase}} {{currentUser.lastName | titlecase}}</p>
-      <p class="text-gray-500">[{{currentUser.role | titlecase}}]</p>
-      <button
-        class="text-gray-700 hover:text-red-500 flex items-center space-x-2"
-        (click)="logout()">
-        <i class="fas fa-sign-out-alt"></i>
+  <div id="top-header" class="p-3 flex justify-between items-center shadow-md">
+    <!-- Partie gauche : Utilisateur et Déconnexion -->
+    <div class="flex items-center gap-2 ml-auto">
+      <img src="path/to/logo.png" alt="Logo" class="h-8">
+      <p class="text-cyan-700 ml-4">Bonjour {{ currentUser.firstName | titlecase }} {{ currentUser.lastName | titlecase }}</p>
+    </div>
+
+    <div class="flex justify-center items-center gap-3 mx-auto">
+      <span class="text-black font-semibold text-lg">Votre espace [{{ currentUser.role | titlecase }}]</span>
+      <div class="flex items-center gap-3">
+        <span>RAMSES 2</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 ml-auto">
+      <button class="text-black hover:text-gray-700" onclick="window.location.href='/'">
+        <i class="fas fa-home fa-lg"></i>
+      </button>
+      <button class="text-black hover:text-gray-700" (click)="logout()">
+        <i class="fas fa-sign-out-alt fa-lg"></i>
       </button>
     </div>
-    <div class="flex justify-center items-center gap-3">
-      RAMSES 2
-      <img src="icon.svg" width="30" alt="icon du site">
-    </div>
   </div>
-  <div id="bot-header" class="bg-zinc-800 p-2">
+
+  <div id="bot-header" class="bg-transparent p-3 shadow-none">
     <button
       id="dropdownHeaderButton"
-      class="mb-2 text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center"
+      class="mb-2 text-white bg-yellow-500 hover:bg-yellow-400 focus:ring-4 focus:outline-none focus:ring-yellow-300 font-medium rounded-full text-sm px-5 py-2.5 text-center inline-flex items-center transition-all duration-200"
       type="button"
       (click)="toggleDropdown()">
       <i class="fas fa-caret-down"></i>
@@ -25,24 +34,26 @@
 
     <div
       id="dropdownHeader"
-      [class.hidden]="!isDropdownOpen">
-      <div class="flex justify-center gap-3 w-full py-2 text-white">
+      [class.hidden]="!isDropdownOpen"
+      class="bg-yellow-50 border border-yellow-200 shadow-md rounded-lg p-4 w-full mt-2">
+      <div class="flex justify-center gap-4">
         @if (currentUser.role != Role.ETUDIANT) {
-          <a class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200"
+          <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
              [routerLink]="['/mesnotes']">
             Notes
           </a>
         } @else {
-          <a class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200"
+          <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
              [routerLink]="['/']">
             Aller sur Tomuss
           </a>
         }
-        <a class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200"
+        <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
            [routerLink]="['/redirection']">
           Exemple
         </a>
       </div>
     </div>
   </div>
+
 }

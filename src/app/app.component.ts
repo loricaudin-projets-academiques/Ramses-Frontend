@@ -5,11 +5,12 @@ import {AuthService} from "./core/services/auth.service";
 import {UserService} from "./features/users/services/user.service";
 import {User} from "./features/users/models/user";
 import {HeaderComponent} from "./shared/components/header/header.component";
+import {FooterComponent} from "./shared/components/footer/footer.component";
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, FormsModule, HeaderComponent],
+  imports: [RouterOutlet, FormsModule, HeaderComponent, FooterComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   providers: []
