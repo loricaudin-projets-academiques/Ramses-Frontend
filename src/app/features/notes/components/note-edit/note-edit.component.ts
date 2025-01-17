@@ -27,6 +27,8 @@ export class NoteEditComponent implements OnInit {
     private router: Router
   ) {
   }
+
+
   ngOnInit() {
     this.id = null;
     this.note = undefined;
