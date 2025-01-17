@@ -1,16 +1,19 @@
 import {Component, OnInit} from '@angular/core';
 import {Note} from "../models/note";
-import {ActivatedRoute, Router} from "@angular/router";
+import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {NoteService} from "../services/notes/note.service";
 import {NoteComponent} from "./note/note.component";
 import {LoadingComponent} from "../loading/loading.component";
+import {DatePipe} from "@angular/common";
 
 @Component({
   selector: 'app-notes',
   standalone: true,
   imports: [
     NoteComponent,
-    LoadingComponent
+    LoadingComponent,
+    DatePipe,
+    RouterLink
   ],
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.css'
@@ -45,11 +48,7 @@ export class NotesComponent implements OnInit {
       error => {
         this.notes = [];
         this.loading = false;
-        if (error.status === 401) {
-          this.errorMessage = 'Vous n\'êtes pas accés à cette endroit...';
-        } else {
-          this.errorMessage = 'Une erreur est survenue lors du chargement des notes.';
-        }
+        this.errorMessage = this.noteService.getErrorMessage(error);
         console.error('Erreur lors du chargement des notes:', error);
       }
     )

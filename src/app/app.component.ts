@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { NotesService } from './services/notes.service';
 import {AuthService} from "./services/auth.service";
 import {UserService} from "./services/user.service";
 import {User} from "./models/user";
@@ -13,7 +12,7 @@ import {HeaderComponent} from "./header/header.component";
   imports: [RouterOutlet, FormsModule, HeaderComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
-  providers: [NotesService]
+  providers: []
 })
 export class AppComponent implements OnInit {
   title = 'erp-temp';

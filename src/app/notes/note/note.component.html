@@ -5,11 +5,11 @@
     <div class="mt-4">
       <p class="text-gray-600">Date du test : <span class="font-semibold">{{ note.testDateTime | date }}</span></p>
       <p class="text-gray-600">Date de dépôt : <span class="font-semibold">{{ note.depositDateTime | date }}</span></p>
-
-      <div class="mt-2">
-        <p class="text-gray-600">Description : <span class="font-medium">{{ note.description || 'Aucune description' }}</span></p>
-      </div>
-
+      @if (details) {
+        <div class="mt-2">
+          <p class="text-gray-600">Description : <span class="font-medium">{{ note.description || 'Aucune description' }}</span></p>
+        </div>
+      }
       <div class="mt-4">
         <p class="text-gray-600">Statut de la remise :
           @if (!note.isDeposited) {

@@ -1,0 +1,60 @@
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute, Router} from "@angular/router";
+import {NoteService} from "../../services/notes/note.service";
+import {Note} from "../../models/note";
+import {LoadingComponent} from "../../loading/loading.component";
+import {NoteComponent} from "../note/note.component";
+
+@Component({
+  selector: 'app-note-details',
+  standalone: true,
+  imports: [
+    LoadingComponent,
+    NoteComponent
+  ],
+  templateUrl: './details.component.html',
+  styleUrl: './details.component.css'
+})
+export class NoteDetailsComponent implements OnInit {
+  loading: boolean = false;
+  note: Note | undefined;
+  errorMessage: string | null = null;
+  id: number | null = null;
+  constructor(
+    private route: ActivatedRoute,
+    private noteService: NoteService,
+    private router: Router
+  ) {
+  }
+  ngOnInit() {
+    this.id = null;
+    this.note = undefined;
+    this.loading = true;
+    this.errorMessage = null;
+    const noteId = this.route.snapshot.paramMap.get('id');
+    if (noteId) {
+      this.id = parseInt(noteId);
+      console.log(this.id);
+      if (isNaN(this.id)) {
+
+        this.id = null;
+        this.errorMessage = 'Mauvais ID';
+        this.loading = false;
+      }
+    }
+    const noteDetailsObservable = this.noteService.getNoteDetails(this.id);
+    if (noteDetailsObservable) {
+      noteDetailsObservable.subscribe(
+        note => {
+          this.note = note;
+          this.loading = false;
+        },
+        error => {
+          console.error('Erreur lors du chargement de la note:', error);
+          this.errorMessage = this.noteService.getErrorMessage(error);
+          this.loading = false;
+        }
+      )
+    }
+  }
+}
