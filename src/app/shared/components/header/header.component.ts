@@ -19,15 +19,10 @@ import {RouterLink} from "@angular/router";
 })
 export class HeaderComponent {
   @Input() currentUser?: User;
-  isDropdownOpen = false;
   protected readonly Role = Role;
   constructor(
     private authService: AuthService
   ) {}
-
-  toggleDropdown(): void {
-    this.isDropdownOpen = !this.isDropdownOpen;
-  }
   logout(): void {
     this.authService.logout();
   }
