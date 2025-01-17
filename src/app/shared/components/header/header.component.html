@@ -1,7 +1,7 @@
 @if (currentUser) {
   <div id="top-header" class="p-3 flex justify-between">
     <div class="flex justify-center gap-2 items-center">
-      <p class="text-cyan-700">{{currentUser.name | titlecase}}</p>
+      <p class="text-cyan-700">{{currentUser.firstName | titlecase}} {{currentUser.lastName | titlecase}}</p>
       <p class="text-gray-500">[{{currentUser.role | titlecase}}]</p>
       <button
         class="text-gray-700 hover:text-red-500 flex items-center space-x-2"

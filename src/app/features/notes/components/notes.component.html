@@ -52,7 +52,7 @@
                 }
               </td>
               <td class="px-6 py-4">
-                {{ note.assignedTeacher.name }}
+                {{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }}
               </td>
               <td class="px-6 py-4">
                 <div class="flex justify-center gap-2">

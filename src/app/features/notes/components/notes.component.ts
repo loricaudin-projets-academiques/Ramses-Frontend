@@ -4,7 +4,7 @@ import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {NoteService} from "../services/note.service";
 import {NoteComponent} from "./note/note.component";
 import {LoadingComponent} from "../../../shared/components/loading/loading.component";
-import {DatePipe} from "@angular/common";
+import {DatePipe, TitleCasePipe} from "@angular/common";
 
 @Component({
   selector: 'app-notes',
@@ -13,7 +13,8 @@ import {DatePipe} from "@angular/common";
     NoteComponent,
     LoadingComponent,
     DatePipe,
-    RouterLink
+    RouterLink,
+    TitleCasePipe
   ],
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.css'
