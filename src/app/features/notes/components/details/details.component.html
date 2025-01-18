@@ -4,7 +4,7 @@
       {{ errorMessage }}
     </div>
   } @else {
-    <app-note [note]="note" />
+    <app-note [note]="note" [details]="true" />
   }
 } @else {
   <app-loading />
