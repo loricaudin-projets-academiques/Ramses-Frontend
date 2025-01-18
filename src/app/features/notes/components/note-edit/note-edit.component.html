@@ -1,0 +1,12 @@
+@if (!loading) {
+    @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    } @else {
+      <app-note [note]="note" [editing]="true" [details]="true" />
+    }
+  } @else {
+    <app-loading />
+  }
+  
