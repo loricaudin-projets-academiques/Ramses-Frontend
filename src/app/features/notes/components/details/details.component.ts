@@ -1,16 +1,17 @@
 import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, Router} from "@angular/router";
+import {ActivatedRoute} from "@angular/router";
 import {NoteService} from "../../services/note.service";
 import {Note} from "../../models/note";
-import {LoadingComponent} from "../../../../shared/components/loading/loading.component";
 import {NoteComponent} from "../note/note.component";
+import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
+import {AuthService} from "../../../../core/services/auth.service";
 
 @Component({
   selector: 'app-note-details',
   standalone: true,
   imports: [
-    LoadingComponent,
-    NoteComponent
+    NoteComponent,
+    CommonComponentComponent,
   ],
   templateUrl: './details.component.html',
   styleUrl: './details.component.css'
@@ -18,25 +19,23 @@ import {NoteComponent} from "../note/note.component";
 export class NoteDetailsComponent implements OnInit {
   loading: boolean = false;
   note: Note | undefined;
-  errorMessage: string | null = null;
+  errorMessage: string | undefined;
   id: number | null = null;
   constructor(
     private route: ActivatedRoute,
     private noteService: NoteService,
-    private router: Router
+    private authService: AuthService,
   ) {
   }
   ngOnInit() {
     this.id = null;
     this.note = undefined;
     this.loading = true;
-    this.errorMessage = null;
+    this.errorMessage = undefined;
     const noteId = this.route.snapshot.paramMap.get('id');
     if (noteId) {
       this.id = parseInt(noteId);
-      console.log(this.id);
       if (isNaN(this.id)) {
-
         this.id = null;
         this.errorMessage = 'Mauvais ID';
         this.loading = false;
@@ -48,8 +47,10 @@ export class NoteDetailsComponent implements OnInit {
         note => {
           this.note = note;
           this.loading = false;
+          this.errorMessage = undefined;
         },
         error => {
+          this.authService.getNotConnectedUser(error);
           console.error('Erreur lors du chargement de la note:', error);
           this.errorMessage = this.noteService.getErrorMessage(error);
           this.loading = false;
