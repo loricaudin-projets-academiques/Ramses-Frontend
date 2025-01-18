@@ -18,7 +18,7 @@
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-1">
         <button class="text-yellow-700 hover:text-yellow-900"
-                [routerLink]="['/groups']">
+                [routerLink]="['/admin/groups']">
           <span class="text-xl">Gestion </span>
           <i class="fas fa-gear fa-lg hover:animate-spin"></i>
         </button>
@@ -41,11 +41,14 @@
       </h2>
       <div
         id="accordion-collapse-body-2"
-        class="hidden p-5 rounded-b-xl"
+        class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-2">
-        <p class="">
-          Contenu détaillé pour les groupes ici. Vous pouvez ajouter vos éléments ou composants supplémentaires.
-        </p>
+        <button class="text-yellow-700 hover:text-yellow-900"
+                [routerLink]="['/admin/notes']">
+          <span class="text-xl">Gestion </span>
+          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
+        </button>
+        <app-table-notes [notes]="notes"></app-table-notes>
       </div>
     </div>
   </div>

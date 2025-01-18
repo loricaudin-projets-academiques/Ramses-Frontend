@@ -1,30 +1,27 @@
 import {Component, OnInit} from '@angular/core';
 import {Group} from "../models/group";
 import {TableGroupsComponent} from "./table/table-groups.component";
-import {User} from "../../users/models/user";
-import {UserService} from "../../users/services/user.service";
-import {Role} from "../../users/models/role";
-import {NavigationEnd, Router} from "@angular/router";
+import {User} from "../../../users/models/user";
+import {UserService} from "../../../users/services/user.service";
 import {GroupService} from "../services/group.service";
-import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
+import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {FormGroupComponent} from "./form/form-group.component";
-import {AuthService} from "../../../core/services/auth.service";
-import {AdminService} from "../../../shared/services/admin.service";
-import {initFlowbite} from "flowbite";
-import {filter, take} from "rxjs";
+import {AuthService} from "../../../../core/services/auth.service";
+import {AdminService} from "../../../../shared/services/admin.service";
+import {filter} from "rxjs";
 
 @Component({
-  selector: 'app-groups',
+  selector: 'app-groups-admin',
   standalone: true,
   imports: [
     TableGroupsComponent,
     CommonComponentComponent,
     FormGroupComponent
   ],
-  templateUrl: './groups.component.html',
-  styleUrl: './groups.component.css'
+  templateUrl: './groups-admin.component.html',
+  styleUrl: './groups-admin.component.css'
 })
-export class GroupsComponent implements OnInit {
+export class GroupsAdminComponent implements OnInit {
   loading: boolean = false;
   errorMessage: string | undefined;
   groups: Group[] = [];

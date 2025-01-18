@@ -1,4 +1,4 @@
-import {AfterContentInit, AfterViewChecked, Component, Input} from '@angular/core';
+import {AfterViewChecked, Component, Input} from '@angular/core';
 import { LoadingComponent } from "../loading/loading.component";
 import {initFlowbite} from "flowbite";
 

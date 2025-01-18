@@ -1,13 +1,12 @@
 import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, NavigationEnd, Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {GroupService} from "../../services/group.service";
 import {Group} from "../../models/group";
 import {FormGroupComponent} from "../form/form-group.component";
-import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
-import {AuthService} from "../../../../core/services/auth.service";
-import {AdminService} from "../../../../shared/services/admin.service";
-import {initFlowbite} from "flowbite";
-import {UserService} from "../../../users/services/user.service";
+import {CommonComponentComponent} from "../../../../../shared/components/common-component/common-component.component";
+import {AuthService} from "../../../../../core/services/auth.service";
+import {AdminService} from "../../../../../shared/services/admin.service";
+import {UserService} from "../../../../users/services/user.service";
 import {filter} from "rxjs";
 
 @Component({
@@ -35,7 +34,7 @@ export class EditGroupComponent implements OnInit {
     ) {
   }
   getEditGroup(event: Group | null) {
-      this.router.navigate(['/groups'])
+      this.router.navigate(['/admin/groups'])
   }
   ngOnInit() {
     this.loading = true;

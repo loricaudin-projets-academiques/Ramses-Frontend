@@ -46,4 +46,11 @@ export class NoteService extends BaseapiService{
     }
   }
 
+
+  getAllNotesAdmin():Observable<Note[]> {
+    return this.http.get<Note[]>(`${this.noteUrl}/admin`, {
+      headers: this.headers
+    })
+  }
+
 }
