@@ -5,13 +5,15 @@ import {Note} from "../../models/note";
 import {LoadingComponent} from "../../../../shared/components/loading/loading.component";
 import {NoteComponent} from "../note/note.component";
 import { Form } from '@angular/forms';
+import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 
 @Component({
   selector: 'app-note-details',
   standalone: true,
   imports: [
     LoadingComponent,
-    NoteComponent
+    NoteComponent,
+    CommonComponentComponent
   ],
   templateUrl: './note-edit.component.html',
   styleUrl: './note-edit.component.css'
