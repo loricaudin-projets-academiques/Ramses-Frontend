@@ -55,7 +55,7 @@ export class AuthService extends BaseapiService {
     return parsedResult;
   }
 
-  login(): Observable<User | undefined> {
+  login(): Observable<User | null> {
     return this.userService.getUserBySession().pipe(
       switchMap(user => {
         if (!user) {
@@ -65,13 +65,13 @@ export class AuthService extends BaseapiService {
               tap(loggedInUser => this.userService.setCurrentUser(loggedInUser)),
               map(loggedInUser => loggedInUser),
               catchError(() => {
-                this.userService.setCurrentUser(undefined);
-                return of(undefined);
+                this.userService.setCurrentUser(null);
+                return of(null);
               })
             );
           } else {
-            this.userService.setCurrentUser(undefined);
-            return of(undefined);
+            this.userService.setCurrentUser(null);
+            return of(null);
           }
         } else {
           this.userService.setCurrentUser(user);
@@ -79,8 +79,8 @@ export class AuthService extends BaseapiService {
         }
       }),
       catchError(() => {
-        this.userService.setCurrentUser(undefined);
-        return of(undefined);
+        this.userService.setCurrentUser(null);
+        return of(null);
       })
     );
   }
@@ -109,7 +109,6 @@ export class AuthService extends BaseapiService {
   }
 
   logout() {
-    this.userService.removeCurrentUser();
     this.userService.removeUserInSession(this.casUrl);
   }
 

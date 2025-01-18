@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {BaseapiService} from "../../../shared/services/baseapi.service";
-import {catchError, map, Observable, of, tap} from "rxjs";
+import {BehaviorSubject, catchError, map, Observable, of, tap} from "rxjs";
 import {User} from "../models/user";
 import {AuthService} from "../../../core/services/auth.service";
 
@@ -8,20 +8,17 @@ import {AuthService} from "../../../core/services/auth.service";
   providedIn: 'root'
 })
 export class UserService extends BaseapiService{
-  private currentUser:User | undefined
-
+  private currentUserSubject = new BehaviorSubject<User | null>(null);
+  currentUser$ = this.currentUserSubject.asObservable();
   constructor() {
     super();
   }
   private userUrl = this.baseUrl + "/user"
   getCurrentUser() {
-    return this.currentUser;
+    return this.currentUserSubject.value;
   }
-  setCurrentUser(user:User | undefined) {
-    this.currentUser = user;
-  }
-  removeCurrentUser(): void {
-    this.currentUser = undefined;
+  setCurrentUser(user: User | null) {
+    this.currentUserSubject.next(user);
   }
   getUserBySession(): Observable<User> {
     return this.http.get<User>(`${this.userUrl}/session`, {
