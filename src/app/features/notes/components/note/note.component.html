@@ -27,6 +27,20 @@
           </div>
         }
 
+
+        <div class="mt-4">
+          <p class="text-gray-700">
+            <span class="font-semibold">Statut de la remise :</span>
+            <input type="checkbox" name="" id="" formControlName="estDepose" [checked]="note.isDeposited" (change)="flipDepositCheck()">
+            @if (!note.isDeposited) {
+              <span class="text-red-500 font-bold">Non déposé</span>
+            } @else {
+              <span class="text-green-500 font-bold">Dépôt effectué</span>
+            }
+          </p>
+        </div>
+
+
         <div class="mt-6 flex items-center gap-4">
           @if (note.linkTomuss) {
             <a [href]="note.linkTomuss" class="text-yellow-600 hover:text-yellow-800 underline" target="_blank">Voir sur Tomuss</a>
@@ -34,9 +48,10 @@
         </div>
       </div>
 
-      <button type="submit" class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200">
-        Modifier
-      </button>
+        <button type="submit" class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200">
+          Modifier
+        </button>
+      
     </div>
   </form>
 }
@@ -49,6 +64,9 @@
 
 @if (note && !editing) {
   <div class="max-w-3xl mx-auto bg-yellow-50 border border-yellow-200 shadow-md rounded-lg overflow-hidden p-6 m-6">
+    <a [routerLink]="['/note', note.id, 'edit']">
+      <span >Modifier <i class="fas fa-edit"></i></span>
+    </a>
     <h2 class="text-2xl font-semibold text-gray-800">
       Note pour le sujet : <span class="text-yellow-600">{{ note.subject }}</span>
     </h2>

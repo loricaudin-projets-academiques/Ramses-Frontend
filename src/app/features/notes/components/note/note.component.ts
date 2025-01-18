@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {ActivatedRoute, Router} from "@angular/router";
+import {ActivatedRoute, RedirectCommand, Router, RouterLink} from "@angular/router";
 import {NoteService} from "../../services/note.service";
 import {Note} from "../../models/note";
 import {DatePipe, TitleCasePipe} from "@angular/common";
@@ -14,7 +14,8 @@ import { FormsModule } from '@angular/forms';
       DatePipe,
       TitleCasePipe,
       FormsModule,
-      ReactiveFormsModule
+      ReactiveFormsModule,
+      RouterLink
   ],
   templateUrl: './note.component.html',
   styleUrl: './note.component.css'
@@ -24,7 +25,7 @@ export class NoteComponent {
     @Input() details?: boolean;
     @Input() editing?: boolean;
 
-    constructor(private noteService: NoteService) {}
+    constructor(private noteService: NoteService, private router: Router) {}
 
     // Initialize the form group with validators
     noteEditFormGroup: FormGroup = new FormGroup({
@@ -32,39 +33,58 @@ export class NoteComponent {
       dateStart: new FormControl('', [Validators.required]),
       dateDepot: new FormControl('', [Validators.required]),
       description: new FormControl('', [Validators.maxLength(500)]),
+      estDepose: new FormControl('', [Validators.required])
     });
 
     ngOnInit(): void {
-      // Populate the form with existing note data
       if (this.note && this.editing) {
         this.noteEditFormGroup.patchValue({
           subject: this.note.subject,
           dateStart: this.note.testDateTime,
           dateDepot: this.note.depositDateTime,
-          description: this.note.description
+          description: this.note.description,
+          estDepose: this.note.isDeposited, // Initialize with isDeposited
         });
       }
     }
+    
 
     // On form submit
-    onSubmit() {
+    onSubmit(): void {
       if (this.noteEditFormGroup.valid && this.note) {
-        const updatedNote = {
-          ...this.note,  // Retain existing note data
-          ...this.noteEditFormGroup.value,  // Overwrite with form values
+        const updatedNote: Note = {
+          ...this.note,
+          subject: this.noteEditFormGroup.value.subject,
+          testDateTime: this.noteEditFormGroup.value.dateStart,
+          depositDateTime: this.noteEditFormGroup.value.dateDepot,
+          description: this.noteEditFormGroup.value.description,
+          isDeposited: this.noteEditFormGroup.value.estDepose, // Ensure sync here
         };
-
+    
         this.noteService.editNoteDetails(this.note.id, updatedNote).subscribe({
           next: (response) => {
-            console.log('Note updated successfully:', response);
+            console.log('Informations changées avec succès:', response);
           },
           error: (err) => {
-            console.error('Error updating note:', err);
+            console.error('Erreur en mettant à jour les données:', err);
           },
         });
       } else {
-        console.error('Form is not valid');
+        console.error('Formulaire non valide');
+      }
+
+      this.router.navigate(["mesnotes"])
+    }
+    
+
+
+    flipDepositCheck(): void {
+      if (this.note) {
+        this.note.isDeposited = !this.note.isDeposited;
+        this.noteEditFormGroup.patchValue({ estDepose: this.note.isDeposited }); // juste pour etre sûr
       }
     }
+    
+    
     
 }

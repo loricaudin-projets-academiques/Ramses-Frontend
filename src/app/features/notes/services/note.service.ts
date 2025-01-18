@@ -12,11 +12,11 @@ export class NoteService extends BaseapiService{
     super();
   }
   private noteUrl = this.baseUrl + "/notes";
-  // return :Observable<Note>
   editNoteDetails(id: number, updatedNote: Partial<Note>): Observable<Note>  {
     if (!id) {
       throw new Error('Invalid Note ID');
     }
+
     const url = `${this.noteUrl}/edit/${id}`;
     return this.http.put<Note>(url, updatedNote, {
       headers: this.headers,
