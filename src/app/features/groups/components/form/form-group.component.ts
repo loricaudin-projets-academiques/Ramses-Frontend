@@ -19,6 +19,7 @@ export class FormGroupComponent implements OnChanges {
   groupForm: FormGroup;
   loading: boolean = false;
   errorMessage: string | undefined;
+  @Input() submitName: string = 'Ajouter'
   @Input() group?: Group;
   @Output() groupChange: EventEmitter<Group | null> = new EventEmitter();
   constructor(
@@ -32,30 +33,33 @@ export class FormGroupComponent implements OnChanges {
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['group'] && this.group) {
-      this.groupForm.patchValue({
-        name: this.group.name,
-      });
+      this.groupForm.patchValue(this.group);
     }
   }
   onSubmit() {
-    this.loading = true;
-    let groupObservable = this.groupService.createGroupe(this.groupForm.value)
-    if (this.group && this.group.id) {
-      groupObservable = this.groupService.updateGroupeById(this.group.id, this.groupForm.value)
-    }
-    groupObservable.subscribe(
-      groupe => {
-        this.loading = false;
-        this.errorMessage = undefined;
-        this.groupChange.emit(groupe);
-      },
-      error => {
-        this.authService.getNotConnectedUser(error);
-        this.loading = false;
-        this.errorMessage = error.error.message;
-        console.error('Erreur lors de l\'édition d\'un groupe : ', error);
 
+    if (this.groupForm.valid) {
+      this.loading = true;
+      let groupObservable = this.groupService.createGroupe(this.groupForm.value)
+      if (this.group && this.group.id) {
+        groupObservable = this.groupService.updateGroupeById(this.group.id, this.groupForm.value)
       }
-    );
+      groupObservable.subscribe(
+        groupe => {
+          this.loading = false;
+          this.errorMessage = undefined;
+          this.groupChange.emit(groupe);
+        },
+        error => {
+          this.authService.getNotConnectedUser(error);
+          this.loading = false;
+          this.errorMessage = error.error.message;
+          console.error('Erreur lors de l\'édition d\'un groupe : ', error);
+
+        }
+      );
+    } else {
+        this.errorMessage = 'Formulaire invalide';
+    }
   }
 }
