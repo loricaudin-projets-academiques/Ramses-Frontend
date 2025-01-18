@@ -36,6 +36,11 @@ export class NoteComponent {
       estDepose: new FormControl('', [Validators.required])
     });
 
+    private DateTimeToISO(dateString: string): string {
+      const date = new Date(dateString);
+      return date.toISOString(); // Converts to ISO-8601 with 'Z'
+    }
+
     ngOnInit(): void {
       if (this.note && this.editing) {
         this.noteEditFormGroup.patchValue({
@@ -46,6 +51,9 @@ export class NoteComponent {
           estDepose: this.note.isDeposited, // Initialize with isDeposited
         });
       }
+
+      console.log(this.note?.depositDateTime);
+      
     }
     
 
@@ -55,8 +63,8 @@ export class NoteComponent {
         const updatedNote: Note = {
           ...this.note,
           subject: this.noteEditFormGroup.value.subject,
-          testDateTime: this.noteEditFormGroup.value.dateStart,
-          depositDateTime: this.noteEditFormGroup.value.dateDepot,
+          testDateTime: new Date(this.noteEditFormGroup.value.dateStart),
+          depositDateTime: new Date(this.noteEditFormGroup.value.dateDepot),
           description: this.noteEditFormGroup.value.description,
           isDeposited: this.noteEditFormGroup.value.estDepose, // Ensure sync here
         };
