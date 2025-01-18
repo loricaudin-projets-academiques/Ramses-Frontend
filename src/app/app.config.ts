@@ -1,8 +1,9 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import {ApplicationConfig, importProvidersFrom, provideZoneChangeDetection} from '@angular/core';
 import { provideRouter } from '@angular/router';
-
 import { routes } from './app.routes';
 import {HttpInterceptorFn, provideHttpClient, withInterceptors} from "@angular/common/http";
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
 const withCredentialsInterceptor: HttpInterceptorFn = (req, next) => {
   const credentialsReq = req.clone({
     withCredentials: true
@@ -15,6 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(
       withInterceptors([withCredentialsInterceptor])
-    )
+    ),
+    importProvidersFrom(FormsModule, ReactiveFormsModule)
   ]
 };

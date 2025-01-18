@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import {BaseapiService} from "../../../shared/services/baseapi.service";
-import {Observable} from "rxjs";
+import {catchError, map, Observable, of, tap} from "rxjs";
 import {User} from "../models/user";
+import {AuthService} from "../../../core/services/auth.service";
 
 @Injectable({
   providedIn: 'root'
