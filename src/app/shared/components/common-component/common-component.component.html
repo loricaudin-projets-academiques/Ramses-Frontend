@@ -1,0 +1,11 @@
+@if (!loading) {
+  @if (errorMessage) {
+    <div class="bg-red-100 text-red-700 border border-red-300 p-4 rounded-md">
+      {{ errorMessage }}
+    </div>
+  } @else {
+    <ng-content></ng-content>
+  }
+} @else {
+  <app-loading />
+}

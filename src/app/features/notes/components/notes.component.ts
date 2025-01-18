@@ -1,19 +1,17 @@
 import {Component, OnInit} from '@angular/core';
 import {Note} from "../models/note";
-import {ActivatedRoute, Router, RouterLink} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {NoteService} from "../services/note.service";
-import {NoteComponent} from "./note/note.component";
-import {LoadingComponent} from "../../../shared/components/loading/loading.component";
-import {DatePipe, TitleCasePipe} from "@angular/common";
+import {TableNoteComponent} from "./table/table-note.component";
+import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
+import {AuthService} from "../../../core/services/auth.service";
 
 @Component({
   selector: 'app-notes',
   standalone: true,
   imports: [
-    LoadingComponent,
-    DatePipe,
-    RouterLink,
-    TitleCasePipe
+    TableNoteComponent,
+    CommonComponentComponent
   ],
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.css'
@@ -22,17 +20,18 @@ export class NotesComponent implements OnInit {
   id: number | null = null;
   notes: Note[] = [];
   loading: boolean = false;
-  errorMessage: string | null = null;
+  errorMessage: string | undefined;
   constructor(
     private route: ActivatedRoute,
     private noteService: NoteService,
+    private authService: AuthService,
     private router: Router
   ) {}
 
   ngOnInit(): void {
     const tmpId = this.route.snapshot.paramMap.get('id');
     this.loading = true;
-    this.errorMessage = null;
+    this.errorMessage = undefined;
     if (tmpId) {
       this.id = parseInt(tmpId);
       if (isNaN(this.id)) {
@@ -44,8 +43,10 @@ export class NotesComponent implements OnInit {
       notes => {
         this.notes = notes;
         this.loading = false;
+        this.errorMessage = undefined;
       },
       error => {
+        this.authService.getNotConnectedUser(error);
         this.notes = [];
         this.loading = false;
         this.errorMessage = this.noteService.getErrorMessage(error);

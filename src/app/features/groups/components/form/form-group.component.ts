@@ -1,0 +1,61 @@
+import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
+import {Group} from "../../models/group";
+import {GroupService} from "../../services/group.service";
+import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
+import {AuthService} from "../../../../core/services/auth.service";
+
+@Component({
+  selector: 'app-form-group',
+  standalone: true,
+  imports: [
+    ReactiveFormsModule,
+    CommonComponentComponent,
+  ],
+  templateUrl: './form-group.component.html',
+  styleUrl: './form-group.component.css'
+})
+export class FormGroupComponent implements OnChanges {
+  groupForm: FormGroup;
+  loading: boolean = false;
+  errorMessage: string | undefined;
+  @Input() group?: Group;
+  @Output() groupChange: EventEmitter<Group | null> = new EventEmitter();
+  constructor(
+    private fb: FormBuilder,
+    private groupService: GroupService,
+    private authService: AuthService,
+  ) {
+    this.groupForm = this.fb.group({
+      name: ['', Validators.required],
+    });
+  }
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['group'] && this.group) {
+      this.groupForm.patchValue({
+        name: this.group.name,
+      });
+    }
+  }
+  onSubmit() {
+    this.loading = true;
+    let groupObservable = this.groupService.createGroupe(this.groupForm.value)
+    if (this.group && this.group.id) {
+      groupObservable = this.groupService.updateGroupeById(this.group.id, this.groupForm.value)
+    }
+    groupObservable.subscribe(
+      groupe => {
+        this.loading = false;
+        this.errorMessage = undefined;
+        this.groupChange.emit(groupe);
+      },
+      error => {
+        this.authService.getNotConnectedUser(error);
+        this.loading = false;
+        this.errorMessage = error.error.message;
+        console.error('Erreur lors de l\'édition d\'un groupe : ', error);
+
+      }
+    );
+  }
+}

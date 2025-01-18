@@ -16,7 +16,6 @@ import {FooterComponent} from "./shared/components/footer/footer.component";
   providers: []
 })
 export class AppComponent implements OnInit {
-  title = 'erp-temp';
   currentUser:User | undefined
 
   constructor(private authService: AuthService, private userService: UserService) {}
@@ -24,7 +23,7 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     this.currentUser = this.userService.getCurrentUser();
     if (!this.currentUser) {
-      this.authService.login().subscribe(loggedInUser => {
+      this.authService.checkTicket().subscribe(loggedInUser => {
           this.currentUser = loggedInUser;
       });
     }

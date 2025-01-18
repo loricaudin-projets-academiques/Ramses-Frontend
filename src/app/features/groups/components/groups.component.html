@@ -1,0 +1,6 @@
+<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+  <app-form-group (groupChange)="getNewGroup($event)"></app-form-group>
+  <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
+    <app-table-groups [groups]="groups" />
+  </div>
+</app-common-component>
