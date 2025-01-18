@@ -89,7 +89,6 @@ export class AuthService extends BaseapiService {
   checkTicket(): Observable<User> {
     const currentUrl = new URL(window.location.href);
     const ticket = currentUrl.searchParams.get('ticket');
-
     if (ticket) {
       currentUrl.searchParams.delete('ticket');
       return this.validateTicket(`${this.casUrl}/serviceValidate`, ticket, currentUrl.toString()).pipe(
@@ -104,7 +103,6 @@ export class AuthService extends BaseapiService {
         })
       );
     } else {
-      this.router.navigate(['/redirection']);
       window.location.href = `${this.casUrl}/login?service=${encodeURIComponent(currentUrl.toString())}`;
       return EMPTY;
     }
@@ -113,6 +111,13 @@ export class AuthService extends BaseapiService {
   logout() {
     this.userService.removeCurrentUser();
     this.userService.removeUserInSession(this.casUrl);
+  }
+
+  getNotConnectedUser(error:any) {
+    if (error && error.error && error.error.code && error.error.code === "USER_NOT_LOGGED_IN") {
+      return this.login()
+    }
+    return EMPTY;
   }
 
 }

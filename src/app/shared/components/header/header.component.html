@@ -14,7 +14,14 @@
     </div>
 
     <div class="flex items-center gap-4">
-      <button class="text-black hover:text-gray-700" onclick="window.location.href='/'">
+      @if (currentUser.role == Role.ADMIN) {
+        <button class="text-black hover:text-gray-700"
+                [routerLink]="['/gestion-admin']">
+          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
+        </button>
+      }
+      <button class="text-black hover:text-gray-700"
+              [routerLink]="['/']">
         <i class="fas fa-home fa-lg"></i>
       </button>
       <button class="text-black hover:text-gray-700" (click)="logout()">

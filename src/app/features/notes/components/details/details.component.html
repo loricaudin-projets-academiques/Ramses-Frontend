@@ -1,11 +1,3 @@
-@if (!loading) {
-  @if (errorMessage) {
-    <div class="error-message">
-      {{ errorMessage }}
-    </div>
-  } @else {
-    <app-note [note]="note" [details]="true" />
-  }
-} @else {
-  <app-loading />
-}
+<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+  <app-note [note]="note" />
+</app-common-component>
