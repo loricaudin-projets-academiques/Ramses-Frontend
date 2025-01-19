@@ -10,7 +10,8 @@ export class PersonelDataService {
 
   private baseUrl = 'http://localhost:3000';
   private idUser: number = 1;
-  private personalData: PersonalDataRgpdModel | undefined = undefined;
+  private personalData!: PersonalDataRgpdModel;
+  private newPersonalData !: PersonalDataRgpdModel; 
 
   constructor(private http: HttpClient) { }
 
@@ -19,32 +20,98 @@ export class PersonelDataService {
       return this.http.get<any>(`${this.baseUrl}/user/${this.idUser}`).pipe(
         map((data: any) => {
           this.personalData = {
-            id: data.id || 404,
+            userId: data.id || 404,
             casId: data.casId || 'unknown',
-            firsName: data.firstName || 'unknown',
+            firstName: data.firstName || 'unknown',
             lastName: data.lastName || 'unknown',
             dateBorn: data.dateBorn || 'unknown',
             email: data.email || 'unknown',
             role: data.role || 'unknown',
           }
-          return this.personalData;
+          this.newPersonalData = {
+            userId: data.id || 404, 
+            firstName: data.firstName || 'unknown',
+            lastName: data.lastName || 'unknown',
+            dateBorn: data.dateBorn || 'unknown',
+            email: data.email || 'unknown'
+          }
+          return this.newPersonalData;
         }),
         catchError((error) => {
           this.personalData = {
-            id: 404,
+            userId: 404,
             casId: "unFound",
-            firsName: 'nameLess',
+            firstName: 'nameLess',
             lastName: 'nameLess',
             dateBorn: new Date(),
             email: 'nameLess',
             role: 'unFound',
           }
-          return of(this.personalData);
+          this.newPersonalData = {
+            userId: 404, 
+            firstName: 'nameLess',
+            lastName: 'nameLess',
+            dateBorn: new Date(),
+            email: 'nameLess',
+          }
+          return of(this.newPersonalData);
         })
       );
     } else {
-      return of(this.personalData);
+      return of(this.newPersonalData);
     }
+  }
+
+  public fetchUpdateDataPerso() : Observable<any> {
+    const dataPersoChanged : PersonalDataRgpdModel = this.getChangedDataPerso(); 
+    if(dataPersoChanged.firstName || dataPersoChanged.lastName || dataPersoChanged.email || dataPersoChanged.dateBorn) {
+      return this.http.put<any>(`${this.baseUrl}/old-personal-data/save-old-data`, dataPersoChanged).pipe(
+        map((response) => {
+          return response; 
+        }), 
+        catchError((error) => {
+          return of({message : 'failed'}); 
+        })
+        ); 
+    } else {
+      return of({message : "Aucun changement n'a été effectué"}); 
+    }
+  }
+
+  public getChangedDataPerso() : PersonalDataRgpdModel {
+    const dataPersoChanged : PersonalDataRgpdModel = {
+      userId : this.idUser 
+    }
+    if(this.personalData.firstName != this.newPersonalData.firstName) {
+      dataPersoChanged.firstName = this.newPersonalData.firstName; 
+    }
+    if(this.personalData.lastName != this.newPersonalData.lastName) {
+      dataPersoChanged.lastName = this.newPersonalData.lastName;; 
+    }
+    if(this.personalData.email != this.newPersonalData.email) {
+      dataPersoChanged.email = this.newPersonalData.email;; 
+    }
+    if(this.personalData.dateBorn != this.newPersonalData.dateBorn) {
+      dataPersoChanged.dateBorn = this.newPersonalData.dateBorn;; 
+    }
+    console.log(dataPersoChanged); 
+    return dataPersoChanged; 
+  }
+
+  public changeFirstName(newFirstName : String) : void {
+      this.newPersonalData.firstName = newFirstName; 
+  }
+
+  public changeLastName(newLastName : String) : void {
+      this.newPersonalData.lastName = newLastName; 
+  }
+
+  public changeEmail(email : String) : void {
+      this.newPersonalData.email = email; 
+  }
+
+  public changeDateBorn(dateBorn : Date) : void {
+    this.newPersonalData.dateBorn = dateBorn; 
   }
 
 }

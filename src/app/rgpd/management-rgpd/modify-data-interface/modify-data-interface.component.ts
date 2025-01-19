@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PersonelDataService } from '../../services/personel-data/personel-data.service';
 import { PersonalDataRgpdModel } from '../../models/personel-data-rgpd.model';
+import { PopupRgpdService } from '../../services/popup-rgpd/popup-rgpd.service';
 
 @Component({
   selector: 'app-modify-data-interface',
@@ -16,7 +17,8 @@ export class ModifyDataInterfaceComponent {
   personalData : PersonalDataRgpdModel | undefined = undefined; 
   
   constructor(private fb: FormBuilder, 
-    private personelDataService : PersonelDataService
+    private personelDataService : PersonelDataService, 
+    private popupRgpdService : PopupRgpdService
   ) { }
 
   ngOnInit(): void {
@@ -29,29 +31,29 @@ export class ModifyDataInterfaceComponent {
 
   loadInput() : void {
     this.formGroup = this.fb.group({
-      firstNameValue: [this.personalData?.firsName],
+      firstNameValue: [this.personalData?.firstName],
       lastNameValue: [this.personalData?.lastName || ''],
       emailValue: [this.personalData?.email || ''],
       dateValue: [this.personalData?.dateBorn ? this.formatDateToYYYYMMDD(this.personalData.dateBorn) : '']
     });
     this.formGroup.get('firstNameValue')?.valueChanges.subscribe(value => {
       if(this.personalData != undefined) {
-        this.personalData.firsName = value; 
+        this.personelDataService.changeFirstName(value)
       }
     });
     this.formGroup.get('lastNameValue')?.valueChanges.subscribe(value => {
       if(this.personalData != undefined) {
-        this.personalData.lastName = value; 
+        this.personelDataService.changeLastName(value); 
       }
     });
     this.formGroup.get('emailValue')?.valueChanges.subscribe(value => {
       if(this.personalData != undefined) {
-        this.personalData.email = value; 
+        this.personelDataService.changeEmail(value); 
       }
     });
     this.formGroup.get('dateValue')?.valueChanges.subscribe(value => {
       if(this.personalData != undefined) {
-        this.personalData.dateBorn = value; 
+        this.personelDataService.changeDateBorn(value); 
       }
     });
   }
@@ -65,6 +67,8 @@ export class ModifyDataInterfaceComponent {
   }
 
   onSubmit() {
-    console.log(this.personalData)
+    this.personelDataService.fetchUpdateDataPerso().subscribe((data) => {
+      this.popupRgpdService.openPopupMessage(data.message); 
+    }); 
   }
 }

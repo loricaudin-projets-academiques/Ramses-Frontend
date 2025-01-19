@@ -65,11 +65,11 @@ export class ConsentService {
         }),
         catchError((error) => {
           console.error('Error updating consent', error);
-          return of('failed');
+          return of({message : 'Error updating consent'});
         })
       );
     } else {
-      return of({ message: "Aucun connsentement n'a été modifié" });
+      return of({ message: "Aucun consentement n'a été modifié" });
     }
   }
 
