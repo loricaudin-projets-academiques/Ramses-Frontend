@@ -1,4 +1,4 @@
-<div class="containerPersonalData">
+<div class="containerPersonalData" (click)="onClick()">
     <div class="containerTitle">
         <p>Vos Données</p>
     </div>
@@ -9,8 +9,8 @@
     }@else {
     <div class="containerData">
         <p class="id"> Identifiant : {{personalData.userId}}</p>
-        <p>Nom : {{personalData.firstName}}</p>
-        <p>Prénom : {{personalData.lastName}}</p>
+        <p>Nom : {{personalData.lastName}}</p>
+        <p>Prénom : {{personalData.firstName}}</p>
         <p>Email : {{personalData.email}}</p>
         <p>Né(e) le : {{personalData.dateBorn | date:'dd/MM/yyyy'}}</p>
         <p>CasId : {{personalData.casId}}</p>

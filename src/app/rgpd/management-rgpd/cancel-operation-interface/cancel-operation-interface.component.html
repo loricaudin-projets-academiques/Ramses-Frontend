@@ -1,5 +1,14 @@
-<div class="containerRgpdLog">
-    @for(rgpfLog of rgpdLogList; track rgpfLog.id) {
-        <app-rgpd-log [rgpdLog]="rgpfLog" [displayDeleteButton]="true"></app-rgpd-log>
+@if(rgpdLogList.length <= 0) { <div class="containerAllRgpdLog">
+    <div class="containerLoading">
+        <p> Vous n'avez aucune opération à annuler</p>
+    </div>
+    </div>
+
+
+    }@else {
+    <div class="containerRgpdLog">
+        @for(rgpfLog of rgpdLogList; track rgpfLog.id) { <app-rgpd-log [rgpdLog]="rgpfLog" [displayDeleteButton]="true"
+            (clickCancelEmitter)="onLogClick($event)"></app-rgpd-log>
         }
-</div>
+    </div>
+    }

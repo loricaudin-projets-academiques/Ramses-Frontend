@@ -41,11 +41,15 @@ export class RgpdRetractionService {
   public toggleParameters(id: number) {
     this.retractionParameters.forEach(parameter => {
       if (parameter.id === id) {
-        parameter.isClicked = !parameter.isClicked;
+        parameter.isClicked = true;
       } else {
         parameter.isClicked = false;
       }
     })
+  }
+
+  public getLastParametersClicked(): RetractionParameterModel | undefined {
+    return this.retractionParameters.find((paramter) => paramter.isClicked === true);
   }
 
 }

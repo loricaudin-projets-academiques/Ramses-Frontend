@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { RgpdLogModel } from '../../models/rgpd-log.model';
 import { RgpdLogComponent } from '../rgpd-log/rgpd-log.component';
 import { RgpdLogService } from '../../services/rgpd-log/rgpd-log.service';
+import { PersonelDataService } from '../../services/personel-data/personel-data.service';
+import { PopupRgpdService } from '../../services/popup-rgpd/popup-rgpd.service';
 
 @Component({
   selector: 'app-cancel-operation-interface',
@@ -13,11 +15,25 @@ import { RgpdLogService } from '../../services/rgpd-log/rgpd-log.service';
 export class CancelOperationInterfaceComponent {
   rgpdLogList: RgpdLogModel[] = [];
 
-  constructor(private rgpdLogService: RgpdLogService) {}
+  constructor(private rgpdLogService: RgpdLogService,
+    private personelDataService: PersonelDataService,
+    private popupRgpdService: PopupRgpdService
+  ) { }
 
   ngOnInit(): void {
-    this.rgpdLogService.fetchAllRgpdLogByUser().subscribe(data => {
+    this.rgpdLogService.fetchRgpdLogToCancelOperationn().subscribe(data => {
       this.rgpdLogList = data;
+    });
+  }
+
+  onLogClick(id: number): void {
+    this.personelDataService.fetchCancelOperationByLogRgpd(id).subscribe((data) => {
+      this.popupRgpdService.openPopupMessage(data.message);
+      this.rgpdLogService.fetchRgpdLogToCancelOperationn().subscribe(data => {
+        this.rgpdLogList = data;
+      });
+      this.personelDataService.resetPersonalData();
+      this.personelDataService.fetchUserById().subscribe(data => { })
     });
   }
 }

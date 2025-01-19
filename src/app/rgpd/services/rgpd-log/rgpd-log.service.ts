@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, catchError, of } from 'rxjs';
-import { ConsentModel } from '../../models/consent.model';
 import { RgpdLogModel } from '../../models/rgpd-log.model';
 
 @Injectable({
@@ -39,8 +38,28 @@ export class RgpdLogService {
     }
   }
 
+  public fetchRgpdLogToCancelOperationn(): Observable<RgpdLogModel[]> {
+    const rgpdLogCancelOperation: RgpdLogModel[] = [];
+    return this.http.get<any[]>(`${this.baseUrl}/rgpd-log/to-cancel-operation/${this.idUser}`).pipe(
+      map((data: any) => {
+        data.forEach((log: any) => {
+          rgpdLogCancelOperation.push({
+            id: log.id,
+            title: log.action,
+            type: log.typeAction,
+            description: log.details,
+            date: log.createdAt
+          });
+        });
+        return rgpdLogCancelOperation;
+      }),
+      catchError((error) => {
+        return of(rgpdLogCancelOperation);
+      })
+    );
+  }
+
   public resetRgpdLogList(): void {
     this.rgpdLogList = [];
   }
-
 }

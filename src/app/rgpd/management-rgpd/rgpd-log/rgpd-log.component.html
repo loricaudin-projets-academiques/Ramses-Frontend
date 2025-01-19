@@ -1,6 +1,6 @@
 <div class="containerRgpdLog" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
     @if(displayDeleteButton && isHover) {
-        <img [src]="srcImageDelete" class="imgDelete">
+    <img [src]="srcImageDelete" class="imgDelete" (click)="onClickCancelLog()">
     }
     <div class="containerTitle"
         [ngClass]="{'darkYellowBackground': rgpdLog.type === 1, 'clearYellowBackground' : rgpdLog.type === 2, 'greyYellowBackground' : rgpdLog.type != 1 && rgpdLog.type != 2} ">

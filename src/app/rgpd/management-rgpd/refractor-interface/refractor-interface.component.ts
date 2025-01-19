@@ -27,6 +27,13 @@ export class RefractorInterfaceComponent extends AbstractManagementRgpd {
     this.retractionParameters = this.rgpdRetractionService.getAllRetractionParameter();
   }
 
+  ngOnInit(): void {
+    const paramater = this.rgpdRetractionService.getLastParametersClicked();
+    if (paramater != undefined) {
+      this.router.navigate([paramater.route], { relativeTo: this.route })
+    }
+  }
+
 
   onClickParameter(id: number, route: String): void {
     this.rgpdRetractionService.toggleParameters(id);

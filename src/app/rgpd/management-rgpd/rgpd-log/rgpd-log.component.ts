@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RgpdLogModel } from '../../models/rgpd-log.model';
 import { CustomDatePipe } from '../../pipe/custom-date.pipe';
 import { NgClass } from '@angular/common';
@@ -16,19 +16,25 @@ export class RgpdLogComponent {
   rgpdLog !: RgpdLogModel;
 
   @Input()
-  displayDeleteButton : boolean = false; 
+  displayDeleteButton: boolean = false;
 
-  isHover : boolean = false; 
-  srcImageDelete : String = 'icon/delete.png'; 
+  @Output()
+  clickCancelEmitter = new EventEmitter<number>
+
+  isHover: boolean = false;
+  srcImageDelete: String = 'icon/delete.png';
   srcImageDate: String = 'icon/date.png'
 
-  onMouseEnter() : void {
-    this.isHover = true; 
+  onMouseEnter(): void {
+    this.isHover = true;
   }
 
-  onMouseLeave() : void {
-    this.isHover = false; 
+  onMouseLeave(): void {
+    this.isHover = false;
   }
 
+  onClickCancelLog(): void {
+    this.clickCancelEmitter.emit(this.rgpdLog.id);
+  }
 
 }
