@@ -1,0 +1,16 @@
+<p>zdjshid</p>
+<div>
+    <p>zdjshid</p>
+    <h2>Affectations validées pour l'enseignant {{ enseignantId }}</h2>
+  
+    <ul *ngIf="validAffectations.length > 0; else noValidAffectations">
+      <li *ngFor="let aff of validAffectations">
+        <strong>Cours :</strong> {{ aff.cours?.nom }} - {{ aff.cours?.type }}
+        <button (click)="invaliderAffectation(aff)">Invalider</button>
+      </li>
+    </ul>
+    <ng-template #noValidAffectations>
+      <p>Aucun cours validé pour cet enseignant.</p>
+    </ng-template>
+  </div>
+  

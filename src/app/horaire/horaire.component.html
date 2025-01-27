@@ -1,0 +1,17 @@
+<div>
+    <h2>Horaires</h2>
+    <div *ngIf="error" class="error">
+      {{ error }}
+    </div>
+    <ul *ngIf="horaires.length > 0; else noData">
+      <li *ngFor="let horaire of horaires">
+        Cours : {{ horaire.cours.nom }} - Jour : {{ horaire.jour }} - Heure : {{ horaire.debut }} à {{ horaire.fin }}
+        <button *ngIf="!horaire.valide" (click)="validateHoraire(horaire.id)">Valider</button>
+        <span *ngIf="horaire.valide" class="validated">Validé</span>
+      </li>
+    </ul>
+    <ng-template #noData>
+      <p>Aucun horaire trouvé.</p>
+    </ng-template>
+  </div>
+  

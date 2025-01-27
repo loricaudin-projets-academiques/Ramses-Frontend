@@ -4,6 +4,7 @@ import { EnseignantListComponent } from '../enseignants/composants/enseignant-li
 import { EnseignantService } from './enseignant.service';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
+import { HoraireComponent } from '../horaire/horaire.component';
 
 @NgModule({
   declarations: [
@@ -13,7 +14,7 @@ import { HttpClient } from '@angular/common/http';
     CommonModule,HttpClientModule
   ],
   exports: [
-    EnseignantListComponent, // Exportez le composant pour qu'il soit disponible à l'extérieur
+    EnseignantListComponent,
   ],
   providers: [EnseignantService], 
 })
