@@ -1,16 +1,16 @@
 import {Component, OnInit} from '@angular/core';
 import {RouterLink} from "@angular/router";
-import {TableGroupsComponent} from "../../../features/admin/groups/components/table/table-groups.component";
-import {Group} from "../../../features/admin/groups/models/group";
-import {UserService} from "../../../features/users/services/user.service";
-import {GroupService} from "../../../features/admin/groups/services/group.service";
-import {AuthService} from "../../../core/services/auth.service";
-import {AdminService} from "../../services/admin.service";
-import {CommonComponentComponent} from "../common-component/common-component.component";
+import {TableGroupsComponent} from "../features/admin/groups/components/table/table-groups.component";
+import {Group} from "../features/admin/groups/models/group";
+import {UserService} from "../features/users/services/user.service";
+import {GroupService} from "../features/admin/groups/services/group.service";
+import {AuthService} from "../core/services/auth.service";
+import {AdminService} from "../shared/services/admin.service";
+import {CommonComponentComponent} from "../shared/components/common-component/common-component.component";
 import {filter} from "rxjs";
-import {NoteService} from "../../../features/notes/services/note.service";
-import {Note} from "../../../features/notes/models/note";
-import {TableNoteComponent} from "../../../features/notes/components/table/table-note.component";
+import {NoteService} from "../features/notes/services/note.service";
+import {Note} from "../features/notes/models/note";
+import {TableNoteComponent} from "../features/notes/components/table/table-note.component";
 
 
 @Component({

@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import {NotesComponent} from "./features/notes/components/notes.component";
 import {NoteDetailsComponent} from "./features/notes/components/details/details.component";
-import {AdminComponent} from "./shared/components/admin/admin.component";
+import {AdminComponent} from "./admin/admin.component";
 import {GroupsAdminComponent} from "./features/admin/groups/components/groups-admin.component";
 import {EditGroupComponent} from "./features/admin/groups/components/edit/edit-group.component";
 import {NotesAdminComponent} from "./features/admin/notes/components/notes-admin.component";
