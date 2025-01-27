@@ -17,12 +17,12 @@ export class NoteService extends BaseapiService{
       throw new Error('Invalid Note ID');
     }
 
-    const url = `${this.noteUrl}/edit/${id}`;
+    const url = `${this.noteUrl}/${id}`;
     return this.http.put<Note>(url, updatedNote, {
       headers: this.headers,
     });
   }
-  
+
 
   getNotesOfTeacher(id: number | null): Observable<Note[]> {
     if (id) {
