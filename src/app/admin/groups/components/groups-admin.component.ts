@@ -1,14 +1,14 @@
 import {Component, OnInit} from '@angular/core';
 import {Group} from "../models/group";
 import {TableGroupsComponent} from "./table/table-groups.component";
-import {User} from "../../../users/models/user";
-import {UserService} from "../../../users/services/user.service";
 import {GroupService} from "../services/group.service";
-import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {FormGroupComponent} from "./form/form-group.component";
-import {AuthService} from "../../../../core/services/auth.service";
-import {AdminService} from "../../../../shared/services/admin.service";
 import {filter} from "rxjs";
+import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
+import {User} from "../../../features/users/models/user";
+import {UserService} from "../../../features/users/services/user.service";
+import {AuthService} from "../../../core/services/auth.service";
+import {AdminService} from "../../../shared/services/admin.service";
 
 @Component({
   selector: 'app-groups-admin',

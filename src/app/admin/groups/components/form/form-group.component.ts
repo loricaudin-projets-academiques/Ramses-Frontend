@@ -2,8 +2,8 @@ import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Group} from "../../models/group";
 import {GroupService} from "../../services/group.service";
-import {CommonComponentComponent} from "../../../../../shared/components/common-component/common-component.component";
-import {AuthService} from "../../../../../core/services/auth.service";
+import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
+import {AuthService} from "../../../../core/services/auth.service";
 
 @Component({
   selector: 'app-form-group',

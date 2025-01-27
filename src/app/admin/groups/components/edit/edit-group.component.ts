@@ -3,11 +3,11 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {GroupService} from "../../services/group.service";
 import {Group} from "../../models/group";
 import {FormGroupComponent} from "../form/form-group.component";
-import {CommonComponentComponent} from "../../../../../shared/components/common-component/common-component.component";
-import {AuthService} from "../../../../../core/services/auth.service";
-import {AdminService} from "../../../../../shared/services/admin.service";
-import {UserService} from "../../../../users/services/user.service";
 import {filter} from "rxjs";
+import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
+import {AuthService} from "../../../../core/services/auth.service";
+import {AdminService} from "../../../../shared/services/admin.service";
+import {UserService} from "../../../../features/users/services/user.service";
 
 @Component({
   selector: 'app-edit',

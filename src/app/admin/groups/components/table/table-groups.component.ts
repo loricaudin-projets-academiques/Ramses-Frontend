@@ -1,8 +1,8 @@
 import {Component, Input} from '@angular/core';
 import {Group} from "../../models/group";
-import {TemplateTableComponent} from "../../../../../shared/components/template-table/template-table.component";
 import {RouterLink} from "@angular/router";
 import {GroupService} from "../../services/group.service";
+import {TemplateTableComponent} from "../../../../shared/components/template-table/template-table.component";
 
 @Component({
   selector: 'app-table-groups',
