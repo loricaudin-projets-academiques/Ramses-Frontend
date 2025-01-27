@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {Group} from "../../models/group";
-import {GroupService} from "../../services/group.service";
+import {Group} from "../../../../features/groups/models/group";
+import {GroupAdminService} from "../../services/group-admin.service";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {AuthService} from "../../../../core/services/auth.service";
 
@@ -24,7 +24,7 @@ export class FormGroupComponent implements OnChanges {
   @Output() groupChange: EventEmitter<Group | null> = new EventEmitter();
   constructor(
     private fb: FormBuilder,
-    private groupService: GroupService,
+    private groupService: GroupAdminService,
     private authService: AuthService,
   ) {
     this.groupForm = this.fb.group({

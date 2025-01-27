@@ -39,7 +39,6 @@ export class NoteEditComponent implements OnInit {
     const noteId = this.route.snapshot.paramMap.get('id');
     if (noteId) {
       this.id = parseInt(noteId);
-      console.log(this.id);
       if (isNaN(this.id)) {
 
         this.id = null;

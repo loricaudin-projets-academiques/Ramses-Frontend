@@ -1,21 +1,21 @@
 import { Injectable } from '@angular/core';
-import {Group} from "../models/group";
+import {Group} from "../../../features/groups/models/group";
 import {EMPTY, Observable} from "rxjs";
 import {BaseapiService} from "../../../shared/services/baseapi.service";
 
 @Injectable({
   providedIn: 'root'
 })
-export class GroupService extends BaseapiService {
+export class GroupAdminService extends BaseapiService {
 
   constructor() {
     super();
   }
-  private groupeUrl = this.baseUrl + "/groupe";
+  private adminUrl = this.baseUrl + "/admin";
 
   getGroupById(id: number | null): Observable<Group> {
     if (id) {
-      return this.http.get<Group>(`${this.groupeUrl}/${id}/details`, {
+      return this.http.get<Group>(`${this.adminUrl}/group/${id}`, {
         headers: this.headers
       });
     } else {
@@ -24,25 +24,25 @@ export class GroupService extends BaseapiService {
   }
 
   getAllGroups(): Observable<Group[]> {
-    return this.http.get<Group[]>(`${this.groupeUrl}/all`, {
+    return this.http.get<Group[]>(`${this.adminUrl}/groups`, {
       headers: this.headers
     })
   }
 
   createGroupe(groupe: Group): Observable<Group> {
-      return this.http.post<Group>(`${this.groupeUrl}`, groupe, {
+      return this.http.post<Group>(`${this.adminUrl}/group`, groupe, {
         headers: this.headers
       });
   }
 
   updateGroupeById(id:number, groupe: Group): Observable<Group> {
-      return this.http.put<Group>(`${this.groupeUrl}/${id}`, groupe, {
+      return this.http.put<Group>(`${this.adminUrl}/group/${id}`, groupe, {
         headers: this.headers
       });
   }
 
   deleteGroupeById(id: number): Observable<Group> {
-    return this.http.delete<any>(`${this.groupeUrl}/${id}`, {
+    return this.http.delete<any>(`${this.adminUrl}/group/${id}`, {
       headers: this.headers
     });
   }

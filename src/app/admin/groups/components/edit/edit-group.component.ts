@@ -1,12 +1,12 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
-import {GroupService} from "../../services/group.service";
-import {Group} from "../../models/group";
+import {GroupAdminService} from "../../services/group-admin.service";
+import {Group} from "../../../../features/groups/models/group";
 import {FormGroupComponent} from "../form/form-group.component";
 import {filter} from "rxjs";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {AuthService} from "../../../../core/services/auth.service";
-import {AdminService} from "../../../../shared/services/admin.service";
+import {AdminService} from "../../../admin.service";
 import {UserService} from "../../../../features/users/services/user.service";
 
 @Component({
@@ -26,7 +26,7 @@ export class EditGroupComponent implements OnInit {
   id: number | null = null;
   constructor(
       private route: ActivatedRoute,
-      private groupService: GroupService,
+      private groupAdminService: GroupAdminService,
       private router: Router,
       private authService: AuthService,
       private adminService: AdminService,
@@ -54,7 +54,7 @@ export class EditGroupComponent implements OnInit {
           this.loading = false;
         }
       }
-      const groupObservable = this.groupService.getGroupById(this.id);
+      const groupObservable = this.groupAdminService.getGroupById(this.id);
       if (groupObservable) {
         groupObservable.subscribe(
           (group: Group) => {

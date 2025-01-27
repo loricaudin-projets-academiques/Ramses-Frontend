@@ -1,7 +1,7 @@
 import {Component, Input} from '@angular/core';
-import {Group} from "../../models/group";
+import {Group} from "../../../../features/groups/models/group";
 import {RouterLink} from "@angular/router";
-import {GroupService} from "../../services/group.service";
+import {GroupAdminService} from "../../services/group-admin.service";
 import {TemplateTableComponent} from "../../../../shared/components/template-table/template-table.component";
 
 @Component({
@@ -20,7 +20,7 @@ export class TableGroupsComponent {
     'Nom',
   ]
   constructor(
-    private groupService: GroupService,
+    private groupService: GroupAdminService,
   ) {
   }
   deleteGroup(id: number) {
