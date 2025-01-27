@@ -5,13 +5,15 @@ import {NoteService} from "../services/note.service";
 import {TableNoteComponent} from "./table/table-note.component";
 import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
 import {AuthService} from "../../../core/services/auth.service";
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-notes',
   standalone: true,
   imports: [
     TableNoteComponent,
-    CommonComponentComponent
+    CommonComponentComponent,
+    RouterLink
   ],
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.css'

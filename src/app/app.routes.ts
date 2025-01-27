@@ -6,11 +6,13 @@ import {GroupsAdminComponent} from "./features/admin/groups/components/groups-ad
 import {EditGroupComponent} from "./features/admin/groups/components/edit/edit-group.component";
 import {NotesAdminComponent} from "./features/admin/notes/components/notes-admin.component";
 import { NoteEditComponent } from './features/notes/components/note-edit/note-edit.component';
+import { CreateNoteComponent } from './features/notes/components/create-note/create-note.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
   { path: 'note/:id/details', component: NoteDetailsComponent },
   { path: 'note/:id/edit', component: NoteEditComponent},
+  { path: 'note/create', component: CreateNoteComponent},
   { path: 'mesnotes', component: NotesComponent },
   { path: 'admin', component: AdminComponent },
   { path: 'admin/groups', component: GroupsAdminComponent },
