@@ -1,0 +1,57 @@
+<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+  <div id="accordion-collapse" data-accordion="collapse">
+    <div class="alternate-odd-even">
+      <h2 id="accordion-collapse-heading-groups">
+        <button type="button"
+                class="flex items-center justify-between w-full p-5 font-semibold gap-3"
+                data-accordion-target="#accordion-collapse-body-groups"
+                aria-expanded="false"
+                aria-controls="accordion-collapse-body-groups">
+          <span>Groupes</span>
+          <svg data-accordion-icon class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+          </svg>
+        </button>
+      </h2>
+      <div
+        id="accordion-collapse-body-groups"
+        class="hidden p-5 rounded-b-xl text-left"
+        aria-labelledby="accordion-collapse-heading-groups">
+        <button class="text-yellow-700 hover:text-yellow-900"
+                [routerLink]="['/admin/groups']">
+          <span class="text-xl">Gestion </span>
+          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
+        </button>
+        <app-table-groups [groups]="groups"></app-table-groups>
+
+      </div>
+    </div>
+    <div class="alternate-odd-even">
+      <h2 id="accordion-collapse-heading-notes">
+        <button type="button"
+                class="flex items-center justify-between w-full p-5 font-semibold gap-3"
+                data-accordion-target="#accordion-collapse-body-notes"
+                aria-expanded="false"
+                aria-controls="accordion-collapse-body-notes">
+          <span>Notes</span>
+          <svg data-accordion-icon class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+          </svg>
+        </button>
+      </h2>
+      <div
+        id="accordion-collapse-body-notes"
+        class="hidden p-5 rounded-b-xl text-left"
+        aria-labelledby="accordion-collapse-heading-notes">
+        <button class="text-yellow-700 hover:text-yellow-900"
+                [routerLink]="['/admin/notes']">
+          <span class="text-xl">Gestion </span>
+          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
+        </button>
+        <app-table-notes [notes]="notes"></app-table-notes>
+      </div>
+    </div>
+  </div>
+</app-common-component>
+
+

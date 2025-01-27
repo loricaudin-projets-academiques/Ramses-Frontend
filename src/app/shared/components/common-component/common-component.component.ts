@@ -1,5 +1,6 @@
-import {Component, Input} from '@angular/core';
-import {LoadingComponent} from "../loading/loading.component";
+import {AfterViewChecked, Component, Input} from '@angular/core';
+import { LoadingComponent } from "../loading/loading.component";
+import {initFlowbite} from "flowbite";
 
 @Component({
   selector: 'app-common-component',
@@ -10,7 +11,11 @@ import {LoadingComponent} from "../loading/loading.component";
   templateUrl: './common-component.component.html',
   styleUrl: './common-component.component.css'
 })
-export class CommonComponentComponent {
-    @Input() errorMessage?: string;
-    @Input() loading: boolean = false;
+export class CommonComponentComponent implements AfterViewChecked {
+  @Input() errorMessage?: string;
+  @Input() loading: boolean = false;
+
+  ngAfterViewChecked() {
+    initFlowbite();
+  }
 }

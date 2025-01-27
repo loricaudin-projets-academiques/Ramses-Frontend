@@ -18,11 +18,12 @@ import {RouterLink} from "@angular/router";
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
-  @Input() currentUser?: User;
+  @Input() currentUser: User | null = null;
   protected readonly Role = Role;
   constructor(
-    private authService: AuthService
+    private authService: AuthService,
   ) {}
+
   logout(): void {
     this.authService.logout();
   }
