@@ -5,7 +5,7 @@ import {RouterLink} from "@angular/router";
 import {DatePipe, TitleCasePipe, UpperCasePipe} from "@angular/common";
 
 @Component({
-  selector: 'app-table-users',
+  selector: 'app-table-users-admin',
   standalone: true,
   imports: [
     TemplateTableComponent,
@@ -17,7 +17,7 @@ import {DatePipe, TitleCasePipe, UpperCasePipe} from "@angular/common";
   templateUrl: './table-users.component.html',
   styleUrl: './table-users.component.css'
 })
-export class TableUsersComponent {
+export class TableUsersAdminComponent {
   @Input() users: User[] = []
   headers: string[] = [
       'CasId',

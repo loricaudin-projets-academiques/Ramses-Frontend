@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TableNoteComponent } from './table-note.component';
+import { TableNoteAdminComponent } from './table-note.component';
 
 describe('TableComponent', () => {
-  let component: TableNoteComponent;
-  let fixture: ComponentFixture<TableNoteComponent>;
+  let component: TableNoteAdminComponent;
+  let fixture: ComponentFixture<TableNoteAdminComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TableNoteComponent]
+      imports: [TableNoteAdminComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TableNoteComponent);
+    fixture = TestBed.createComponent(TableNoteAdminComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

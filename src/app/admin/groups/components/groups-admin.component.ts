@@ -1,8 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {Group} from "../../../features/groups/models/group";
-import {TableGroupsComponent} from "./table/table-groups.component";
+import {TableGroupsAdminComponent} from "./table/table-groups.component";
 import {GroupAdminService} from "../services/group-admin.service";
-import {FormGroupComponent} from "./form/form-group.component";
+import {FormGroupAdminComponent} from "./form/form-group.component";
 import {filter} from "rxjs";
 import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
 import {User} from "../../../features/users/models/user";
@@ -14,9 +14,9 @@ import {AdminService} from "../../admin.service";
   selector: 'app-groups-admin',
   standalone: true,
   imports: [
-    TableGroupsComponent,
+    TableGroupsAdminComponent,
     CommonComponentComponent,
-    FormGroupComponent
+    FormGroupAdminComponent
   ],
   templateUrl: './groups-admin.component.html',
   styleUrl: './groups-admin.component.css'

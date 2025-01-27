@@ -7,12 +7,12 @@ import {CommonComponentComponent} from "../shared/components/common-component/co
 import {filter} from "rxjs";
 import {NoteService} from "../features/notes/services/note.service";
 import {Note} from "../features/notes/models/note";
-import {TableNoteComponent} from "../features/notes/components/table/table-note.component";
-import {TableGroupsComponent} from "./groups/components/table/table-groups.component";
+import {TableNoteAdminComponent} from "../features/notes/components/table/table-note.component";
+import {TableGroupsAdminComponent} from "./groups/components/table/table-groups.component";
 import {Group} from "../features/groups/models/group";
 import {GroupAdminService} from "./groups/services/group-admin.service";
 import {User} from "../features/users/models/user";
-import {TableUsersComponent} from "./users/components/table-users/table-users.component";
+import {TableUsersAdminComponent} from "./users/components/table/table-users.component";
 import {UserAdminService} from "./users/services/user-admin.service";
 import {NoteAdminService} from "./notes/services/note-admin.service";
 
@@ -21,10 +21,10 @@ import {NoteAdminService} from "./notes/services/note-admin.service";
   standalone: true,
   imports: [
     RouterLink,
-    TableGroupsComponent,
+    TableGroupsAdminComponent,
     CommonComponentComponent,
-    TableNoteComponent,
-    TableUsersComponent,
+    TableNoteAdminComponent,
+    TableUsersAdminComponent,
   ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
@@ -95,7 +95,6 @@ export class AdminComponent implements OnInit {
       )
       this.userAdminService.getAllUsers().subscribe(
         users => {
-          console.log(users);
           this.users = users;
           this.loading = false;
           this.errorMessage = undefined;
@@ -116,6 +115,5 @@ export class AdminComponent implements OnInit {
         },
       )
     });
-
   }
 }

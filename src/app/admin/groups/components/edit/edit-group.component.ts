@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 import {GroupAdminService} from "../../services/group-admin.service";
 import {Group} from "../../../../features/groups/models/group";
-import {FormGroupComponent} from "../form/form-group.component";
+import {FormGroupAdminComponent} from "../form/form-group.component";
 import {filter} from "rxjs";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {AuthService} from "../../../../core/services/auth.service";
@@ -10,16 +10,16 @@ import {AdminService} from "../../../admin.service";
 import {UserService} from "../../../../features/users/services/user.service";
 
 @Component({
-  selector: 'app-edit',
+  selector: 'app-group-edit-admin',
   standalone: true,
   imports: [
-    FormGroupComponent,
+    FormGroupAdminComponent,
     CommonComponentComponent,
   ],
   templateUrl: './edit-group.component.html',
   styleUrl: './edit-group.component.css'
 })
-export class EditGroupComponent implements OnInit {
+export class EditGroupAdminComponent implements OnInit {
   loading: boolean = false;
   group: Group | undefined;
   errorMessage: string | undefined;

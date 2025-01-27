@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Note} from "../models/note";
 import {ActivatedRoute, Router} from "@angular/router";
 import {NoteService} from "../services/note.service";
-import {TableNoteComponent} from "./table/table-note.component";
+import {TableNoteAdminComponent} from "./table/table-note.component";
 import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
 import {AuthService} from "../../../core/services/auth.service";
 
@@ -10,7 +10,7 @@ import {AuthService} from "../../../core/services/auth.service";
   selector: 'app-notes',
   standalone: true,
   imports: [
-    TableNoteComponent,
+    TableNoteAdminComponent,
     CommonComponentComponent
   ],
   templateUrl: './notes.component.html',

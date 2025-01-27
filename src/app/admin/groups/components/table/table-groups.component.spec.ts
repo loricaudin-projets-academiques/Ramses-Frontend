@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TableGroupsComponent } from './table-groups.component';
+import { TableGroupsAdminComponent } from './table-groups.component';
 
 describe('TableComponent', () => {
-  let component: TableGroupsComponent;
-  let fixture: ComponentFixture<TableGroupsComponent>;
+  let component: TableGroupsAdminComponent;
+  let fixture: ComponentFixture<TableGroupsAdminComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TableGroupsComponent]
+      imports: [TableGroupsAdminComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TableGroupsComponent);
+    fixture = TestBed.createComponent(TableGroupsAdminComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

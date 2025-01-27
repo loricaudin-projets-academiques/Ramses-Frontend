@@ -6,7 +6,7 @@ import {CommonComponentComponent} from "../../../../shared/components/common-com
 import {AuthService} from "../../../../core/services/auth.service";
 
 @Component({
-  selector: 'app-form-group',
+  selector: 'app-form-group-admin',
   standalone: true,
   imports: [
     ReactiveFormsModule,
@@ -15,7 +15,7 @@ import {AuthService} from "../../../../core/services/auth.service";
   templateUrl: './form-group.component.html',
   styleUrl: './form-group.component.css'
 })
-export class FormGroupComponent implements OnChanges {
+export class FormGroupAdminComponent implements OnChanges {
   groupForm: FormGroup;
   loading: boolean = false;
   errorMessage: string | undefined;

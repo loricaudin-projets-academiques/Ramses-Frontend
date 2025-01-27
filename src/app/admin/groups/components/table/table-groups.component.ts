@@ -5,7 +5,7 @@ import {GroupAdminService} from "../../services/group-admin.service";
 import {TemplateTableComponent} from "../../../../shared/components/template-table/template-table.component";
 
 @Component({
-  selector: 'app-table-groups',
+  selector: 'app-table-groups-admin',
   standalone: true,
   imports: [
     TemplateTableComponent,
@@ -14,7 +14,7 @@ import {TemplateTableComponent} from "../../../../shared/components/template-tab
   templateUrl: './table-groups.component.html',
   styleUrl: './table-groups.component.css'
 })
-export class TableGroupsComponent {
+export class TableGroupsAdminComponent {
   @Input() groups: Group[] = []
   headers: string[] = [
     'Nom',

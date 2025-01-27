@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EditGroupComponent } from './edit-group.component';
+import { EditGroupAdminComponent } from './edit-group.component';
 
 describe('EditComponent', () => {
-  let component: EditGroupComponent;
-  let fixture: ComponentFixture<EditGroupComponent>;
+  let component: EditGroupAdminComponent;
+  let fixture: ComponentFixture<EditGroupAdminComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EditGroupComponent]
+      imports: [EditGroupAdminComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EditGroupComponent);
+    fixture = TestBed.createComponent(EditGroupAdminComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
