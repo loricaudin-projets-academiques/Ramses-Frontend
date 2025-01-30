@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {BaseapiService} from "../../../shared/services/baseapi.service";
 import {EMPTY, Observable} from "rxjs";
 import {Note} from "../models/note";
+import { CreateNote } from '../models/createNote';
 
 @Injectable({
   providedIn: 'root'
@@ -62,6 +63,14 @@ export class NoteService extends BaseapiService{
     return this.http.get<Note[]>(`${this.noteUrl}/admin`, {
       headers: this.headers
     })
+  }
+
+  createNote(note: CreateNote, semestre: string): Observable<Note>  {
+    
+    return this.http.post<Note>(this.noteUrl + semestre, note, {
+      headers: this.headers    
+    });
+    
   }
 
 }
