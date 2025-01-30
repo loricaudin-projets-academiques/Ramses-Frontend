@@ -2,14 +2,12 @@ import {Component, OnInit} from '@angular/core';
 import {FormUserAdminComponent} from "../form/form-user.component";
 import {User} from "../../../../features/users/models/user";
 import {filter} from "rxjs";
-import {Group} from "../../../../features/groups/models/group";
 import {UserService} from "../../../../features/users/services/user.service";
 import {AdminService} from "../../../admin.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {UserAdminService} from "../../services/user-admin.service";
 import {AuthService} from "../../../../core/services/auth.service";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
-import {FormGroupAdminComponent} from "../../../groups/components/form/form-group.component";
 
 @Component({
   selector: 'app-edit-user-admin',
@@ -17,7 +15,6 @@ import {FormGroupAdminComponent} from "../../../groups/components/form/form-grou
   imports: [
     FormUserAdminComponent,
     CommonComponentComponent,
-    FormGroupAdminComponent
   ],
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css'

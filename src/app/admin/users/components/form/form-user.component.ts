@@ -14,7 +14,7 @@ import {Role} from "../../../../features/users/models/role";
   styleUrl: './form-user.component.css'
 })
 export class FormUserAdminComponent implements OnInit {
-  @Input() user: User | null = null;
+  @Input() user?: User;
   @Input() groups: Group[] = [];
 
   userForm!: FormGroup;

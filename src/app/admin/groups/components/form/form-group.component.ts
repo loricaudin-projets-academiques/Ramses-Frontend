@@ -30,6 +30,8 @@ export class FormGroupAdminComponent implements OnChanges {
     this.groupForm = this.fb.group({
       name: ['', Validators.required],
     });
+
+    console.log(this.groupForm)
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['group'] && this.group) {
