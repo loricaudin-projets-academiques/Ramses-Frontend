@@ -52,7 +52,7 @@ export class NoteDetailsComponent implements OnInit {
         error => {
           this.authService.getNotConnectedUser(error);
           console.error('Erreur lors du chargement de la note:', error);
-          this.errorMessage = this.noteService.getErrorMessage(error);
+          this.errorMessage = this.authService.getErrorMessage(error);
           this.loading = false;
         }
       )

@@ -15,7 +15,7 @@ a {
 }
 
 .alternate-odd-even:nth-child(odd) {
-  background-color: #e3e6ee;
+  background-color: rgb(254 252 232);
   color: #19466e;
 }
 

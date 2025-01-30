@@ -1,1 +1,15 @@
-<p>show-user works!</p>
+<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+  @if (user) {
+    <div style="display: flex; justify-content: center;">
+      <a [routerLink]="['/admin/users']">Retour</a>
+    </div>
+    <p style="text-align: center">Nom: {{user.lastName}}</p>
+    <p style="text-align: center">Prénom: {{user.firstName}}</p>
+    <p style="text-align: center">Role: {{user.role}}</p>
+    <p style="text-align: center">Email: {{user.email}}</p>
+    <p style="text-align: center">casId: {{user.casId}}</p>
+    <p style="text-align: center">group: {{user.group?.name}}</p>
+    <p style="text-align: center">Crée le: {{user.createdAt | date}}</p>
+    <p style="text-align: center">Mis a jour le : {{user.updatedAt | date}}</p>
+  }
+</app-common-component>

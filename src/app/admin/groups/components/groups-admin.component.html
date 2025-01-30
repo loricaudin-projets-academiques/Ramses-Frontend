@@ -1,6 +1,5 @@
 <app-common-component [loading]="loading" [errorMessage]="errorMessage">
   <h1 class="text-center text-3xl">Ajouter un groupe</h1>
-<!--  <app-form-group-admin (groupChange)="getNewGroup($event)"></app-form-group-admin>-->
   <div style="width: 60%; margin: auto">
     <app-common-form submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
   </div>

@@ -8,6 +8,10 @@ import {CommonComponentComponent} from "../../../../shared/components/common-com
 import {AuthService} from "../../../../core/services/auth.service";
 import {AdminService} from "../../../admin.service";
 import {UserService} from "../../../../features/users/services/user.service";
+import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
+import {Field} from "../../../../shared/components/common-form/models/field";
+import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
+import {FormGroup} from "@angular/forms";
 
 @Component({
   selector: 'app-group-edit-admin',
@@ -15,6 +19,7 @@ import {UserService} from "../../../../features/users/services/user.service";
   imports: [
     FormGroupAdminComponent,
     CommonComponentComponent,
+    CommonFormComponent,
   ],
   templateUrl: './edit-group.component.html',
   styleUrl: './edit-group.component.css'
@@ -24,6 +29,7 @@ export class EditGroupAdminComponent implements OnInit {
   group: Group | undefined;
   errorMessage: string | undefined;
   id: number | null = null;
+  fields:Field[] = []
   constructor(
       private route: ActivatedRoute,
       private groupAdminService: GroupAdminService,
@@ -33,8 +39,30 @@ export class EditGroupAdminComponent implements OnInit {
       private userService: UserService,
     ) {
   }
-  getEditGroup(event: Group | null) {
-      this.router.navigate(['/admin/groups'])
+  onSubmit(form: FormGroup) {
+    if (form.valid && this.group && this.group.id) {
+      this.loading = true;
+      const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
+        const newKey = key.replace(/^group-/, '');
+        acc[newKey] = value;
+        return acc;
+      }, {} as Record<string, any>);
+
+      this.groupAdminService.updateGroupeById(this.group.id, cleanedValues).subscribe(
+        groupe => {
+          this.router.navigate(['/admin/groups'])
+        },
+        error => {
+          this.authService.getNotConnectedUser(error);
+          this.loading = false;
+          this.errorMessage = error.error.message;
+          console.error('Erreur lors de l\'édition d\'un groupe : ', error);
+
+        }
+      );
+    } else {
+      this.errorMessage = 'Formulaire invalide';
+    }
   }
   ngOnInit() {
     this.loading = true;
@@ -59,6 +87,13 @@ export class EditGroupAdminComponent implements OnInit {
         groupObservable.subscribe(
           (group: Group) => {
             this.group = group;
+            this.fields.push({
+              name: "group-name",
+              type: InputType.Text,
+              label: "Nom",
+              required: true,
+              default: group.name,
+            })
             this.loading = false;
             this.errorMessage = undefined;
           },

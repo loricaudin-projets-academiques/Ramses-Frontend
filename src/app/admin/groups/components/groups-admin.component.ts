@@ -37,9 +37,10 @@ export class GroupsAdminComponent implements OnInit {
       type: InputType.Text,
       label: "Nom",
       required: true,
-      default: ""
+      default: "",
     },
   ]
+
   constructor(
     private userService: UserService,
     private groupService: GroupAdminService,
@@ -49,22 +50,27 @@ export class GroupsAdminComponent implements OnInit {
   }
   onSubmit(form: FormGroup) {
     if (form.valid) {
-      console.log(form.value)
-      // this.loading = true;
-      // this.groupService.createGroupe(form.value).subscribe(
-      //   groupe => {
-      //     this.loading = false;
-      //     this.errorMessage = undefined;
-      //     this.groups.push(groupe);
-      //   },
-      //   error => {
-      //     this.authService.getNotConnectedUser(error);
-      //     this.loading = false;
-      //     this.errorMessage = error.error.message;
-      //     console.error('Erreur lors de l\'édition d\'un groupe : ', error);
-      //
-      //   }
-      // );
+      this.loading = true;
+      const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
+        const newKey = key.replace(/^group-/, '');
+        acc[newKey] = value;
+        return acc;
+      }, {} as Record<string, any>);
+
+      this.groupService.createGroupe(cleanedValues).subscribe(
+        groupe => {
+          this.loading = false;
+          this.errorMessage = undefined;
+          this.groups.push(groupe);
+        },
+        error => {
+          this.authService.getNotConnectedUser(error);
+          this.loading = false;
+          this.errorMessage = error.error.message;
+          console.error('Erreur lors de l\'édition d\'un groupe : ', error);
+
+        }
+      );
     } else {
       this.errorMessage = 'Formulaire invalide';
     }

@@ -4,8 +4,8 @@ import {NoteService} from "../../services/note.service";
 import {Note} from "../../models/note";
 import {LoadingComponent} from "../../../../shared/components/loading/loading.component";
 import {NoteComponent} from "../note/note.component";
-import { Form } from '@angular/forms';
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
+import {AuthService} from "../../../../core/services/auth.service";
 
 @Component({
   selector: 'app-note-details',
@@ -26,7 +26,7 @@ export class NoteEditComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private noteService: NoteService,
-    private router: Router
+    private authService: AuthService,
   ) {
   }
 
@@ -55,7 +55,7 @@ export class NoteEditComponent implements OnInit {
         },
         error => {
           console.error('Erreur lors du chargement de la note:', error);
-          this.errorMessage = this.noteService.getErrorMessage(error);
+          this.errorMessage = this.authService.getErrorMessage(error);
           this.loading = false;
         }
       )

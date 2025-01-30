@@ -1,3 +1,5 @@
 <app-common-component [loading]="loading" [errorMessage]="errorMessage">
-  <app-form-group-admin (groupChange)="getEditGroup($event)" [group]="group" submitName="Modifier"/>
+  <div style="width: 60%; margin: auto">
+    <app-common-form submitValue="Modifier" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+  </div>
 </app-common-component>

@@ -40,11 +40,12 @@ export class CommonFormComponent implements OnInit {
       );
     }
 
-  getFormControl(control: AbstractControl | undefined): FormControl {
+    getFormControl(control: AbstractControl | undefined): FormControl {
         return <FormControl<any>>control
     }
     onSubmit() {
       if (this.form && this.form.valid) {
+
         this.pushResultToParent.emit(this.form);
       }
     }

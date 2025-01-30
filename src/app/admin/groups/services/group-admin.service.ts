@@ -29,13 +29,13 @@ export class GroupAdminService extends BaseapiService {
     })
   }
 
-  createGroupe(groupe: Group): Observable<Group> {
+  createGroupe(groupe: any): Observable<Group> {
       return this.http.post<Group>(`${this.adminUrl}/group`, groupe, {
         headers: this.headers
       });
   }
 
-  updateGroupeById(id:number, groupe: Group): Observable<Group> {
+  updateGroupeById(id:number, groupe: any): Observable<Group> {
       return this.http.put<Group>(`${this.adminUrl}/group/${id}`, groupe, {
         headers: this.headers
       });

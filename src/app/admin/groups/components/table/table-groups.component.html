@@ -8,11 +8,15 @@
         <td class="px-6 py-4">
           @if (group.id) {
             <div class="flex justify-center gap-4">
-              <a class="text-yellow-500 hover:underline"
-                 [routerLink]="['/admin/group', group.id, 'edit']">
-                Editer
+              <a class="text-blue-500 hover:underline"
+                 [routerLink]="['/admin/group', group.id, 'show']">
+                Détails
               </a>
               <a class="text-yellow-500 hover:underline"
+                 [routerLink]="['/admin/group', group.id, 'edit']">
+                Modifier
+              </a>
+              <a class="text-red-500 hover:underline"
                  href="javascript:void(0);"
                  (click)="deleteGroup(group.id)">
                 Supprimer

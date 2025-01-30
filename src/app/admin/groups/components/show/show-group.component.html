@@ -1,1 +1,8 @@
-<p>show-group works!</p>
+<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+  @if (group) {
+    <div style="display: flex; justify-content: center;">
+      <a [routerLink]="['/admin/groups']">Retour</a>
+    </div>
+    <p style="text-align: center">Nom: {{group.name}}</p>
+  }
+</app-common-component>
