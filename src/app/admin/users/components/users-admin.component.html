@@ -1,1 +1,11 @@
-<p>users works!</p>
+<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+  <h1 class="text-center text-3xl">Ajouter un user</h1>
+  @if (fields.length == 6) {
+    <div style="width: 60%; margin: auto">
+      <app-common-form submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+    </div>
+  }
+  <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
+    <app-table-users-admin [users]="users" />
+  </div>
+</app-common-component>

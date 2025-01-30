@@ -28,4 +28,13 @@ export class UserAdminService extends BaseapiService {
       return EMPTY;
     }
   }
+
+  createUser(user: any): Observable<User> {
+    return this.http.post<User>(`${this.adminUrl}/user`, user, {
+      headers: this.headers
+    })
+  }
+  deleteUserById(id: number): Observable<User> {
+    return this.http.delete<User>(`${this.adminUrl}/user/${id}`, {})
+  }
 }

@@ -2,8 +2,10 @@ import {Component, Input, OnInit} from '@angular/core';
 import { FormControl } from '@angular/forms';
 import {InputType} from "../models/TypeInput";
 import {CheckboxInputComponent} from "./combobox-input.component";
-import {TextInputComponent} from "./text-input.component";
 import {NgSwitch, NgSwitchCase, NgSwitchDefault} from "@angular/common";
+import {TextInputComponent} from "./text-input.component";
+import {SelectInputComponent} from "./select-input.component";
+import {Option} from "../models/option";
 
 @Component({
   selector: 'app-dynamic-input',
@@ -34,6 +36,15 @@ import {NgSwitch, NgSwitchCase, NgSwitchDefault} from "@angular/common";
         [required]="required"
         [value]="value"
       ></app-checkbox-input>
+      <app-select-input
+        *ngSwitchCase="InputType.Select"
+        [control]="control"
+        [label]="label"
+        [id]="id"
+        [required]="required"
+        [value]="value"
+        [options]="options"
+      ></app-select-input>
       <div *ngSwitchDefault>Type d'input non pris en charge : {{ type }}</div>
     </ng-container>
   `,
@@ -42,7 +53,10 @@ import {NgSwitch, NgSwitchCase, NgSwitchDefault} from "@angular/common";
     TextInputComponent,
     NgSwitch,
     NgSwitchCase,
-    NgSwitchDefault
+    NgSwitchDefault,
+    TextInputComponent,
+    TextInputComponent,
+    SelectInputComponent
   ],
   standalone: true
 })
@@ -53,6 +67,7 @@ export class DynamicInputComponent {
   @Input() id!: string;
   @Input() required!: boolean;
   @Input() value!: string;
+  @Input() options?: Option[];
 
   InputType = InputType;
 }

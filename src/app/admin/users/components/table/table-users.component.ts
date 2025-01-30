@@ -3,6 +3,7 @@ import {User} from "../../../../features/users/models/user";
 import {TemplateTableComponent} from "../../../../shared/components/template-table/template-table.component";
 import {RouterLink} from "@angular/router";
 import {DatePipe, TitleCasePipe, UpperCasePipe} from "@angular/common";
+import {UserAdminService} from "../../services/user-admin.service";
 
 @Component({
   selector: 'app-table-users-admin',
@@ -29,4 +30,19 @@ export class TableUsersAdminComponent {
       'Groupe'
   ]
 
+  constructor(
+    private userAdminService: UserAdminService,
+  ) {}
+
+
+  deleteUser(id: number) {
+    this.userAdminService.deleteUserById(id).subscribe(user => {
+      const index = this.users.findIndex(userFind => {
+        return userFind.id === user.id;
+      })
+      if (index > -1) {
+        this.users.splice(index, 1);
+      }
+    })
+  }
 }
