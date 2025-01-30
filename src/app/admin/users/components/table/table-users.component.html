@@ -23,7 +23,7 @@
         <td class="px-6 py-4">
           @if (user.group) {
               <a class="text-blue-500 hover:underline"
-                 [routerLink]="['group', user.group.id, 'show']">
+                 [routerLink]="['/admin/group', user.group.id, 'show']">
                 {{ user.group.name }}
               </a>
 

@@ -8,13 +8,20 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {UserAdminService} from "../../services/user-admin.service";
 import {AuthService} from "../../../../core/services/auth.service";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
+import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
+import {Field} from "../../../../shared/components/common-form/models/field";
+import {FormGroup} from "@angular/forms";
+import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
+import {Option} from "../../../../shared/components/common-form/models/option";
+import {Role} from "../../../../features/users/models/role";
+import {GroupAdminService} from "../../../groups/services/group-admin.service";
 
 @Component({
   selector: 'app-edit-user-admin',
   standalone: true,
   imports: [
-    FormUserAdminComponent,
     CommonComponentComponent,
+    CommonFormComponent,
   ],
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css'
@@ -24,14 +31,39 @@ export class EditUserAdminComponent implements OnInit {
   user: User | undefined;
   errorMessage: string | undefined;
   id: number | null = null;
+  fields:Field[] = []
   constructor(
     private userAdminService: UserAdminService,
     private userService: UserService,
+    private groupAdminService: GroupAdminService,
     private adminService: AdminService,
     private route: ActivatedRoute,
     private authService: AuthService,
     private router: Router,
   ) {
+  }
+  onSubmit(form: FormGroup) {
+    if (form.valid && this.user && this.user.id) {
+      this.loading = true;
+      const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
+        const newKey = key.replace(/^user-/, '');
+        acc[newKey] = value;
+        return acc;
+      }, {} as Record<string, any>);
+      this.userAdminService.updateUserById(this.user?.id, cleanedValues).subscribe(
+        user => {
+          this.router.navigate(['/admin/user', user.id, 'show'])
+        },
+        error => {
+          this.authService.getNotConnectedUser(error);
+          this.loading = false;
+          this.errorMessage = error.error.message;
+          console.error('Erreur lors de l\'ajout d\'un user : ', error);
+
+        }
+      );
+    }
+
   }
   ngOnInit(): void {
     this.loading = true;
@@ -56,8 +88,77 @@ export class EditUserAdminComponent implements OnInit {
         userObservable.subscribe(
           (user: User) => {
             this.user = user;
-            this.loading = false;
-            this.errorMessage = undefined;
+
+            const optionsRole: Option[] = []
+            const optionsGroup: Option[] = []
+            this.groupAdminService.getAllGroups().subscribe(
+              groups => {
+                for (const role of Object.values(Role)) {
+                  optionsRole.push({
+                    id: role,
+                    name: role,
+                  })
+                }
+                for (const group of groups) {
+                  optionsGroup.push(<Option>{
+                    id: group.id,
+                    name: group.name,
+                  })
+                }
+                this.fields.push(
+                  {
+                    name: "user-casId",
+                    type: InputType.Text,
+                    label: "Identifiant Universitaire",
+                    required: true,
+                    default: user.casId,
+                  },
+                  {
+                    name: "user-lastName",
+                    type: InputType.Text,
+                    label: "Nom de famille",
+                    required: true,
+                    default: user.lastName,
+                  },
+                  {
+                    name: "user-firstName",
+                    type: InputType.Text,
+                    label: "Prénom",
+                    required: true,
+                    default: user.firstName,
+                  },
+                  {
+                    name: "user-email",
+                    type: InputType.Text,
+                    label: "E-Mail",
+                    required: true,
+                    default: user.email,
+                  },
+                  {
+                    name: "user-role",
+                    type: InputType.Select,
+                    label: "Role",
+                    required: true,
+                    default: user.role,
+                    options: optionsRole,
+                  },
+                  {
+                    name: "user-groupId",
+                    type: InputType.Select,
+                    label: "Groupe",
+                    required: false,
+                    default: user.group?.id,
+                    options: optionsGroup,
+                  },
+                )
+                this.loading = false;
+                this.errorMessage = undefined;
+
+              },
+              error => {
+
+              }
+            )
           },
           (error: any) => {
             const notConnected = this.authService.getNotConnectedUser(error);

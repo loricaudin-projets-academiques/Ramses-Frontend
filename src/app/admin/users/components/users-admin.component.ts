@@ -14,6 +14,7 @@ import {FormGroup} from "@angular/forms";
 import {GroupAdminService} from "../../groups/services/group-admin.service";
 import {Option} from "../../../shared/components/common-form/models/option";
 import {Role} from "../../../features/users/models/role";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-users-admin',
@@ -67,6 +68,7 @@ export class UsersAdminComponent implements OnInit{
     private groupAdminService: GroupAdminService,
     private authService: AuthService,
     private adminService: AdminService,
+    private router: Router,
   ) {
   }
   onSubmit(form: FormGroup) {
@@ -82,7 +84,7 @@ export class UsersAdminComponent implements OnInit{
         user => {
           this.loading = false;
           this.errorMessage = undefined;
-          this.users.push(user);
+          this.router.navigate(['/admin/user', user.id, 'show'])
         },
         error => {
           this.authService.getNotConnectedUser(error);
@@ -136,10 +138,10 @@ export class UsersAdminComponent implements OnInit{
 
               this.fields.push(
                 {
-                  name: "user-group",
+                  name: "user-groupId",
                   type: InputType.Select,
                   label: "Groupe",
-                  required: true,
+                  required: false,
                   default: "",
                   options: optionsGroup,
                 },

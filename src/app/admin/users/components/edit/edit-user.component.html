@@ -1,3 +1,8 @@
 <app-common-component [loading]="loading" [errorMessage]="errorMessage">
-  <app-form-user-admin [user]="user" submitName="Modifier"/>
+  @if (fields.length == 6)  {
+    <div style="width: 60%; margin: auto">
+      <app-common-form submitValue="Modifier" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+    </div>
+  }
+
 </app-common-component>
