@@ -96,7 +96,8 @@ export class AuthService extends BaseapiService {
           const { user, attributes } = data;
           return this.userService.getOrCreateUser({
             casId: user,
-            name: `${attributes.firstname} ${attributes.name}`,
+            lastName: attributes.name,
+            firstName: attributes.firstname,
             email: attributes.email,
             role: attributes.affiliation,
           });

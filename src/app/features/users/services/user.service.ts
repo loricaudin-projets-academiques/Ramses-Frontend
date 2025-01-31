@@ -7,7 +7,7 @@ import {AuthService} from "../../../core/services/auth.service";
 @Injectable({
   providedIn: 'root'
 })
-export class UserService extends BaseapiService{
+export class UserService extends BaseapiService {
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   currentUser$ = this.currentUserSubject.asObservable();
   constructor() {
@@ -17,6 +17,7 @@ export class UserService extends BaseapiService{
   getCurrentUser() {
     return this.currentUserSubject.value;
   }
+
   setCurrentUser(user: User | null) {
     this.currentUserSubject.next(user);
   }

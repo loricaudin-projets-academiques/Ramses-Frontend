@@ -5,18 +5,17 @@ import {Note} from "../../models/note";
 import {RouterLink} from "@angular/router";
 
 @Component({
-  selector: 'app-table-notes',
+  selector: 'app-table-notes-admin',
   standalone: true,
   imports: [
     TemplateTableComponent,
     DatePipe,
-    TitleCasePipe,
     RouterLink
   ],
   templateUrl: './table-note.component.html',
   styleUrl: './table-note.component.css'
 })
-export class TableNoteComponent {
+export class TableNoteAdminComponent {
     @Input() notes: Note[] = []
     headers: string[] = [
       'Sujet',
