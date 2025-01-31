@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-notes',
   standalone: true,
   imports: [
+    RouterLink,
     TableNoteAdminComponent,
     CommonComponentComponent
   ],

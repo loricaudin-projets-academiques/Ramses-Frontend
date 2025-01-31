@@ -14,8 +14,13 @@ export class NoteService extends BaseapiService{
   private noteUrl = this.baseUrl + "/notes";
 
   createNote(newNote: Partial<Note>): Observable<Note> {
+    console.log(newNote);
+
     const url = `${this.noteUrl}`;
-    return this.http.post<Note>(url, newNote)
+
+    return this.http.post<Note>(url, newNote, {
+      headers: this.headers
+    })
   }
 
   editNoteDetails(id: number, updatedNote: Partial<Note>): Observable<Note>  {
