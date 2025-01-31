@@ -14,4 +14,8 @@ export const routes: Routes = [
     loadChildren: () => import('./admin/route/admin-routing.module').then((m) => m.AdminRoutingModule),
     canActivate: [adminGuard],
   },
+  {
+    path: "rgpd",
+    loadChildren: () => import('./rgpd/rgpd-routing.module').then((m) => m.RgpdRoutingModule),
+  },
 ];

@@ -1,0 +1,16 @@
+<div class="containerRgpdAction" (click)="onActionClick()">
+    <div class="containerCenter">
+        <p> {{ actionRgpd.title}} </p>
+        <div class="containerUnderline" [ngClass]="{'marginTopTitle' : true}"></div>
+    </div>
+
+    <div class="containerDescription" [ngClass]="{'marginTopDescription' : true}">
+        <p> {{ actionRgpd.description }}</p>
+        <div class="containerLittleUnderline"></div>
+    </div>
+
+    <div class="containerCenter" [ngClass]="{'border': true}">
+        <div class="containerBarreTotal"></div>
+        <p class="fontSizeCliquez"> Cliquez Ici </p>
+    </div>
+</div>

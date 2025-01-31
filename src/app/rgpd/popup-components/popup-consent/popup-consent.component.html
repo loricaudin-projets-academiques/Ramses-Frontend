@@ -1,0 +1,1013 @@
+<div class="containerPopup">
+
+    <div class="containerCenter" [ngClass]="{'title' : true, 'headerColor' : true}">
+        <p>Connaître les consentements encadrés par le RGPD</p>
+    </div>
+
+    <div class="containerTextRgpd">
+        <div class="yellowCercleDecoration"></div>
+        <div class="greyCercleDecoration"></div>
+
+        <div class="containerCercle">
+            @for (item of tabPagination; track item) {
+            <div class="cercle" [ngClass]="{'changeBackgroundColor' : item === numPagination}"> </div>
+            }
+        </div>
+
+        <div class="containerText">
+            @if(numPagination === 1) {
+            <h2>Collecte Initiale des données</h2>
+            <p><strong>1. Principe du Consentement pour la Collecte Initiale des Données</strong></p>
+            <p>Le consentement pour la collecte initiale des données est un principe fondamental du RGPD, stipulant que
+                les
+                données personnelles doivent être collectées de manière licite, loyale et transparente. Avant toute
+                collecte, l'utilisateur doit être informé clairement de l'objectif de la collecte, de la nature des
+                données
+                demandées, et de la manière dont ces données seront utilisées. Ce consentement doit être donné
+                librement, de
+                manière explicite, et sous une forme distincte des autres informations. Il ne doit pas y avoir de
+                pression
+                ou d'obligation imposée à l'utilisateur pour accepter cette collecte.</p>
+
+            <p><strong>2. Nature des Données Collectées</strong></p>
+            <p>Lors de la collecte initiale des données, l'utilisateur doit être informé des types spécifiques de
+                données
+                qui seront collectées. Ces données peuvent être de nature personnelle (nom, adresse e-mail, âge) ou plus
+                spécifiques, telles que des données de navigation, des informations relatives à la géolocalisation, ou
+                des
+                données comportementales. L'utilisateur doit comprendre la différence entre les données nécessaires pour
+                la
+                prestation du service et celles qui sont optionnelles. Les données sensibles, telles que les
+                informations
+                sur la santé ou les convictions religieuses, doivent faire l'objet d'une attention particulière et d'une
+                demande de consentement explicite distincte.</p>
+
+            <p><strong>3. Finalités de la Collecte Initiale des Données
+                </strong></p>
+            <p>L'utilisateur doit être informé des finalités précises pour lesquelles ses données seront collectées. Le
+                RGPD
+                exige que les données personnelles ne soient collectées que pour des finalités déterminées, légales et
+                explicites. Par exemple, les données peuvent être collectées pour créer un compte utilisateur,
+                personnaliser
+                les services, ou faciliter des transactions. Chaque finalité doit être clairement indiquée au moment de
+                la
+                collecte des données, et l'utilisateur doit savoir exactement comment ses informations seront utilisées.
+            </p>
+            <p><strong>4. Consentement Explicite pour la Collecte des Données
+                </strong></p>
+            <p>Le consentement pour la collecte des données doit être donné de manière explicite et informée. Ce
+                consentement peut être recueilli sous forme de cases à cocher, de formulaires, ou d'autres mécanismes
+                clairs
+                où l'utilisateur exprime de manière non ambiguë son accord pour la collecte de ses données. Il doit être
+                facile pour l'utilisateur de comprendre ce qu'il accepte et quels types de données seront collectées. De
+                plus, il doit pouvoir retirer son consentement à tout moment sans que cela n'affecte la légalité du
+                traitement effectué avant ce retrait.</p>
+            <p><strong>5. Informations Claires sur les Données Collectées
+                </strong></p>
+            <p>Il est essentiel que l'utilisateur reçoive des informations transparentes sur les données qui seront
+                collectées. Cela inclut la description des données personnelles exactes qui seront demandées, ainsi que
+                la
+                manière dont elles seront traitées. L'utilisateur doit savoir si ses données seront partagées avec des
+                tiers, utilisées pour des analyses, ou stockées à long terme. Ces informations doivent être fournies
+                dans
+                une politique de confidentialité facilement accessible ou lors du processus de collecte des données.</p>
+
+            <p><strong>6. Droit à l'Accès et à la Rectification des Données Collectées
+                </strong></p>
+            <p>L'utilisateur doit être informé de ses droits relatifs à ses données personnelles dès la collecte
+                initiale.
+                Il doit avoir la possibilité d’accéder à ses données, de les corriger ou de les mettre à jour si elles
+                sont
+                incorrectes. L'accès à ces informations doit être simple et rapide, et l'utilisateur doit pouvoir
+                effectuer
+                ces actions à tout moment, soit via une interface utilisateur, soit en contactant le responsable du
+                traitement des données.</p>
+
+            <p><strong>7. Droit de Retrait du Consentement
+                </strong></p>
+            <p>L'utilisateur doit être informé qu'il a le droit de retirer son consentement à la collecte des données à
+                tout
+                moment. Cette possibilité doit être clairement expliquée et facilement accessible, que ce soit en
+                modifiant
+                les paramètres du compte ou en contactant directement l'entreprise ou l'organisation. Le retrait du
+                consentement ne doit pas avoir d'impact négatif sur la relation entre l'utilisateur et le service, sauf
+                si
+                la collecte des données est essentielle pour l'exécution d'un contrat ou pour se conformer à une
+                obligation
+                légale.</p>
+            <p><strong>8. Consentement des Mineurs pour la Collecte de Données
+                </strong></p>
+            <p>Si les utilisateurs sont mineurs, le consentement pour la collecte des données doit être obtenu auprès
+                des
+                titulaires de l'autorité parentale, conformément aux exigences du RGPD. Ce consentement parental doit
+                être
+                explicite et vérifiable, et des mesures doivent être prises pour s'assurer que les mineurs ne soient pas
+                collectés à leur insu ou sans le consentement nécessaire.</p>
+            }@else if (numPagination === 2) {
+            <h2>Communication et les notifications</h2>
+            <p><strong>1. Principe du Consentement pour la Communication et les Notifications</strong></p>
+            <p>Le consentement pour la communication et les notifications fait partie des principes clés du RGPD, qui
+                exige
+                que toute communication envoyée à un utilisateur soit faite de manière transparente et consentie. Avant
+                l'envoi de toute notification, qu'elle soit commerciale ou opérationnelle, l'utilisateur doit être
+                informé
+                de manière explicite de la nature de la communication et de la manière dont ses données seront utilisées
+                pour personnaliser ou envoyer ces notifications. Ce consentement doit être recueilli de manière libre et
+                sans pression, avec la possibilité de le retirer facilement à tout moment.</p>
+            <p><strong>2. Nature des Notifications et Communications
+                </strong></p>
+            <p>Les notifications peuvent prendre différentes formes, telles que des alertes par e-mail, SMS,
+                notifications
+                push ou messages in-app. L'utilisateur doit être clairement informé des types de notifications qu'il
+                recevra. Par exemple, des notifications peuvent concerner des mises à jour de services, des rappels, des
+                promotions, ou des informations liées à la sécurité ou au bon fonctionnement du service. Le consentement
+                de
+                l'utilisateur doit être recueilli spécifiquement pour chaque type de communication, en veillant à ne pas
+                lui
+                imposer des notifications non souhaitées.</p>
+            <p><strong>3. Finalités des Notifications et Communications
+                </strong></p>
+            <p>L'utilisateur doit être informé des finalités pour lesquelles il recevra des notifications. Celles-ci
+                peuvent
+                inclure des rappels de services, des informations de sécurité, des promotions, ou des mises à jour de
+                compte. Le RGPD exige que ces finalités soient spécifiées dès la collecte du consentement, afin que
+                l'utilisateur puisse prendre une décision éclairée. Par exemple, une notification peut être envoyée pour
+                informer l'utilisateur d'une mise à jour de son compte, mais si l'utilisateur accepte également des
+                notifications promotionnelles, cela doit être spécifiquement indiqué.</p>
+            <p><strong>4. Consentement Explicite pour les Notifications Commerciales et Promotionnelles
+                </strong></p>
+            <p>Les notifications commerciales, telles que celles relatives à des promotions ou des publicités,
+                nécessitent
+                un consentement explicite. L'utilisateur doit être informé qu'il accepte de recevoir des offres, des
+                promotions ou des informations sur des produits ou services qui peuvent l'intéresser. Ce consentement
+                doit
+                être donné de manière libre, spécifique, éclairée et univoque. Par exemple, une case à cocher peut être
+                utilisée pour que l'utilisateur accepte de recevoir des notifications de nature commerciale, sans que
+                cette
+                case ne soit pré-cochée.
+            </p>
+
+            <p><strong>5. Gestion des Préférences de Notification
+                </strong></p>
+            <p>L'utilisateur doit pouvoir gérer ses préférences de notification à tout moment. Il doit être informé des
+                moyens simples par lesquels il peut modifier ses paramètres, que ce soit en ligne dans les paramètres du
+                compte ou via un lien de désabonnement direct dans les notifications elles-mêmes. Ce processus doit être
+                facile à comprendre et accessible, afin que l'utilisateur puisse, par exemple, désactiver les
+                notifications
+                promotionnelles tout en conservant celles liées à des alertes importantes ou de sécurité.</p>
+            <p><strong>6. Retrait du Consentement et Suppression des Notifications
+                </strong></p>
+            <p>Le retrait du consentement est un droit fondamental du RGPD. L'utilisateur doit pouvoir retirer son
+                consentement pour recevoir des notifications à tout moment, sans conséquence sur l'accès au service. Par
+                exemple, un utilisateur peut choisir de ne plus recevoir de notifications marketing tout en continuant à
+                recevoir des informations essentielles concernant son compte. Les notifications de désabonnement doivent
+                être faciles à suivre, avec des liens clairs et fonctionnels dans chaque communication.</p>
+            <p><strong>7. Informations Sur le Type de Communication
+                </strong></p>
+            <p>Lors de la collecte du consentement, l'utilisateur doit être informé des types de communication qu'il
+                recevra. Par exemple, il peut accepter de recevoir des notifications par e-mail, SMS, ou notifications
+                push,
+                selon ses préférences. Chaque type de communication doit être clairement identifié et expliqué. De plus,
+                l'utilisateur doit savoir si ces communications sont envoyées par l'entreprise elle-même ou par des
+                partenaires tiers. Si des notifications proviennent de tiers, cela doit être spécifié de manière
+                transparente.</p>
+            <p><strong>8. Limitation de la Fréquence des Notifications
+                </strong></p>
+            <p>L'utilisateur doit être informé de la fréquence à laquelle il recevra des notifications. Par exemple, une
+                notification de mise à jour de service pourrait être envoyée une fois par mois, tandis qu'une
+                notification
+                marketing pourrait être envoyée de manière hebdomadaire ou selon une fréquence choisie par
+                l'utilisateur. Le
+                consentement à ces notifications inclut donc la compréhension de la fréquence à laquelle les
+                communications
+                seront envoyées, et l'utilisateur doit pouvoir ajuster cette fréquence à sa convenance.</p>
+            <p><strong>9. Droit à l'Accès et à la Rectification des Données Utilisées pour les Notifications
+                </strong></p>
+            <p>Le consentement à la communication et aux notifications implique également le droit pour l'utilisateur
+                d'accéder à ses données personnelles utilisées pour personnaliser ces notifications. L'utilisateur doit
+                pouvoir vérifier et rectifier les informations utilisées pour cibler ou personnaliser les messages,
+                telles
+                que les préférences de produits ou services. Il doit pouvoir consulter et mettre à jour ses données
+                personnelles afin d'assurer la pertinence et l'exactitude des notifications reçues.</p>
+            <p><strong>10. Transparence sur les Tiers Impliqués dans l'Envoi des Notifications
+                </strong></p>
+            <p>Si des tiers sont impliqués dans l'envoi des notifications, l'utilisateur doit en être informé. Ces tiers
+                peuvent inclure des partenaires commerciaux ou des prestataires de services de marketing. L'entreprise
+                doit
+                spécifier les noms de ces tiers, leur rôle dans le processus d'envoi de notifications, et la manière
+                dont
+                les données de l'utilisateur sont partagées avec eux. Un consentement séparé peut être requis si des
+                tiers
+                sont responsables de l'envoi de notifications commerciales ou promotionnelles.</p>
+            <p><strong>11. Sécurisation des Communications
+                </strong></p>
+            <p>Toutes les communications envoyées à l'utilisateur, y compris les notifications, doivent être sécurisées.
+                Les
+                données personnelles utilisées pour personnaliser les notifications doivent être protégées contre tout
+                accès
+                non autorisé. Cela peut inclure le chiffrement des e-mails ou l'utilisation de protocoles sécurisés pour
+                l'envoi de messages. L'utilisateur doit être informé des mesures de sécurité prises pour garantir que
+                ses
+                données et ses communications restent protégées tout au long du processus.</p>
+            <p><strong>12. Transparence sur la Collecte de Données par les Notifications
+                </strong></p>
+            <p>Si des données sont collectées lors de l'envoi ou de la réception de notifications (par exemple, des
+                informations de clic ou des interactions avec la notification), l'utilisateur doit en être informé. La
+                collecte de données doit être limitée à ce qui est nécessaire pour améliorer les services ou les
+                notifications, et l'utilisateur doit être informé de la manière dont ces données seront utilisées.
+            </p>
+            }@else if (numPagination === 3) {
+            <h2>Analyse et Statistiques</h2>
+            <p><strong>1. Principe du Consentement pour les Analyses et Statistiques
+                </strong></p>
+            <p>Le consentement pour les analyses et les statistiques est essentiel dans le cadre du RGPD. Avant
+                d'utiliser
+                les données personnelles d'un utilisateur à des fins d'analyse ou pour établir des statistiques,
+                l'entité
+                responsable doit obtenir son consentement explicite. Ce consentement doit être donné avant le traitement
+                des
+                données, en particulier lorsque les données sont utilisées à des fins autres que celles pour lesquelles
+                elles ont été initialement collectées. L'utilisateur doit être informé de manière transparente sur
+                l'utilisation de ses données pour ces activités spécifiques.
+            </p>
+            <p><strong>2. Finalités Claires des Analyses et Statistiques
+                </strong></p>
+            <p>Il est impératif de préciser les objectifs des analyses et des statistiques. L'utilisateur doit savoir
+                pourquoi ses données sont utilisées, que ce soit pour des analyses de performance, des études de marché,
+                ou
+                l'amélioration des services. Par exemple, si les données sont collectées pour analyser les habitudes
+                d'utilisation ou pour ajuster l'offre de produits, l'utilisateur doit en être informé de manière claire
+                et
+                détaillée. La finalité doit être légitime et transparente afin de garantir la confiance de
+                l'utilisateur.
+            </p>
+            <p><strong>3. Types de Données Utilisées pour l'Analyse
+                </strong></p>
+            <p>L'entité responsable doit informer l'utilisateur des types de données qui seront utilisées à des fins
+                d'analyse ou de statistiques. Cela inclut les catégories de données (données d'utilisation, données
+                comportementales, données démographiques, etc.) ainsi que la manière dont ces données seront collectées
+                (par
+                exemple, via des cookies ou des technologies de suivi). L'utilisateur doit également être informé si ses
+                données seront agrégées ou anonymisées pour les besoins de l'analyse, ce qui pourrait réduire les
+                risques
+                associés à la collecte des données personnelles.
+            </p>
+            <p><strong>4. Droit d'Accès et de Rectification des Données Utilisées pour l'Analyse
+                </strong></p>
+            <p>L'utilisateur doit être informé de ses droits concernant les données utilisées pour les analyses et
+                statistiques, notamment son droit d'accès, de rectification et de suppression des données personnelles.
+                Il
+                doit pouvoir consulter les données qui ont été collectées à des fins d'analyse, les corriger si
+                nécessaire,
+                et demander leur suppression. Ces droits doivent être clairement expliqués, et l'utilisateur doit
+                pouvoir
+                exercer ces droits de manière simple et rapide.
+            </p>
+            <p><strong>5. Consentement Granulaire et Personnalisation des Paramètres d'Analyse
+                </strong></p>
+            <p>Il est recommandé de permettre à l'utilisateur de donner son consentement de manière granulaire, en
+                choisissant les types d'analyses ou de statistiques auxquelles il souhaite participer. Par exemple, un
+                utilisateur peut accepter l'analyse des tendances générales mais refuser l'utilisation de ses données
+                pour
+                des études marketing spécifiques. Cela permet de respecter davantage ses préférences tout en
+                garantissant la
+                conformité avec le RGPD.
+            </p>
+            <p><strong>6. Droit à l'Opposition et Retrait du Consentement
+                </strong></p>
+            <p>Tout comme pour d'autres types de consentement, l'utilisateur doit pouvoir retirer son consentement pour
+                les
+                analyses et statistiques à tout moment. Cela doit être une option simple et accessible, comme la
+                possibilité
+                de désactiver l'utilisation de ses données pour les analyses via un paramètre dans son profil ou une
+                option
+                de gestion des cookies. L'utilisateur doit être informé que le retrait de son consentement n'affecte pas
+                la
+                légalité des traitements effectués avant ce retrait.
+            </p>
+            <p><strong>7. Anonymisation et Pseudonymisation des Données
+                </strong></p>
+            <p>Si les données collectées à des fins d'analyse sont anonymisées ou pseudonymisées, l'entité responsable
+                doit
+                en informer l'utilisateur. Cela permet de limiter les risques en cas de violation de données, tout en
+                garantissant que les utilisateurs sont conscients de l'utilisation de leurs données de manière
+                sécurisée.
+                L'anonymisation des données, en particulier, réduit considérablement les risques pour la vie privée des
+                utilisateurs tout en permettant des analyses et des statistiques sur des ensembles de données globales.
+            </p>
+            <p><strong>8. Conservation des Données pour les Analyses
+                </strong></p>
+            <p>L'entité responsable doit informer l'utilisateur de la durée pendant laquelle les données utilisées à des
+                fins d'analyse et de statistiques seront conservées. Ces données ne doivent pas être conservées
+                indéfiniment
+                et doivent être supprimées lorsque les finalités du traitement sont atteintes, sauf si elles sont
+                nécessaires à une autre finalité légitime. L'utilisateur doit également être informé des critères
+                utilisés
+                pour déterminer la durée de conservation des données.
+            </p>
+            <p><strong>9. Consentement des Mineurs pour les Analyses
+                </strong></p>
+            <p>Dans le cadre du RGPD, le consentement des mineurs doit être obtenu auprès des parents ou tuteurs
+                légaux avant d'utiliser leurs données à des fins d'analyse et de statistiques. Ce consentement parental
+                est particulièrement crucial lorsqu'il s'agit de collecter des données comportementales ou d'utilisation
+                sur des services en ligne. Cela permet de garantir que les mineurs ne sont pas exposés à des risques
+                liés à l'exploitation de leurs données personnelles sans consentement éclairé.
+            </p>
+            }@else if (numPagination === 4) {
+            <h2>Publicités et Partenariats</h2>
+            <p><strong>1. Principe du Consentement pour les Publicités et Partenariats
+                </strong></p>
+            <p>Le consentement pour la publicité et les partenariats est un élément essentiel sous le RGPD. Avant de
+                diffuser des publicités ou de partager des données avec des partenaires pour des campagnes marketing,
+                l'entité responsable doit obtenir le consentement explicite de l'utilisateur. Ce consentement doit être
+                recueilli de manière préalable et distincte de l'acceptation d'autres conditions générales, garantissant
+                que
+                l'utilisateur est pleinement informé des finalités spécifiques de la publicité ou des partenariats. Le
+                consentement ne doit pas être présumé ni implicite.
+            </p>
+            <p><strong>2. Finalités Claires et Transparentes des Publicités et Partenariats
+                </strong></p>
+            <p>Il est primordial que l'utilisateur soit informé des finalités exactes pour lesquelles ses données
+                personnelles seront utilisées dans le cadre des publicités et des partenariats. Cela comprend la
+                publicité
+                ciblée, le marketing direct, ou le partage d'informations avec des partenaires commerciaux.
+                L'utilisateur
+                doit comprendre clairement pourquoi ses données sont partagées avec des partenaires, et en quoi cela
+                affecte
+                l'expérience publicitaire. Cette transparence renforce la confiance et assure la conformité avec le
+                RGPD.
+            </p>
+            <p><strong>3. Types de Publicités et Partenariats
+                </strong></p>
+            <p>L'entité responsable doit détailler les types de publicités que l'utilisateur recevra et les partenaires
+                avec
+                lesquels ses données seront partagées. Cela peut inclure des publicités personnalisées, des offres
+                partenaires, des promotions spéciales ou des messages publicitaires sponsorisés. L'utilisateur doit
+                également être informé si des publicités peuvent être basées sur ses habitudes de navigation, ses
+                préférences ou des données de localisation. L'objectif est de garantir une totale transparence sur la
+                nature
+                des publicités et des partenariats impliqués.
+            </p>
+            <p><strong>4. Option de Refus ou de Désactivation des Publicités Ciblées
+                </strong></p>
+            <p>Il est impératif que l'utilisateur ait la possibilité de refuser ou de désactiver les publicités ciblées,
+                ainsi que de s'opposer au partage de ses données avec des partenaires publicitaires. Cela peut être fait
+                par
+                le biais de paramètres simples, comme la gestion des préférences publicitaires dans un compte
+                utilisateur ou
+                une option de paramétrage des cookies. L'utilisateur doit pouvoir choisir de recevoir des publicités non
+                ciblées ou de ne pas recevoir de publicités du tout. Cette option doit être facilement accessible et
+                bien
+                expliquée.
+            </p>
+            <p><strong>5. Consentement Granulaire pour la Publicité
+                </strong></p>
+            <p>Le consentement granulaire permet à l'utilisateur de choisir spécifiquement quelles publicités ou
+                partenariats il accepte. Par exemple, l'utilisateur peut accepter des publicités générales tout en
+                refusant
+                celles basées sur ses intérêts personnels ou ses données comportementales. Une telle granularité
+                garantit
+                que l'utilisateur peut contrôler précisément quelles données sont utilisées à des fins publicitaires et
+                avec
+                quels partenaires. Cette approche respecte les préférences individuelles et assure une gestion plus
+                transparente des données.
+            </p>
+            <p><strong>6. Droit à l'Opposition et Retrait du Consentement
+                </strong></p>
+            <p>Comme pour d'autres formes de consentement, l'utilisateur doit être informé de son droit à l'opposition
+                et à
+                retirer son consentement à tout moment. Le retrait doit être aussi simple et accessible que le
+                consentement
+                initial, par exemple, en désactivant des options dans les paramètres de confidentialité ou via un lien
+                de
+                désabonnement dans les communications publicitaires. L'utilisateur doit également être informé que le
+                retrait de son consentement n'affecte pas la légalité des traitements précédemment effectués.
+            </p>
+            <p><strong>7. Partage avec des Partenaires Tiers
+                </strong></p>
+            <p>L'entité responsable doit spécifier clairement les partenaires tiers avec lesquels les données peuvent
+                être
+                partagées à des fins publicitaires ou de partenariat. Cela inclut les annonceurs, les réseaux
+                publicitaires,
+                ou toute autre entité impliquée dans la campagne marketing. L'utilisateur doit savoir avec qui ses
+                données
+                sont partagées et comment elles seront utilisées par ces partenaires. Cette information doit être
+                détaillée
+                dans la politique de confidentialité ou dans une section spécifique sur les publicités.
+            </p>
+            <p><strong>8. Durée de Conservation des Données pour la Publicité
+                </strong></p>
+            <p>Les données collectées à des fins publicitaires ou de partenariat doivent être conservées pendant une
+                durée
+                limitée et conforme à la finalité de leur collecte. L'utilisateur doit être informé de cette durée et
+                des
+                critères utilisés pour la déterminer. En règle générale, les données ne doivent être conservées que
+                pendant
+                la période nécessaire à la campagne publicitaire ou à la promotion, et elles doivent être supprimées ou
+                anonymisées lorsque ces finalités sont atteintes.
+            </p>
+            <p><strong>9. Publicité auprès des Mineurs
+                </strong></p>
+            <p>Le RGPD impose des restrictions supplémentaires pour les données personnelles des mineurs. Le
+                consentement
+                des parents ou tuteurs légaux est requis pour l'envoi de publicités ciblées ou pour partager des données
+                avec des partenaires commerciaux. Les entités responsables doivent s'assurer que des mesures appropriées
+                sont prises pour protéger les informations des mineurs et éviter qu'ils ne soient exposés à des
+                publicités
+                non adaptées à leur âge.
+            </p>
+            }@else if (numPagination === 5) {
+            <h2>Stockage à long terme</h2>
+            <p><strong>1. Principe du Consentement pour le Stockage à Long Terme
+                </strong></p>
+            <p>Le consentement pour le stockage à long terme des données personnelles est une exigence clé du RGPD.
+                Avant de
+                stocker des données personnelles pendant une période prolongée, l'entité responsable doit obtenir le
+                consentement explicite de l'utilisateur. Ce consentement doit être informé et distinct des autres types
+                de
+                consentements. L'utilisateur doit comprendre pourquoi ses données sont stockées à long terme et pendant
+                combien de temps elles seront conservées, ainsi que les raisons légitimes de ce stockage prolongé.
+            </p>
+            <p><strong>2. Finalités du Stockage à Long Terme
+                </strong></p>
+            <p>L'entité responsable doit expliquer les finalités du stockage à long terme des données. Il peut s'agir de
+                besoins légaux (par exemple, pour répondre à des exigences fiscales ou réglementaires), d'archivage dans
+                l'intérêt public, ou pour la gestion de la relation avec l'utilisateur sur une période prolongée.
+                L'utilisateur doit être informé de la nécessité du stockage à long terme et des raisons qui justifient
+                cette
+                pratique, afin de garantir qu'il donne un consentement éclairé et conforme aux exigences du RGPD.
+            </p>
+            <p><strong>3. Types de Données Stockées à Long Terme
+                </strong></p>
+            <p>Les utilisateurs doivent être informés des types de données spécifiques qui seront stockées à long terme.
+                Cela inclut les catégories de données personnelles concernées (données d'identité, informations de
+                paiement,
+                historique des interactions, etc.) et la manière dont elles seront traitées au fil du temps.
+                L'utilisateur
+                doit savoir exactement quelles informations seront conservées et utilisées pour garantir une totale
+                transparence sur la gestion des données.
+            </p>
+            <p><strong>4. Durée de Conservation et Justification
+                </strong></p>
+            <p>Le consentement doit être obtenu avec une indication claire de la durée de conservation des données. Le
+                stockage à long terme ne doit pas excéder la durée nécessaire aux finalités pour lesquelles les données
+                ont
+                été collectées. L'entité responsable doit expliquer les critères utilisés pour déterminer la durée de
+                conservation des données et s'assurer que cette durée est proportionnée aux objectifs poursuivis. En
+                l'absence de raisons légales ou contractuelles de conservation à long terme, les données doivent être
+                supprimées ou anonymisées lorsque la finalité est atteinte.
+            </p>
+            <p><strong>5. Droit d'Accès, de Rectification et de Suppression des Données Stockées
+                </strong></p>
+            <p>Même pour les données stockées à long terme, l'utilisateur conserve ses droits fondamentaux en vertu du
+                RGPD.
+                Cela inclut le droit d'accès, de rectification, et de suppression des données. L'utilisateur doit
+                pouvoir
+                exercer ces droits sur les données conservées à long terme. L'entité responsable doit expliquer comment
+                ces
+                droits peuvent être exercés, notamment en permettant à l'utilisateur de consulter les données stockées,
+                de
+                demander leur correction ou leur suppression, selon les circonstances.
+            </p>
+            <p><strong>6. Gestion des Données Anonymisées ou Agrégées
+                </strong></p>
+            <p>Si des données sont anonymisées ou agrégées avant leur stockage à long terme, l'entité responsable doit
+                en
+                informer l'utilisateur. L'anonymisation des données permet de réduire les risques pour la vie privée
+                tout en
+                permettant leur conservation à des fins d'analyse ou d'archivage. L'utilisateur doit savoir que ses
+                données
+                personnelles ont été traitées de manière à réduire leur identifiabilité et doivent être assurées de la
+                sécurité des données à long terme.
+            </p>
+            <p><strong>7. Sécurisation des Données Stockées à Long Terme
+                </strong></p>
+            <p>L'entité responsable doit mettre en place des mesures de sécurité appropriées pour protéger les données
+                stockées à long terme. Cela inclut l'utilisation de technologies de cryptage, des contrôles d'accès
+                stricts
+                et des audits réguliers. L'utilisateur doit être informé des mesures prises pour garantir la sécurité de
+                ses
+                données pendant leur conservation prolongée, afin de prévenir toute violation de données.
+            </p>
+            <p><strong>8. Retrait du Consentement et Suppression des Données
+                </strong></p>
+            <p>L'utilisateur doit avoir la possibilité de retirer son consentement pour le stockage à long terme à tout
+                moment. Ce retrait peut entraîner la suppression ou l'anonymisation des données, en fonction des
+                circonstances et des finalités de conservation. L'entité responsable doit expliquer comment
+                l'utilisateur
+                peut exercer ce droit et les conséquences d'un retrait du consentement, notamment si cela entraîne la
+                suppression immédiate des données ou leur conservation pour des raisons légales.
+            </p>
+            <p><strong>9. Conservation des Données en Cas de Contradiction Légale ou Contrat
+                </strong></p>
+            <p>Dans certaines situations, l'entité responsable peut être légalement tenue de conserver les données à
+                long
+                terme, même en cas de retrait du consentement de l'utilisateur. Cela peut être le cas, par exemple, pour
+                répondre à des exigences légales telles que celles relatives aux archives fiscales ou à la gestion des
+                obligations contractuelles. L'utilisateur doit être informé de ces exceptions et comprendre que la
+                conservation des données peut être requise, même si le consentement a été retiré.
+            </p>
+            <p><strong>10. Publicité et Partenariats dans le Cadre du Stockage à Long Terme
+                </strong></p>
+            <p>Si les données sont partagées avec des partenaires ou utilisées pour des campagnes publicitaires à long
+                terme, l'utilisateur doit être informé de manière explicite. Le consentement pour ce partage doit être
+                obtenu en amont et l'utilisateur doit pouvoir comprendre les types de données partagées, les partenaires
+                impliqués, ainsi que les finalités publicitaires liées au stockage prolongé des données.
+            </p>
+            }@else if (numPagination === 6) {
+            <h2>Utilisation de Données sensibles</h2>
+            <p><strong>1. Principe du Consentement pour l'Utilisation de Données Sensibles
+                </strong></p>
+            <p>Le RGPD accorde une attention particulière à la collecte et à l'utilisation des données sensibles, qui
+                sont
+                des informations qui révèlent des éléments personnels et particulièrement protégés, tels que les données
+                de
+                santé, les croyances religieuses, l’orientation sexuelle, ou l’appartenance syndicale. L'utilisation de
+                ces
+                données sensibles requiert un consentement explicite, éclairé et spécifique de la part de l'utilisateur.
+                L’entité responsable doit s'assurer que l'utilisateur est pleinement informé de la nature des données
+                collectées et des finalités pour lesquelles elles seront utilisées avant de recueillir leur
+                consentement.
+            </p>
+            <p><strong>2. Nature des Données Sensibles et Sensibilisation de l'Utilisateur
+                </strong></p>
+            <p>Les données sensibles incluent des informations particulièrement intimes et, par conséquent, leur
+                traitement
+                doit être justifié par des raisons très spécifiques, telles que des raisons de santé, de sécurité
+                publique,
+                ou des obligations légales. L'utilisateur doit être clairement informé des types de données sensibles
+                collectées. Par exemple, si des informations relatives à la santé (données médicales) ou à la religion
+                (appartenance religieuse) sont collectées, l'utilisateur doit en être averti explicitement avant de
+                donner
+                son consentement. Cette information doit être fournie dans un langage simple et accessible.
+            </p>
+            <p><strong>3. Finalités de l'Utilisation des Données Sensibles
+                </strong></p>
+            <p>L'entité responsable doit expliquer les finalités précises pour lesquelles les données sensibles seront
+                utilisées. Par exemple, dans le cadre d'une application de santé, les données sensibles peuvent être
+                utilisées pour le suivi médical, l'élaboration de traitements, ou à des fins de recherche médicale.
+                L’utilisateur doit être informé de ces finalités de manière détaillée afin de pouvoir donner un
+                consentement
+                éclairé. Il est également essentiel de limiter l’utilisation des données sensibles aux seules finalités
+                spécifiées, et de ne pas les utiliser pour d'autres objectifs sans obtenir un nouveau consentement.
+            </p>
+            <p><strong>4. Consentement Explicite et Séparé pour les Données Sensibles
+                </strong></p>
+            <p>Le consentement pour le traitement des données sensibles doit être donné de manière explicite, distincte
+                et
+                séparée du consentement général pour d'autres traitements de données. Par exemple, si un utilisateur
+                accepte
+                des conditions générales ou une politique de confidentialité, il doit aussi exprimer un consentement
+                clair
+                et séparé pour l'utilisation de données sensibles. Le consentement doit être donné par un acte positif
+                (par
+                exemple, cocher une case ou cliquer sur un bouton de consentement) et ne doit pas être implicite ni
+                présumé.
+            </p>
+            <p><strong>5. Révocation du Consentement et Droit à l'Oubli
+                </strong></p>
+            <p>L'utilisateur doit être informé de son droit à la révocation du consentement à tout moment, sans que cela
+                n'affecte la légalité du traitement effectué avant le retrait. Cela signifie que l’utilisateur peut
+                retirer
+                son consentement pour l’utilisation de ses données sensibles, et l’entité responsable doit mettre en
+                place
+                des mécanismes simples et accessibles pour que l'utilisateur puisse exercer ce droit. Une fois le
+                consentement révoqué, les données sensibles doivent être supprimées ou anonymisées, sauf si une
+                obligation
+                légale ou contractuelle justifie leur conservation.
+            </p>
+            <p><strong>6. Mesures de Sécurisation des Données Sensibles
+                </strong></p>
+            <p>Le traitement des données sensibles doit être encadré par des mesures de sécurité renforcées, étant donné
+                leur nature particulièrement délicate. L’entité responsable doit mettre en place des protections
+                appropriées, telles que le cryptage des données, des contrôles d’accès stricts, et des protocoles de
+                gestion
+                des risques, afin de garantir que ces données sont protégées contre tout accès non autorisé ou toute
+                violation. L’utilisateur doit être informé des mesures de sécurité mises en place pour protéger ses
+                données
+                sensibles, renforçant ainsi la confiance et la transparence.
+            </p>
+            <p><strong>7. Partage et Transfert de Données Sensibles à des Tiers
+                </strong></p>
+            <p>Si les données sensibles sont partagées avec des partenaires tiers, l'entité responsable doit en informer
+                clairement l'utilisateur. Cela inclut la divulgation des tiers impliqués, des raisons pour lesquelles
+                les
+                données sont partagées, et les mesures prises pour assurer la sécurité et la confidentialité des
+                données. En
+                outre, le transfert de données sensibles vers des pays hors de l'Espace économique européen (EEE) doit
+                être
+                justifié par des garanties appropriées, telles que des clauses contractuelles types ou un mécanisme de
+                certification conforme au RGPD.
+            </p>
+            <p><strong>8. Conservation des Données Sensibles
+                </strong></p>
+            <p>Les données sensibles doivent être conservées pendant une durée limitée, et leur conservation doit être
+                justifiée par la finalité pour laquelle elles ont été collectées. L’entité responsable doit spécifier la
+                durée de conservation de ces données et garantir que les données sont supprimées ou anonymisées une fois
+                cette période terminée, à moins qu’une obligation légale ou une nécessité contractuelle n’exige leur
+                conservation. L’utilisateur doit être informé de cette durée de conservation.
+            </p>
+            <p><strong>9. Consentement des Mineurs pour le Traitement de Données Sensibles
+                </strong></p>
+            <p>Lorsqu'il s'agit de traiter les données sensibles d’un mineur, le consentement doit être obtenu de la
+                part
+                des titulaires de l’autorité parentale ou des tuteurs légaux. Le traitement des données sensibles
+                concernant
+                les mineurs est soumis à des règles strictes, et l'entité responsable doit mettre en place des
+                mécanismes de
+                vérification pour s’assurer que le consentement des parents ou tuteurs a bien été obtenu avant de
+                collecter
+                des données sensibles.
+            </p>
+            <p><strong>10. Transparence et Communication Continue
+                </strong></p>
+            <p>L'entité responsable doit maintenir une communication transparente tout au long du processus de
+                traitement
+                des données sensibles. Cela inclut la mise à jour régulière de la politique de confidentialité pour
+                informer
+                l'utilisateur de toute modification des pratiques de collecte ou de traitement des données sensibles.
+                Les
+                utilisateurs doivent être informés de leurs droits à tout moment et avoir la possibilité de poser des
+                questions ou de demander des éclaircissements sur le traitement de leurs données sensibles.
+            </p>
+            }@else if (numPagination === 7) {
+            <h2>Géocalisation</h2>
+            <p><strong>1. Principe du Consentement pour la Géolocalisation
+                </strong></p>
+            <p>La géolocalisation des utilisateurs, c’est-à-dire la collecte de données relatives à leur position
+                géographique, est soumise à des exigences spécifiques en vertu du RGPD. Tout traitement des données de
+                géolocalisation nécessite le consentement explicite et éclairé de l'utilisateur. Ce consentement doit
+                être
+                obtenu avant la collecte ou l'utilisation de ces données, et l'utilisateur doit être informé des
+                finalités
+                pour lesquelles sa position géographique sera utilisée.
+            </p>
+            <p><strong>2. Nature des Données de Géolocalisation et Sensibilisation de l'Utilisateur
+                </strong></p>
+            <p>Les données de géolocalisation peuvent être précises (par exemple, coordonnées GPS) ou approximatives
+                (telles
+                que la position approximative d'un appareil à travers le réseau mobile ou Wi-Fi). Il est important que
+                l'utilisateur soit informé de la précision des données collectées ainsi que des technologies utilisées
+                pour
+                déterminer sa localisation. L'information fournie doit être claire et détaillée afin que l'utilisateur
+                comprenne bien quelles informations géographiques seront collectées et dans quel but.
+            </p>
+
+            <p><strong>3. Finalités de la Collecte de Données de Géolocalisation
+                </strong></p>
+            <p>Le consentement pour la collecte des données de géolocalisation doit être donné en fonction des finalités
+                spécifiques. Par exemple, si l’application utilise la géolocalisation pour fournir un service de
+                navigation,
+                localiser des magasins ou proposer des services personnalisés, l’utilisateur doit en être informé. De
+                même,
+                si les données de géolocalisation sont utilisées à des fins publicitaires ou de suivi, ces finalités
+                doivent
+                être clairement indiquées. Il est essentiel que la collecte soit limitée à ce qui est nécessaire pour
+                remplir les objectifs définis.
+            </p>
+            <p><strong>4. Consentement Explicite et Distinct pour la Géolocalisation
+                </strong></p>
+            <p>Le consentement pour la géolocalisation doit être donné explicitement par l'utilisateur, généralement via
+                un
+                mécanisme de validation tel qu'une case à cocher ou un bouton de confirmation dans l'interface
+                utilisateur.
+                Ce consentement doit être distinct des autres types de consentement relatifs à d'autres traitements de
+                données. L'utilisateur doit pouvoir choisir librement d'accepter ou de refuser la collecte de sa
+                géolocalisation, sans pression ni influence indue.
+            </p>
+            <p><strong>5. Révocation du Consentement et Droit à l'Oubli
+                </strong></p>
+            <p>L'utilisateur doit pouvoir révoquer son consentement pour la collecte de ses données de géolocalisation à
+                tout moment. Il doit être informé de la manière dont il peut désactiver la collecte de ces données, par
+                exemple en ajustant les paramètres de son appareil ou en modifiant ses préférences dans l’application.
+                Une
+                fois le consentement révoqué, l'entité responsable doit cesser immédiatement de collecter de nouvelles
+                données de géolocalisation. Si des données ont déjà été collectées, elles doivent être supprimées ou
+                anonymisées, sauf si une autre obligation légale justifie leur conservation.
+            </p>
+            <p><strong>6. Mesures de Sécurisation des Données de Géolocalisation
+                </strong></p>
+            <p>Les données de géolocalisation sont souvent sensibles car elles peuvent révéler des informations sur les
+                habitudes de vie et les déplacements de l'utilisateur. Par conséquent, des mesures de sécurité strictes
+                doivent être mises en place pour protéger ces données. Cela inclut, mais ne se limite pas à,
+                l’utilisation
+                de protocoles de cryptage lors de la transmission des données, des contrôles d’accès pour garantir que
+                seules les personnes autorisées peuvent consulter ces données, et des mécanismes pour garantir la
+                confidentialité des données stockées.
+            </p>
+            <p><strong>7. Partage et Transfert de Données de Géolocalisation à des Tiers
+                </strong></p>
+            <p>Le partage des données de géolocalisation avec des partenaires tiers (par exemple, pour des publicités
+                ciblées ou des services externes) doit être strictement encadré. L'utilisateur doit être informé de
+                l'identité des tiers et des raisons pour lesquelles les données sont partagées. En outre, si les données
+                de
+                géolocalisation sont transférées vers un pays hors de l'Espace économique européen (EEE), des garanties
+                appropriées doivent être mises en place pour assurer leur protection, comme des clauses contractuelles
+                types
+                ou des mécanismes de certification conformes au RGPD.
+            </p>
+            <p><strong>8. Droit d'Accès et de Rectification des Données de Géolocalisation
+                </strong></p>
+            <p>L'utilisateur dispose du droit d'accéder aux données de géolocalisation collectées à son sujet et peut
+                demander à ce qu'elles soient rectifiées si elles sont inexactes. Par exemple, si un utilisateur
+                remarque
+                que sa position géographique a été mal enregistrée ou interprétée, il peut demander à ce que les
+                informations soient corrigées. L'entité responsable doit fournir un moyen simple et rapide pour
+                l'utilisateur d'exercer ces droits, dans le respect des délais légaux.
+            </p>
+            <p><strong>9. Conservation des Données de Géolocalisation
+                </strong></p>
+            <p>Les données de géolocalisation doivent être conservées pendant une durée limitée, strictement nécessaire
+                à la
+                finalité pour laquelle elles ont été collectées. L'entité responsable doit informer l'utilisateur de la
+                période pendant laquelle ses données seront conservées. Passé ce délai, ces données doivent être
+                supprimées
+                ou anonymisées, sauf si une obligation légale ou une autre justification impérieuse permet de les
+                conserver
+                pour une durée plus longue.
+            </p>
+            <p><strong>10. Consentement des Mineurs pour la Géolocalisation
+                </strong></p>
+            <p>Le traitement des données de géolocalisation des mineurs doit être effectué avec une prudence
+                particulière.
+                Si une application ou un service collecte les données de géolocalisation d'un mineur, le consentement
+                doit
+                être obtenu auprès des parents ou tuteurs légaux, conformément aux exigences du RGPD pour le traitement
+                des
+                données des enfants. Des mécanismes de vérification de l'âge peuvent être nécessaires pour garantir que
+                le
+                consentement a été fourni par un adulte responsable.
+            </p>
+            <p><strong>11. Transparence et Communication Continue sur la Géolocalisation
+                </strong></p>
+            <p>Il est essentiel que l’entité responsable maintienne une communication claire et transparente avec
+                l’utilisateur sur la manière dont ses données de géolocalisation sont collectées, utilisées, partagées,
+                et
+                sécurisées. Toute modification importante dans l’utilisation des données de géolocalisation (par
+                exemple, de
+                nouvelles finalités ou des changements dans les partenaires tiers) doit être signalée à l’utilisateur,
+                qui
+                devra, le cas échéant, donner un nouveau consentement. L’utilisateur doit également être informé de ses
+                droits à tout moment et avoir la possibilité de poser des questions ou de demander des éclaircissements
+                sur
+                la gestion de ses données de géolocalisation.
+            </p>
+            }@else if (numPagination === 8) {
+            <h2>Partage des données avec des enseignant ou tiers</h2>
+            <p><strong>1. Principe du Consentement pour le Partage des Données avec des Enseignants ou des Tiers
+                </strong></p>
+            <p>Le partage des données personnelles des utilisateurs avec des enseignants ou des tiers, qu'il s'agisse de
+                partenaires commerciaux, de prestataires de services, ou d'autres parties externes, doit respecter le
+                principe fondamental du RGPD, à savoir l'obtention du consentement explicite et éclairé de
+                l'utilisateur. Ce
+                consentement doit être donné avant tout partage de données, et l'utilisateur doit être pleinement
+                informé
+                des raisons pour lesquelles ses données sont partagées ainsi que des entités avec lesquelles elles
+                seront
+                partagées.
+            </p>
+            <p><strong>2. Nature des Données Partagées avec des Tiers
+                </strong></p>
+            <p>Les types de données partagées avec des enseignants ou des tiers doivent être clairement définis et
+                limités à
+                ce qui est nécessaire pour atteindre les finalités spécifiées. Par exemple, si un enseignant ou un
+                partenaire nécessite l'accès à des données de performance, de progrès ou de comportement d'un étudiant,
+                l'utilisateur (ou son représentant légal) doit en être informé. Les informations partagées doivent être
+                pertinentes et non excessives par rapport aux objectifs poursuivis.
+            </p>
+            <p><strong>3. Finalités du Partage des Données
+                </strong></p>
+            <p>L'utilisateur doit être informé de manière détaillée des finalités spécifiques du partage des données
+                avec
+                des enseignants ou des tiers. Par exemple, si les données sont partagées dans le cadre d'une évaluation
+                académique, de formations supplémentaires, ou pour des services externes comme l’assistance pédagogique,
+                ces
+                finalités doivent être explicitement mentionnées. L'utilisateur doit également être informé si les
+                données
+                seront utilisées à des fins publicitaires, de marketing ou autres, afin d'éviter toute ambiguïté ou
+                confusion sur l'utilisation de ses informations personnelles.
+            </p>
+            <p><strong>4. Consentement Explicite et Distinct pour le Partage avec des Tiers
+                </strong></p>
+            <p>Le consentement pour partager des données avec des enseignants ou des tiers doit être donné de manière
+                explicite et distincte. Cela signifie que l'utilisateur doit avoir la possibilité d'accepter ou de
+                refuser
+                ce partage de manière autonome. Le consentement ne doit pas être présumé ou impliqué dans une
+                acceptation
+                générale des conditions d'utilisation, mais doit être spécifiquement sollicité pour chaque type de
+                partage
+                de données envisagé.
+            </p>
+            <p><strong>5. Information sur les Enseignants ou Tiers Impliqués dans le Partage des Données
+                </strong></p>
+            <p>L'utilisateur doit être informé de l'identité des enseignants ou des tiers avec lesquels ses données
+                seront
+                partagées. Cela inclut le nom, le rôle, et la raison pour laquelle ces parties externes ont besoin
+                d'accéder
+                aux données personnelles. Si plusieurs tiers sont impliqués, une liste claire de ces parties doit être
+                fournie pour garantir la transparence. Les utilisateurs doivent également savoir si leurs données seront
+                partagées avec des tiers situés dans des pays hors de l'Espace économique européen (EEE) et si des
+                garanties
+                appropriées sont en place pour protéger la confidentialité de leurs informations.
+            </p>
+            <p><strong>6. Révocation du Consentement et Droit à l'Oubli
+                </strong></p>
+            <p>L'utilisateur doit pouvoir révoquer son consentement à tout moment. Ce mécanisme de révocation doit être
+                aussi simple que le processus initial de consentement, et l'utilisateur doit pouvoir le faire sans
+                restrictions excessives. En cas de révocation, l'entité responsable doit cesser de partager les données
+                avec
+                les enseignants ou tiers, et, le cas échéant, supprimer ou anonymiser les données partagées
+                précédemment,
+                sauf si une obligation légale ou une autre nécessité justifie leur conservation.
+            </p>
+            <p><strong>7. Protection des Données Partagées
+                </strong></p>
+            <p>Le partage de données avec des enseignants ou des tiers doit être effectué dans le respect des principes
+                de
+                sécurité du RGPD. Cela inclut l'utilisation de mécanismes de cryptage, de protocoles sécurisés pour la
+                transmission des données, et la mise en place de contrôles d'accès rigoureux pour éviter tout accès non
+                autorisé aux informations personnelles. Les enseignants ou partenaires externes qui reçoivent les
+                données
+                doivent également être tenus de respecter des standards élevés en matière de sécurité et de
+                confidentialité
+                des données.
+            </p>
+            <p><strong>8. Droit d'Accès et de Rectification des Données Partagées
+                </strong></p>
+            <p>L'utilisateur doit avoir le droit d’accéder aux données qui ont été partagées avec des enseignants ou des
+                tiers, et de demander leur rectification si elles sont inexactes ou incomplètes. Ce droit doit être
+                exercé
+                dans un délai raisonnable et par un moyen simple, comme un formulaire de demande ou une interface en
+                ligne.
+                L’utilisateur peut également demander des informations sur les tiers avec lesquels ses données ont été
+                partagées et les raisons de ce partage.
+            </p>
+            <p><strong>9. Partage de Données Sensibles avec des Enseignants ou des Tiers
+                </strong></p>
+            <p>Si des données sensibles (telles que les informations de santé, les origines raciales, ou les convictions
+                religieuses) sont partagées avec des enseignants ou des tiers, un consentement explicite et renforcé est
+                nécessaire. Ce consentement doit être obtenu spécifiquement pour ce type de données sensibles et
+                l'utilisateur doit être informé des risques associés à leur traitement. De plus, des mesures de
+                protection
+                supplémentaires doivent être mises en place pour garantir la sécurité de ces informations sensibles.
+            </p>
+            <p><strong>10. Communication Continue et Transparence sur le Partage des Données
+                </strong></p>
+            <p>L'utilisateur doit être régulièrement informé des évolutions concernant le partage de ses données avec
+                des
+                enseignants ou des tiers. Toute modification dans les pratiques de partage, l'ajout de nouveaux
+                partenaires
+                ou l'élargissement des finalités pour lesquelles les données sont partagées doit être communiquée de
+                manière
+                transparente. L'utilisateur doit avoir la possibilité d'exercer ses droits de manière continue et en
+                toute
+                confiance tout au long de la relation.
+            </p>
+            <p><strong>11. Consentement des Mineurs pour le Partage avec des Tiers
+                </strong></p>
+            <p>Dans le cas où l'utilisateur est mineur, le consentement pour le partage de ses données avec des
+                enseignants
+                ou des tiers doit être obtenu auprès des parents ou tuteurs légaux. Cette exigence vise à garantir une
+                protection accrue des données personnelles des enfants, conformément au RGPD. Des mécanismes de
+                vérification
+                de l'âge ou de validation parentale peuvent être nécessaires pour garantir que le consentement a été
+                donné
+                par une personne autorisée.
+            </p>
+            }@else if (numPagination === 9) {
+            <h2>Profils utilisateurs et IA</h2>
+            <p><strong>1. Principe du Consentement pour la Création et l'Utilisation de Profils Utilisateurs
+                </strong></p>
+            <p>La création et l'utilisation de profils utilisateurs, notamment pour personnaliser l'expérience en ligne,
+                doivent être basées sur le consentement explicite de l'utilisateur. Ce consentement doit être obtenu
+                avant
+                toute collecte, traitement ou utilisation des données à des fins de profilage. L'utilisateur doit être
+                informé clairement de la manière dont ses données seront utilisées pour construire un profil, des
+                finalités
+                poursuivies, ainsi que des conséquences possibles de cette collecte et utilisation dans le cadre de
+                l'intelligence artificielle (IA).
+            </p>
+            <p><strong>2. Nature des Données Utilisées pour la Création du Profil Utilisateur
+                </strong></p>
+            <p>Les données personnelles utilisées pour la création d'un profil utilisateur doivent être limitées aux
+                informations strictement nécessaires pour atteindre les finalités spécifiées. Ces données peuvent
+                inclure
+                des informations comportementales (par exemple, les préférences d'utilisation, les interactions avec
+                l'interface, etc.), ainsi que des données démographiques ou spécifiques à un service. L'utilisateur doit
+                être informé des types exacts de données collectées et utilisées pour la création du profil et doit
+                avoir la
+                possibilité de refuser ou d'accepter cette collecte de manière distincte.
+            </p>
+            <p><strong>3. Finalités du Profilage et Utilisation de l'IA
+                </strong></p>
+            <p>L'utilisateur doit être informé des finalités précises pour lesquelles son profil est créé et utilisé.
+                Cela
+                inclut la personnalisation de l'expérience utilisateur, la recommandation de contenu, l'amélioration des
+                services, ou l'adaptation des fonctionnalités basées sur les préférences personnelles. De plus, si l'IA
+                est
+                utilisée pour affiner ou automatiser ces processus, l'utilisateur doit être informé que des algorithmes
+                ou
+                des modèles d'IA traitent ses données pour optimiser ses interactions ou ses recommandations. Les
+                utilisateurs doivent également être informés des risques liés à l'utilisation d'algorithmes d'IA, comme
+                le
+                biais algorithmique ou les erreurs possibles dans les résultats produits.
+            </p>
+            <p><strong>4. Consentement Explicite et Séparé pour l'Utilisation de l'IA
+                </strong></p>
+            <p>Le consentement pour la création et l'utilisation de profils utilisateurs à des fins de profilage ou
+                d'analyse basée sur l'IA doit être explicite et distinct de tout autre consentement. L'utilisateur doit
+                avoir la possibilité d'accepter ou de refuser l'utilisation de l'IA pour ces finalités. Ce consentement
+                ne
+                doit pas être inclus dans une acceptation générale des conditions d'utilisation mais doit être
+                spécifiquement sollicité, avec une explication claire du rôle de l'IA dans le traitement des données.
+            </p>
+            <p><strong>5. Transparence sur les Algorithmes et l'IA Utilisée
+                </strong></p>
+            <p>L'utilisateur doit être informé des types d'algorithmes ou de modèles d'IA utilisés pour le profilage et
+                la
+                personnalisation de ses données. Cette information doit inclure des détails sur les processus de prise
+                de
+                décision automatisés, les critères utilisés pour l'IA, et les paramètres influençant le profilage. Il
+                est
+                essentiel que l'utilisateur comprenne comment l'IA pourrait influencer ses expériences ou les contenus
+                qu'il
+                reçoit, et comment cela peut affecter son interaction avec la plateforme.
+            </p>
+            <p><strong>6. Possibilité de Refus et de Modification du Profil Utilisateur
+                </strong></p>
+            <p>L'utilisateur doit avoir la possibilité de refuser la création de son profil ou de l'utiliser uniquement
+                dans
+                des limites définies. En outre, il doit pouvoir consulter, modifier ou supprimer son profil utilisateur
+                à
+                tout moment, notamment en ajustant les informations qu'il souhaite partager. Ce droit de modification
+                doit
+                être facile d'accès et compris, garantissant que l'utilisateur puisse exercer un contrôle total sur son
+                profil et les données associées.
+            </p>
+            <p><strong>7. Révocation du Consentement et Droit à l'Oubli
+                </strong></p>
+            <p>Le consentement donné par l'utilisateur concernant la création et l'utilisation de son profil peut être
+                révoqué à tout moment. Ce mécanisme de révocation doit être aussi simple que le processus initial de
+                consentement, permettant à l'utilisateur de supprimer son profil ou de retirer son consentement à
+                l'utilisation de l'IA. En cas de révocation, toutes les données personnelles associées au profil doivent
+                être supprimées ou anonymisées, sauf si leur conservation est imposée par une obligation légale.
+            </p>
+            <p><strong>8. Protection des Données Utilisées pour le Profilage
+                </strong></p>
+            <p>La sécurité des données utilisées pour créer le profil de l'utilisateur et pour alimenter les systèmes
+                d'IA
+                doit être une priorité. Cela inclut l'application de mesures techniques et organisationnelles pour
+                garantir
+                la confidentialité, l'intégrité et la disponibilité des données. L'accès aux données personnelles doit
+                être
+                strictement limité aux personnes autorisées, et des protections supplémentaires doivent être mises en
+                place
+                pour les données sensibles. Les utilisateurs doivent être assurés que des protocoles de sécurité de haut
+                niveau sont utilisés pour protéger leurs informations contre tout accès non autorisé ou perte.
+            </p>
+            <p><strong>9. Droit d'Accès, de Rectification et de Portabilité du Profil Utilisateur
+                </strong></p>
+            <p>L'utilisateur doit avoir le droit d'accéder à son profil, d'obtenir une copie des données utilisées pour
+                créer ce profil, ainsi que d'exercer son droit de rectification si les informations sont incorrectes ou
+                incomplètes. Le droit à la portabilité des données permet également à l'utilisateur de récupérer ses
+                données
+                dans un format structuré et couramment utilisé afin de les transférer vers un autre service. Ces droits
+                doivent être clairement définis et facilement accessibles.
+            </p>
+            <p><strong>10. Impact du Profilage sur les Décisions Utilisateurs
+                </strong></p>
+            <p>L'utilisateur doit être informé des éventuelles conséquences du profilage automatisé, telles que des
+                décisions ayant un impact sur son accès à certains services, produits, ou contenus. En vertu du RGPD, si
+                des
+                décisions automatisées ont un effet juridique ou significatif sur l'utilisateur, ce dernier doit avoir
+                la
+                possibilité d'intervenir manuellement ou de contester ces décisions. Les utilisateurs doivent pouvoir
+                comprendre si des décisions affectant leur expérience sont prises exclusivement par des systèmes
+                automatisés.
+            </p>
+            <p><strong>11. Consentement des Mineurs pour le Profilage et l'IA
+                </strong></p>
+            <p>Si l'utilisateur est mineur, un consentement parental ou tuteur légal est nécessaire pour la création de
+                profils utilisateurs et l'utilisation de l'IA, conformément aux exigences du RGPD. Ce consentement
+                renforcé
+                doit garantir que les droits et intérêts du mineur sont protégés, tout en assurant une transparence
+                totale
+                sur les finalités du profilage et de l'utilisation des technologies d'IA. Des mécanismes de vérification
+                de
+                l'âge peuvent être utilisés pour garantir que le consentement est donné par une personne habilitée.
+            </p>
+            }
+        </div>
+    </div>
+
+    <div class="containerCenter" [ngClass]="{'borderButton' : true}">
+        <app-rgpd-button [name]="'Retour'" [color]="false" (click)="onClickBack()"></app-rgpd-button>
+        <div class="containerButton">
+            <app-rgpd-button [name]="'<< Précédent'" [color]="true" (click)="onClickBefore()"></app-rgpd-button>
+            <app-rgpd-button [name]="'Suivant >>'" [color]="true" (click)="onClickNext()"></app-rgpd-button>
+            <app-rgpd-button [name]="'Gérer Consentement'" [color]="true"
+                (click)="onClickManageConsent()"></app-rgpd-button>
+
+        </div>
+    </div>
+</div>
