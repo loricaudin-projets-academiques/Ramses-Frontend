@@ -6,7 +6,7 @@ import { PersonalDataComponent } from '../personal-data/personal-data.component'
 import { RgpdPopupModel } from '../models/rgpd-popup.model';
 import { PopupRgpdService } from '../services/popup-rgpd/popup-rgpd.service';
 import { ButtonToOpenPopupComponent } from '../button-to-open-popup/button-to-open-popup.component';
-import { BackgroundAnimationComponent } from '../background-animation/background-animation.component';
+import { BackgroundAnimationComponent } from '../../shared/background-animation/background-animation.component';
 import { RgpdActionComponent } from '../rgpd-action/rgpd-action.component';
 import { RouterOutlet } from '@angular/router';
 
