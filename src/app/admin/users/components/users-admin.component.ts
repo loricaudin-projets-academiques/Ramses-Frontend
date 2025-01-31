@@ -122,7 +122,7 @@ export class UsersAdminComponent implements OnInit{
               type: InputType.Select,
               label: "Role",
               required: true,
-              default: Role.ETUDIANT,
+              default: Role.STUDENT,
               options: optionsRole,
             },
           )

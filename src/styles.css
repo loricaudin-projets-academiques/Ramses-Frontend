@@ -9,7 +9,7 @@ html {
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
-    overflow-y: hidden;
+    overflow-x: hidden;
 }
 
 .cdk-overlay-container {

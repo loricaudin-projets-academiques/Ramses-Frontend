@@ -22,7 +22,7 @@ export class PersonelDataService {
 
   public fetchUserById(): Observable<PersonalDataRgpdModel> {
     if (this.personalDataSubject.value.firstName == undefined) {
-      return this.http.get<any>(`${this.baseUrl}/user/${this.idUser}`).pipe(
+      return this.http.get<any>(`${this.baseUrl}/user/${this.idUser}/show`).pipe(
         map((data: any) => {
           this.personalDataSubject.next({
             userId: data.id || 404,
