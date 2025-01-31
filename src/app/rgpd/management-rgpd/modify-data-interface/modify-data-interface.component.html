@@ -1,20 +1,39 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="containerModifyData">
-    <div class="containerInput">
-        <label>Nom</label>
-        <input type="text" formControlName="lastNameValue" />
-    </div>
-    <div class="containerInput">
-        <label>Prenom</label>
-        <input type="text" formControlName="firstNameValue" />
-    </div>
-    <div class="containerInput">
-        <label>Email</label>
-        <input type="text" formControlName="emailValue" />
-    </div>
-    <div class="containerInput">
-        <label>Date de Naissance</label>
-        <input type="date" formControlName="dateValue" />
-    </div>
 
-    <button type="submit">Enregistrer</button>
+@if(personalData) {
+    @if(personalData.role != 'dd' && personalData.role != 'TEACHER') {
+        <div class="containerInput">
+            <label>Nom</label>
+            <input type="text" formControlName="lastNameValue" />
+        </div>
+        <div class="containerInput">
+            <label>Prenom</label>
+            <input type="text" formControlName="firstNameValue" />
+        </div>
+        <div class="containerInput">
+            <label>Email</label>
+            <input type="text" formControlName="emailValue" />
+        </div>
+        <div class="containerInput">
+            <label>Date de Naissance</label>
+            <input type="date" formControlName="dateValue" />
+        </div>
+    
+        <button type="submit">Enregistrer</button>
+    }@else {
+        <div class="containerWarning">
+            <div class="warning">
+                <p> Votre rôle ne vous permet pas de modifié vos données </p>
+            </div>
+        </div>
+    }
+} @else {
+    <div class="containerWarning">
+        <div class="warning">
+            <p> Chargement ... </p>
+        </div>
+    </div>
+}
+
+    
 </form>

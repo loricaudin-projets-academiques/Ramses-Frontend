@@ -15,7 +15,8 @@ import { RgpdLogService } from '../../services/rgpd-log/rgpd-log.service';
 export class ModifyDataInterfaceComponent {
 
   formGroup!: FormGroup;
-  personalData: PersonalDataRgpdModel | undefined = undefined;
+  personalData: PersonalDataRgpdModel | undefined = undefined;  
+
 
   constructor(private fb: FormBuilder,
     private personelDataService: PersonelDataService,
