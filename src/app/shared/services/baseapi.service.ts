@@ -11,4 +11,10 @@ export class BaseapiService {
     'Access-Control-Allow-Origin': [this.baseUrl, 'https://cas.univ-lyon1.fr', 'http://localhost:4200'],
   })
   constructor() { }
+
+  test (data: any) {
+    return this.http.post(`${this.baseUrl}/admin/users/csv`, data, {
+      headers:this.headers
+    })
+  }
 }
