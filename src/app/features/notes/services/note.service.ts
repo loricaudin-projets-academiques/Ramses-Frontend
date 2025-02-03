@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {BaseapiService} from "../../../shared/services/baseapi.service";
 import {EMPTY, Observable} from "rxjs";
 import {Note} from "../models/note";
+import { CreateNote } from '../models/createNote';
 
 @Injectable({
   providedIn: 'root'
@@ -13,15 +14,6 @@ export class NoteService extends BaseapiService{
   }
   private noteUrl = this.baseUrl + "/notes";
 
-  createNote(newNote: Partial<Note>): Observable<Note> {
-    console.log(newNote);
-
-    const url = `${this.noteUrl}`;
-
-    return this.http.post<Note>(url, newNote, {
-      headers: this.headers
-    })
-  }
 
   editNoteDetails(id: number, updatedNote: Partial<Note>): Observable<Note>  {
     if (!id) {
@@ -66,6 +58,21 @@ export class NoteService extends BaseapiService{
       default:
         return 'Une erreur est survenue lors du chargement des notes.';
     }
+  }
+
+
+  getAllNotesAdmin():Observable<Note[]> {
+    return this.http.get<Note[]>(`${this.noteUrl}/admin`, {
+      headers: this.headers
+    })
+  }
+
+  createNote(note: CreateNote, semestre: string): Observable<Note>  {
+
+    return this.http.post<Note>(this.noteUrl + '/' +semestre, note, {
+      headers: this.headers
+    });
+
   }
 
 }

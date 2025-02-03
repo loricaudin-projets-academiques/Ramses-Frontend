@@ -8,6 +8,7 @@ import { NoteService } from '../../services/note.service';
 import { Note } from '../../models/note';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
+import { CreateNote } from '../../models/createNote';
 
 
 @Component({
@@ -64,20 +65,17 @@ export class CreateNoteComponent implements OnInit {
         const currentUser =  this.userService.currentUser$.pipe(
           filter(user => user !== null)
         ).subscribe(user => {
-          const newForm: Partial<Note> = {
-            assignedTeacher: user,
-            groupId: 1,
-            isDeposited: false,
+          const newForm: CreateNote = {
             subject: form.value["note-sujet"],
             description: form.value["note-sujet"],
             testDateTime: new Date(),
             depositDateTime: new Date(),
-
+            assignedTeacherId: 0
           }
 
           console.log(newForm);
 
-          this.noteService.createNote(newForm).subscribe({
+          this.noteService.createNote(newForm, 'Automne').subscribe({
             next: (response) => {
               console.log('Note crée: ', response);
             },
