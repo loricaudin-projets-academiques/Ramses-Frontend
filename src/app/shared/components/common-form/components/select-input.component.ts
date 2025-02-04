@@ -1,22 +1,26 @@
-import { Component, Input } from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
+import { Option } from '../models/option';
 
 @Component({
   selector: 'app-select-input',
   template: `
     <div class="mb-4">
       <label class="text-gray-700 text-sm font-bold" [for]="id">{{ label }}</label>
-
-        <select [id]="id" [formControl]="control">
-        @for (item of possibleValues; track item) {
-          <option [id]="item" [value]="item">{{ item }}</option>
-        }
-        </select>
-
       @if (required) {
         <sup class="required" title="Ce champ est requis" style="color: red;"> * </sup>
       }
-
+      <select
+        [id]="id"
+        [formControl]="control"
+        [required]="required"
+        [value]="value"
+        class="shadow mt-2 appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+      >
+        @for (option of options; track $index) {
+            <option [value]="option.id">{{ option.name }}</option>
+        }
+      </select>
     </div>
   `,
   styles: `
@@ -45,5 +49,5 @@ export class SelectInputComponent {
   @Input() type: string = 'text';
   @Input() required!: boolean;
   @Input() value!: string;
-  @Input() possibleValues!: string[];
+  @Input() options?: Option[];
 }

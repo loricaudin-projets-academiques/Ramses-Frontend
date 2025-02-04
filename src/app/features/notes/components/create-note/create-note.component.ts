@@ -38,7 +38,10 @@ export class CreateNoteComponent implements OnInit {
         type: InputType.Select,
         label: "Sujet de la note",
         required: false,
-        possibleValues: ["UE-A6BR51B1"],
+        options: [{
+          name: 'nameHere',
+          id: "idHere"
+        }],
         default: "",
       },
 

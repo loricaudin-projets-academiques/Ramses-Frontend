@@ -19,6 +19,7 @@ export class TableNoteAdminComponent {
     @Input() notes: Note[] = []
     headers: string[] = [
       'Sujet',
+      'Description',
       'Date du test',
       'Date de dépôt',
       'Déposé',
