@@ -8,4 +8,5 @@ export interface Field {
   required: boolean,
   default: any,
   control?: FormControl,
+  possibleValues?: string[] // UTILISE POUR LE SELECT
 }

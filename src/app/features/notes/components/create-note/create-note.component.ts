@@ -29,8 +29,17 @@ export class CreateNoteComponent implements OnInit {
         name: "note-sujet",
         type: InputType.Text,
         label: "Nom Sujet",
-        required: true,
+        required: false,
         default: ""
+      },
+
+      {
+        name: "test-select",
+        type: InputType.Select,
+        label: "Sujet de la note",
+        required: false,
+        possibleValues: ["UE-A6BR51B1"],
+        default: "",
       },
 
       {
@@ -60,17 +69,23 @@ export class CreateNoteComponent implements OnInit {
 
     onSubmit(form: FormGroup) {
       if (form.valid) {
-        console.log(form.value)
 
         const currentUser =  this.userService.currentUser$.pipe(
           filter(user => user !== null)
         ).subscribe(user => {
+          // TODO Cleanup ce truc
+          let groupId = 1;
+          if (user.group?.id != undefined) {
+            groupId = user.group?.id
+          }
+
           const newForm: CreateNote = {
-            subject: form.value["note-sujet"],
-            description: form.value["note-sujet"],
+            subject: form.value["test-select"],
+            description: form.value["note-description"],
             testDateTime: new Date(),
             depositDateTime: new Date(),
-            assignedTeacherId: 0
+            assignedTeacherId: user.id,
+            groupId: groupId
           }
 
           console.log(newForm);

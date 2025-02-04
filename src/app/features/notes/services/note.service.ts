@@ -68,6 +68,7 @@ export class NoteService extends BaseapiService{
   }
 
   createNote(note: CreateNote, semestre: string): Observable<Note>  {
+    console.log(note);
 
     return this.http.post<Note>(this.noteUrl + '/' +semestre, note, {
       headers: this.headers
