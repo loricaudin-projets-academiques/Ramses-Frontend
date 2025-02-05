@@ -1,0 +1,13 @@
+footer {
+    border-top: 1px solid #555;
+  }
+  
+  /* Classes additionnelles si tu n’utilises pas Tailwind */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .text-center {
+    text-align: center;
+  }

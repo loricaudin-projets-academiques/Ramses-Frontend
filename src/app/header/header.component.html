@@ -1,51 +1,75 @@
-@if (currentUser) {
+<!-- On n’affiche le header que si l’utilisateur courant est défini -->
+<div *ngIf="currentUser">
+
+  <!-- En-tête du haut -->
   <div id="top-header" class="p-3 flex justify-between">
+    <!-- Infos utilisateur + bouton de déconnexion -->
     <div class="flex justify-center gap-2 items-center">
-      <p class="text-cyan-700">{{currentUser.name | titlecase}}</p>
-      <p class="text-gray-500">[{{currentUser.role | titlecase}}]</p>
+      <p class="text-orange-600">{{ currentUser.name | titlecase }}</p>
+      <p class="text-stone-600">[{{ currentUser.role | titlecase }}]</p>
+
       <button
         class="text-gray-700 hover:text-red-500 flex items-center space-x-2"
         (click)="logout()">
         <i class="fas fa-sign-out-alt"></i>
       </button>
     </div>
+
+    <!-- Nom du site + icône -->
     <div class="flex justify-center items-center gap-3">
-      RAMSES 2
-      <img src="icon.svg" width="30" alt="icon du site">
+      <img src="logo_s.png" width="60" alt="icon du site">
     </div>
   </div>
+
   <div id="bot-header" class="bg-zinc-800 p-2">
+
+    <!-- Bouton pour ouvrir/fermer le dropdown -->
     <button
       id="dropdownHeaderButton"
-      class="mb-2 text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center"
+      class="mb-2 text-white focus:ring-4 focus:outline-none focus:ring-blue-300
+             font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center"
       type="button"
       (click)="toggleDropdown()">
       <i class="fas fa-caret-down"></i>
     </button>
-
+  
+    <!-- Contenu du dropdown (caché si isDropdownOpen = false) -->
     <div
       id="dropdownHeader"
       [class.hidden]="!isDropdownOpen">
-      <div class="flex justify-center gap-3 w-full py-2 text-white">
-        @if (currentUser.role != Role.ETUDIANT) {
-          <div class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200">
-            <a href="javascript:void(0);">
-                Notes
-            </a>
-          </div>
-        } @else {
-          <div class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200">
-            <a href="javascript:void(0);">
-              Aller sur Tomuss
-            </a>
-          </div>
-        }
-        <div class="group px-10 py-8 bg-white divide-gray-100 dark:bg-gray-700 rounded-lg transition-all duration-200">
+      <div class="flex justify-center gap-3 w-full py-2">
+        
+        <!-- Si le rôle n’est pas ETUDIANT, on affiche "Notes" -->
+        <div
+          *ngIf="currentUser?.role !== Role.ETUDIANT"
+          class="group px-10 py-8 bg-white text-black dark:bg-gray-700 
+                 rounded-lg transition-all duration-200">
+          <a href="javascript:void(0);">
+            Notes
+          </a>
+        </div>
+  
+        <!-- Si le rôle est ETUDIANT, on affiche "Aller sur Tomuss" -->
+        <div
+          *ngIf="currentUser?.role === Role.ETUDIANT"
+          class="group px-10 py-8 bg-white text-black dark:bg-gray-700 
+                 rounded-lg transition-all duration-200">
+          <a href="javascript:void(0);">
+            Aller sur Tomuss
+          </a>
+        </div>
+  
+        <!-- Lien toujours affiché : "Exemple" -->
+        <div
+          class="group px-10 py-8 bg-white text-black dark:bg-gray-700 
+                 rounded-lg transition-all duration-200">
           <a href="javascript:void(0);">
             Exemple
           </a>
         </div>
+  
       </div>
     </div>
-  </div>
-}
+  
+  </div>  
+</div>

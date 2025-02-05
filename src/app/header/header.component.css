@@ -1,8 +1,9 @@
-#dropdownHeader {
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  pointer-events: none;
+/* Masquer l'élément si .hidden est présente */
+.hidden {
+  display: none;
 }
 
-#dropdownHeader.show {
-  pointer-events: all;
+/* Exemples de styles (peuvent être adaptés) */
+#top-header {
+  border-bottom: 1px solid #ccc;
 }

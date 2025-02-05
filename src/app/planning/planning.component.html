@@ -1,23 +1,48 @@
-<button class="btn btn-primary mb-3" (click)="openModal()">Ajouter un Cours</button>
-
-<!-- Modale Bootstrap -->
-<div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="courseModalLabel">Ajouter/Modifier un Cours</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <!-- Contenu de la modale -->
-        <app-course-modal [formData]="formData" (onSave)="handleSave($event)"></app-course-modal>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-        <button type="button" class="btn btn-primary" (click)="saveCourse()">Enregistrer</button>
-      </div>
+<!-- planning.component.html -->
+<div class="container py-4">
+  <!-- Bouton "Ajouter un Cours" -->
+  <div class="row mb-3">
+    <div class="col text-end">
+      <button class="btn btn-primary" (click)="openModal()">
+        <i class="fa fa-plus me-1"></i> Ajouter un Cours
+      </button>
+    </div>
+  </div>
+  <!-- Calendrier FullCalendar -->
+  <div class="row">
+    <div class="col">
+      <full-calendar [options]="calendarOptions"></full-calendar>
     </div>
   </div>
 </div>
+<!-- Modale Bootstrap pour l'ajout/modification de cours -->
+<div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      
+      <!-- En-tête de la modale -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="courseModalLabel">Ajouter/Modifier un Cours</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      
+      <!-- Corps de la modale : inclut le composant enfant -->
+      <div class="modal-body">
+        <app-course-modal
+          [formData]="formData"
+          (onSave)="handleSave($event)"
+        ></app-course-modal>
+      </div>
+      
+      <!-- Pied de la modale -->
+      <div class="modal-footer">
+        <!-- Bouton de fermeture (Bootstrap) -->
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Fermer
+        </button>
+        <!-- On retire le bouton “Enregistrer” pour éviter le doublon -->
+      </div>
 
-<full-calendar [options]="calendarOptions"></full-calendar>
+    </div>
+  </div>
+</div>

@@ -1,9 +1,12 @@
 <header>
-  <app-header [currentUser]="currentUser" />
+  <!-- On transmet l'utilisateur récupéré à notre composant Header -->
+  <app-header [currentUser]="currentUser"></app-header>
 </header>
+
 <main>
-  <router-outlet />
+  <router-outlet></router-outlet>
 </main>
+
 <footer>
-  <p>Mettre le footer</p>
+  <app-footer></app-footer>
 </footer>

@@ -1,0 +1,10 @@
+.fc .fc-today-button {
+    background-color: #f2bb05; /* Jaune */
+    color: #fff;
+    border: none;
+  }
+  
+  .fc .fc-today-button:hover {
+    background-color: #d8a104;
+  }
+  
