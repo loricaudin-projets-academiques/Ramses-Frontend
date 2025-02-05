@@ -9,6 +9,7 @@ import { Note } from '../../models/note';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 import { CreateNote } from '../../models/createNote';
+import { DataloaderService } from '../../services/dataloader.service';
 
 
 @Component({
@@ -20,28 +21,24 @@ import { CreateNote } from '../../models/createNote';
 })
 export class CreateNoteComponent implements OnInit {
 
-  constructor(private noteService: NoteService, private userService: UserService) {}
-
   loading: boolean = false;
     errorMessage: string | undefined;
     fields:Field[] = [
       {
         name: "note-sujet",
-        type: InputType.Text,
-        label: "Nom Sujet",
-        required: false,
-        default: ""
-      },
-
-      {
-        name: "test-select",
         type: InputType.Select,
         label: "Sujet de la note",
         required: false,
-        options: [{
-          name: 'nameHere',
-          id: "idHere"
-        }],
+        options: [],
+        default: "",
+      },
+
+      {
+        name: "note-groupe",
+        type: InputType.Select,
+        label: "Groupe associé",
+        required: false,
+        options: [],
         default: "",
       },
 
@@ -70,6 +67,43 @@ export class CreateNoteComponent implements OnInit {
       },
     ]
 
+    constructor(private noteService: NoteService, private userService: UserService, private dataLoaderService: DataloaderService) {
+      this.initModuleList();
+      this.initGroupList();
+    }
+
+    initModuleList() {
+      this.dataLoaderService.loadTsv('assets\\modules.tsv').subscribe(data => {
+        //console.log('Modules chargés:', data);
+        const modules = data.map(row => ({
+          id: row[0],
+          label: row[3],
+          cursus: row[2],
+          unit: row[1]
+        }));
+        // TODO acceder a fields[1] autrement car là c'est hard coded c'est moche
+        modules.forEach((element) => {
+          this.fields[0].options?.push({id: element.id, name: element.label})
+        });
+      });
+
+    }
+
+    initGroupList() {
+      this.dataLoaderService.loadTsv('assets\\groupes.tsv').subscribe(data => {
+        //console.log('Groupes chargés:', data);
+        const groups = data.map(row => ({
+          id: row[0],
+          cursus: row[0].startsWith('S') ? row[0].substr(0, 2) : row[0],
+          semester: row[1]
+        }));
+
+        groups.forEach((element) => {
+          this.fields[1].options?.push({id: element.id, name: element.cursus})
+        });
+      });
+    }
+
     onSubmit(form: FormGroup) {
       if (form.valid) {
 
@@ -83,7 +117,7 @@ export class CreateNoteComponent implements OnInit {
           }
 
           const newForm: CreateNote = {
-            subject: form.value["test-select"],
+            subject: form.value["note-sujet"],
             description: form.value["note-description"],
             testDateTime: new Date(),
             depositDateTime: new Date(),

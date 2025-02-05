@@ -1,0 +1,296 @@
+#UE byGroup cursus  label
+etape-BIA108-501	0	*	Suivi étudiants BUT1
+etape-BIAAS4-501	0	*	Suivi étudiants BUT2 ASPE
+etape-BIA217-501	0	*	Suivi étudiants BUT2 RA (G1, G2 & G4)
+etape-BIA218-501	0	*	Suivi étudiants BUT2 DACS (G3)
+etape-BIA219-501	0	*	Suivi étudiants BUT2 AGED (G4)
+etape-BIA317-501	0	*	Suivi étudiants BUT3 RA (1, 2 & 3)
+etape-BIA318-501	0	*	Suivi étudiants BUT3 DACS
+etape-BIA319-501	0	*	Suivi étudiants BUT3 AGED
+etape-LPIAK1-501	0	*	Suivi étudiants LP DevOps
+etape-LPIAJ1-501	0	*	Suivi étudiants LP ESSIR
+#
+# BUT 1A S1
+#
+UE-A6BRS101	1	1	R1.01-1 Initiation au développement - partie 1
+UE-A6BRS102	1	1	R1.01-2 Initiation au développement - partie 2
+UE-A6BRT102	1	1	R1.02 Web
+UE-A6BRT103	1	1	R1.03 Intro. archi.
+UE-A6BRT104	1	1	R1.04 Intro. systèmes
+UE-A6BR1411	1	1	R1.05-1 Conception BD
+UE-A6BR1412	1	1	R1.05-2 SQL
+UE-A6BRT105	1	1	R1.06 Mathématiques discrètes
+UE-A6BRS121	1	1	R1.07 Outils mathématiques fondamentaux
+UE-A6BRT108	1	1	R1.08 Gestion des organisations
+UE-A6BRT107	1	1	R1.09 Economie durable et numérique
+UE-A6BRT101	1	1	R1.10 Anglais technique
+UE-A6BRT106	1	1	R1.11 Bases de la communication
+UE-A6BRS161	1	1	R1.12 PPP - Connaitre le monde professionnel
+UE-A6BS111	1	1	S1.01 Implémentation
+UE-A6BS121	1	1	S1.02 Comparaison d'algo
+UE-A6BS131	1	1	S1.03 Installation poste
+UE-A6BS141	1	1	S1.04 Création BD
+UE-A6BS151	0	1	S1.05 Recueil de besoins
+UE-A6BS161	1	1	S1.06 Environnement éco.
+#
+# BUT 1A S2
+#
+UE-A6BRT208	1	2	R2.01-1 Java
+UE-A6BRT207	1	2	R2.01-2 Modélisation orientée objet
+UE-A6BRT209	1	2	R2.01-3 SDD
+UE-A6BRT203	1	2	R2.02 Développement d'applications avec IHM
+UE-A6BRT202	1	2	R2.03 Qualité de développement
+UE-A6BRT205	1	2	R2.04 Fonctionnement bas niveau
+UE-A6BRS231	1	2	R2.05 Comm. et services réseau
+UE-A6BRS241	1	2	R2.06 Exploitation BD
+UE-A6BRT204	1	2	R2.07 Graphes
+UE-A6BRS242	1	2	R2.08 Statistiques descriptives
+UE-A6BRS222	1	2	R2.09 Méthodes numériques
+UE-A6BRS251	0	2	R2.10-1 Gestion
+UE-A6BRS243	1	2	R2.10-2 Gestion de projet
+UE-A6BRS261	0	2	R2.11 Droit
+UE-A6BRT206	1	2	R2.12 Anglais entreprise
+UE-A6BRT201	1	2	R2.13 Communication professionnelle
+UE-A6BRS262	1	2	R2.14 PPP
+UE-A6BS211	1	2	S2.01 Développement d’application
+UE-A6BS221	1	2	S2.02 Exploration algorithmique d’un problème
+UE-A6BS231	1	2	S2.03 Installation de services réseau
+UE-A6BS241	1	2	S2.04 Exploitation BD
+UE-A6BS251	1	2	S2.05 Gestion d’un projet
+UE-A6BS261	1	2	S2.06 Travail d’équipe
+UE-A6BS212	0	2	S2.0x Portfolio
+#
+# BUT 2A S3
+#
+# tous les parcours AGED(c), DACS (b) et RA (a)
+UE-A6BRT305	1	3*	R3.05 Programmation système
+UE-A6BRT306	1	3*	R3.06 Architecture réseaux
+UE-A6BRT307	1	3*	R3.07 SQL et programmation
+UE-A6BRT308	1	3*	R3.08 Probabilités
+UE-A6BRT309	1	3*	R3.09 Cryptographie
+UE-A6BRT310	1	3*	R3.10 Management SI
+UE-A6BRT311	1	3*	R3.11 Droits contrats et num.
+UE-A6BRT312	1	3*	R3.12 Anglais
+UE-A6BRT313	1	3*	R3.13 Communication professionnelle
+# parcours alternance DACS
+UE-A6BRT315	0	3b	R3.01 Développement web
+UE-A6BRT316	0	3b	R3.02 Développement efficace
+UE-A6BRT317	0	3b	R3.03 Analyse
+UE-A6BRT318	0	3b	R3.04 Qualité de développement
+UE-A6RS3612	0	3b	R3.14 PPP
+UE-A6BS3112	0	3b	S3.0x-1 SAé
+UE-A6BS3122	0	3b	S3.0x-2 Alternance/Projet
+# parcours sans alternance RA& AGED
+UE-A6BRT301	1	3ac	R3.01-1 Javascript
+UE-A6BRT302	1	3ac	R3.02 Algo avancé (dev efficace)
+UE-A6BRT303	1	3ac	R3.03 Analyse
+UE-A6BRT304	1	3ac	R3.04 Qualité de développement
+UE-A6BRT314	1	3ac	R3.01-2 PHP
+UE-A6BRS361	1	3ac	R3.14 PPP
+# parcours RA
+UE-A6BS3111	1	3ac	S3.0x SAé RA Développement d'applications
+# parcours AGED
+UE-A6BS3113	1	3ac	S3.0x SAé AGED Création/Exploitation BD
+#
+# BUT 2A S4
+#
+# tous les parcours AGED (c), DACS (b) et RA (a)
+UE-A6BRT401	1	4*	R4.01 Architecture logicielle (PHP)
+UE-A6BRT402	1	4*	R4.02 Qualité de développement
+UE-A6BR4411	1	4*	R4.03 Qualité et non-relationnel
+UE-A6BR4211	1	4*	R4.04 Méthodes d'optimisation
+UE-A6BRT403	1	4*	R4.05 Anglais
+UE-A6BRT404	1	4*	R4.06 Communication interne
+UE-A6BR4311	1	4*	R4.x.08 Virtualisation
+UE-A6BRT405	1	4*	R4.x.09 Management avancé SI
+# parcours alternance DACS
+UE-A6BR4622	0	4b	R4.07 PPP
+UE-A6BR4332	0	4b	Rx.B Introduction à la sécurité
+UE-A6BR4322	0	4b	R4.B.12 Sécurité systèmes et réseaux
+UE-A6BS4112	0	4b	S4.0x-1 SAé/Projet
+UE-A6BS4122	0	4b	S4.0x-2 Alternance/Stage
+UE-A6BS4132	0	4b	S4.0x Portfolio
+# parcours DACS et AGED
+UE-A6BR4313	1	4bc	R4.x.1x Réseau avancé
+UE-A6BRT408	1	4bc	R4.C.08 Cryptographie et sécurité
+# parcours sans alternance RA& AGED
+UE-A6BR4611	1	4ac	R4.07 PPP
+UE-A6BS4121	0	4ac	S4.0x Stage (commune G1, G2 & G4)
+UE-A6BS4131	1	4ac	S4.0x Portfolio
+# parcours RA
+UE-A6BRT406	1	4a	R4.A.10 Compléments web (JS)
+UE-A6BRT407	1	4a	R4.A.11 Développement mobile
+UE-A6BR4221	1	4a	R4.A.12 Automates
+# parcours AGED
+UE-A6R44113	0	4c	R4.C.10-1 Introduction aux SID
+UE-A6R44123	0	4c	R4.C.10-2 Modélisation Décisionnelle
+#
+# ASPE Semestre3
+#
+UE-A6SRT301	0	3A	AS3 Algorithmique
+UE-A6SRT302	0	3A	AS3 Java
+UE-A6SRT303	0	3A	AS3 Qualité de developpement 1
+UE-A6SRT304	0	3A	AS3 Mathématiques discrètes
+UE-A6SRT305	0	3A	AS3 Graphes
+UE-A6SRT306	0	3A	AS3 Anglais
+UE-A6SRT307	0	3A	AS3 Communication
+UE-A6SRT308	0	3A	AS3 Gestion de projet
+UE-A6SRT309	0	3A	AS3 Gestion des organisations
+UE-A6SRT310	0	3A	AS3 Langage C
+UE-A6RS311	0	3A	AS3 Développement d'interfaces web
+UE-A6RS331	0	3A	AS3 Architecture des ordinateurs
+UE-A6RS332	0	3A	AS3 Introduction au système windows
+UE-A6RS333	0	3A	AS3 Communication et services réseaux
+UE-A6RS3411	0	3A	AS3 Conception BD
+UE-A6RS3412	0	3A	AS3 SQL
+UE-A6BSS311	0	3A	AS3 SAé Algorithmique
+UE-A6BSS312	0	3A	AS3 SAé Communication et services réseaux
+UE-A6BSS313	0	3A	AS3 SAé Java
+UE-A6BSS314	0	3A	AS3 SAé Conception BD et SQL
+UE-A6BSS315	0	3A	AS3 SAé Développement d'interfaces web
+#
+# ASPE Semestre4
+#
+UE-A6SRT401	0	4A	AS4 Développement efficace
+UE-A6SRT402	0	4A	AS4 Développement d'applications avec IHM
+UE-A6SRT403	0	4A	AS4 Web côté serveur PHP (Dev web)
+UE-A6SRT404	0	4A	AS4 Web côté client (Archi logicielle)
+UE-A6SRT405	0	4A	AS4 Sécurité
+UE-A6SRT406	0	4A	AS4 Analyse et conception orientées objet
+UE-A6SRT407	0	4A	AS4 SQL avancé
+UE-A6SRT408	0	4A	AS4 Probabilités
+UE-A6SRT409	0	4A	AS4 Cryptographie
+UE-A6SRT410	0	4A	AS4 Anglais
+UE-A6SRT411	0	4A	AS4 Communication
+UE-A6SRT412	0	4A	AS4 Gestion
+UE-A6SRT413	0	4A	AS4 Droit du numérique
+UE-A6SRT415	0	4A	AS4 Dev pour les applis mobiles
+UE-A6SRT416	0	4A	AS4 Analyse et visualisation avancée
+UE-A6RS431	0	4A	AS4 Programmation système
+UE-A6RS432	0	4A	AS4 Archi réseaux
+UE-A6RS433	0	4A	AS4 Introduction au SE linux
+UE-A6RS434	0	4A	AS4 Virtualisation
+UE-A6RS451	0	4A	AS4 Qualité de développement 2
+UE-A6BSS411	0	4A	AS4 SAé Développement d'application
+UE-A6BSS412	0	4A	AS4 Stage
+#
+# BUT 3A S5
+#
+# parcours RA et AGED
+UE-A6BR5631	1	5ac	R5.x.x Economie durable et numérique
+UE-A6BR5211	1	5ac	R5.x.02 PPP
+UE-A6BS5121	1	5ac	S5.x.01-2 Alternance/Projet
+UE-A6BR5611	1	5ac	R5.01 Initiation au management
+UE-A6BR5621	1	5ac	R5.03 Communication
+# parcours RA
+UE-A6BR51A1	1	5a	R5.A.05-1 Back-end – Spring Boot
+UE-A6BR51B1	1	5a	R5.A.05-2 Front-end - Angular
+UE-A6BR5221	1	5a	R5.A.04 Qualité Algorithmique
+UE-A6BR5231	0	5a	R5.A.06 Programmation multimédia
+UE-A6BR5121	1	5a	R5.A.07 Automatisation
+UE-A6BR5241	1	5a	R5.A.08 Qualité de développement
+UE-A6BR5131	1	5a	R5.A.09 Virtualisation avancée
+UE-A6BR51C1	1	5a	R5.A.10-1 MongoDB Avancé
+UE-A6BR51D1	1	5a	R5.A.10-2 Neo4j
+UE-A6BR5251	1	5a	R5.A.11 Aide à la décision
+UE-A6BR5261	1	5a	R5.A.12 Modélisations mathématiques
+UE-A6BR5641	1	5a	R5.A.14 Anglais
+UE-A6BS5111	0	5a	S5.A.01-1 SAé Dév. Avancé
+# parcours DACS
+UE-A6BR5612	0	5b	R5.01 Initiation au management d’une équipe info.
+UE-A6BR5622	0	5b	R5.03 Politique de communication
+UE-A6BR5632	0	5b	R5.B.02 PPP
+UE-A6BR5012	0	5b	R5.B.04 Programmation avancée en Système
+UE-A6BR5032	0	5b	R5.B.05 Automatisation de la chaîne de production
+UE-A6BR5022	0	5b	R5.B.06 Install. et configuration de services complexes
+UE-A6BR5042	0	5b	R5.B.07 Virtualisation avancée
+UE-A6BR5052	0	5b	R5.B.08 Continuité de service
+UE-A6BR5332	0	5b	R5.B.09 Cybersécurité
+UE-A6BR5342	0	5b	R5.B.10 Modélisations math. pour les app. communicantes
+UE-A6BR5072	0	5b	R5.B.11 Economie durable et numérique
+UE-A6BR5062	0	5b	R5.B.12 Anglais
+UE-A6BS5112	0	5b	S5.B.01-1 SAé/Projet
+UE-A6BS5122	0	5b	S5.B.01-2 Alternance / Projet
+# parcours AGED
+UE-A6BRT501	0	5c	R5.C.04 Web BD
+UE-A6BRT508	0	5c	R5.C.05-1 Modélisation décisionnelle
+UE-A6BRT509	0	5c	R5.C.05-2 BD Neo4j
+UE-A6BR5413	0	5c	R5.C.06 ETL
+UE-A6BR5423	0	5c	R5.C.07 Données massives
+UE-A6BR5433	0	5c	R5.C.08 Techniques d’IA
+UE-A6BR5443	0	5c	R5.C.09 Statistique inférentielle
+UE-A6BRT503	0	5c	R5.C.11-1 Visualisation des données
+UE-A6BRT504	0	5c	R5.C.11-2 Optimisation données SI
+UE-A6BRT505	0	5c	R5.C.12 Anglais
+UE-A6BS5113	0	5c	S5.C.01-1 SAé Datamining
+#
+# BUT 3A S6
+#
+# parcours RA et AGED
+UE-A6BR6611	1	6ac	R6.01 Entrepreneuriat
+UE-A6BR6621	1	6ac	R6.02 Droit du numérique et PI
+UE-A6BR6631	1	6ac	R6.03 Communication : information
+UE-A6BR6641	1	6ac	R6.x.04 PPP
+UE-A6BS6131	1	6ac	P6.x.01 Portfolio
+UE-A6BS6121	1	6ac	S6.x.St Alternance/Stage
+# parcours RA
+UE-A6BR6111	1	6a	R6.A.05 Développement avancé
+UE-A6BR6211	1	6a	R6.A.06 Maintenance applicative
+UE-A6BR6121	1	6a	R6.A.07-1 Cloud computing – Partie 1
+UE-A6BR6221	1	6a	R6.A.07-2 Cloud computing – Partie 2
+UE-A6BS6111	1	6a	S6.A.01 SAé Evolution d’une application
+# parcours DACS
+UE-A6BR6032	0	6b	Anglais
+UE-A6BR6622	0	6b	R6.01 Initiation àl'entreprenariat
+UE-A6BR6652	0	6b	R6.02 Droit du numérique et de la propriété intellectuelle
+UE-A6BR6632	0	6b	R6.03 Communication : orga. et diffusion de l'info.
+UE-A6BR6642	0	6b	R6.B.04 PPP
+UE-A6BR6022	0	6b	R6.B.06 Cloud Computing
+UE-A6BR6012	0	6b	R6.B.05 Optimisation des services complexes
+UE-A6BR6342	0	6b	R6.B.x Perfectionnement en système et réseau (certifs)
+UE-A6BS6112	0	6b	S6.B.01 SAé / Projet
+UE-A6BS6122	0	6b	S6.B.St Alternance / Stage
+UE-A6BS6132	0	6b	P6.B.01 Portfolio
+# parcours AGED
+UE-A6BRT601	0	6c	R6.C.05 Administration BD
+UE-A6BRT602	0	6c	R6.C.06 Aide à la décision
+UE-A6BS6113	0	6c	S6.C.01 SAé Organisation et protection
+#
+# LP DevOps
+#
+UE-IUA1441P	0	D	D1 Base de données
+UE-IUA1442P	0	D	D1 Tests et recette d'application
+UE-IUA1443P	0	D	D1 Administration du système Windows
+UE-IUA1444P	0	D	D1 Conception et modélisation objet
+UE-IUA1446P	0	D	D1 Anglais technique
+UE-IUA1447P	0	D	D1 Communication et rédaction de dossiers techniques
+UE-IUA1448P	0	D	D1 Droit
+UE-IUA1449P	0	D	D1 Gestion de projet informatique
+UE-IUA1450P	0	D	D2 Java
+UE-IUA1452P	0	D	D2 NoSQL
+UE-IUA1453P	0	D	D2 Applications ditribuées .NET
+UE-IUA1454P	0	D	D2 Applications distribuées J2EE
+UE-IUA1455P	0	D	D2 Architecture n-tiers
+UE-IUA2441P	0	D	D3 Réseaux
+UE-IUA2442P	0	D	D3 Administration des BD
+UE-IUA2443P	0	D	D3 Administration UNIX
+UE-IUA2446P	0	D	D4 Projet tuteuré
+UE-IUA2447P	0	D	D5 Alternance
+#
+# LP ESSIR
+#
+UE-IUA1421P	0	E	E2 Monitoring et mesure
+UE-IUA1422P	0	E	E2 Disponibilité des services
+UE-IUA1423P	0	E	E2 Méthodes de la sécurité des systèmes
+UE-IUA1424P	0	E	E2 Réseau et sécurité
+UE-IUA1425P	0	E	E2 Programmation pour l'administration
+UE-IUA1426P	0	E	E3 Exploitation et infrastructure
+UE-IUA1427P	0	E	E3 Gestion de parc
+UE-IUA1428P	0	E	E3 Outils de la sécurité des systèmes
+UE-IUA1429P	0	E	E3 Stockage des données
+UE-IUA2421P	0	E	E1 Suivi de projet et gestion d'équipe
+UE-IUA2422P	0	E	E1 Législation de la sécurité des systèmes
+UE-IUA2423P	0	E	E1 Anglais
+UE-IUA2424P	0	E	E1 Communication
+UE-IUA2425P	0	E	E4 Projet tuteuré
+UE-IUA2426P	0	E	E5 Alternance

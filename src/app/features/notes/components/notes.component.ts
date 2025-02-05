@@ -13,7 +13,7 @@ import { RouterLink } from '@angular/router';
   imports: [
     RouterLink,
     TableNoteAdminComponent,
-    CommonComponentComponent
+    CommonComponentComponent,
   ],
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.css'

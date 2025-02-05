@@ -1,0 +1,38 @@
+G1S1	Automne
+G2S1	Automne
+G3S1	Automne
+G4S1	Automne
+G5S1	Automne
+S1 (promo S1)	Automne
+G1S2	Printemps
+G2S2	Printemps
+G3S2	Printemps
+G4S2	Printemps
+G5S2	Printemps
+S2 (promo S2)	Printemps
+#S3 (promo)	Automne
+ASS3 (ASPE)	Automne
+G1S3	Automne
+G2S3	Automne
+G3S3 (G3 S3S4)	Automne
+G4S3	Automne
+#S4 (promo)	Printemps
+ASS4 (ASPE)	Printemps
+G1S4	Printemps
+G2S4	Printemps
+G3S4 (G3 S3S4)	Printemps
+G4S4	Printemps
+R1S5 (BUT3 RA1)	Automne
+R2S5 (BUT3 RA2)	Automne
+R3S5 (BUT3 RA3)	Automne
+S5 (promo BUT3 RA)	Automne
+D5S5 (BUT3 DACS)	Automne
+A4S5 (BUT3 AGED)	Automne
+R1S6 (BUT3 RA1)	Printemps
+R2S6 (BUT3 RA2)	Printemps
+R3S6 (BUT3 RA3)	Printemps
+S6 (promo BUT3 RA)	Printemps
+D5S6 (BUT3 DACS)	Printemps
+A4S6 (BUT3 AGED)	Printemps
+LP-DevOps	*
+LP-ESSIR	*
