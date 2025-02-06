@@ -1,0 +1,24 @@
+<div class="modal">
+  <h2>Ajouter/Modifier un Cours</h2>
+  <form>
+    <div>
+      <label for="nom">Nom du Cours</label>
+      <input id="nom" type="text" [(ngModel)]="formData.nom" name="nom" />
+    </div>
+    <div>
+      <label for="type">Type</label>
+      <select id="type" [(ngModel)]="formData.type" name="type">
+        <option value="CM">CM</option>
+        <option value="TD">TD</option>
+        <option value="TP">TP</option>
+      </select>
+    </div>
+    <div>
+      <label for="salle">Salle</label>
+      <select id="salle" [(ngModel)]="formData.salleId" name="salleId">
+          <option *ngFor="let salle of formData.salles" [value]="salle.id">{{ salle.nom }}</option>
+      </select>
+    </div>
+    <button type="button" (click)="save()">Enregistrer</button>
+  </form>
+</div>
