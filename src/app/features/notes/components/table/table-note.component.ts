@@ -93,6 +93,6 @@ export class TableNoteComponent {
 
       const diffJours = Math.round((new Date(depositDateTime).getTime() - new Date().getTime()) / (1000 * 3600 * 24))
 
-      return diffJours <= 20 && diffJours > 0 
+      return diffJours <= 20 && diffJours > 0
     }
 }
