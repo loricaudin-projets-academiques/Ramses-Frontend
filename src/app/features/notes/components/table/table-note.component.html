@@ -1,14 +1,29 @@
 <div class="px-6 py-4">
   <h3 class="font-bold"> <i class="fa-solid fa-list"></i> Statut de vos notes</h3>
-  <p><i class="fa-solid fa-stopwatch" style="color: #ff2d32;"></i> Notes en retard: {{ getAmountNotesRetard() }}</p>
-  <p><i class="fa-solid fa-hourglass-half"></i>Notes non déposées/rentrées: {{ getAmountNotesNonRendues() }}</p>
+  <p>
+    <i class="fa-solid fa-stopwatch" style="color: #ff2d32;"></i>
+    Notes en retard: {{ getAmountNotesRetard() }}
+    <span class="text-gray-500 text-sm italic">(affichées en rouge)</span>
+  </p>
+  <p>
+    <i class="fa-solid fa-stopwatch" style="color: #ff9d00;"></i>
+    Notes proche de l'échéance: {{ getAmountNotesNearDepositDate() }}
+    <span class="text-gray-500 text-sm italic">(affichées en orange)</span>
+  </p>
+  <p>
+    <i class="fa-solid fa-hourglass-half"></i>
+    Notes non déposées/rentrées: {{ getAmountNotesNonRendues() }}
+  </p>
 </div>
 
 <app-template-table [headers]="headers">
   @if (notes.length > 0) {
     @for (note of notes; track note.id) {
       <tr class="bg-white border-b last:border-none hover:bg-yellow-100"
-      [ngClass]="{'bg-red-200': isPastDepositDate(note.depositDateTime, note.isDeposited), 'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited)}"
+      [ngClass]=
+      "{'bg-red-200': isPastDepositDate(note.depositDateTime, note.isDeposited),
+      'bg-orange-200': isEcheanceProche(note.depositDateTime, note.isDeposited),
+      'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited)}"
       >
         <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
           {{note.subject}}
