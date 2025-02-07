@@ -46,7 +46,7 @@ export class TableNoteComponent {
         let timeDiff = new Date(note.depositDateTime).getTime() - new Date().getTime()
         let dayDiff = Math.round(timeDiff / (1000 * 3600 * 24))
 
-        if (dayDiff <= 20) {
+        if (dayDiff <= 20 && dayDiff > 0) {
           total++;
         }
       });
