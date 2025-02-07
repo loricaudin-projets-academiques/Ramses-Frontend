@@ -1,3 +1,25 @@
 .group {
   pointer-events: auto;
 }
+
+.containerHeader {
+  height: 70px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  p {
+    margin: 0;
+    font-weight: bold;
+  }
+
+  img {
+    height: 50%;
+  }
+}
+
+span {
+  color: #FCCC2C;
+}

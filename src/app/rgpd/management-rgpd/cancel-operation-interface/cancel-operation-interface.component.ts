@@ -4,6 +4,8 @@ import { RgpdLogComponent } from '../rgpd-log/rgpd-log.component';
 import { RgpdLogService } from '../../services/rgpd-log/rgpd-log.service';
 import { PersonelDataService } from '../../services/personel-data/personel-data.service';
 import { PopupRgpdService } from '../../services/popup-rgpd/popup-rgpd.service';
+import { UserIdRgpdService } from '../../services/user-id-rgpd/user-id-rgpd.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-cancel-operation-interface',
@@ -13,27 +15,38 @@ import { PopupRgpdService } from '../../services/popup-rgpd/popup-rgpd.service';
   styleUrl: './cancel-operation-interface.component.css'
 })
 export class CancelOperationInterfaceComponent {
+
   rgpdLogList: RgpdLogModel[] = [];
+  subsription !: Subscription;
+  userId !: number;
 
   constructor(private rgpdLogService: RgpdLogService,
     private personelDataService: PersonelDataService,
-    private popupRgpdService: PopupRgpdService
+    private popupRgpdService: PopupRgpdService,
+    private userIdRgpdService: UserIdRgpdService
   ) { }
 
   ngOnInit(): void {
-    this.rgpdLogService.fetchRgpdLogToCancelOperationn().subscribe(data => {
-      this.rgpdLogList = data;
+    this.userIdRgpdService.getUserId();
+    this.subsription = this.userIdRgpdService.getUserId().subscribe((data) => {
+      this.userId = data;
+      if (data >= 0) {
+        this.rgpdLogService.fetchRgpdLogToCancelOperationn(data).subscribe(data => {
+          this.rgpdLogList = data;
+        });
+      }
     });
   }
 
   onLogClick(id: number): void {
     this.personelDataService.fetchCancelOperationByLogRgpd(id).subscribe((data) => {
       this.popupRgpdService.openPopupMessage(data.message);
-      this.rgpdLogService.fetchRgpdLogToCancelOperationn().subscribe(data => {
-        this.rgpdLogList = data;
+      this.rgpdLogService.resetRgpdLogList();
+      this.rgpdLogService.fetchRgpdLogToCancelOperationn(this.userId).subscribe(data2 => {
+        this.rgpdLogList = data2;
       });
       this.personelDataService.resetPersonalData();
-      this.personelDataService.fetchUserById().subscribe(data => { })
+      this.personelDataService.fetchUserById(this.userId).subscribe(data => { })
     });
   }
 }

@@ -4,6 +4,8 @@ import { PersonelDataService } from '../../services/personel-data/personel-data.
 import { PersonalDataRgpdModel } from '../../models/personel-data-rgpd.model';
 import { PopupRgpdService } from '../../services/popup-rgpd/popup-rgpd.service';
 import { RgpdLogService } from '../../services/rgpd-log/rgpd-log.service';
+import { Subscription } from 'rxjs';
+import { UserIdRgpdService } from '../../services/user-id-rgpd/user-id-rgpd.service';
 
 @Component({
   selector: 'app-modify-data-interface',
@@ -16,18 +18,27 @@ export class ModifyDataInterfaceComponent {
 
   formGroup!: FormGroup;
   personalData: PersonalDataRgpdModel | undefined = undefined;
+  subscription !: Subscription;
+  userId !: number;
 
   constructor(private fb: FormBuilder,
     private personelDataService: PersonelDataService,
     private popupRgpdService: PopupRgpdService,
-    private rgpdLogService: RgpdLogService
+    private rgpdLogService: RgpdLogService,
+    private userIdRgpdService: UserIdRgpdService
   ) { }
 
   ngOnInit(): void {
-    this.loadInput()
-    this.personelDataService.fetchUserById().subscribe(data => {
-      this.personalData = data;
-      this.loadInput();
+    this.loadInput();
+    this.userIdRgpdService.setUserId();
+    this.subscription = this.userIdRgpdService.getUserId().subscribe((data) => {
+      this.userId = data;
+      if (data >= 0) {
+        this.personelDataService.fetchUserById(data).subscribe(data => {
+          this.personalData = data;
+          this.loadInput();
+        });
+      }
     });
   }
 
@@ -69,11 +80,11 @@ export class ModifyDataInterfaceComponent {
   }
 
   onSubmit() {
-    this.personelDataService.fetchUpdateDataPerso().subscribe((data) => {
+    this.personelDataService.fetchUpdateDataPerso(this.userId).subscribe((data) => {
       this.popupRgpdService.openPopupMessage(data.message);
       this.rgpdLogService.resetRgpdLogList();
       this.personelDataService.resetPersonalData();
-      this.personelDataService.fetchUserById().subscribe(data => { })
+      this.personelDataService.fetchUserById(this.userId).subscribe(data => { })
     });
   }
 }

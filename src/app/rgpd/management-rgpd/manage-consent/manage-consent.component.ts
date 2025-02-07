@@ -6,6 +6,8 @@ import { ConsentService } from '../../services/consent/consent.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ConsentModel } from '../../models/consent.model';
 import { PopupRgpdService } from '../../services/popup-rgpd/popup-rgpd.service';
+import { UserIdRgpdService } from '../../services/user-id-rgpd/user-id-rgpd.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-manage-consent',
@@ -17,22 +19,31 @@ import { PopupRgpdService } from '../../services/popup-rgpd/popup-rgpd.service';
 export class ManageConsentComponent extends AbstractManagementRgpd {
 
   consentList: ConsentModel[] = []
+  userId !: number;
+  subsription !: Subscription;
 
   private isColorToggled: boolean = false;
   constructor(
     override router: Router,
     override route: ActivatedRoute,
     private consentService: ConsentService,
-    private popupRgpdService: PopupRgpdService
+    private popupRgpdService: PopupRgpdService,
+    private userIdRgpdService: UserIdRgpdService
   ) {
     super(router, route);
   }
 
   ngOnInit(): void {
-    this.consentService.fetchAllConsentByUser().subscribe((data) => {
-      this.isLoading = false;
-      this.consentList = data;
-    })
+    this.userIdRgpdService.setUserId();
+    this.subsription = this.userIdRgpdService.getUserId().subscribe((data) => {
+      this.userId = data;
+      if (data >= 0) {
+        this.consentService.fetchAllConsentByUser(data).subscribe((data) => {
+          this.isLoading = false;
+          this.consentList = data;
+        })
+      }
+    });
   }
 
   findIdConsentRadioButton(id: number): number {
@@ -56,7 +67,7 @@ export class ManageConsentComponent extends AbstractManagementRgpd {
   }
 
   onClickSave(): void {
-    this.consentService.fetchUpdateConsentChanged().subscribe((data: any) => {
+    this.consentService.fetchUpdateConsentChanged(this.userId).subscribe((data: any) => {
       this.popupRgpdService.openPopupMessage(data.message);
     })
   }
@@ -64,7 +75,7 @@ export class ManageConsentComponent extends AbstractManagementRgpd {
   onClickReset(): void {
     if (this.consentService.getChangedConsent().length > 0) {
       this.consentService.resetConsentList();
-      this.consentService.fetchAllConsentByUser().subscribe((data) => {
+      this.consentService.fetchAllConsentByUser(this.userId).subscribe((data) => {
         this.consentList = data;
       })
     } else {

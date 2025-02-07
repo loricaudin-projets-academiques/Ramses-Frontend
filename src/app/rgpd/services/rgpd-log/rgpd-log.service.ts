@@ -9,14 +9,13 @@ import { RgpdLogModel } from '../../models/rgpd-log.model';
 export class RgpdLogService {
 
   private baseUrl = 'http://localhost:3000';
-  private idUser: number = 1;
   private rgpdLogList: RgpdLogModel[] = [];
 
   constructor(private http: HttpClient) { }
 
-  public fetchAllRgpdLogByUser(): Observable<RgpdLogModel[]> {
+  public fetchAllRgpdLogByUser(userId: number): Observable<RgpdLogModel[]> {
     if (this.rgpdLogList.length <= 0) {
-      return this.http.get<any[]>(`${this.baseUrl}/rgpd-log/${this.idUser}`).pipe(
+      return this.http.get<any[]>(`${this.baseUrl}/rgpd-log/${userId}`).pipe(
         map((data: any) => {
           data.forEach((log: any) => {
             this.rgpdLogList.push({
@@ -38,9 +37,9 @@ export class RgpdLogService {
     }
   }
 
-  public fetchRgpdLogToCancelOperationn(): Observable<RgpdLogModel[]> {
+  public fetchRgpdLogToCancelOperationn(userId: number): Observable<RgpdLogModel[]> {
     const rgpdLogCancelOperation: RgpdLogModel[] = [];
-    return this.http.get<any[]>(`${this.baseUrl}/rgpd-log/to-cancel-operation/${this.idUser}`).pipe(
+    return this.http.get<any[]>(`${this.baseUrl}/rgpd-log/to-cancel-operation/${userId}`).pipe(
       map((data: any) => {
         data.forEach((log: any) => {
           rgpdLogCancelOperation.push({

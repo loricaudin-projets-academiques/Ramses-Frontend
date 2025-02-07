@@ -1,6 +1,6 @@
 <div class="containerPersonalData" (click)="onClick()">
     <div class="containerTitle">
-        <p>Vos Données</p>
+        <p>Vos données</p>
     </div>
     @if(isLoading) {
     <div class="containerLoading">
@@ -8,12 +8,11 @@
     </div>
     }@else {
     <div class="containerData">
-        <p class="id"> Identifiant : {{personalData.userId}}</p>
+        <p class="id"> CasId : {{personalData.casId}}</p>
         <p>Nom : {{personalData.lastName}}</p>
         <p>Prénom : {{personalData.firstName}}</p>
         <p>Email : {{personalData.email}}</p>
         <p>Né(e) le : {{personalData.dateBorn | date:'dd/MM/yyyy'}}</p>
-        <p>CasId : {{personalData.casId}}</p>
         <p>Statut : {{personalData.role}}</p>
     </div>
     }

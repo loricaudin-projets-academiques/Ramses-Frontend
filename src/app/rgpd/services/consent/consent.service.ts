@@ -11,7 +11,6 @@ import { RgpdLogService } from '../rgpd-log/rgpd-log.service';
 export class ConsentService {
 
   private baseUrl = 'http://localhost:3000';
-  private idUser: number = 1;
   private consentList: ConsentModel[] = []
   private newConsentList: ConsentModel[] = [];
 
@@ -19,9 +18,9 @@ export class ConsentService {
     private rgpdLogService: RgpdLogService
   ) { }
 
-  public fetchAllConsentByUser(): Observable<ConsentModel[]> {
+  public fetchAllConsentByUser(userId: number): Observable<ConsentModel[]> {
     if (this.consentList.length <= 0) {
-      return this.http.get<any[]>(`${this.baseUrl}/consent/${this.idUser}`).pipe(
+      return this.http.get<any[]>(`${this.baseUrl}/consent/${userId}`).pipe(
         map((data) => {
           data.forEach((consent: any) => {
             this.consentList.push({
@@ -31,6 +30,7 @@ export class ConsentService {
               purpose: consent.purpose,
             })
           })
+
           this.newConsentList = JSON.parse(JSON.stringify(this.consentList));
           return this.newConsentList;
         }),
@@ -43,14 +43,14 @@ export class ConsentService {
     }
   }
 
-  public fetchUpdateConsentChanged(): Observable<any> {
+  public fetchUpdateConsentChanged(userId: number): Observable<any> {
     const consentChanged = this.getChangedConsent();
     let updateConsent: UpdateConsentModel[] = [];
 
     consentChanged.forEach(consent => {
       updateConsent.push({
         consentId: consent.id,
-        userId: this.idUser,
+        userId: userId,
         purposeId: consent.purposeId,
         consented: consent.value,
       });
@@ -65,7 +65,7 @@ export class ConsentService {
         }),
         catchError((error) => {
           console.error('Error updating consent', error);
-          return of({message : 'Error updating consent'});
+          return of({ message: 'Error updating consent' });
         })
       );
     } else {
@@ -92,6 +92,7 @@ export class ConsentService {
 
   public resetConsentList(): void {
     this.consentList = [];
+    this.newConsentList = [];
   }
 
 }

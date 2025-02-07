@@ -32,27 +32,6 @@
     position: relative;
 }
 
-.containerButton {
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: flex;
-    gap: 20px;
-    padding-top: 10px;
-    padding-right: 40px;
-
-    img {
-        height: 40px;
-        width: 40px;
-        cursor: pointer;
-        transition: 0.3s transform;
-
-        &:hover {
-            transform: scale(1.1);
-        }
-    }
-}
-
 .containerGrid {
     display: grid;
     width: 95%;

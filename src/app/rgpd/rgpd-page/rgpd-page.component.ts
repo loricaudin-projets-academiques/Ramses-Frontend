@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { HeaderComponent } from '../header/header.component';
 import { RgpdActionModel } from '../models/rgpd-action.model';
 import { RgpdActionService } from '../services/rgpd-action/rgpd-action.service';
 import { PersonalDataComponent } from '../personal-data/personal-data.component';
@@ -13,14 +12,12 @@ import { RouterOutlet } from '@angular/router';
 @Component({
   selector: 'app-rgpd-page',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, RgpdActionComponent, RgpdActionComponent, PersonalDataComponent, ButtonToOpenPopupComponent, BackgroundAnimationComponent],
+  imports: [RouterOutlet, RgpdActionComponent, RgpdActionComponent, PersonalDataComponent, ButtonToOpenPopupComponent, BackgroundAnimationComponent],
   templateUrl: './rgpd-page.component.html',
   styleUrl: './rgpd-page.component.css'
 })
 export class RgpdPageComponent {
 
-  srcHome: String = 'icon/home.png';
-  srcDisconnect: String = 'icon/disconnect.png';
   rgpdActions !: RgpdActionModel[];
   buttonRgpdPopup !: RgpdPopupModel[];
 

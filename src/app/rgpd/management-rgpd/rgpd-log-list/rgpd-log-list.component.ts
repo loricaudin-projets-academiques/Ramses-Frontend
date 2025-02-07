@@ -7,6 +7,7 @@ import { RgpdLogComponent } from '../rgpd-log/rgpd-log.component';
 import { RgpdLogService } from '../../services/rgpd-log/rgpd-log.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
+import { UserIdRgpdService } from '../../services/user-id-rgpd/user-id-rgpd.service';
 
 @Component({
   selector: 'app-retraction-log',
@@ -23,15 +24,18 @@ export class RgpdLogListComponent extends AbstractManagementRgpd {
     override router: Router,
     override route: ActivatedRoute,
     private dialog: MatDialog,
-    private rgpdLogService: RgpdLogService
+    private rgpdLogService: RgpdLogService,
+    private userIdRgpdService: UserIdRgpdService
   ) {
     super(router, route);
   }
 
   ngOnInit(): void {
-    this.rgpdLogService.fetchAllRgpdLogByUser().subscribe(data => {
-      this.rgpdLogList = data;
-      this.isLoading = false;
+    this.userIdRgpdService.getUserId().subscribe((data) => {
+      this.rgpdLogService.fetchAllRgpdLogByUser(data).subscribe(data => {
+        this.rgpdLogList = data;
+        this.isLoading = false;
+      });
     });
   }
 }

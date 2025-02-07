@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { PersonalDataRgpdModel } from '../../models/personel-data-rgpd.model';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map, catchError, of, pipe, BehaviorSubject } from 'rxjs';
+import { Observable, map, catchError, of, BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +9,6 @@ import { Observable, map, catchError, of, pipe, BehaviorSubject } from 'rxjs';
 export class PersonelDataService {
 
   private baseUrl = 'http://localhost:3000';
-  private idUser: number = 1;
 
   private personalDataSubject: BehaviorSubject<PersonalDataRgpdModel> = new BehaviorSubject<PersonalDataRgpdModel>({
     userId: 0
@@ -20,9 +19,10 @@ export class PersonelDataService {
 
   constructor(private http: HttpClient) { }
 
-  public fetchUserById(): Observable<PersonalDataRgpdModel> {
+
+  public fetchUserById(userId: number): Observable<PersonalDataRgpdModel> {
     if (this.personalDataSubject.value.firstName == undefined) {
-      return this.http.get<any>(`${this.baseUrl}/user/${this.idUser}/show`).pipe(
+      return this.http.get<any>(`${this.baseUrl}/user/${userId}/show`).pipe(
         map((data: any) => {
           this.personalDataSubject.next({
             userId: data.id || 404,
@@ -55,8 +55,8 @@ export class PersonelDataService {
     }
   }
 
-  public fetchUpdateDataPerso(): Observable<any> {
-    const dataPersoChanged: PersonalDataRgpdModel = this.getChangedDataPerso();
+  public fetchUpdateDataPerso(userId: number): Observable<any> {
+    const dataPersoChanged: PersonalDataRgpdModel = this.getChangedDataPerso(userId);
     if (dataPersoChanged.firstName || dataPersoChanged.lastName || dataPersoChanged.email || dataPersoChanged.dateBorn) {
       return this.http.put<any>(`${this.baseUrl}/old-personal-data/save-old-data`, dataPersoChanged).pipe(
         map((response) => {
@@ -82,9 +82,9 @@ export class PersonelDataService {
     );
   }
 
-  public getChangedDataPerso(): PersonalDataRgpdModel {
+  public getChangedDataPerso(userId: number): PersonalDataRgpdModel {
     const dataPersoChanged: PersonalDataRgpdModel = {
-      userId: this.idUser
+      userId: userId
     }
 
     if (this.personalDataSubject.value.firstName != this.newPersonalData.firstName) {
