@@ -3,7 +3,7 @@
     <!-- Partie gauche : Utilisateur et Déconnexion -->
     <div class="flex items-center gap-1">
       <img src="icon.svg" alt="Logo" class="h-8">
-      <p class="text-cyan-700 ml-4">Bonjour {{ currentUser.firstName | titlecase }} {{ currentUser.lastName | titlecase }}</p>
+      <p class="text-cyan-700 ml-4">Bonjour {{ currentUser.role| titlecase }} {{ currentUser.lastName | titlecase }}</p>
     </div>
 
     <div class="flex justify-center items-center gap-3">
@@ -44,7 +44,7 @@
         } @else {
           <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
              [routerLink]="['/']">
-            Aller sur Tomuss
+            Aller sur Tomuss 
           </a>
         }
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
@@ -55,6 +55,10 @@
            [routerLink]="['/redirection']">
           Exemple
         </a>
+        <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+        [routerLink]="['/planning']">
+       Planning
+     </a>
       </div>
     </div>
   </div>

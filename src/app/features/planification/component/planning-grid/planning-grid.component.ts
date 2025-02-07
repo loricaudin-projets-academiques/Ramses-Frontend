@@ -1,0 +1,75 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { PlanificationService } from '../../service/planification.service';
+import { RessourceService } from '../../../ressource/service/ressource.service';
+import { Ressource } from '../../../ressource/models/ressource.model';
+import { Planification } from '../../models/planification.model';
+
+
+@Component({
+  selector: 'app-planning-grid',
+  standalone: true,
+  imports: [CommonModule, RouterModule, FormsModule],
+  templateUrl: './planning-grid.component.html',
+  styleUrls: []
+})
+export class PlanningGridComponent implements OnInit {
+  planifications: Planification[] = [];
+  ressources: Ressource[] = [];
+  semaines: number[] = Array.from({length: 30}, (_, i) => i + 1); // 30 semaines par défaut
+  loading = false;
+  error: string | null = null;
+  selectedSemaine: number = 1;
+
+  constructor(
+    private planificationService: PlanificationService,
+    private ressourceService: RessourceService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadRessources();
+    this.loadPlanifications(this.selectedSemaine);
+  }
+
+  loadRessources(): void {
+    this.ressourceService.getAll().subscribe({
+      next: (data) => {
+        this.ressources = data;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des ressources';
+        console.error('Erreur:', err);
+      }
+    });
+  }
+
+  loadPlanifications(semaine: number): void {
+    this.loading = true;
+    this.planificationService.getBySemaine(semaine).subscribe({
+      next: (data) => {
+        this.planifications = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des planifications';
+        this.loading = false;
+        console.error('Erreur:', err);
+      }
+    });
+  }
+
+  onSemaineChange(semaine: number): void {
+    this.selectedSemaine = semaine;
+    this.loadPlanifications(semaine);
+  }
+
+  getRessourcePlanification(ressourceId: number): Planification | undefined {
+    return this.planifications.find(p => p.ressourceId === ressourceId);
+  }
+
+  getHeuresTotal(planification: Planification): number {
+    return planification.nbHeuresCM + planification.nbHeuresTD + planification.nbHeuresTP;
+  }
+}
