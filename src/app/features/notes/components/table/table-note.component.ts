@@ -3,11 +3,13 @@ import {TemplateTableComponent} from "../../../../shared/components/template-tab
 import {DatePipe, TitleCasePipe} from "@angular/common";
 import {Note} from "../../models/note";
 import {RouterLink} from "@angular/router";
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-table-notes',
   standalone: true,
   imports: [
+    CommonModule,
     TemplateTableComponent,
     DatePipe,
     TitleCasePipe,
@@ -25,5 +27,38 @@ export class TableNoteComponent {
       'Déposé',
       'Professeur',
     ]
+
+    public notesStatus = {
+      nonRendu: 0,
+      retard: 0
+    }
+
     constructor() {}
+
+    getAmountNotesRetard(): number {
+      let total = 0;
+      this.notes.forEach(note => {
+        if (this.isPastDepositDate(note.depositDateTime, note.isDeposited)) {
+          total++;
+        }
+      });
+      return total
+    }
+
+    getAmountNotesNonRendues(): number {
+      let total = 0;
+      this.notes.forEach(note => {
+        if (!note.isDeposited) {
+          total++;
+        }
+      });
+      return total
+    }
+
+    isPastDepositDate(depositDateTime: string | Date, isDeposited: boolean): boolean {
+      if (isDeposited) {
+        return false;
+      }
+      return new Date(depositDateTime) < new Date();
+    }
 }
