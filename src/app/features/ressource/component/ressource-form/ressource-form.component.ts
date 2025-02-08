@@ -25,9 +25,10 @@ export class RessourceFormComponent implements OnInit {
    private router: Router,
    private route: ActivatedRoute
  ) {
-   this.maquetteId = +this.route.snapshot.paramMap.get('id')!;
+   this.maquetteId = 1;
    console.log('🔍 maquetteId récupéré :', this.maquetteId);
    this.ressourceForm = this.fb.group({
+    
      code: ['', Validators.required],
      nom: ['', Validators.required],
      description: [''],
@@ -76,7 +77,6 @@ export class RessourceFormComponent implements OnInit {
      request.subscribe({
        next: () => {
         console.log("✅ Ressource enregistrée avec succès !");
-         this.router.navigate(['/ressources/maquettes', this.maquetteId, 'ressources']);
        },
        error: (err) => {
          this.error = 'Erreur lors de l\'enregistrement';

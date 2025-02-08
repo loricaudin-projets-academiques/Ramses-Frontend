@@ -45,10 +45,10 @@
               Total
             </th>
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Actions
+              Professeur
             </th>
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Professeur
+              Actions
             </th>
           </tr>
         </thead>
@@ -74,7 +74,8 @@
             <td class="px-6 py-4 whitespace-nowrap">
               <ng-container *ngIf="ressource.affectations?.length; else aucunProf">
                 <ng-container *ngFor="let affectation of ressource.affectations; let last = last">
-                  {{ affectation.enseignant?.role }}<span *ngIf="!last">, </span>
+                  {{ affectation.enseignant?.email }}<span *ngIf="!last">, </span>
+                  <script>console.log("dfdf",affectation) </script>
                 </ng-container>
               </ng-container>
               <ng-template #aucunProf>

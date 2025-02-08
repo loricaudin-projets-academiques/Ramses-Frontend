@@ -31,7 +31,7 @@ export const routes: Routes = [
     
   },
   {
-    path: 'ressources/maquettes/:id/ressources/new',
+    path: 'ressources/maquettes/:maquetteId/ressources/new',
     component: RessourceFormComponent
   }
   
