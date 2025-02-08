@@ -4,6 +4,8 @@ import {NoteDetailsComponent} from "./features/notes/components/details/details.
 import { NoteEditComponent } from './features/notes/components/note-edit/note-edit.component';
 import {adminGuard} from "./core/guards/admin.guard";
 import { PlanningGridComponent } from './features/planification/component/planning-grid/planning-grid.component';
+import { RessourceListComponent } from './features/ressource/component/ressource-list/ressource-list.component';
+import { RessourceFormComponent } from './features/ressource/component/ressource-form/ressource-form.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -23,5 +25,16 @@ export const routes: Routes = [
     path: 'planning',
     component: PlanningGridComponent
   },
+  {
+    path: 'ressource',
+    component: RessourceListComponent 
+    
+  },
+  {
+    path: 'ressources/maquettes/:id/ressources/new',
+    component: RessourceFormComponent
+  }
+  
+
 
 ];

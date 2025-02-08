@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
-import { RessourceService } from '../../services/ressource.service';
-import { MaquetteService } from '../../services/maquette.service';
 import { Ressource } from '../../models/ressource.model';
-import { Maquette } from '../../models/maquette.model';
+import { RessourceService } from '../../service/ressource.service';
+import { MaquetteService } from '../../../maquette/service/maquette.service';
+import { Maquette } from '../../../maquette/models/maquette.model';
+
 
 @Component({
   selector: 'app-ressource-list',

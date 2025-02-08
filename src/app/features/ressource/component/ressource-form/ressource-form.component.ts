@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RessourceService } from '../../services/ressource.service';
+import { RessourceService } from '../../service/ressource.service';
 import { Ressource } from '../../models/ressource.model';
 
 @Component({
@@ -26,7 +26,7 @@ export class RessourceFormComponent implements OnInit {
    private route: ActivatedRoute
  ) {
    this.maquetteId = +this.route.snapshot.paramMap.get('id')!;
-   
+   console.log('🔍 maquetteId récupéré :', this.maquetteId);
    this.ressourceForm = this.fb.group({
      code: ['', Validators.required],
      nom: ['', Validators.required],
@@ -62,9 +62,12 @@ export class RessourceFormComponent implements OnInit {
  }
 
  onSubmit(): void {
+ 
    if (this.ressourceForm.valid) {
      this.loading = true;
      const ressourceData = this.ressourceForm.value;
+
+     console.log("🔍 Données envoyées :", ressourceData);
 
      const request = this.isEditing
        ? this.ressourceService.update(+this.route.snapshot.paramMap.get('ressourceId')!, ressourceData)
@@ -72,14 +75,16 @@ export class RessourceFormComponent implements OnInit {
 
      request.subscribe({
        next: () => {
+        console.log("✅ Ressource enregistrée avec succès !");
          this.router.navigate(['/ressources/maquettes', this.maquetteId, 'ressources']);
        },
        error: (err) => {
          this.error = 'Erreur lors de l\'enregistrement';
          this.loading = false;
-         console.error('Erreur:', err);
+         console.error("❌ Erreur backend :", err);
        }
      });
    }
+   console.warn("⚠️ Formulaire invalide !");
  }
 }
