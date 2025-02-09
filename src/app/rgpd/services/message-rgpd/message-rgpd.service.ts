@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { MessageRgpdModel } from '../../models/message-rgpd.model';
-import { Observable, of, map } from 'rxjs';
+import { Observable, of, map, catchError } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
 @Injectable({
@@ -12,7 +12,14 @@ export class MessageRgpdService {
   private baseUrl = 'http://localhost:3000';
   private urlMessage: String = 'message-rgpd';
   private getAllMessage: String = 'message-normale-user';
-  private urlSendMessageBbyNormalUser: String = 'send-message';
+  private urlSendMessageByNormalUser: String = 'send-message-by-user';
+  private urlSendMessageByAdmin: String = 'send-message-by-admin';
+
+  private urlNotifMessageForUser: String = 'notif-message-for-user';
+  private urlNotifViewResetUser: String = 'notif-view-reset-for-user';
+
+  private urlNotifMessageAdmin: String = 'notif-message-for-admin';
+  private urlNotiViewResetAdmin: String = 'notif-view-reset-for-admin';
 
   constructor(private http: HttpClient) { }
 
@@ -20,7 +27,6 @@ export class MessageRgpdService {
     if (this.messages.length <= 0) {
       return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.getAllMessage}/${userId}`).pipe(
         map((data: any) => {
-          console.log(data)
           if (data.state) {
             let nbOrder: number = 1;
             data.value.forEach((message: any) => {
@@ -43,15 +49,26 @@ export class MessageRgpdService {
     }
   }
 
-  public fetchSendMessageFromNormalUser(userId: number, message: string): Observable<any> {
+  public fetchSendMessageByNormalUser(userId: number, message: string): Observable<any> {
     const encodedMessage = encodeURIComponent(message);
-    const url = `${this.baseUrl}/${this.urlMessage}/${this.urlSendMessageBbyNormalUser}/${userId}/${encodedMessage}`;
+    const url = `${this.baseUrl}/${this.urlMessage}/${this.urlSendMessageByNormalUser}/${userId}/${encodedMessage}`;
 
     return this.http.post<any>(url, {}).pipe(
       map((data) => {
         return data;
       })
     );
+  }
+
+
+  public fetchSendMessageByAdmin(admin: number, userId: number, message: string): Observable<any> {
+    const encodedMessage = encodeURIComponent(message);
+    const url = `${this.baseUrl}/${this.urlMessage}/${this.urlSendMessageByAdmin}/${admin}/${userId}/${encodedMessage}`;
+    return this.http.post<any>(url, {}).pipe(
+      map((data) => {
+        return data;
+      })
+    )
   }
 
   public resetMessageList(): void {
@@ -69,5 +86,38 @@ export class MessageRgpdService {
       createdAt: message.createdAt
     });
   }
+
+  public fetchNotifMessageByUser(userId: number): Observable<number> {
+    return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageForUser}/${userId}`).pipe(
+      map((data: any) => data.notif),
+      catchError(() => of(0))
+    );
+  }
+
+  public fetchNotifMessageByAdmin(userId: number): Observable<number> {
+    return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageAdmin}/${userId}`).pipe(
+      map((data: any) => data.notif),
+      catchError(() => of(0))
+    );
+  }
+
+  public fetchNotifViewResetForUser(userId: number): Observable<any> {
+    const url = `${this.baseUrl}/${this.urlMessage}/${this.urlNotifViewResetUser}/${userId}`;
+    return this.http.post<any>(url, {}).pipe(
+      map((data) => {
+        return data;
+      })
+    )
+  }
+
+  public fetchNotifViewResetAdmin(userId: number): Observable<any> {
+    const url = `${this.baseUrl}/${this.urlMessage}/${this.urlNotiViewResetAdmin}/${userId}`;
+    return this.http.post<any>(url, {}).pipe(
+      map((data) => {
+        return data;
+      })
+    )
+  }
+
 }
 

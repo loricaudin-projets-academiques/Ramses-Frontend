@@ -4,6 +4,18 @@
     justify-content: right;
 }
 
+.align-admin-left {
+    justify-content: left;
+}
+
+.background-admin {
+    background-color: #FEFCE8;
+}
+
+.background-user {
+    background-color: #FFE58D;
+}
+
 .message-logo {
     display: flex;
     gap: 10px;
@@ -13,7 +25,6 @@
 .message {
     max-width: 310px;
     width: max-content;
-    background-color: #FFE58D;
     padding-block: 10px;
     padding-inline: 15px;
     border-radius: 5px;
@@ -21,7 +32,6 @@
     overflow: hidden;
     word-wrap: break-word;
     overflow-wrap: break-word;
-
 }
 
 .logo {

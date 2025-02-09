@@ -1,7 +1,8 @@
-import { Component, Input, ElementRef, ViewChild } from '@angular/core';
+import { Component, Input, ElementRef, ViewChild, Output, EventEmitter } from '@angular/core';
 import { MessageRgpdModel } from '../../models/message-rgpd.model';
 import { ReceivedMessageComponent } from '../received-message/received-message.component';
 import { SendedMessageComponent } from '../sended-message/sended-message.component';
+import { MessageRgpdService } from '../../services/message-rgpd/message-rgpd.service';
 
 @Component({
   selector: 'app-message-list',
@@ -17,10 +18,24 @@ export class MessageListComponent {
   @Input()
   userId !: number;
 
+  @Input()
+  state: boolean = false;
+
+  @Output()
+  resetNotif = new EventEmitter<void>;
+
   timer: number = 0;
   incrementationTimer: number = 600;
 
   @ViewChild('scrollChat') private chatBox!: ElementRef;
+  constructor(private messageRgpdService: MessageRgpdService) { }
+
+  ngOnInit(): void {
+    this.messageRgpdService.fetchNotifViewResetForUser(this.userId).subscribe(data => { });
+    setTimeout(() => {
+      this.resetNotif.emit();
+    }, 400)
+  }
 
   ngAfterViewInit() {
     this.scrollToBottom();

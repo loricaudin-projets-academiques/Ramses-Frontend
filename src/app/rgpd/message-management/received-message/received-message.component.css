@@ -10,10 +10,21 @@
     align-items: end;
 }
 
+.align-user-right {
+    justify-content: right;
+}
+
+.background-user {
+    background-color: #fff6ae;
+}
+
+.background-admin {
+    background-color: #FFF7DC;
+}
+
 .message {
     max-width: 310px;
     width: max-content;
-    background-color: #FFF7DC;
     padding-block: 10px;
     padding-inline: 15px;
     border-radius: 5px;

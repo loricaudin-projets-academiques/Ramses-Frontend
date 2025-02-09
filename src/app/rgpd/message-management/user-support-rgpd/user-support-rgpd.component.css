@@ -103,6 +103,7 @@ p {
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    position: relative;
 
     img {
         height: 45px;
@@ -130,6 +131,7 @@ p {
 
 .imgSend {
     height: 32px;
+    animation: 0.3s zoom ease;
 }
 
 .inputText {
@@ -217,5 +219,41 @@ input:focus {
 
     100% {
         transform: rotate(0deg);
+    }
+}
+
+@keyframes zoom {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.6);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.containerNotif {
+    height: auto;
+    width: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    background-color: #D65454;
+    position: absolute;
+    top: 0px;
+    right: 0;
+    padding-block: 3px;
+    padding-inline: 10px;
+
+    p {
+        color: white;
+        margin: 0;
+        font-size: 16px;
+        font-weight: lighter;
     }
 }

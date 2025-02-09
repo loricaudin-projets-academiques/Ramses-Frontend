@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-template-table',
@@ -8,5 +8,6 @@ import {Component, Input} from '@angular/core';
   styleUrl: './template-table.component.css'
 })
 export class TemplateTableComponent {
-    @Input() headers: string[] = []
+  @Input() headers: string[] = []
+  @Input() displayAction: boolean = true;
 }

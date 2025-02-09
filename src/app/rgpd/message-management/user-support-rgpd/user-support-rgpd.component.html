@@ -16,7 +16,7 @@
             </div>
             }@else {
             @if(messages.length > 0) {
-            <app-message-list [messages]="messages" [userId]="userId"></app-message-list>
+            <app-message-list [messages]="messages" [userId]="userId" (resetNotif)="resetNotif()"></app-message-list>
             }@else {
             <div class="containerLoading">
                 @if(displayError) {
@@ -38,7 +38,11 @@
             <form class="containerInputMessage" [formGroup]="formGroup">
                 <input class="inputText" type="text" formControlName="messageInput" />
                 <button (click)="onButtonSendClick()">
+                    @if(animationZoom) {
                     <img [src]="srcImgSend" class="imgSend">
+                    }@else {
+                    <img [src]="srcImgSend" class="imgSend">
+                    }
                 </button>
             </form>
         </div>
@@ -62,7 +66,11 @@
             }@else {
             <img [src]="srcImgChat">
             }
-
+            @if(notif > 0) {
+            <div class="containerNotif">
+                <p>{{notif}}</p>
+            </div>
+            }
         </div>
         }@else {
         <div class="containerButtonDisplaySupport" (click)="onClickButton()">
@@ -70,6 +78,11 @@
             <img [src]="srcImgCross">
             }@else {
             <img [src]="srcImgChat">
+            }
+            @if(notif > 0) {
+            <div class="containerNotif">
+                <p>{{notif}}</p>
+            </div>
             }
         </div>
         }

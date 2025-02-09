@@ -16,6 +16,9 @@ export class ReceivedMessageComponent {
   @Input()
   time: number = 0;
 
+  @Input()
+  state: boolean = false;
+
   displayMessage: boolean = false;
 
   ngOnInit(): void {

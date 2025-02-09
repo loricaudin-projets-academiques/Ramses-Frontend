@@ -1,4 +1,4 @@
-import { Component, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { MessageRgpdModel } from '../../models/message-rgpd.model';
 import { MessageRgpdService } from '../../services/message-rgpd/message-rgpd.service';
 import { UserIdRgpdService } from '../../services/user-id-rgpd/user-id-rgpd.service';
@@ -30,6 +30,8 @@ export class UserSupportRgpdComponent {
   hasBeenHover: boolean = false;
   buttonIsClicked: boolean = false;
   openMessageFirstTime: boolean = false;
+  notif: number = 0;
+  animationZoom: boolean = false;
 
   @ViewChild(MessageListComponent) childMessageList!: MessageListComponent;
 
@@ -49,8 +51,16 @@ export class UserSupportRgpdComponent {
           this.loader = false;
           this.messages = dataMessage;
         });
+        this.messageRgpdService.fetchNotifMessageByUser(data).subscribe((nbNotif: number) => {
+          this.notif = nbNotif;
+          console.log(nbNotif);
+        });
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.messageRgpdService.resetMessageList();
   }
 
   public loadInput(): void {
@@ -65,7 +75,8 @@ export class UserSupportRgpdComponent {
 
   onButtonSendClick(): void {
     if (this.messageValue != '') {
-      this.messageRgpdService.fetchSendMessageFromNormalUser(this.userId, this.messageValue).subscribe((data) => {
+      this.animationZoom = !this.animationZoom;
+      this.messageRgpdService.fetchSendMessageByNormalUser(this.userId, this.messageValue).subscribe((data) => {
         this.loadInput();
         if (data.state) {
           this.messageRgpdService.addMessage(data.value);
@@ -88,5 +99,9 @@ export class UserSupportRgpdComponent {
       this.buttonIsClicked = true;
     }
     this.openMessageFirstTime = true;
+  }
+
+  public resetNotif(): void {
+    this.notif = 0;
   }
 }
