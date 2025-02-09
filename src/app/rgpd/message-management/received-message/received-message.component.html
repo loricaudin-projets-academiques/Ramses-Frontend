@@ -1,0 +1,14 @@
+<div class="containerMessage">
+
+    @if(displayMessage) {
+    <div class="message-logo" [ngClass]="{'setAnimation' : time > 0}">
+        <div class="logo">
+            <img [src]="srcPP">
+        </div>
+        <div class="message">
+            <p>{{ message.message}}</p>
+        </div>
+    </div>
+    }
+
+</div>
