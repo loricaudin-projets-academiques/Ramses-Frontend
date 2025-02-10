@@ -1,37 +1,45 @@
 <div class="availability-container">
     <h2>Disponibilités de la semaine</h2>
     <p>Utilisateur connecté : <strong>{{ currentUser }}</strong></p>
-
+  
     <div class="calendar-container">
-        <div class="calendar-grid">
-            <div class="hour-column"></div> <!-- Cellule vide pour l'alignement -->
-            <div class="day-header" *ngFor="let day of days">{{ day }}</div>
-
-            <ng-container *ngFor="let hour of hours; let i = index">
-                <div class="hour-column">{{ hour }}</div> <!-- Affichage des heures -->
-                <div class="hour-slot" *ngFor="let day of days"
-                    [class.available]="availability[day][i].status === 'AVAILABLE'"
-                    [class.unavailable]="availability[day][i].status === 'UNAVAILABLE'"
-                    [class.maybe]="availability[day][i].status === 'MAYBE'"
-                    [class.selected]="availability[day][i].selected"
-                    (click)="toggleAvailability(day, availability[day][i])">
-                </div>
-            </ng-container>
-        </div>
+      <div class="calendar-grid">
+        <div class="hour-column"></div> <!-- Cellule vide pour l'alignement -->
+        <div class="day-header" *ngFor="let day of days">{{ day }}</div>
+  
+        <ng-container *ngFor="let hour of hours; let i = index">
+          <div class="hour-column">{{ hour }}</div> <!-- Affichage des heures -->
+          <div class="hour-slot" *ngFor="let day of days"
+            [class.available]="availability[day][i].status === 'AVAILABLE'"
+            [class.unavailable]="availability[day][i].status === 'UNAVAILABLE'"
+            [class.maybe]="availability[day][i].status === 'MAYBE'"
+            [class.selected]="availability[day][i].selected"
+            [attr.data-title]="availability[day][i].title"
+            (click)="toggleAvailability(day, availability[day][i])">
+            {{ availability[day][i].title || '' }}
+          </div>
+        </ng-container>
+      </div>
     </div>
-
+  
     <button *ngIf="selectedSlots.length > 0" (click)="openPopup()" class="btn btn-confirm">
-        Confirmer la sélection ({{ selectedSlots.length }} créneau(x))
+      Confirmer la sélection ({{ selectedSlots.length }} créneau(x))
     </button>
-
+  
     <!-- Popup de sélection -->
     <div class="popup-overlay" *ngIf="showPopup">
-        <div class="popup">
-            <h3>Sélectionner votre disponibilité</h3>
-            <button (click)="saveSelection('AVAILABLE')" class="btn btn-available">Disponible</button>
-            <button (click)="saveSelection('UNAVAILABLE')" class="btn btn-unavailable">Indisponible</button>
-            <button (click)="saveSelection('MAYBE')" class="btn btn-maybe">Peut-être</button>
-            <button (click)="closePopup()" class="btn btn-close">Annuler</button>
-        </div>
+      <div class="popup">
+        <h3>Sélectionner votre disponibilité</h3>
+        
+        <input type="text" [(ngModel)]="selectedTitle" placeholder="Titre (optionnel)" class="input-title" />
+  
+        <button (click)="saveSelection('AVAILABLE')" class="btn btn-available">Disponible</button>
+        <button (click)="saveSelection('UNAVAILABLE')" class="btn btn-unavailable">Indisponible</button>
+        <button (click)="saveSelection('MAYBE')" class="btn btn-maybe">Peut-être</button>
+        <button (click)="saveSelection('NEUTRAL')" class="btn btn-neutral">Neutre</button>
+  
+        <button (click)="closePopup()" class="btn btn-close">Annuler</button>
+      </div>
     </div>
-</div>
+  </div>
+  
