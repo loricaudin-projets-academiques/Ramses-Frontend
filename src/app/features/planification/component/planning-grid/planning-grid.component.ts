@@ -10,11 +10,12 @@ import { Ressource } from '../../../ressource/models/ressource.model';
 import { Planification } from '../../models/planification.model';
 import { MaquetteService } from '../../../maquette/service/maquette.service';
 import { Maquette } from '../../../maquette/models/maquette.model';
+import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 
 @Component({
   selector: 'app-planning-grid',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, BackgroundAnimationComponent],
   templateUrl: './planning-grid.component.html',
   styleUrls: []
 })
