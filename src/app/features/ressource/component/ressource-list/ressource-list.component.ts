@@ -28,7 +28,9 @@ export class RessourceListComponent implements OnInit {
 
   ngOnInit(): void {
     const maquetteId = this.route.snapshot.paramMap.get('id');
+    console.log("éuoyf")
     if (maquetteId) {
+      console.log("oui")
       this.loadMaquette(+maquetteId);
       this.loadRessources(+maquetteId);
     }

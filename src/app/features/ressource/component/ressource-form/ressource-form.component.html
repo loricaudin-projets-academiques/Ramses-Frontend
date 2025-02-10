@@ -5,6 +5,20 @@
       </h1>
   
       <form [formGroup]="ressourceForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        
+         <!-- Sélection de la maquette -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Maquette</label>
+        <select 
+          formControlName="maquetteId"
+          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+          <option value="">-- Sélectionnez une maquette --</option>
+          <option *ngFor="let maquette of maquettes" [ngValue]="maquette.id">
+            {{  maquette.formation }} - Semestre {{ maquette.id }} ({{ maquette.annee }})
+          </option>
+        </select>
+      </div>
+        
         <!-- Code -->
         <div>
           <label class="block text-sm font-medium text-gray-700">Code</label>
@@ -79,7 +93,7 @@
         <div class="flex justify-end space-x-3 pt-4">
           <button 
             type="button" 
-            [routerLink]="['/ressources/maquettes', maquetteId, 'ressources']"
+            [routerLink]="['/ressources/maquettes', ressourceForm.get('maquetteId')?.value, 'ressources']"
             class="px-4 py-2 text-gray-700 bg-gray-200 rounded hover:bg-gray-300">
             Annuler
           </button>
