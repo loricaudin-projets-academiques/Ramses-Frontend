@@ -7,6 +7,8 @@ import { RessourceService } from '../../../ressource/service/ressource.service';
 import { Ressource } from '../../../ressource/models/ressource.model';
 import { Planification } from '../../models/planification.model';
 import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
+import { MaquetteService } from '../../../maquette/service/maquette.service';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-planning-grid',
@@ -21,11 +23,12 @@ export class PlanningGridComponent implements OnInit {
   semaines: number[] = Array.from({length: 30}, (_, i) => i + 1); // 30 semaines par défaut
   loading = false;
   error: string | null = null;
-  selectedSemaine: number = 1;
+  selectedSemaine = 1;
 
   constructor(
     private planificationService: PlanificationService,
-    private ressourceService: RessourceService
+    private ressourceService: RessourceService,
+    private maquetteService: MaquetteService,
   ) {}
 
   ngOnInit(): void {
@@ -60,6 +63,8 @@ export class PlanningGridComponent implements OnInit {
     });
   }
 
+  
+
   onSemaineChange(semaine: number): void {
     this.selectedSemaine = semaine;
     this.loadPlanifications(semaine);
@@ -71,5 +76,51 @@ export class PlanningGridComponent implements OnInit {
 
   getHeuresTotal(planification: Planification): number {
     return planification.nbHeuresCM + planification.nbHeuresTD + planification.nbHeuresTP;
+  }
+
+  
+
+  deletePlanification(ressourceId: number): void {
+    const planification = this.getRessourcePlanification(ressourceId);
+    if (!planification) {
+      alert("Aucune planification trouvée pour cette ressource.");
+      return;
+    }
+
+    if (!confirm("Êtes-vous sûr de vouloir supprimer cette planification ?")) {
+      return;
+    }
+
+    // Réinitialise l'erreur et active le spinner de chargement
+    this.error = null;
+    this.loading = true;
+
+    this.planificationService.delete(planification.id)
+      .pipe(finalize(() => this.loading = false))
+      .subscribe({
+        next: () => {
+          // Recharge la liste des planifications après suppression
+          this.loadPlanifications(this.selectedSemaine);
+        },
+        error: (err) => {
+          this.error = "Erreur lors de la suppression de la planification";
+          console.error("Erreur:", err);
+        }
+      });
+  }
+
+  deleteRessource(id: number): void {
+    if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
+      this.ressourceService.delete(id).subscribe({
+        next: () => {
+          // Supprime la ressource supprimée de la liste
+          this.ressources = this.ressources.filter(r => r.id !== id);
+        },
+        error: err => {
+          this.error = 'Erreur lors de la suppression';
+          console.error('Erreur:', err);
+        }
+      });
+    }
   }
 }
