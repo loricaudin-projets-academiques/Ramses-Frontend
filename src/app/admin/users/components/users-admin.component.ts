@@ -15,6 +15,9 @@ import {GroupAdminService} from "../../groups/services/group-admin.service";
 import {Option} from "../../../shared/components/common-form/models/option";
 import {Role} from "../../../features/users/models/role";
 import {Router} from "@angular/router";
+import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.component";
+import {ParseResult} from "papaparse";
+import {SecondRoleAdminService} from "../../second-role/services/second-role-admin.service";
 
 @Component({
   selector: 'app-users-admin',
@@ -22,7 +25,8 @@ import {Router} from "@angular/router";
   imports: [
     CommonComponentComponent,
     CommonFormComponent,
-    TableUsersAdminComponent
+    TableUsersAdminComponent,
+    CsvInputComponent
   ],
   templateUrl: './users-admin.component.html',
   styleUrl: './users-admin.component.css'
@@ -30,6 +34,7 @@ import {Router} from "@angular/router";
 export class UsersAdminComponent implements OnInit{
   loading: boolean = false;
   errorMessage: string | undefined;
+  successMessage: string | undefined;
   users: User[] = [];
   fields:Field[] = [
     {
@@ -60,12 +65,12 @@ export class UsersAdminComponent implements OnInit{
       required: true,
       default: "",
     },
-
   ]
   constructor(
     private userService: UserService,
     private userAdminService: UserAdminService,
     private groupAdminService: GroupAdminService,
+    private secondRoleService: SecondRoleAdminService,
     private authService: AuthService,
     private adminService: AdminService,
     private router: Router,
@@ -99,62 +104,65 @@ export class UsersAdminComponent implements OnInit{
     }
   }
 
+  onInputCsv(result: ParseResult<unknown>) {
+    this.loading = true;
+    this.errorMessage = undefined;
+    this.successMessage = undefined;
+    this.userAdminService.createUsersCsv(result.data).subscribe(
+      res => {
+        this.loading = false;
+        this.successMessage = `Ajout de ${res.count} utilisateurs.`;
+        this.errorMessage = undefined;
+      },
+      error => {
+        this.loading = false;
+        this.errorMessage = error.error.message;
+        this.successMessage = undefined;
+      }
+    )
+  }
+
   ngOnInit() {
     this.loading = true;
     this.errorMessage = undefined;
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
-    ).subscribe(user => {
+    ).subscribe(async user => {
       this.adminService.checkPermissions(user);
+      const optionsRole = this.adminService.getRoleOptions();
+      const optionsGroup= await this.adminService.getGroupOptions();
+      const optionsSecondRole = await this.adminService.getSecondRoleOptions();
+      this.fields.push(
+        {
+          name: "user-role",
+          type: InputType.Select,
+          label: "Role",
+          required: true,
+          default: Role.STUDENT,
+          options: optionsRole,
+        },
+        {
+          name: "user-secondRoleId",
+          type: InputType.Select,
+          label: "Deuxième rôle",
+          required: false,
+          default: "",
+          options: optionsSecondRole,
+        },
+        {
+          name: "user-groupId",
+          type: InputType.Select,
+          label: "Groupe",
+          required: false,
+          default: "",
+          options: optionsGroup,
+        },
+      )
       this.userAdminService.getAllUsers().subscribe(
         users => {
           this.users = users;
-          const optionsRole: Option[] = []
-          for (const role of Object.values(Role)) {
-            optionsRole.push({
-              id: role,
-              name: role,
-            })
-          }
-          this.fields.push(
-            {
-              name: "user-role",
-              type: InputType.Select,
-              label: "Role",
-              required: true,
-              default: Role.STUDENT,
-              options: optionsRole,
-            },
-          )
-          const optionsGroup: Option[] = []
-          this.groupAdminService.getAllGroups().subscribe(
-            groups => {
-              for (const group of groups) {
-                optionsGroup.push(<Option>{
-                  id: group.id,
-                  name: group.name,
-                })
-              }
-
-              this.fields.push(
-                {
-                  name: "user-groupId",
-                  type: InputType.Select,
-                  label: "Groupe",
-                  required: false,
-                  default: "",
-                  options: optionsGroup,
-                },
-              )
-              this.loading = false;
-              this.errorMessage = undefined;
-
-            },
-            error => {
-
-            }
-          )
-
+          this.loading = false;
+          this.errorMessage = undefined;
         },
         error => {
           const notConnected = this.authService.getNotConnectedUser(error);

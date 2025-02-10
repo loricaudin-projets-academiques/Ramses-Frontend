@@ -3,6 +3,11 @@ import {Role} from "../features/users/models/role";
 import {UserService} from "../features/users/services/user.service";
 import {Router} from "@angular/router";
 import {User} from "../features/users/models/user";
+import {Option} from "../shared/components/common-form/models/option";
+import {InputType} from "../shared/components/common-form/models/TypeInput";
+import {GroupAdminService} from "./groups/services/group-admin.service";
+import {SecondRoleAdminService} from "./second-role/services/second-role-admin.service";
+import {SecondRole} from "../features/second-role/models/second-role";
 
 @Injectable({
   providedIn: 'root'
@@ -10,8 +15,9 @@ import {User} from "../features/users/models/user";
 export class AdminService {
 
   constructor(
-    private userService: UserService,
     private router: Router,
+    private groupAdminService: GroupAdminService,
+    private secondRoleAdminService: SecondRoleAdminService,
   ) { }
 
 
@@ -22,4 +28,35 @@ export class AdminService {
       this.router.navigate(['/']);
     }
   }
+
+  getRoleOptions() {
+    const optionsRole: Option[] = []
+    for (const role of Object.values(Role)) {
+      optionsRole.push({
+        id: role,
+        name: role,
+      })
+    }
+    return optionsRole
+  }
+
+  async getGroupOptions(): Promise<Option[]> {
+    return this.groupAdminService.getAllGroups().toPromise().then(groups => {
+      // @ts-ignore
+      return groups.map(group => ({
+        id: group.id,
+        name: group.name,
+      }));
+    });
+  }
+  async getSecondRoleOptions(): Promise<Option[]> {
+    return this.secondRoleAdminService.getAllSecondRoles().toPromise().then(secondRoles => {
+      // @ts-ignore
+      return secondRoles.map(secondRole => ({
+        id: secondRole.id,
+        name: secondRole.name,
+      }));
+    });
+  }
+
 }

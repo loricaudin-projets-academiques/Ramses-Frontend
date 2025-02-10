@@ -3,6 +3,8 @@ import {User} from "../../../features/users/models/user";
 import {EMPTY, Observable} from "rxjs";
 import {BaseapiService} from "../../../shared/services/baseapi.service";
 import {Group} from "../../../features/groups/models/group";
+import {Option} from "../../../shared/components/common-form/models/option";
+import {Role} from "../../../features/users/models/role";
 
 @Injectable({
   providedIn: 'root'
@@ -43,4 +45,12 @@ export class UserAdminService extends BaseapiService {
       headers: this.headers
     });
   }
+
+  createUsersCsv(data:any): Observable<any> {
+    return this.http.post(`${this.adminUrl}/users/csv`, data, {
+      headers:this.headers
+    })
+  }
+
+
 }

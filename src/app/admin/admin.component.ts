@@ -15,6 +15,9 @@ import {User} from "../features/users/models/user";
 import {TableUsersAdminComponent} from "./users/components/table/table-users.component";
 import {UserAdminService} from "./users/services/user-admin.service";
 import {NoteAdminService} from "./notes/services/note-admin.service";
+import {TableSecondRolesComponent} from "./second-role/components/table/table-second-roles.component";
+import {SecondRoleAdminService} from "./second-role/services/second-role-admin.service";
+import {SecondRole} from "../features/second-role/models/second-role";
 
 @Component({
   selector: 'app-admin',
@@ -25,6 +28,7 @@ import {NoteAdminService} from "./notes/services/note-admin.service";
     CommonComponentComponent,
     TableNoteAdminComponent,
     TableUsersAdminComponent,
+    TableSecondRolesComponent,
   ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
@@ -35,10 +39,12 @@ export class AdminComponent implements OnInit {
   groups: Group[] = []
   notes: Note[] = []
   users: User[] = []
+  secondRoles: SecondRole[] = []
   constructor(
     private userService: UserService,
     private userAdminService: UserAdminService,
     private noteService: NoteService,
+    private secondRoleService: SecondRoleAdminService,
     private noteAdminService: NoteAdminService,
     private groupAdminService: GroupAdminService,
     private authService: AuthService,
@@ -113,6 +119,27 @@ export class AdminComponent implements OnInit {
             console.error('Erreur lors du chargement des notes:', error);
           }
         },
+      )
+      this.secondRoleService.getAllSecondRoles().subscribe(
+        secondRoles => {
+            this.secondRoles = secondRoles;
+            this.loading = false;
+            this.errorMessage = undefined;
+        },
+        error => {
+          const notConnected = this.authService.getNotConnectedUser(error);
+          if (notConnected) {
+            notConnected.subscribe(user => {
+              this.userService.setCurrentUser(user);
+              window.location.reload();
+            })
+          } else {
+            this.users = [];
+            this.errorMessage = error.message;
+            this.loading = false;
+            console.error('Erreur lors du chargement des notes:', error);
+          }
+        }
       )
     });
   }

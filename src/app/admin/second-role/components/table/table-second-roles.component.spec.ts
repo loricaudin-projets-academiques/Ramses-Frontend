@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FormUserAdminComponent } from './form-user.component';
+import { TableSecondRolesComponent } from './table-second-roles.component';
 
-describe('FormUserComponent', () => {
-  let component: FormUserAdminComponent;
-  let fixture: ComponentFixture<FormUserAdminComponent>;
+describe('TableComponent', () => {
+  let component: TableSecondRolesComponent;
+  let fixture: ComponentFixture<TableSecondRolesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormUserAdminComponent]
+      imports: [TableSecondRolesComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FormUserAdminComponent);
+    fixture = TestBed.createComponent(TableSecondRolesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

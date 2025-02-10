@@ -25,13 +25,14 @@ export class TableUsersAdminComponent {
 
   nbNotifByUser: { id: number, nb: number }[] = [];
   headers: string[] = [
-    'CasId',
-    'Nom',
-    'E-mail',
-    'Role',
-    'Crée le',
-    'Mis à jour le',
-    'Groupe'
+      'CasId',
+      'Nom',
+      'E-mail',
+      'Role',
+      'Deuxième Rôle',
+      'Crée le',
+      'Mis à jour le',
+      'Groupe'
   ]
 
   constructor(

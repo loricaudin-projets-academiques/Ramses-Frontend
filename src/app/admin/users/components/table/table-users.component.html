@@ -1,30 +1,42 @@
 <app-template-table [headers]="headers">
   @if (users.length > 0) {
-  @for (user of users; track user.id) {
-  <tr class="bg-white border-b last:border-none hover:bg-yellow-100">
-    <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
-      {{user.casId}}
-    </td>
-    <td class="px-6 py-4">
-      {{ user.firstName | titlecase }} {{ user.lastName | uppercase }}
-    </td>
-    <td class="px-6 py-4">
-      {{ user.email }}
-    </td>
-    <td class="px-6 py-4 text-center">
-      {{ user.role | titlecase }}
-    </td>
-    <td class="px-6 py-4">
-      {{ user.createdAt | date }}
-    </td>
-    <td class="px-6 py-4">
-      {{ user.updatedAt | date }}
-    </td>
-    <td class="px-6 py-4">
-      @if (user.group) {
-      <a class="text-blue-500 hover:underline" [routerLink]="['/admin/group', user.group.id, 'show']">
-        {{ user.group.name }}
-      </a>
+    @for (user of users; track user.id) {
+      <tr class="bg-white border-b last:border-none hover:bg-yellow-100">
+        <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+          {{user.casId}}
+        </td>
+        <td class="px-6 py-4">
+          {{ user.firstName | titlecase }} {{ user.lastName | uppercase }}
+        </td>
+        <td class="px-6 py-4">
+          {{ user.email }}
+        </td>
+        <td class="px-6 py-4 text-center">
+          {{ user.role | titlecase }}
+        </td>
+        <td class="px-6 py-4 text-center">
+          @if (user.secondRole) {
+            <a class="text-blue-500 hover:underline"
+               [routerLink]="['/admin/second-role', user.secondRole.id, 'show']">
+              {{ user.secondRole.name | titlecase }}
+            </a>
+
+          } @else {
+            -
+          }
+        </td>
+        <td class="px-6 py-4">
+          {{ user.createdAt | date }}
+        </td>
+        <td class="px-6 py-4">
+          {{ user.updatedAt | date }}
+        </td>
+        <td class="px-6 py-4">
+          @if (user.group) {
+              <a class="text-blue-500 hover:underline"
+                 [routerLink]="['/admin/group', user.group.id, 'show']">
+                {{ user.group.name }}
+              </a>
 
       } @else {
       -

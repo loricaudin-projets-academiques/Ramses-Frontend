@@ -5,7 +5,6 @@ import {GroupAdminService} from "../services/group-admin.service";
 import {FormGroupAdminComponent} from "./form/form-group.component";
 import {filter} from "rxjs";
 import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
-import {User} from "../../../features/users/models/user";
 import {UserService} from "../../../features/users/services/user.service";
 import {AuthService} from "../../../core/services/auth.service";
 import {AdminService} from "../../admin.service";
@@ -13,7 +12,6 @@ import {CommonFormComponent} from "../../../shared/components/common-form/common
 import {Field} from "../../../shared/components/common-form/models/field";
 import {InputType} from "../../../shared/components/common-form/models/TypeInput";
 import {FormGroup} from "@angular/forms";
-import {group} from "@angular/animations";
 
 @Component({
   selector: 'app-groups-admin',
@@ -21,7 +19,6 @@ import {group} from "@angular/animations";
   imports: [
     TableGroupsAdminComponent,
     CommonComponentComponent,
-    FormGroupAdminComponent,
     CommonFormComponent
   ],
   templateUrl: './groups-admin.component.html',
