@@ -23,7 +23,7 @@ export class RgpdLogComponent {
 
   isHover: boolean = false;
   srcImageDelete: String = 'icon/delete.png';
-  srcImageDate: String = 'icon/date.png'
+  srcImageDate: String = 'icon/date.png';
 
   onMouseEnter(): void {
     this.isHover = true;

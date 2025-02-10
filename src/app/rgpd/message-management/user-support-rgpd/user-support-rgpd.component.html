@@ -7,6 +7,7 @@
         </div>
 
         <div class="containerChat">
+            @if(displayMessageOrNotificationPage) {
             @if(openMessageFirstTime) {
             @if(loader) {
             <div class="containerLoading">
@@ -16,7 +17,8 @@
             </div>
             }@else {
             @if(messages.length > 0) {
-            <app-message-list [messages]="messages" [userId]="userId" (resetNotif)="resetNotif()"></app-message-list>
+            <app-message-list [messages]="messages" [userId]="userId"
+                (resetNotifMessage)="resetNotifMessage()"></app-message-list>
             }@else {
             <div class="containerLoading">
                 @if(displayError) {
@@ -32,6 +34,10 @@
             }
             }
             }
+            }@else {
+            <app-notification-list [userId]="userId" (resetNbNotif)="resetNbNotification()"></app-notification-list>
+            }
+
         </div>
 
         <div class="containerSendMessage">
@@ -48,11 +54,15 @@
         </div>
 
         <div class="containerOnglet">
-            <div class="ongletMessage">
+            <div class="ongletMessage" (click)="changePageToMessage()"
+                [ngClass]="{'pageClicked' : displayMessageOrNotificationPage, 'pageNotClicked': !displayMessageOrNotificationPage}">
                 <p>Message</p>
+                <app-nb-notification [nbNotif]="nbMessage"></app-nb-notification>
             </div>
-            <div class="ongletNotif">
+            <div class="ongletNotif" (click)="changePageToNotification()"
+                [ngClass]="{'pageClicked' : !displayMessageOrNotificationPage, 'pageNotClicked': displayMessageOrNotificationPage}">
                 <p>Notification</p>
+                <app-nb-notification [nbNotif]="nbNotif"></app-nb-notification>
             </div>
         </div>
     </div>
@@ -66,9 +76,9 @@
             }@else {
             <img [src]="srcImgChat">
             }
-            @if(notif > 0) {
+            @if(nbTotalNotif > 0) {
             <div class="containerNotif">
-                <p>{{notif}}</p>
+                <p>{{nbTotalNotif}}</p>
             </div>
             }
         </div>
@@ -79,9 +89,9 @@
             }@else {
             <img [src]="srcImgChat">
             }
-            @if(notif > 0) {
+            @if(nbTotalNotif > 0) {
             <div class="containerNotif">
-                <p>{{notif}}</p>
+                <p>{{nbTotalNotif}}</p>
             </div>
             }
         </div>

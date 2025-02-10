@@ -1,0 +1,42 @@
+<div class="conntainerNotificationList" #scrollChat>
+    @if(!isLoading) {
+    @if(notificationList.length > 0) {
+    @for (notif of notificationList; track notif.id) {
+    <div class="containerNotification" [ngClass]="{'heightTrue' : type, 'heightFalse' : !type}">
+        <div class="containerTitle">
+            <p> Suppression </p>
+        </div>
+        <div class="containerInfo">
+            <p> {{ notif.message }}</p>
+        </div>
+        @if(type) {
+        <div class="containerButton">
+            <div class="button" (click)="sendNotificationToUser(notif.id, 0)">
+                <p>Accepté</p>
+            </div>
+            <div class="button" (click)="sendNotificationToUser(notif.id, 1)">
+                <p>Refusé</p>
+            </div>
+        </div>
+        }
+        <div class="containerDate">
+            <img [src]="srcImageDate">
+            <p> {{ notif.date | customDate }}</p>
+        </div>
+    </div>
+    }
+    }@else {
+    <div class="containerLoading">
+        <div class="loading">
+            <p>Vous n'avez reçu aucune notification</p>
+        </div>
+    </div>
+    }
+    }@else {
+    <div class="containerLoading">
+        <div class="loading">
+            <p>Chargement ... </p>
+        </div>
+    </div>
+    }
+</div>

@@ -1,0 +1,18 @@
+.containerNotif {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #D65454;
+    height: auto;
+    width: auto;
+    border-radius: 100%;
+    padding-inline: 9px;
+    padding-block: 2px;
+
+    p {
+        margin: 0;
+        color: white;
+        font-size: 13px;
+        font-weight: bold;
+    }
+}

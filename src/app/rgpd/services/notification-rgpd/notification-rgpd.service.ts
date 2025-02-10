@@ -10,82 +10,59 @@ import { TypeOperationModel } from '../../models/type-operation.model';
 })
 export class NotificationRgpdService {
 
-  private notificationList : NotificationRgpdModel[] = [];
-  private urlBase : string = "http://localhost:3000";
-  private urlNotification : string = "notification-rgpd";
-  private urlGetNotificationsUser : string = "notification-user";
-  private urlGetNotificationsAdmin : string = "notification-admin";
-  private urlGetNbNotificationsNotViewUser : string = "notification-not-view-user";
-  private urlGetNbNotificationsNotViewAdmin : string = "notification-not-view-admin";
-  private urlSendNotificationUser : string = "send-notification-user";
-  private urlSendNotificationAdmin : string = "send-notification-admin";
+  private notificationList: NotificationRgpdModel[] = [];
+  private urlBase: string = "http://localhost:3000";
+  private urlNotification: string = "notification-rgpd";
+  private urlGetNotificationsUser: string = "notification-user";
+  private urlGetNotificationsAdmin: string = "notification-admin";
+  private urlGetNbNotificationsNotViewUser: string = "notification-not-view-user";
+  private urlGetNbNotificationsNotViewAdmin: string = "notification-not-view-admin";
+  private urlSendNotificationUser: string = "send-notification-user";
+  private urlSendNotificationAdmin: string = "send-notification-admin";
+  private urlResetNotifNotViewUser: string = "reset-notification-user";
+  private urlResetNotifNotViewAdmin: string = "reset-notification-admin";
 
-  messageDelete : TypeOperationModel[] = [
-      {
-        id : 1, 
-        message : 'Vous êtes sur le point de demander la suppression des données de vos notes.',
-        messageToSend : 'Demande de suppresion de données de notes'
-      }, 
-      {
-        id : 2, 
-        message : 'Vous êtes sur le point de demander la suppression des données sur votre emploie du temps.', 
-        messageToSend : 'Demande de suppresion de l\'emploi du temps'
-      }, 
-      {
-        id : 3, 
-        message : 'Vous êtes sur le point de demander la suppression de vos données personnelles', 
-        messageToSend : 'Demande de suppresion de données des données personnelles',
-      }, 
-      {
-        id : 4, 
-        message : 'Vous êtes sur le point de demander la suppression de vos données concernant les stages/alternances.', 
-        messageToSend : 'Demande de suppresion de données concernant les stages/alternances'
-      }, 
-      {
-        id : 5,
-        message : 'Vous êtes sur le point de demander la suppression de votre compte.', 
-        messageToSend : 'Demande de suppresion du compte',
-      }
-    ]; 
+  messageDelete: TypeOperationModel[] = [
+    {
+      id: 1,
+      message: 'Vous êtes sur le point de demander la suppression des données de vos notes.',
+    },
+    {
+      id: 2,
+      message: 'Vous êtes sur le point de demander la suppression des données sur votre emploie du temps.',
+    },
+    {
+      id: 3,
+      message: 'Vous êtes sur le point de demander la suppression de vos données personnelles',
+    },
+    {
+      id: 4,
+      message: 'Vous êtes sur le point de demander la suppression de vos données concernant les stages/alternances.',
+    },
+    {
+      id: 5,
+      message: 'Vous êtes sur le point de demander la suppression de votre compte.',
+    }
+  ];
 
   constructor(private http: HttpClient) { }
 
-  public getAllTypeMessageDeleting() : TypeOperationModel[] {
+  public getAllTypeMessageDeleting(): TypeOperationModel[] {
     return this.messageDelete;
   }
 
-  public fetchAllNotificationsForUser(userId : number) : Observable<NotificationRgpdModel[]>{
+  public fetchAllNotificationsForUser(userId: number): Observable<NotificationRgpdModel[]> {
     if (this.notificationList.length <= 0) {
       return this.http.get<any[]>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNotificationsUser}/${userId}`).pipe(
         map((data) => {
-            data.forEach((notification: any) => {
-              this.notificationList.push({
-                id: notification.id,
-                userId: notification.userId,
-                message: notification.message,
-                state: notification.state,
-                date: notification.date
-              });
-            });
-          return this.notificationList;
-        })
-      )
-    } else {
-      return of(this.notificationList);
-    }
-  }
-
-  public fetchAllNotificationsForAdmin(userId : number) : Observable<NotificationRgpdModel[]> {
-    if(this.notificationList.length <= 0) {
-      return this.http.get<any[]>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNotificationsAdmin}/${userId}`).pipe(
-        map((data) => {
+          console.log(data)
           data.forEach((notification: any) => {
             this.notificationList.push({
               id: notification.id,
               userId: notification.userId,
               message: notification.message,
               state: notification.state,
-              date: notification.date
+              date: notification.createdAt
             });
           });
           return this.notificationList;
@@ -96,26 +73,47 @@ export class NotificationRgpdService {
     }
   }
 
-  public fetchNbNotificationsNotViewByUser(userId : number) : Observable<number> {
-    return this.http.get<any>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewUser}/${userId}`).pipe( 
+  public fetchAllNotificationsForAdmin(userId: number): Observable<NotificationRgpdModel[]> {
+    if (this.notificationList.length <= 0) {
+      return this.http.get<any[]>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNotificationsAdmin}/${userId}`).pipe(
+        map((data) => {
+          console.log(data)
+          data.forEach((notification: any) => {
+            this.notificationList.push({
+              id: notification.id,
+              userId: notification.userId,
+              message: notification.message,
+              state: notification.state,
+              date: notification.createdAt
+            });
+          });
+          return this.notificationList;
+        })
+      )
+    } else {
+      return of(this.notificationList);
+    }
+  }
+
+  public fetchNbNotificationsNotViewByUser(userId: number): Observable<number> {
+    return this.http.get<any>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewUser}/${userId}`).pipe(
       map((data) => data.nbNotif || 0),
       catchError(() => of(0))
     );
   }
 
-  public fetchNbNotificationsNotViewByAdmin(userId : number) : Observable<number> {
+  public fetchNbNotificationsNotViewByAdmin(userId: number): Observable<number> {
     return this.http.get<any>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewAdmin}/${userId}`).pipe(
       map((data) => data.nbNotif || 0),
       catchError(() => of(0))
     );
   }
 
-  public fetchSendNotificationByUser(userId : number, message : string, typeData : number) : Observable<NotificationRgpdModel> {
-    const encodedMessage = encodeURIComponent(message);
-    const url = `${this.urlBase}/${this.urlNotification}/${this.urlSendNotificationUser}/${userId}/${encodedMessage}/${typeData}`;
+  public fetchSendNotificationByUser(userId: number, typeData: number): Observable<NotificationRgpdModel | null> {
+    const url = `${this.urlBase}/${this.urlNotification}/${this.urlSendNotificationUser}/${userId}/${typeData}`;
     return this.http.post<any>(url, {}).pipe(
       map((data) => {
-        const notification : NotificationRgpdModel = {
+        const notification: NotificationRgpdModel = {
           id: data.id,
           userId: data.userId,
           message: data.message,
@@ -123,16 +121,16 @@ export class NotificationRgpdService {
           date: data.date
         }
         return notification;
-      })
+      }),
+      catchError(() => of(null))
     )
   }
 
-  public fetchSendNotificationByAdmin(userId : number, message : string, typeData : number) : Observable<NotificationRgpdModel> {
-    const encodedMessage = encodeURIComponent(message);
-    const url = `${this.urlBase}/${this.urlNotification}/${this.urlSendNotificationAdmin}/${userId}/${encodedMessage}/${typeData}`;
+  public fetchSendNotificationByAdmin(userId: number, idNotif: number, state: number): Observable<NotificationRgpdModel | null> {
+    const url = `${this.urlBase}/${this.urlNotification}/${this.urlSendNotificationAdmin}/${userId}/${idNotif}/${state}`;
     return this.http.post<any>(url, {}).pipe(
       map((data) => {
-        const notification : NotificationRgpdModel = {
+        const notification: NotificationRgpdModel = {
           id: data.id,
           userId: data.userId,
           message: data.message,
@@ -140,12 +138,30 @@ export class NotificationRgpdService {
           date: data.date
         }
         return notification;
-      })
+      }),
+      catchError(() => of(null))
     )
   }
 
-  public resetNotification() : void {
+  public resetNotification(): void {
     this.notificationList = [];
   }
 
+  public fetchResetAllNotifNotViewByUser(userId: number): Observable<any> {
+    const url = `${this.urlBase}/${this.urlNotification}/${this.urlResetNotifNotViewUser}/${userId}`;
+    return this.http.post<any>(url, {}).pipe(
+      map((data) => {
+        return data
+      }),
+    )
+  }
+
+  public fetchResetAllNotifNotViewByAdmin(userId: number): Observable<any> {
+    const url = `${this.urlBase}/${this.urlNotification}/${this.urlResetNotifNotViewAdmin}/${userId}`;
+    return this.http.post<any>(url, {}).pipe(
+      map((data) => {
+        return data
+      })
+    )
+  }
 }

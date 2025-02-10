@@ -87,14 +87,14 @@ export class MessageRgpdService {
     });
   }
 
-  public fetchNotifMessageByUser(userId: number): Observable<number> {
+  public fetchNbNotifMessageNotViewByUser(userId: number): Observable<number> {
     return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageForUser}/${userId}`).pipe(
       map((data: any) => data.notif),
       catchError(() => of(0))
     );
   }
 
-  public fetchNotifMessageByAdmin(userId: number): Observable<number> {
+  public fetchNbNotifMessageNotViewByAdmin(userId: number): Observable<number> {
     return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageAdmin}/${userId}`).pipe(
       map((data: any) => data.notif),
       catchError(() => of(0))
