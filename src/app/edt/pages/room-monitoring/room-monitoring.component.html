@@ -5,8 +5,8 @@
     <div class="room-selection">
       <label for="roomSelect">Sélectionnez une salle : </label>
       <select id="roomSelect" [(ngModel)]="selectedRoom" (change)="onRoomSelect()">
-        <option *ngFor="let room of getRoomKeys()" [value]="room">
-          {{ room }}
+        <option *ngFor="let room of getRooms()" [value]="room">
+          {{ room.name }}
         </option>
       </select>
     </div>

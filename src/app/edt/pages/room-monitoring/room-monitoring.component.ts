@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
 import { CalendarService } from '../../../services/calendar.service';
+import { RoomService } from '../../../services/room.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
@@ -17,35 +18,13 @@ import { startOfWeek, addWeeks, format, addDays } from 'date-fns';
   styleUrl: './room-monitoring.component.css',
 })
 export class RoomMonitoringComponent {
-  rooms: { [key: string]: string } = {
-    "040": "344",
-    "S01": "118",
-    "S03": "119",
-    "S04": "9113",
-    "S10": "127",
-    "S11": "128",
-    "S12": "129",
-    "S13": "120",
-    "S14": "121",
-    "S15": "130",
-    "S16": "122",
-    "S17": "123",
-    "S18": "126",
-    "S21": "134",
-    "S22": "135",
-    "S23": "132",
-    "S24": "136",
-    "S25": "131",
-    "S26": "133",
-    "S27": "9188"
-  };
+  
   selectedRoom: string = '';
   selectedMonth: string = '';  
   selectedWeek: string = '';   
 
   events: EventInput[] = [];
 
-  hoursByDay: { [key: string]: { occupied: number, free: number } } = {};
   hoursByWeek: { [key: string]: { occupied: number, free: number } } = {};
   hoursByMonth: { [key: string]: { occupied: number, free: number } } = {};
   hoursByYear: { occupied: number, free: number } = { occupied: 0, free: 0 };
@@ -55,8 +34,6 @@ export class RoomMonitoringComponent {
     'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
   ];
 
-
-  hoursPerDay: number = 8;
 
   calendarOptions: CalendarOptions = {
     initialView: 'timeGridWeek',
@@ -84,130 +61,24 @@ export class RoomMonitoringComponent {
     },
   };
 
-  constructor(private calendarService: CalendarService) {}
+  constructor(private roomService: RoomService) {}
 
   onRoomSelect() {
-    this.hoursByDay = {};
-    this.hoursByWeek = {};
-    this.hoursByMonth = {};
-    this.hoursByYear = { occupied: 0, free: 0 };
-
     if (this.selectedRoom) {
-      const roomId = this.rooms[this.selectedRoom];
-      const icsUrl = `https://adelb.univ-lyon1.fr/jsp/custom/modules/plannings/anonymous_cal.jsp?resources=${roomId}&projectId=0&calType=ical&firstDate=2024-08-19&lastDate=2025-08-01`;
 
-      this.calendarService.getCalendarEvents(icsUrl).subscribe({
-        next: (events) => {
-          this.events = events;
-          this.calendarOptions.events = [...this.events];  
-          this.calculateRoomUsage();  
-        },
-        error: (err) => console.error('Erreur lors de la récupération des événements:', err),
-      });
+      const result = this.roomService.makeStats(this.selectedRoom.resourceid)
+      this.hoursByWeek = result.week;
+      this.hoursByMonth = result.month;
+      this.hoursByYear = result.year;
+      this.events = result.events;
+      this.calendarOptions.events = [...this.events];
     }
   }
 
   
-  calculateRoomUsage() {
-    this.events.forEach((event: any) => {
-      const start = new Date(event.start);
-      const end = new Date(event.end);
-      const duration = (end.getTime() - start.getTime()) / (1000 * 60 * 60); 
 
-      
-      const dayKey = start.toISOString().split('T')[0];  
-      if (!this.hoursByDay[dayKey]) {
-        this.hoursByDay[dayKey] = { occupied: 0, free: this.hoursPerDay };
-      }
-      this.hoursByDay[dayKey].occupied += duration;
-      this.hoursByDay[dayKey].free -= duration;
-
-    });
-
-    
-    this.calculateFreeTime();
-  }
-
-  
-  calculateFreeTime() {
-    
-    Object.keys(this.hoursByDay).forEach(dayKey => {
-      const day = this.hoursByDay[dayKey];
-      const startDate = new Date(dayKey); 
-      const monthKey = `${startDate.getFullYear()}-${startDate.getMonth() + 1}`;  
-      const weekKey = `${startDate.getFullYear()}-W${this.getWeekNumber(startDate)}`; 
-      
-      if (!this.hoursByMonth[monthKey]) {
-        this.hoursByMonth[monthKey] = { occupied: 0, free: 0 };
-      }
-      this.hoursByMonth[monthKey].occupied += day.occupied;
-      this.hoursByMonth[monthKey].free += day.free;
-  
-      if (!this.hoursByWeek[weekKey]) {
-        this.hoursByWeek[weekKey] = { occupied: 0, free: 0 };
-      }
-      this.hoursByWeek[weekKey].occupied += day.occupied;
-      this.hoursByWeek[weekKey].free += day.free;
-
-      this.hoursByYear.occupied += day.occupied;
-      this.hoursByYear.free += day.free;
-    });
-    
-    Object.keys(this.hoursByWeek).forEach(weekKey => {
-      const totalOccupied = this.hoursByWeek[weekKey].occupied;
-      const totalFree = this.hoursByWeek[weekKey].free;
-    
-      const missingHours = 40 - (totalOccupied + totalFree);
-    
-      if (missingHours > 0) {
-        this.hoursByWeek[weekKey].free += missingHours;
-        this.hoursByYear.free += missingHours;
-      }
-      
-    });
-
-    Object.keys(this.hoursByMonth).forEach(monthKey => {
-      const days = this.getWeekdayCountInMonth(monthKey);
-      const missingHours = days * 8 - (this.hoursByMonth[monthKey].occupied + this.hoursByMonth[monthKey].free)
-
-      if (missingHours > 0) {
-        this.hoursByMonth[monthKey].free += missingHours;
-      }
-    });
-
-  }
-
-  getWeekdayCountInMonth(monthKey: string): number {
-    const [year, month] = monthKey.split('-').map(Number);  
-    const startOfMonth = new Date(year, month - 1, 1); 
-    const endOfMonth = new Date(year, month, 0); 
-    const daysInMonth = endOfMonth.getDate();
-  
-    let weekdayCount = 0; 
-  
-    // Parcours de tous les jours du mois
-    for (let day = 1; day <= daysInMonth; day++) {
-      const currentDate = new Date(year, month - 1, day);
-      const dayOfWeek = currentDate.getDay(); 
-
-      if (dayOfWeek !== 0 && dayOfWeek !== 6) {
-        weekdayCount++; 
-      }
-    }
-  
-    return weekdayCount;
-  }
-
-
-  
-  getWeekNumber(date: Date): number {
-    const startOfYear = new Date(date.getFullYear(), 0, 1);
-    const days = Math.floor((date.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24));
-    return Math.ceil((days + startOfYear.getDay() + 1) / 7);
-  }
-
-  getRoomKeys(): string[] {
-    return Object.keys(this.rooms);
+  getRooms() {
+    this.roomService.getRooms()
   }
 
   getMonthKeys(): string[] {
