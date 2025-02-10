@@ -3,12 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MaquetteService } from '../../service/maquette.service';
-import { Maquette } from '../../models/maquette.model';
+import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 
 @Component({
   selector: 'app-maquette-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule,BackgroundAnimationComponent],
   templateUrl: './maquette-form.component.html',
   styleUrls: []
 })
