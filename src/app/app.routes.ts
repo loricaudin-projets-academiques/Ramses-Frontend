@@ -6,6 +6,7 @@ import {adminGuard} from "./core/guards/admin.guard";
 import { PlanningGridComponent } from './features/planification/component/planning-grid/planning-grid.component';
 import { RessourceListComponent } from './features/ressource/component/ressource-list/ressource-list.component';
 import { RessourceFormComponent } from './features/ressource/component/ressource-form/ressource-form.component';
+import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -27,14 +28,14 @@ export const routes: Routes = [
   },
   {
     path: 'ressource',
-    component: RessourceListComponent 
-    
+    component: RessourceListComponent
   },
   {
     path: 'ressources/maquettes/:maquetteId/ressources/new',
     component: RessourceFormComponent
+  },
+  {
+    path: 'maquettes/new',
+    component: MaquetteFormComponent
   }
-  
-
-
 ];
