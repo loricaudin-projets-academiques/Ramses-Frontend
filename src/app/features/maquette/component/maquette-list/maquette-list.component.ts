@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { MaquetteService } from '../../services/maquette.service';
+import { MaquetteService } from '../../service/maquette.service';
 import { Maquette } from '../../models/maquette.model';
 
 @Component({

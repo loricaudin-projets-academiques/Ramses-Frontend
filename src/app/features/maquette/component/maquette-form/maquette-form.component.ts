@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MaquetteService } from '../../services/maquette.service';
+import { MaquetteService } from '../../service/maquette.service';
 import { Maquette } from '../../models/maquette.model';
 
 @Component({
@@ -65,7 +65,7 @@ export class MaquetteFormComponent implements OnInit {
 
       request.subscribe({
         next: () => {
-          this.router.navigate(['/ressources/maquettes']);
+          this.router.navigate(['/ressource']);
         },
         error: (err) => {
           this.error = 'Erreur lors de l\'enregistrement';

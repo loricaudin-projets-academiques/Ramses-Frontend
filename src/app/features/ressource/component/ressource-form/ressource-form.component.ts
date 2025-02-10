@@ -88,7 +88,7 @@ export class RessourceFormComponent implements OnInit {
       request.subscribe({
         next: () => {
           console.log("✅ Ressource enregistrée avec succès !");
-          this.router.navigate(['/ressource']); // redirigez selon vos besoins
+          this.router.navigate(['/ressource']);
         },
         error: (err) => {
           this.error = 'Erreur lors de l\'enregistrement';
