@@ -4,13 +4,12 @@ import {NoteDetailsComponent} from "./features/notes/components/details/details.
 import { NoteEditComponent } from './features/notes/components/note-edit/note-edit.component';
 import {adminGuard} from "./core/guards/admin.guard";
 import {CsvReaderComponent} from "./test/test.component";
-import { HomeComponent } from '@sa/home/home.component';
+import { HomeComponent } from '@shared/home/home.component';
 import { OffreComponent } from '@sa/offre/offre.component';
 import { OffreDetailComponent } from '@sa/offre-detail/offre-detail.component';
 import { DiscussionComponent } from '@sa/discussion/discussion.component';
 import { PostulationComponent } from '@sa/postulation/postulation.component';
 import { PageNotFoundComponent } from '@shared/components/page-not-found/page-not-found.component';
-import {RedirectionComponent} from "./redirection/redirection.component";
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -28,6 +27,10 @@ export const routes: Routes = [
   },
   { path: 'test', component: CsvReaderComponent },
 
+  {
+    path: '',
+    component: HomeComponent
+  },
   // Add the offres route
   {
     path: 'offres',
@@ -65,6 +68,5 @@ export const routes: Routes = [
     path: '**',
     component: PageNotFoundComponent
   },
-  { path: 'redirection', component: RedirectionComponent },
 
 ];
