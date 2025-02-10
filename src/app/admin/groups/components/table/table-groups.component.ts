@@ -18,6 +18,7 @@ export class TableGroupsAdminComponent {
   @Input() groups: Group[] = []
   headers: string[] = [
     'Nom',
+    'Semestre',
   ]
   constructor(
     private groupService: GroupAdminService,

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {Router, RouterOutlet} from '@angular/router';
+import { RouterOutlet} from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {AuthService} from "./core/services/auth.service";
 import {UserService} from "./features/users/services/user.service";
@@ -7,7 +7,7 @@ import {HeaderComponent} from "./shared/components/header/header.component";
 import {FooterComponent} from "./shared/components/footer/footer.component";
 import {User} from "./features/users/models/user";
 import {AsyncPipe} from "@angular/common";
-import {filter, Observable} from "rxjs";
+import { Observable} from "rxjs";
 import {LoadingComponent} from "./shared/components/loading/loading.component";
 
 @Component({

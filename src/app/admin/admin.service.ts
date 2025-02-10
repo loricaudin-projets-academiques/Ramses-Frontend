@@ -8,6 +8,7 @@ import {InputType} from "../shared/components/common-form/models/TypeInput";
 import {GroupAdminService} from "./groups/services/group-admin.service";
 import {SecondRoleAdminService} from "./second-role/services/second-role-admin.service";
 import {SecondRole} from "../features/second-role/models/second-role";
+import {Semester} from "../features/groups/models/semester";
 
 @Injectable({
   providedIn: 'root'
@@ -38,6 +39,17 @@ export class AdminService {
       })
     }
     return optionsRole
+  }
+
+  getSemesterOptions() {
+    const optionsSemester: Option[] = []
+    for (const semester of Object.values(Semester)) {
+      optionsSemester.push({
+        id: semester,
+        name: semester,
+      })
+    }
+    return optionsSemester
   }
 
   async getGroupOptions(): Promise<Option[]> {

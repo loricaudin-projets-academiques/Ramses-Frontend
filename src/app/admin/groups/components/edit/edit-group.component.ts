@@ -17,7 +17,6 @@ import {FormGroup} from "@angular/forms";
   selector: 'app-group-edit-admin',
   standalone: true,
   imports: [
-    FormGroupAdminComponent,
     CommonComponentComponent,
     CommonFormComponent,
   ],
@@ -87,13 +86,25 @@ export class EditGroupAdminComponent implements OnInit {
         groupObservable.subscribe(
           (group: Group) => {
             this.group = group;
-            this.fields.push({
+            const options = this.adminService.getSemesterOptions();
+
+            this.fields.push(
+              {
               name: "group-name",
               type: InputType.Text,
               label: "Nom",
               required: true,
               default: group.name,
-            })
+              },
+              {
+                name: "group-semester",
+                type: InputType.Select,
+                label: "Semestre",
+                required: true,
+                default: group.semester,
+                options: options,
+              },
+            )
             this.loading = false;
             this.errorMessage = undefined;
           },

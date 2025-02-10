@@ -80,6 +80,17 @@ export class GroupsAdminComponent implements OnInit {
       filter(user => user !== null)
     ).subscribe(user => {
       this.adminService.checkPermissions(user);
+      const options = this.adminService.getSemesterOptions();
+      this.fields.push(
+        {
+          name: "group-semester",
+          type: InputType.Select,
+          label: "Semestre",
+          required: true,
+          default: "",
+          options: options,
+        },
+      )
       this.groupService.getAllGroups().subscribe(
         groups => {
           this.groups = groups;
