@@ -5,9 +5,9 @@
     <div class="room-selection">
       <label for="roomSelect">Sélectionnez une salle : </label>
       <select id="roomSelect" [(ngModel)]="selectedRoom" (change)="onRoomSelect()">
-        <option *ngFor="let room of getRooms()" [value]="room">
-          {{ room.name }}
-        </option>
+        @for(room of this.allRooms[0]; track $index){
+          <option [value]="room.resourceId">{{ room.name }}</option>
+        }
       </select>
     </div>
 

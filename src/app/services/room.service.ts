@@ -19,6 +19,6 @@ export class RoomService {
   }
 
   makeStats(resourceid: number): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/stats`, { params: { resourceid } });
+    return this.http.get<any[]>(`${this.baseUrl}/stats/${resourceid}`);
   }
 }

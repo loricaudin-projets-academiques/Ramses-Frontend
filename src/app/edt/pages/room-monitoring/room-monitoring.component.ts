@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import { CalendarService } from '../../../services/calendar.service';
 import { RoomService } from '../../../services/room.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
@@ -19,7 +18,7 @@ import { startOfWeek, addWeeks, format, addDays } from 'date-fns';
 })
 export class RoomMonitoringComponent {
   
-  selectedRoom: string = '';
+  selectedRoom: any;
   selectedMonth: string = '';  
   selectedWeek: string = '';   
 
@@ -28,6 +27,8 @@ export class RoomMonitoringComponent {
   hoursByWeek: { [key: string]: { occupied: number, free: number } } = {};
   hoursByMonth: { [key: string]: { occupied: number, free: number } } = {};
   hoursByYear: { occupied: number, free: number } = { occupied: 0, free: 0 };
+
+  allRooms: any[] = [];
 
   monthNames = [
     'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 
@@ -63,22 +64,40 @@ export class RoomMonitoringComponent {
 
   constructor(private roomService: RoomService) {}
 
-  onRoomSelect() {
-    if (this.selectedRoom) {
-
-      const result = this.roomService.makeStats(this.selectedRoom.resourceid)
-      this.hoursByWeek = result.week;
-      this.hoursByMonth = result.month;
-      this.hoursByYear = result.year;
-      this.events = result.events;
-      this.calendarOptions.events = [...this.events];
-    }
+  ngOnInit(): void {
+    console.log(this.getRooms());
   }
 
+  onRoomSelect() {
+    console.log('Selected Room:', this.selectedRoom);
   
+    if (this.selectedRoom) {
+      console.log('Fetching stats for room with resourceId:', this.selectedRoom);
+  
+      this.roomService.makeStats(this.selectedRoom).subscribe(statsArray => {
+        const statsArrayFine = JSON.parse(JSON.stringify(statsArray))
 
-  getRooms() {
-    this.roomService.getRooms()
+        this.hoursByWeek = statsArrayFine.week; 
+        this.hoursByMonth = statsArrayFine.month; 
+        this.hoursByYear = statsArrayFine.year; 
+        this.events = statsArrayFine.events;
+
+        this.calendarOptions.events = [...this.events];
+    }, error => {
+        console.error('Error fetching room stats:', error);
+      });
+  
+    } else {
+      console.error('No room selected or invalid resourceId');
+    }
+  }  
+
+  getRooms(): any[] {
+    this.roomService.getRooms().subscribe((rooms) => {
+      this.allRooms.push(rooms);
+    });
+
+    return this.allRooms;
   }
 
   getMonthKeys(): string[] {

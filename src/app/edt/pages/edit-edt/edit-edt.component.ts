@@ -53,7 +53,7 @@ export class EditEdtComponent implements OnInit {
     editable: true,
     selectable: true,
     slotMinTime: '08:00:00',
-    slotMaxTime: '18:00:00',
+    slotMaxTime: '19:00:00',
     hiddenDays: [0],
     allDaySlot: false,
     eventClick: this.handleEventClick.bind(this),

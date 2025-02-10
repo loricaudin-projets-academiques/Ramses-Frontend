@@ -16,25 +16,36 @@ import { FullCalendarModule } from '@fullcalendar/angular';
 })
 export class AvailableTeacherComponent {
   currentUser = 'zissure'; // Nom d'utilisateur par défaut recuperer le user actuel
+  startDate = '2025-02-03'
+  endDate = '2025-02-08'
   availabilityTypes = {
     FULLY_AVAILABLE: { label: '100% Disponible', color: '#28a745' },
-    PARTIALLY_AVAILABLE: { label: 'Partiellement Disponible', color: '#ffc107' },
+    PARTIALLY_AVAILABLE: { label: 'Disponible mais non idéal', color: '#ffc107' },
     NOT_AVAILABLE: { label: 'Indisponible', color: '#dc3545' },
   };
 
   events: EventInput[] = [];
   calendarOptions: CalendarOptions = {
-    initialView: 'dayGridMonth',
+    initialView: 'timeGridWeek',
     headerToolbar: {
       left: 'prev,next today',
-      center: 'title',
-      right: 'dayGridMonth,timeGridWeek,timeGridDay',
+      right: 'timeGridWeek,timeGridDay',
     },
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     events: this.events,
     selectable: true,
     editable: true,
     select: this.handleSelect.bind(this),
+
+
+    slotMinTime: '08:00:00',
+    slotMaxTime: '19:00:00',
+    hiddenDays: [0,6],
+
+    validRange: {
+      start: this.startDate,
+      end: this.endDate,
+    },
   };
 
   isPopupVisible = false; // Contrôle de la visibilité de la popup
