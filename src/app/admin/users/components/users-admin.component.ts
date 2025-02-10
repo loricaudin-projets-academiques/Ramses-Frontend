@@ -18,6 +18,7 @@ import {Router} from "@angular/router";
 import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.component";
 import {ParseResult} from "papaparse";
 import {SecondRoleAdminService} from "../../second-role/services/second-role-admin.service";
+import {MenuItem} from "../../../shared/models/menu-item";
 
 @Component({
   selector: 'app-users-admin',
@@ -66,11 +67,10 @@ export class UsersAdminComponent implements OnInit{
       default: "",
     },
   ]
+  menuItems: MenuItem[] = []
   constructor(
     private userService: UserService,
     private userAdminService: UserAdminService,
-    private groupAdminService: GroupAdminService,
-    private secondRoleService: SecondRoleAdminService,
     private authService: AuthService,
     private adminService: AdminService,
     private router: Router,

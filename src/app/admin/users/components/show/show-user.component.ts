@@ -5,6 +5,7 @@ import {DatePipe} from "@angular/common";
 import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {AuthService} from "../../../../core/services/auth.service";
 import {UserAdminService} from "../../services/user-admin.service";
+import {MenuItem} from "../../../../shared/models/menu-item";
 
 @Component({
   selector: 'app-show-user-admin',
@@ -22,6 +23,25 @@ export class ShowUserAdminComponent implements OnInit {
   user: User | null = null;
   loading: boolean = false;
   errorMessage: string | undefined;
+  menuItems: MenuItem[] = [
+    {
+      name: 'Gestion utilisateurs',
+      link: '/admin/users'
+    },
+    {
+      name: 'Gestion groupes',
+      link: '/admin/groups'
+    },
+    {
+      name: 'Gestion deuxième rôle',
+      link: '/admin/second-roles'
+    },
+    {
+      name: 'Gestion notes',
+      link: '/admin/notes'
+    },
+  ]
+
   constructor(
     private route: ActivatedRoute,
     private userAdminService: UserAdminService,

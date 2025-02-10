@@ -18,6 +18,7 @@ import {NoteAdminService} from "./notes/services/note-admin.service";
 import {TableSecondRolesComponent} from "./second-role/components/table/table-second-roles.component";
 import {SecondRoleAdminService} from "./second-role/services/second-role-admin.service";
 import {SecondRole} from "../features/second-role/models/second-role";
+import {MenuItem} from "../shared/models/menu-item";
 
 @Component({
   selector: 'app-admin',
@@ -40,6 +41,24 @@ export class AdminComponent implements OnInit {
   notes: Note[] = []
   users: User[] = []
   secondRoles: SecondRole[] = []
+  menuItems: MenuItem[] = [
+    {
+      name: 'Gestion utilisateurs',
+      link: '/admin/users'
+    },
+    {
+      name: 'Gestion groupes',
+      link: '/admin/groups'
+    },
+    {
+      name: 'Gestion deuxième rôle',
+      link: '/admin/second-roles'
+    },
+    {
+      name: 'Gestion notes',
+      link: '/admin/notes'
+    },
+  ]
   constructor(
     private userService: UserService,
     private userAdminService: UserAdminService,
