@@ -8,6 +8,8 @@ import { PlanificationService } from '../../service/planification.service';
 import { RessourceService } from '../../../ressource/service/ressource.service';
 import { Ressource } from '../../../ressource/models/ressource.model';
 import { Planification } from '../../models/planification.model';
+import { MaquetteService } from '../../../maquette/service/maquette.service';
+import { Maquette } from '../../../maquette/models/maquette.model';
 
 @Component({
   selector: 'app-planning-grid',
@@ -24,31 +26,24 @@ export class PlanningGridComponent implements OnInit {
   loading = false;
   error: string | null = null;
   selectedSemaine = 1;
+   maquette: Maquette | null = null;
 
   // Map pour associer rapidement une planification à une ressource (clé : ressourceId)
   planificationMap = new Map<number, Planification>();
 
   constructor(
     private planificationService: PlanificationService,
-    private ressourceService: RessourceService
+    private ressourceService: RessourceService,
+    private maquetteService: MaquetteService,
+
   ) {}
 
   ngOnInit(): void {
-    this.loadRessources();
+    this.loadRessources(1);
     this.loadPlanifications(this.selectedSemaine);
   }
 
-  loadRessources(): void {
-    this.ressourceService.getAll().subscribe({
-      next: (data) => {
-        this.ressources = data;
-      },
-      error: (err) => {
-        this.error = 'Erreur lors du chargement des ressources';
-        console.error('Erreur:', err);
-      }
-    });
-  }
+  
 
   loadPlanifications(semaine: number): void {
     this.loading = true;
@@ -132,5 +127,36 @@ export class PlanningGridComponent implements OnInit {
           console.error("Erreur:", err);
         }
       });
+  }
+  private loadRessources(maquetteId: number): void {
+    this.loading = true;
+    this.error = null;
+    this.ressourceService.getByMaquette(maquetteId)
+      .pipe(finalize(() => (this.loading = false)))
+      .subscribe({
+        next: data => {
+          console.log('Ressources récupérées:', data);
+          this.ressources = data;
+        },
+        error: err => {
+          this.error = 'Erreur lors du chargement des ressources';
+          console.error('Erreur:', err);
+        }
+      });
+  }
+
+  deleteRessource(id: number): void {
+    if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
+      this.ressourceService.delete(id).subscribe({
+        next: () => {
+          // Supprime la ressource supprimée de la liste
+          this.ressources = this.ressources.filter(r => r.id !== id);
+        },
+        error: err => {
+          this.error = 'Erreur lors de la suppression';
+          console.error('Erreur:', err);
+        }
+      });
+    }
   }
 }

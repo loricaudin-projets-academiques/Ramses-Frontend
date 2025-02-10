@@ -63,16 +63,16 @@
           </td>
           <!-- Colonnes heures -->
           <td class="px-6 py-4 whitespace-nowrap">
-            {{ getRessourcePlanification(ressource.id)?.nbHeuresCM || 0 }}h
+            {{ ressource.heuresCM || 0 }}h
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            {{ getRessourcePlanification(ressource.id)?.nbHeuresTD || 0 }}h
+            {{  ressource.heuresTD  || 0 }}h
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            {{ getRessourcePlanification(ressource.id)?.nbHeuresTP || 0 }}h
+            {{  ressource.heuresTP || 0 }}h
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            {{ getRessourcePlanification(ressource.id) ? getHeuresTotal(getRessourcePlanification(ressource.id)!) : 0 }}h
+            {{ressource.heuresTP + ressource.heuresTD +ressource.heuresCM  }}h
           </td>
           <!-- Colonne Professeur -->
           <td class="px-6 py-4 whitespace-nowrap">
@@ -93,7 +93,7 @@
               Éditer
             </button>
             <button 
-              (click)="deletePlanification(ressource.id)"
+              (click)="deleteRessource(ressource.id)"
               class="text-red-600 hover:text-red-900 ml-2">
               Supprimer
             </button>
