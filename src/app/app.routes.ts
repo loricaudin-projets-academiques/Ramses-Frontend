@@ -1,4 +1,9 @@
 import { Routes } from '@angular/router';
+import {NotesComponent} from "./features/notes/components/notes.component";
+import {NoteDetailsComponent} from "./features/notes/components/details/details.component";
+import { NoteEditComponent } from './features/notes/components/note-edit/note-edit.component';
+import {adminGuard} from "./core/guards/admin.guard";
+import {CsvReaderComponent} from "./test/test.component";
 import { HomeComponent } from '@sa/home/home.component';
 import { OffreComponent } from '@sa/offre/offre.component';
 import { OffreDetailComponent } from '@sa/offre-detail/offre-detail.component';
@@ -8,15 +13,20 @@ import { PageNotFoundComponent } from '@shared/components/page-not-found/page-no
 import {RedirectionComponent} from "./redirection/redirection.component";
 
 export const routes: Routes = [
-  // Add the home route
+  { path: 'note/teacher/:id', component: NotesComponent },
+  { path: 'note/:id/details', component: NoteDetailsComponent },
+  { path: 'note/:id/edit', component: NoteEditComponent },
+  { path: 'mesnotes', component: NotesComponent },
   {
-    path: '',
-    component: HomeComponent
+    path: "admin",
+    loadChildren: () => import('./admin/route/admin-routing.module').then((m) => m.AdminRoutingModule),
+    canActivate: [adminGuard],
   },
   {
-    path : 'home',
-    redirectTo: ''
+    path: "rgpd",
+    loadChildren: () => import('./rgpd/rgpd-routing.module').then((m) => m.RgpdRoutingModule),
   },
+  { path: 'test', component: CsvReaderComponent },
 
   // Add the offres route
   {

@@ -1,0 +1,76 @@
+<div class="containerUserSupport">
+
+    <app-template-table [headers]="headers" [displayAction]="false">
+        @if(user) {
+        <tr class="bg-white border-b last:border-none hover:bg-yellow-100">
+            <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                {{user.casId}}
+            </td>
+            <td class="px-6 py-4">
+                {{ user.firstName | titlecase }} {{ user.lastName | uppercase }}
+            </td>
+            <td class="px-6 py-4">
+                {{ user.email }}
+            </td>
+            <td class="px-6 py-4 text-center">
+                {{ user.role | titlecase }}
+            </td>
+            <td class="px-6 py-4">
+                {{ user.createdAt | date }}
+            </td>
+            <td class="px-6 py-4">
+                {{ user.updatedAt | date }}
+            </td>
+        </tr>
+        }
+    </app-template-table>
+    <div class="containerInterfaceUserSupport">
+        <div class="containerTitle">
+            <p> Chat admin </p>
+        </div>
+
+        <div class="containerChat">
+            @if(loader) {
+            <div class="containerLoading">
+                <div class="loading">
+                    <p> Chargement ... </p>
+                </div>
+            </div>
+            }@else {
+            @if(messages.length > 0) {
+            <app-message-list [messages]="messages" [userId]="userId" [state]="true"></app-message-list>
+            }@else {
+            <div class="containerLoading">
+                <div class="loading" [ngClass]="{'animationTiltShaking' : true}">
+                    <p> Le service support à l'aide aux utilisateurs est indisponible</p>
+                </div>
+            </div>
+            }
+            }
+        </div>
+
+        <div class="containerSendMessage">
+            <form class="containerInputMessage" [formGroup]="formGroup">
+                <input class="inputText" type="text" formControlName="messageInput" />
+                <button (click)="onButtonSendClick()">
+                    @if(animationZoom) {
+                    <img [src]="srcImgSend" class="imgSend">
+                    }@else {
+                    <img [src]="srcImgSend" class="imgSend">
+                    }
+                </button>
+            </form>
+        </div>
+
+        <div class="containerOnglet">
+            <div class="ongletMessage">
+                <p>Message</p>
+            </div>
+            <div class="ongletNotif">
+                <p>Notification</p>
+            </div>
+        </div>
+    </div>
+
+
+</div>

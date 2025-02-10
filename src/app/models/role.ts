@@ -1,6 +1,0 @@
-export enum Role {
-  ADMIN = 'ADMIN',
-  ETUDIANT = 'ETUDIANT',
-  PROFESSEUR = 'PROFESSEUR',
-  STAFF = 'STAFF',
-}

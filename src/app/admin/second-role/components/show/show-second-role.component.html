@@ -1,0 +1,9 @@
+<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+  @if (secondRole) {
+    <div style="display: flex; justify-content: center;">
+      <a [routerLink]="['/admin/second-roles']">Retour</a>
+    </div>
+    <p style="text-align: center">Rôle principal: {{secondRole.mainRole}}</p>
+    <p style="text-align: center">Nom: {{secondRole.name}}</p>
+  }
+</app-common-component>

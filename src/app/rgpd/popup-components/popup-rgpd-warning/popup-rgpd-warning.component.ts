@@ -1,0 +1,18 @@
+import { Component } from '@angular/core';
+import { AbstractPopup } from '../abstract-popup';
+import { RgpdButtonComponent } from '../../rgpd-button/rgpd-button.component';
+import { NgClass } from '@angular/common';
+
+@Component({
+  selector: 'app-popup-rgpd-warning',
+  standalone: true,
+  imports: [RgpdButtonComponent, NgClass],
+  templateUrl: './popup-rgpd-warning.component.html',
+  styleUrls: ['./popup-rgpd-warning.component.css', '../../styles/popup.css']
+})
+export class PopupRgpdWarningComponent extends AbstractPopup {
+
+  override nbPagination: number = 1;
+  override tabPagination: number[] = [];
+
+}

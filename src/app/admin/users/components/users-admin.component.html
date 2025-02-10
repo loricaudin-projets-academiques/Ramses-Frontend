@@ -1,0 +1,14 @@
+<app-common-component [loading]="loading" [errorMessage]="errorMessage" [successMessage]="successMessage">
+  @if (fields.length == 7) {
+    <div class="flex justify-center">
+      <app-csv-reader (onInputChange)="onInputCsv($event)" label="Importer des utilisateurs (csv)"></app-csv-reader>
+
+    </div>
+    <div style="width: 60%; margin: auto">
+      <app-common-form submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+    </div>
+  }
+  <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
+    <app-table-users-admin [users]="users" />
+  </div>
+</app-common-component>

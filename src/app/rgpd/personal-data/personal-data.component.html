@@ -1,0 +1,22 @@
+<div class="containerPersonalData" (click)="onClick()">
+    <div class="containerTitle">
+        <p>Vos données</p>
+    </div>
+    @if(isLoading) {
+    <div class="containerLoading">
+        <p>Loading ...</p>
+    </div>
+    }@else {
+    <div class="containerData">
+        <p class="id"> CasId : {{personalData.casId}}</p>
+        <p>Nom : {{personalData.lastName}}</p>
+        <p>Prénom : {{personalData.firstName}}</p>
+        <p>Email : {{personalData.email}}</p>
+        <p>Né(e) le : {{personalData.dateBorn | date:'dd/MM/yyyy'}}</p>
+        <p>Statut : {{personalData.role}}</p>
+    </div>
+    }
+
+
+    <div class="containerHollow"></div>
+</div>

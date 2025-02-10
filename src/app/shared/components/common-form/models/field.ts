@@ -1,0 +1,13 @@
+import {InputType} from "./TypeInput";
+import {FormControl} from "@angular/forms";
+import {Option} from "./option";
+
+export interface Field {
+  name: string,
+  type: InputType,
+  label: string,
+  required: boolean,
+  default: any,
+  control?: FormControl,
+  options?: Option[],
+}

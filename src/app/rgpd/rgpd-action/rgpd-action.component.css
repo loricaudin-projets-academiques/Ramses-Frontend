@@ -1,0 +1,63 @@
+.containerRgpdAction {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template: 13% 80% 7% / 100%;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    p {
+        margin: 0;
+    }
+}
+
+.containerCenter {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.containerDescription {
+    padding-inline: 40px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.containerUnderline {
+    height: 1px;
+    width: 80%;
+    background-color: black;
+}
+
+.containerLittleUnderline {
+    height: 1px;
+    width: 50%;
+    background-color: black;
+    margin-top: 30px;
+}
+
+.marginTopTitle {
+    margin-top: 10px;
+}
+
+.marginTopDescription {
+    margin-top: 10px;
+}
+
+.border {
+    border-top: solid black 1px;
+}
+
+.fontSizeCliquez {
+    font-size: 15px;
+}

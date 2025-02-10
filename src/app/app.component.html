@@ -1,10 +1,15 @@
 <header>
-  <app-header [currentUser]="currentUser" />
+  <app-header [currentUser]="currentUser$ | async"/>
 </header>
 <main>
-  <router-outlet />
+  @if (!loading) {
+    <router-outlet />
+  } @else {
+    <app-loading />
+
+  }
 </main>
 <footer>
-  <app-footer></app-footer>
+  <app-footer />
 </footer>
 
