@@ -14,6 +14,7 @@ import {initFlowbite} from "flowbite";
 export class CommonComponentComponent implements AfterViewChecked {
   @Input() errorMessage?: string;
   @Input() loading: boolean = false;
+  @Input() successMessage?: string;
 
   ngAfterViewChecked() {
     initFlowbite();

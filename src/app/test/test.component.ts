@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import * as Papa from 'papaparse'
+import * as Papa from 'papaparse';
 import {JsonPipe} from "@angular/common";
 import {BaseapiService} from "../shared/services/baseapi.service";
 
@@ -31,6 +31,7 @@ export class CsvReaderComponent {
         complete: (result) => {
           console.log(result.data);
           this.csvData = result.data;
+
           this.baseApi.test(this.csvData).subscribe((data: any) => {
             console.log(data)
           })

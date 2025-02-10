@@ -1,6 +1,9 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage">
-  <h1 class="text-center text-3xl">Ajouter un user</h1>
+<app-common-component [loading]="loading" [errorMessage]="errorMessage" [successMessage]="successMessage">
   @if (fields.length == 6) {
+    <div class="flex justify-center">
+      <app-csv-reader (onInputChange)="onInputCsv($event)" label="Importer des utilisateurs (csv)"></app-csv-reader>
+
+    </div>
     <div style="width: 60%; margin: auto">
       <app-common-form submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
     </div>

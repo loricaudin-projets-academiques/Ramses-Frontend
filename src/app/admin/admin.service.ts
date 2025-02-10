@@ -10,7 +10,6 @@ import {User} from "../features/users/models/user";
 export class AdminService {
 
   constructor(
-    private userService: UserService,
     private router: Router,
   ) { }
 

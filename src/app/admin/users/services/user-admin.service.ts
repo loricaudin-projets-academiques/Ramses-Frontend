@@ -43,4 +43,10 @@ export class UserAdminService extends BaseapiService {
       headers: this.headers
     });
   }
+
+  createUsersCsv(data:any): Observable<any> {
+    return this.http.post(`${this.adminUrl}/users/csv`, data, {
+      headers:this.headers
+    })
+  }
 }

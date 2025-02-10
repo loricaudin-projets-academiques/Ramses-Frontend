@@ -44,7 +44,6 @@ export class CommonFormComponent implements OnInit {
         return <FormControl<any>>control
     }
     onSubmit() {
-      console.log()
       if (this.form && this.form.valid) {
 
         this.pushResultToParent.emit(this.form);
