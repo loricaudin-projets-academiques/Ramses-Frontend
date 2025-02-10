@@ -25,8 +25,9 @@ import {InputType} from "./models/TypeInput";
 })
 export class CommonFormComponent implements OnInit {
     form: FormGroup | undefined;
-    @Input() fields!: Field[]
-    @Input() submitValue!: string
+    @Input() fields!: Field[];
+    @Input() submitValue!: string;
+    @Input() entityName?: string;
     @Output() pushResultToParent: EventEmitter<FormGroup> = new EventEmitter();
     constructor(private fb: FormBuilder) {}
     ngOnInit() {
@@ -40,12 +41,12 @@ export class CommonFormComponent implements OnInit {
       );
     }
 
+
     getFormControl(control: AbstractControl | undefined): FormControl {
         return <FormControl<any>>control
     }
     onSubmit() {
       if (this.form && this.form.valid) {
-
         this.pushResultToParent.emit(this.form);
       }
     }

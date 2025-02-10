@@ -12,6 +12,8 @@ import {CommonFormComponent} from "../../../../shared/components/common-form/com
 import {Field} from "../../../../shared/components/common-form/models/field";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
 import {FormGroup} from "@angular/forms";
+import {MenuItem} from "../../../../shared/models/menu-item";
+import {User} from "../../../../features/users/models/user";
 
 @Component({
   selector: 'app-group-edit-admin',
@@ -29,6 +31,32 @@ export class EditGroupAdminComponent implements OnInit {
   errorMessage: string | undefined;
   id: number | null = null;
   fields:Field[] = []
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'save',
+      onClick: () => {
+        const submit = document.getElementById('groupsubmit');
+        if (submit) {
+          submit.click();
+        }
+      }
+    },
+    {
+      side: false,
+      type: 'delete',
+      onClick: () => {
+        if (this.group && confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
+
+          this.groupAdminService.deleteGroupeById(this.group.id).subscribe(
+            (group) => {
+              this.router.navigate(['/admin/groups']);
+            }
+          )
+        }
+      }
+    }
+  ]
   constructor(
       private route: ActivatedRoute,
       private groupAdminService: GroupAdminService,

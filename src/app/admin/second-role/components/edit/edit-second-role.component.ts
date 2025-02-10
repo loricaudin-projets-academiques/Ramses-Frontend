@@ -13,6 +13,8 @@ import {AdminService} from "../../../admin.service";
 import {Option} from "../../../../shared/components/common-form/models/option";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
 import {Role} from "../../../../features/users/models/role";
+import {MenuItem} from "../../../../shared/models/menu-item";
+import {User} from "../../../../features/users/models/user";
 
 @Component({
   selector: 'app-edit-second-role-admin',
@@ -30,7 +32,31 @@ export class EditSecondRoleAdminComponent implements OnInit {
   loading: boolean = false;
   errorMessage: string | undefined;
   fields:Field[] = []
-
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'save',
+      onClick: () => {
+        const submit = document.getElementById('secondrolesubmit');
+        if (submit) {
+          submit.click();
+        }
+      }
+    },
+    {
+      side: false,
+      type: 'delete',
+      onClick: () => {
+        if (this.secondRole && confirm('Êtes-vous sûr de vouloir supprimer ce rôle ?')) {
+          this.secondRoleService.deleteSecondRoleById(this.secondRole?.id).subscribe(
+            (secondRole) => {
+              this.router.navigate(['/admin/second-roles']);
+            }
+          )
+        }
+      }
+    }
+  ]
   constructor(
     private route: ActivatedRoute,
     private secondRoleService: SecondRoleAdminService,

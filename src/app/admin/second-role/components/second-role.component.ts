@@ -13,6 +13,7 @@ import {SecondRoleAdminService} from "../services/second-role-admin.service";
 import {Option} from "../../../shared/components/common-form/models/option";
 import {AuthService} from "../../../core/services/auth.service";
 import {TableSecondRolesComponent} from "./table/table-second-roles.component";
+import {MenuItem} from "../../../shared/models/menu-item";
 
 @Component({
   selector: 'app-second-role-admin',
@@ -38,7 +39,13 @@ export class SecondRoleAdminComponent implements OnInit {
       default: "",
     },
   ]
-
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'back',
+      link: '/admin',
+    },
+  ]
   constructor(
     private adminService: AdminService,
     private userService: UserService,

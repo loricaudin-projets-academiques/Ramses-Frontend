@@ -66,7 +66,7 @@ export class AdminService {
       // @ts-ignore
       return secondRoles.map(secondRole => ({
         id: secondRole.id,
-        name: secondRole.name,
+        name: secondRole.name + " (" + secondRole.mainRole + ")",
       }));
     });
   }

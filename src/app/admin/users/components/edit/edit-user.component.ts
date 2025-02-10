@@ -11,10 +11,7 @@ import {CommonFormComponent} from "../../../../shared/components/common-form/com
 import {Field} from "../../../../shared/components/common-form/models/field";
 import {FormGroup} from "@angular/forms";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
-import {Option} from "../../../../shared/components/common-form/models/option";
-import {Role} from "../../../../features/users/models/role";
-import {GroupAdminService} from "../../../groups/services/group-admin.service";
-import {SecondRoleAdminService} from "../../../second-role/services/second-role-admin.service";
+import {MenuItem} from "../../../../shared/models/menu-item";
 
 @Component({
   selector: 'app-edit-user-admin',
@@ -32,11 +29,34 @@ export class EditUserAdminComponent implements OnInit {
   errorMessage: string | undefined;
   id: number | null = null;
   fields:Field[] = []
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'save',
+      onClick: () => {
+        const submit = document.getElementById('usersubmit');
+        if (submit) {
+          submit.click();
+        }
+      }
+    },
+    {
+      side: false,
+      type: 'delete',
+      onClick: () => {
+        if (this.user && confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
+          this.userAdminService.deleteUserById(this.user?.id).subscribe(
+            (user: User) => {
+              this.router.navigate(['/admin/users']);
+            }
+          )
+        }
+      }
+    }
+  ]
   constructor(
     private userAdminService: UserAdminService,
     private userService: UserService,
-    private groupAdminService: GroupAdminService,
-    private secondRoleService: SecondRoleAdminService,
     private adminService: AdminService,
     private route: ActivatedRoute,
     private authService: AuthService,

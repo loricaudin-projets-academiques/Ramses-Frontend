@@ -43,7 +43,7 @@ export class SecondRoleAdminService extends BaseapiService {
     })
   }
 
-  deleteSecondRoleById(id: number) {
+  deleteSecondRoleById(id: number | undefined) {
     return this.http.delete<SecondRole>(`${this.adminUrl}/second-role/${id}`, {
       headers: this.headers
     });

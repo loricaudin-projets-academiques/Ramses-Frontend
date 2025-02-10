@@ -1,4 +1,4 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-people-group'></i> Gestion Groupes">
   <h1 class="text-center text-3xl">Ajouter un groupe</h1>
   <div style="width: 60%; margin: auto">
     <app-common-form submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>

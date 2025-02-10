@@ -1,8 +1,5 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-people-group\'></i> Groupe ' + group?.name">
   @if (group) {
-    <div style="display: flex; justify-content: center;">
-      <a [routerLink]="['/admin/groups']">Retour</a>
-    </div>
     <p style="text-align: center">Nom: {{group.name}}</p>
   }
 </app-common-component>

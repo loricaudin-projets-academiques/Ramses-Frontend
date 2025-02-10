@@ -12,6 +12,7 @@ import {CommonFormComponent} from "../../../shared/components/common-form/common
 import {Field} from "../../../shared/components/common-form/models/field";
 import {InputType} from "../../../shared/components/common-form/models/TypeInput";
 import {FormGroup} from "@angular/forms";
+import {MenuItem} from "../../../shared/models/menu-item";
 
 @Component({
   selector: 'app-groups-admin',
@@ -37,7 +38,13 @@ export class GroupsAdminComponent implements OnInit {
       default: "",
     },
   ]
-
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'back',
+      link: '/admin',
+    },
+  ]
   constructor(
     private userService: UserService,
     private groupService: GroupAdminService,

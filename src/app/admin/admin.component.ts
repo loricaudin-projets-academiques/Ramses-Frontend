@@ -44,19 +44,23 @@ export class AdminComponent implements OnInit {
   menuItems: MenuItem[] = [
     {
       name: 'Gestion utilisateurs',
-      link: '/admin/users'
+      link: '/admin/users',
+      side: true,
     },
     {
       name: 'Gestion groupes',
-      link: '/admin/groups'
+      link: '/admin/groups',
+      side: true,
     },
     {
       name: 'Gestion deuxième rôle',
-      link: '/admin/second-roles'
+      link: '/admin/second-roles',
+      side: true,
     },
     {
       name: 'Gestion notes',
-      link: '/admin/notes'
+      link: '/admin/notes',
+      side: true,
     },
   ]
   constructor(

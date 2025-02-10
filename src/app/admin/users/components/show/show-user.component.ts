@@ -6,6 +6,7 @@ import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {AuthService} from "../../../../core/services/auth.service";
 import {UserAdminService} from "../../services/user-admin.service";
 import {MenuItem} from "../../../../shared/models/menu-item";
+import {DomSanitizer, SafeHtml} from "@angular/platform-browser";
 
 @Component({
   selector: 'app-show-user-admin',
@@ -25,28 +26,38 @@ export class ShowUserAdminComponent implements OnInit {
   errorMessage: string | undefined;
   menuItems: MenuItem[] = [
     {
-      name: 'Gestion utilisateurs',
-      link: '/admin/users'
+      side: false,
+      type: 'back',
+      link: '/admin/users',
     },
     {
-      name: 'Gestion groupes',
-      link: '/admin/groups'
+      side: false,
+      type: 'delete',
+      onClick: () => {
+        if (this.user && confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
+          this.userAdminService.deleteUserById(this.user?.id).subscribe(
+            (user: User) => {
+              this.router.navigate(['/admin/users']);
+            }
+          )
+        }
+      }
     },
     {
-      name: 'Gestion deuxième rôle',
-      link: '/admin/second-roles'
-    },
-    {
-      name: 'Gestion notes',
-      link: '/admin/notes'
-    },
+      side: false,
+      type: 'edit',
+      onClick: () => {
+        if (this.user) {
+          this.router.navigate(['/admin/user', this.user.id, 'edit']);
+        }
+      }
+    }
   ]
-
   constructor(
     private route: ActivatedRoute,
     private userAdminService: UserAdminService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
   ) {
 
   }
@@ -62,6 +73,7 @@ export class ShowUserAdminComponent implements OnInit {
         this.router.navigate(['/']);
       }
     }
+
     this.userAdminService.getUserById(this.id).subscribe(
       user => {
         this.user = user;

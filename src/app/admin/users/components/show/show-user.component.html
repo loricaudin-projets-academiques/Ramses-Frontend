@@ -1,8 +1,5 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user\'></i> Utilisateur ' + user?.casId">
   @if (user) {
-    <div style="display: flex; justify-content: center;">
-      <a [routerLink]="['/admin/users']">Retour</a>
-    </div>
     <p style="text-align: center">Nom: {{user.lastName}}</p>
     <p style="text-align: center">Prénom: {{user.firstName}}</p>
     <p style="text-align: center">Role: {{user.role}}</p>

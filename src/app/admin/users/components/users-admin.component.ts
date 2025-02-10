@@ -11,13 +11,10 @@ import {AdminService} from "../../admin.service";
 import {filter} from "rxjs";
 import {UserAdminService} from "../services/user-admin.service";
 import {FormGroup} from "@angular/forms";
-import {GroupAdminService} from "../../groups/services/group-admin.service";
-import {Option} from "../../../shared/components/common-form/models/option";
 import {Role} from "../../../features/users/models/role";
 import {Router} from "@angular/router";
 import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.component";
 import {ParseResult} from "papaparse";
-import {SecondRoleAdminService} from "../../second-role/services/second-role-admin.service";
 import {MenuItem} from "../../../shared/models/menu-item";
 
 @Component({
@@ -67,7 +64,13 @@ export class UsersAdminComponent implements OnInit{
       default: "",
     },
   ]
-  menuItems: MenuItem[] = []
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'back',
+      link: '/admin',
+    },
+  ]
   constructor(
     private userService: UserService,
     private userAdminService: UserAdminService,
