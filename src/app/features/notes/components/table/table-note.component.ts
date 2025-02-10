@@ -1,8 +1,8 @@
-import {Component, Input} from '@angular/core';
-import {TemplateTableComponent} from "../../../../shared/components/template-table/template-table.component";
-import {DatePipe, TitleCasePipe} from "@angular/common";
-import {Note} from "../../models/note";
-import {RouterLink} from "@angular/router";
+import { Component, Input, OnInit } from '@angular/core';
+import { TemplateTableComponent } from '../../../../shared/components/template-table/template-table.component';
+import { DatePipe, TitleCasePipe } from '@angular/common';
+import { Note } from '../../models/note';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -33,9 +33,19 @@ export class TableNoteComponent {
       retard: 0
     }
 
+    isIntroModalOpen = false;
+
     constructor() {}
 
+    ngOnInit(): void {}
 
+    openIntroModal(): void {
+      this.isIntroModalOpen = true;
+    }
+
+    closeIntroModal(): void {
+      this.isIntroModalOpen = false;
+    }
 
     /**
      * Retourne le nombre de notes proches de l'échéance de rendu de 3 semaines
