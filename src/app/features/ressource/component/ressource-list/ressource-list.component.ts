@@ -12,8 +12,7 @@ import { MaquetteListComponent } from '../../../maquette/component/maquette-list
 @Component({
   selector: 'app-ressource-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, BackgroundAnimationComponent],
-  imports: [CommonModule, RouterModule, MaquetteListComponent],
+  imports: [CommonModule, RouterModule, BackgroundAnimationComponent, MaquetteListComponent],
   templateUrl: './ressource-list.component.html',
   styleUrls: []
 })
