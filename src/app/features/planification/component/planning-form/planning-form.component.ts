@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { finalize } from 'rxjs/operators';
+
 import { PlanificationService } from '../../service/planification.service';
 import { RessourceService } from '../../../ressource/service/ressource.service';
 import { Ressource } from '../../../ressource/models/ressource.model';
@@ -27,8 +29,10 @@ export class PlanningFormComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router
   ) {
+    // Récupération de la semaine depuis l'URL (on suppose qu'elle est toujours présente)
     this.semaine = +this.route.snapshot.paramMap.get('semaine')!;
-    
+
+    // Création du formulaire avec des valeurs par défaut et validations
     this.planificationForm = this.fb.group({
       nbHeuresCM: [0, [Validators.required, Validators.min(0)]],
       nbHeuresTD: [0, [Validators.required, Validators.min(0)]],
@@ -39,26 +43,25 @@ export class PlanningFormComponent implements OnInit {
   ngOnInit(): void {
     const ressourceId = this.route.snapshot.paramMap.get('ressourceId');
     if (ressourceId) {
-      this.loadRessource(+ressourceId);
-      this.loadPlanification(+ressourceId, this.semaine);
+      const id = +ressourceId;
+      this.loadRessource(id);
+      this.loadPlanification(id, this.semaine);
     }
   }
 
-  loadRessource(id: number): void {
+  private loadRessource(id: number): void {
     this.ressourceService.getOne(id).subscribe({
-      next: (data) => {
-        this.ressource = data;
-      },
-      error: (err) => {
+      next: data => this.ressource = data,
+      error: err => {
         this.error = 'Erreur lors du chargement de la ressource';
         console.error('Erreur:', err);
       }
     });
   }
 
-  loadPlanification(ressourceId: number, semaine: number): void {
+  private loadPlanification(ressourceId: number, semaine: number): void {
     this.planificationService.getByRessource(ressourceId).subscribe({
-      next: (planifications) => {
+      next: planifications => {
         const planification = planifications.find(p => p.semaine === semaine);
         if (planification) {
           this.planificationForm.patchValue({
@@ -68,7 +71,7 @@ export class PlanningFormComponent implements OnInit {
           });
         }
       },
-      error: (err) => {
+      error: err => {
         this.error = 'Erreur lors du chargement de la planification';
         console.error('Erreur:', err);
       }
@@ -76,24 +79,29 @@ export class PlanningFormComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if (this.planificationForm.valid) {
-      this.loading = true;
-      const planificationData = {
-        ...this.planificationForm.value,
-        ressourceId: this.ressource?.id,
-        semaine: this.semaine
-      };
+    if (this.planificationForm.invalid) {
+      return;
+    }
+    this.loading = true;
+    const planificationData = {
+      ...this.planificationForm.value,
+      ressourceId: this.ressource?.id,
+      semaine: this.semaine
+    };
 
-      this.planificationService.create(planificationData).subscribe({
-        next: () => {
-          this.router.navigate(['/planning']);
-        },
-        error: (err) => {
+    this.planificationService.create(planificationData)
+      .pipe(finalize(() => this.loading = false))
+      .subscribe({
+        next: () => this.router.navigate(['/planning']),
+        error: err => {
           this.error = 'Erreur lors de l\'enregistrement';
-          this.loading = false;
           console.error('Erreur:', err);
         }
       });
-    }
   }
+
+  // Getters pour accéder facilement aux contrôles du formulaire dans le template (optionnel)
+  get nbHeuresCM() { return this.planificationForm.get('nbHeuresCM'); }
+  get nbHeuresTD() { return this.planificationForm.get('nbHeuresTD'); }
+  get nbHeuresTP() { return this.planificationForm.get('nbHeuresTP'); }
 }

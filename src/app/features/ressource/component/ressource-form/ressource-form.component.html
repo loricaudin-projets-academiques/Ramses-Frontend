@@ -21,66 +21,75 @@
         
         <!-- Code -->
         <div>
-          <label class="block text-sm font-medium text-gray-700">Code</label>
-          <input 
-            type="text" 
-            formControlName="code"
-            placeholder="R3.01"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          >
+          <label class="block text-sm font-medium text-gray-700">
+            Code
+            <input 
+              type="text" 
+              name="code" 
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" 
+            />
+          </label>
+          
         </div>
   
         <!-- Nom -->
         <div>
-          <label class="block text-sm font-medium text-gray-700">Nom</label>
-          <input 
-            type="text" 
-            formControlName="nom"
-            placeholder="Nom de la ressource"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          >
+          <label class="block text-sm font-medium text-gray-700">
+            Nom
+            <input 
+              type="text" 
+              name="nom" 
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" 
+            />
+          </label>
+          
         </div>
   
         <!-- Description -->
         <div>
-          <label class="block text-sm font-medium text-gray-700">Description</label>
+          <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
           <textarea 
+            id="description"
             formControlName="description"
             rows="3"
             class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
           ></textarea>
         </div>
+        
   
         <!-- Heures -->
         <div class="grid grid-cols-3 gap-4">
           <div>
-            <label class="block text-sm font-medium text-gray-700">Heures CM</label>
-            <input 
-              type="number" 
-              formControlName="heuresCM"
-              min="0"
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-            >
+            <label class="block text-sm font-medium text-gray-700">
+              Heures CM
+              <input 
+                name="heuresCM" 
+                type="number" 
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              />
+            </label>
           </div>
   
           <div>
-            <label class="block text-sm font-medium text-gray-700">Heures TD</label>
-            <input 
-              type="number" 
-              formControlName="heuresTD"
-              min="0"
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-            >
+            <label class="block text-sm font-medium text-gray-700">
+              Heures TD
+              <input 
+                name="heuresTD" 
+                type="number" 
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              />
+            </label>
           </div>
   
           <div>
-            <label class="block text-sm font-medium text-gray-700">Heures TP</label>
-            <input 
-              type="number" 
-              formControlName="heuresTP"
-              min="0"
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-            >
+            <label class="block text-sm font-medium text-gray-700">
+              Heures TP
+              <input 
+                name="heuresTP" 
+                type="number" 
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              />
+            </label>
           </div>
         </div>
   
