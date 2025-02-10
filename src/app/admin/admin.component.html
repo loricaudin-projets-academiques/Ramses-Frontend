@@ -52,6 +52,32 @@
       </div>
     </div>
     <div class="alternate-odd-even">
+      <h2 id="accordion-collapse-heading-second-roles">
+        <button type="button"
+                class="flex items-center justify-between w-full p-5 font-semibold gap-3"
+                data-accordion-target="#accordion-collapse-body-second-roles"
+                aria-expanded="false"
+                aria-controls="accordion-collapse-body-second-roles">
+          <span>Deuxième Rôle</span>
+          <svg data-accordion-icon class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/>
+          </svg>
+        </button>
+      </h2>
+      <div
+        id="accordion-collapse-body-second-roles"
+        class="hidden p-5 rounded-b-xl text-left"
+        aria-labelledby="accordion-collapse-heading-second-roles">
+        <button class="text-yellow-700 hover:text-yellow-900"
+                [routerLink]="['/admin/second-roles']">
+          <span class="text-xl">Gestion </span>
+          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
+        </button>
+<!--        <app-table-groups-admin [groups]="groups" />-->
+
+      </div>
+    </div>
+    <div class="alternate-odd-even">
       <h2 id="accordion-collapse-heading-notes">
         <button type="button"
                 class="flex items-center justify-between w-full p-5 font-semibold gap-3"

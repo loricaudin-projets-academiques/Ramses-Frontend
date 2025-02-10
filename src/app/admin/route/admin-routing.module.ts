@@ -8,9 +8,11 @@ import {UsersAdminComponent} from "../users/components/users-admin.component";
 import {ShowUserAdminComponent} from "../users/components/show/show-user.component";
 import {EditUserAdminComponent} from "../users/components/edit/edit-user.component";
 import {ShowGroupAdminComponent} from "../groups/components/show/show-group.component";
+import {SecondRoleAdminComponent} from "../second-role/components/second-role.component";
 
 const routes: Routes = [
   { path: '', component: AdminComponent },
+  { path: 'second-roles', component: SecondRoleAdminComponent },
   { path: 'groups', component: GroupsAdminComponent },
   { path: 'group/:id/show', component: ShowGroupAdminComponent },
   { path: 'group/:id/edit', component: EditGroupAdminComponent },
@@ -19,6 +21,7 @@ const routes: Routes = [
   { path: 'users', component: UsersAdminComponent },
   { path: 'user/:id/show', component: ShowUserAdminComponent },
   { path: 'user/:id/edit', component: EditUserAdminComponent },
+
 ];
 
 @NgModule({
