@@ -2,8 +2,9 @@
   <app-header [currentUser]="currentUser$ | async"/>
 </header>
 <main>
-  <router-outlet />
+  <router-outlet></router-outlet>
+  <app-notifier></app-notifier>
 </main>
 <footer>
-  <app-footer />
+  <app-footer></app-footer>
 </footer>

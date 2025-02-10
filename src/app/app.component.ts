@@ -1,18 +1,19 @@
 import { Component, OnInit } from '@angular/core';
-import {Router, RouterOutlet} from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import {AuthService} from "./core/services/auth.service";
-import {UserService} from "./features/users/services/user.service";
-import {HeaderComponent} from "./shared/components/header/header.component";
-import {FooterComponent} from "./shared/components/footer/footer.component";
-import {User} from "./features/users/models/user";
-import {AsyncPipe} from "@angular/common";
-import {Observable} from "rxjs";
+import { AuthService } from './core/services/auth.service';
+import { UserService } from './features/users/services/user.service';
+import { HeaderComponent } from './shared/components/header/header.component';
+import { FooterComponent } from './shared/components/footer/footer.component';
+import { NotifierComponent } from './features/notes/components/notifier/notifier.component';
+import { User } from './features/users/models/user';
+import { AsyncPipe } from '@angular/common';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, FormsModule, HeaderComponent, FooterComponent, AsyncPipe],
+  imports: [RouterOutlet, FormsModule, HeaderComponent, FooterComponent, NotifierComponent, AsyncPipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   providers: []
