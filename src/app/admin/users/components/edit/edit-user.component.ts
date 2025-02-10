@@ -14,6 +14,7 @@ import {InputType} from "../../../../shared/components/common-form/models/TypeIn
 import {Option} from "../../../../shared/components/common-form/models/option";
 import {Role} from "../../../../features/users/models/role";
 import {GroupAdminService} from "../../../groups/services/group-admin.service";
+import {SecondRoleAdminService} from "../../../second-role/services/second-role-admin.service";
 
 @Component({
   selector: 'app-edit-user-admin',
@@ -35,6 +36,7 @@ export class EditUserAdminComponent implements OnInit {
     private userAdminService: UserAdminService,
     private userService: UserService,
     private groupAdminService: GroupAdminService,
+    private secondRoleService: SecondRoleAdminService,
     private adminService: AdminService,
     private route: ActivatedRoute,
     private authService: AuthService,
@@ -85,79 +87,67 @@ export class EditUserAdminComponent implements OnInit {
       const userObservable = this.userAdminService.getUserById(this.id);
       if (userObservable) {
         userObservable.subscribe(
-          (user: User) => {
+          async (user: User) => {
             this.user = user;
-
-            const optionsRole: Option[] = []
-            const optionsGroup: Option[] = []
-            this.groupAdminService.getAllGroups().subscribe(
-              groups => {
-                for (const role of Object.values(Role)) {
-                  optionsRole.push({
-                    id: role,
-                    name: role,
-                  })
-                }
-                for (const group of groups) {
-                  optionsGroup.push(<Option>{
-                    id: group.id,
-                    name: group.name,
-                  })
-                }
-                this.fields.push(
-                  {
-                    name: "user-casId",
-                    type: InputType.Text,
-                    label: "Identifiant Universitaire",
-                    required: true,
-                    default: user.casId,
-                  },
-                  {
-                    name: "user-lastName",
-                    type: InputType.Text,
-                    label: "Nom de famille",
-                    required: true,
-                    default: user.lastName,
-                  },
-                  {
-                    name: "user-firstName",
-                    type: InputType.Text,
-                    label: "Prénom",
-                    required: true,
-                    default: user.firstName,
-                  },
-                  {
-                    name: "user-email",
-                    type: InputType.Text,
-                    label: "E-Mail",
-                    required: true,
-                    default: user.email,
-                  },
-                  {
-                    name: "user-role",
-                    type: InputType.Select,
-                    label: "Role",
-                    required: true,
-                    default: user.role,
-                    options: optionsRole,
-                  },
-                  {
-                    name: "user-groupId",
-                    type: InputType.Select,
-                    label: "Groupe",
-                    required: false,
-                    default: user.group?.id,
-                    options: optionsGroup,
-                  },
-                )
-                this.loading = false;
-                this.errorMessage = undefined;
-
+            const optionsRole = this.adminService.getRoleOptions();
+            const optionsGroup = await this.adminService.getGroupOptions();
+            const optionsSecondRole = await this.adminService.getSecondRoleOptions();
+            this.fields.push(
+              {
+                name: "user-casId",
+                type: InputType.Text,
+                label: "Identifiant Universitaire",
+                required: true,
+                default: user.casId,
               },
-              error => {
-
-              }
+              {
+                name: "user-lastName",
+                type: InputType.Text,
+                label: "Nom de famille",
+                required: true,
+                default: user.lastName,
+              },
+              {
+                name: "user-firstName",
+                type: InputType.Text,
+                label: "Prénom",
+                required: true,
+                default: user.firstName,
+              },
+              {
+                name: "user-email",
+                type: InputType.Text,
+                label: "E-Mail",
+                required: true,
+                default: user.email,
+              },
+              {
+                name: "user-role",
+                type: InputType.Select,
+                label: "Role",
+                required: true,
+                default: user.role,
+                options: optionsRole,
+              },
+              {
+                name: "user-groupId",
+                type: InputType.Select,
+                label: "Groupe",
+                required: false,
+                default: user.group?.id,
+                options: optionsGroup,
+              },
+              {
+                name: "user-secondRoleId",
+                type: InputType.Select,
+                label: "Deuxième rôle",
+                required: false,
+                default: user.secondRole?.id,
+                options: optionsSecondRole,
+              },
             )
+            this.loading = false;
+            this.errorMessage = undefined;
           },
           (error: any) => {
             const notConnected = this.authService.getNotConnectedUser(error);

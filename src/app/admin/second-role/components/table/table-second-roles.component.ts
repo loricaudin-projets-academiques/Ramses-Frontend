@@ -3,7 +3,6 @@ import {SecondRole} from "../../../../features/second-role/models/second-role";
 import {SecondRoleAdminService} from "../../services/second-role-admin.service";
 import {TemplateTableComponent} from "../../../../shared/components/template-table/template-table.component";
 import {RouterLink} from "@angular/router";
-import {TitleCasePipe, UpperCasePipe} from "@angular/common";
 
 @Component({
   selector: 'app-table-second-roles-admin',
@@ -11,8 +10,6 @@ import {TitleCasePipe, UpperCasePipe} from "@angular/common";
   imports: [
     TemplateTableComponent,
     RouterLink,
-    TitleCasePipe,
-    UpperCasePipe
   ],
   templateUrl: './table-second-roles.component.html',
   styleUrl: './table-second-roles.component.css'

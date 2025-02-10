@@ -84,13 +84,7 @@ export class SecondRoleAdminComponent implements OnInit {
       filter(user => user !== null)
     ).subscribe(user => {
       this.adminService.checkPermissions(user);
-      const optionsRole: Option[] = []
-      for (const role of Object.values(Role)) {
-        optionsRole.push({
-          id: role,
-          name: role,
-        })
-      }
+      const optionsRole = this.adminService.getRoleOptions();
       this.fields.push(
         {
           name: "second-role-mainRole",
@@ -118,7 +112,7 @@ export class SecondRoleAdminComponent implements OnInit {
             this.secondRoles = [];
             this.errorMessage = error.message;
             this.loading = false;
-            console.error('Erreur lors du chargement des groupes:', error);
+            console.error('Erreur lors du chargement des second roles:', error);
           }
 
         }

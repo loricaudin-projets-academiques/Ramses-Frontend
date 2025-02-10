@@ -25,6 +25,7 @@ export class TableUsersAdminComponent {
       'Nom',
       'E-mail',
       'Role',
+      'Deuxième Rôle',
       'Crée le',
       'Mis à jour le',
       'Groupe'

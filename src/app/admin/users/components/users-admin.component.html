@@ -1,5 +1,5 @@
 <app-common-component [loading]="loading" [errorMessage]="errorMessage" [successMessage]="successMessage">
-  @if (fields.length == 6) {
+  @if (fields.length == 7) {
     <div class="flex justify-center">
       <app-csv-reader (onInputChange)="onInputCsv($event)" label="Importer des utilisateurs (csv)"></app-csv-reader>
 

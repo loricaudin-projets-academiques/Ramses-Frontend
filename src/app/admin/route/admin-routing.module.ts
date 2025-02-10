@@ -9,10 +9,14 @@ import {ShowUserAdminComponent} from "../users/components/show/show-user.compone
 import {EditUserAdminComponent} from "../users/components/edit/edit-user.component";
 import {ShowGroupAdminComponent} from "../groups/components/show/show-group.component";
 import {SecondRoleAdminComponent} from "../second-role/components/second-role.component";
+import {ShowSecondRoleAdminComponent} from "../second-role/components/show/show-second-role.component";
+import {EditSecondRoleAdminComponent} from "../second-role/components/edit/edit-second-role.component";
 
 const routes: Routes = [
   { path: '', component: AdminComponent },
   { path: 'second-roles', component: SecondRoleAdminComponent },
+  { path: 'second-role/:id/show', component: ShowSecondRoleAdminComponent },
+  { path: 'second-role/:id/edit', component: EditSecondRoleAdminComponent },
   { path: 'groups', component: GroupsAdminComponent },
   { path: 'group/:id/show', component: ShowGroupAdminComponent },
   { path: 'group/:id/edit', component: EditGroupAdminComponent },

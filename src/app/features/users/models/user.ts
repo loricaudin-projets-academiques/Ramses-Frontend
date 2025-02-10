@@ -1,5 +1,6 @@
 import {Role} from "./role";
 import {Group} from "../../groups/models/group";
+import {SecondRole} from "../../second-role/models/second-role";
 
 export interface User {
   id: number,
@@ -10,5 +11,6 @@ export interface User {
   role: Role,
   createdAt: Date,
   updatedAt: Date,
+  secondRole?: SecondRole,
   group?: Group
 }
