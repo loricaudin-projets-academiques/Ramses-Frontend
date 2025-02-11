@@ -1,1 +1,21 @@
-<p>notes works!</p>
+<app-common-component
+  [loading]="loading"
+  [errorMessage]="errorMessage"
+  [successMessage]="successMessage"
+  [menuItems]="menuItems"
+  [softLoading]="softLoading"
+  titlePage="<i class='fa-solid fa-graduation-cap'></i> Gestion Notes">
+  @if (fields.length > 3) {
+    <div class="flex justify-center gap-5">
+      <app-template-modal
+        labelButton="Ajouter une note"
+        title="<i class='fa-solid fa-graduation-cap'></i> Ajouter une note"
+        [menuItems]="menuItempsModalAjouter">
+        <app-common-form entityName='note' submitValue="Ajouter" (inputChanged2)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+      </app-template-modal>
+    </div>
+  }
+  <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
+    <app-table-notes-admin (changeLoading)="onChangeSoftLoading($event)" [notes]="notes" />
+  </div>
+</app-common-component>
