@@ -1,7 +1,7 @@
 <app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user\'></i> Utilisateur ' + user?.casId">
   @if (fields.length == 7)  {
     <div style="width: 60%; margin: auto">
-      <app-common-form entityName="user" submitValue="Modifier" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+      <app-common-form entityName="user" (inputChanged2)="onInputChange($event)" submitValue="Modifier" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
     </div>
   }
 </app-common-component>

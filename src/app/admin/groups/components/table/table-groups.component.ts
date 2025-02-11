@@ -25,13 +25,15 @@ export class TableGroupsAdminComponent {
   ) {
   }
   deleteGroup(id: number) {
-    this.groupService.deleteGroupeById(id).subscribe(group => {
-      const index = this.groups.findIndex(groupFind => {
-        return groupFind.id === group.id;
+    if (confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
+      this.groupService.deleteGroupeById(id).subscribe(group => {
+        const index = this.groups.findIndex(groupFind => {
+          return groupFind.id === group.id;
+        })
+        if (index > -1) {
+          this.groups.splice(index, 1);
+        }
       })
-      if (index > -1) {
-        this.groups.splice(index, 1);
-      }
-    })
+    }
   }
 }

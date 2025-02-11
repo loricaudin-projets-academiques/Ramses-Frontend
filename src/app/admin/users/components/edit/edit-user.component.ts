@@ -12,6 +12,8 @@ import {Field} from "../../../../shared/components/common-form/models/field";
 import {FormGroup} from "@angular/forms";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
 import {MenuItem} from "../../../../shared/models/menu-item";
+import {Option} from "../../../../shared/components/common-form/models/option";
+import {Role} from "../../../../features/users/models/role";
 
 @Component({
   selector: 'app-edit-user-admin',
@@ -28,6 +30,9 @@ export class EditUserAdminComponent implements OnInit {
   user: User | undefined;
   errorMessage: string | undefined;
   id: number | null = null;
+  optionsRole: Option[] = [];
+  optionsGroup: Option[] = [];
+  optionsSecondRole: Option[] = [];
   fields:Field[] = []
   menuItems: MenuItem[] = [
     {
@@ -62,6 +67,23 @@ export class EditUserAdminComponent implements OnInit {
     private authService: AuthService,
     private router: Router,
   ) {
+  }
+  onInputChange(event: {
+    form: FormGroup,
+    input: HTMLInputElement,
+  }) {
+    const {form, input} = event
+    switch (input.id) {
+      case "user-role":
+        this.fields[5].options = this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(input.value.toLowerCase()));
+        const inputSecondRole = document.getElementById('user-secondRoleId') as HTMLInputElement;
+        inputSecondRole.value = ''
+        inputSecondRole.defaultValue = '';
+        form.value['user-secondRoleId'] = '';
+        break;
+      default:
+        break;
+    }
   }
   onSubmit(form: FormGroup) {
     if (form.valid && this.user && this.user.id) {
@@ -109,9 +131,9 @@ export class EditUserAdminComponent implements OnInit {
         userObservable.subscribe(
           async (user: User) => {
             this.user = user;
-            const optionsRole = this.adminService.getRoleOptions();
-            const optionsGroup = await this.adminService.getGroupOptions();
-            const optionsSecondRole = await this.adminService.getSecondRoleOptions();
+            this.optionsRole = this.adminService.getRoleOptions();
+            this.optionsGroup = await this.adminService.getGroupOptions();
+            this.optionsSecondRole = await this.adminService.getSecondRoleOptions();
             this.fields.push(
               {
                 name: "user-casId",
@@ -151,17 +173,8 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Role",
                 required: true,
                 default: user.role,
-                options: optionsRole,
+                options: this.optionsRole,
                 detectChanges: true,
-              },
-              {
-                name: "user-groupId",
-                type: InputType.Select,
-                label: "Groupe",
-                required: false,
-                default: user.group?.id,
-                options: optionsGroup,
-                detectChanges: false,
               },
               {
                 name: "user-secondRoleId",
@@ -169,9 +182,19 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Deuxième rôle",
                 required: false,
                 default: user.secondRole?.id,
-                options: optionsSecondRole,
+                options: this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(user.role.toLowerCase())),
                 detectChanges: false,
               },
+              {
+                name: "user-groupId",
+                type: InputType.Select,
+                label: "Groupe",
+                required: false,
+                default: user.group?.id,
+                options: this.optionsGroup,
+                detectChanges: false,
+              },
+
             )
             this.loading = false;
             this.errorMessage = undefined;

@@ -20,7 +20,7 @@ export class CommonComponentComponent implements AfterViewChecked {
   @Input() successMessage?: string;
   @Input() titlePage: string = '';
   @Input() menuItems: MenuItem[] = [];
-
+  @Input() errorFormMessage?: string;
   ngAfterViewChecked() {
     initFlowbite();
   }

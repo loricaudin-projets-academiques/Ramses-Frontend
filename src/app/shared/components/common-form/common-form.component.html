@@ -1,5 +1,5 @@
 @if (form) {
-  <form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <form [id]="entityName ? entityName + '_form' : '_form'" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4" [formGroup]="form" (ngSubmit)="onSubmit()">
     <ng-container *ngFor="let field of fields">
         <app-dynamic-input
           [control]="getFormControl(field.control)"

@@ -47,14 +47,17 @@ export class TableUsersAdminComponent {
   }
 
   deleteUser(id: number) {
-    this.userAdminService.deleteUserById(id).subscribe(user => {
-      const index = this.users.findIndex(userFind => {
-        return userFind.id === user.id;
+    if (confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
+      this.userAdminService.deleteUserById(id).subscribe(user => {
+        const index = this.users.findIndex(userFind => {
+          return userFind.id === user.id;
+        })
+        if (index > -1) {
+          this.users.splice(index, 1);
+        }
       })
-      if (index > -1) {
-        this.users.splice(index, 1);
-      }
-    })
+    }
+
   }
 
   setNbNotifByUser(): void {

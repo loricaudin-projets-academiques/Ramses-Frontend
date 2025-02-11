@@ -37,6 +37,7 @@ import {MenuItem} from "../shared/models/menu-item";
 export class AdminComponent implements OnInit {
   loading: boolean = false;
   errorMessage: string | undefined;
+  formErrorMessage: string | undefined;
   groups: Group[] = []
   notes: Note[] = []
   users: User[] = []
@@ -73,9 +74,13 @@ export class AdminComponent implements OnInit {
     private authService: AuthService,
     private adminService: AdminService,
   ) {}
+  onTableErrorMessage(message: string): void {
+    this.formErrorMessage = message;
+  }
   ngOnInit() {
     this.loading = true;
     this.errorMessage = undefined;
+    this.formErrorMessage = undefined;
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
@@ -85,6 +90,8 @@ export class AdminComponent implements OnInit {
           this.groups = groups;
           this.loading = false;
           this.errorMessage = undefined;
+          this.formErrorMessage = undefined;
+
         },
         error => {
           const notConnected = this.authService.getNotConnectedUser(error);
