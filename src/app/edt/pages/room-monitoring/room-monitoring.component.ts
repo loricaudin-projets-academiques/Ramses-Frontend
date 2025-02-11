@@ -80,8 +80,20 @@ export class RoomMonitoringComponent {
         this.hoursByWeek = statsArrayFine.week; 
         this.hoursByMonth = statsArrayFine.month; 
         this.hoursByYear = statsArrayFine.year; 
-        this.events = statsArrayFine.events;
+        this.events = statsArrayFine.events.map((event: { courseName: any; startTime: any; endTime: any; room: { name: any; }; teacher: { firstName: string; lastName: string; }; }) => (
+          {
+            title: event.courseName,
+            start: event.startTime,
+            end: event.endTime,
+            extendedProps: {
+              location: event.room.name,
+              description: event.teacher.firstName + ' ' + event.teacher.lastName,
+            },
+          }
+        ));
+        
 
+        this.events = JSON.parse(JSON.stringify(this.events));
         this.calendarOptions.events = [...this.events];
     }, error => {
         console.error('Error fetching room stats:', error);

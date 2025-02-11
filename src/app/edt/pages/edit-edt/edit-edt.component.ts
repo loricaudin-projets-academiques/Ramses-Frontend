@@ -77,6 +77,7 @@ export class EditEdtComponent implements OnInit {
     this.calendarService.getCalendarEvents(icsUrl).subscribe({
       next: (events) => {
         this.events = this.assignEventColors(events);
+        console.log('Evénements récupérés:', this.events);
         this.calendarOptions.events = [...this.events];
       },
       error: (err) => console.error('Erreur lors de la récupération des événements:', err),
