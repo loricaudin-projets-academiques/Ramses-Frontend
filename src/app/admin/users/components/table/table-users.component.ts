@@ -4,8 +4,8 @@ import { TemplateTableComponent } from "../../../../shared/components/template-t
 import { RouterLink } from "@angular/router";
 import { DatePipe, TitleCasePipe, UpperCasePipe } from "@angular/common";
 import { UserAdminService } from "../../services/user-admin.service";
-import { MessageRgpdService } from '../../../../rgpd/services/message-rgpd/message-rgpd.service';
-import { NotificationRgpdService } from '../../../../rgpd/services/notification-rgpd/notification-rgpd.service';
+import { MessageRgpdService } from '../../../../features/rgpd/services/message-rgpd/message-rgpd.service';
+import { NotificationRgpdService } from '../../../../features/rgpd/services/notification-rgpd/notification-rgpd.service';
 
 @Component({
   selector: 'app-table-users-admin',

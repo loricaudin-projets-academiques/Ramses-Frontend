@@ -28,13 +28,13 @@ export class NotificationListComponent {
   srcImageDate: String = 'icon/date.png';
   timer: number = 0;
   displayMessage : boolean = false;
-  displayButton : boolean = false; 
-  message : String = ""; 
+  displayButton : boolean = false;
+  message : String = "";
 
-  state !: number; 
-  idNotif !: number; 
+  state !: number;
+  idNotif !: number;
 
-  srcAccepted : String = "icon/accepted.png"; 
+  srcAccepted : String = "icon/accepted.png";
   srcRefused : String = "icon/refused.png";
   srcProgress : String = "icon/progress.png"
 
@@ -46,7 +46,7 @@ export class NotificationListComponent {
     if (!this.type) {
       this.notificationRgpdService.fetchAllNotificationsForUser(this.userId).subscribe((notifications: NotificationRgpdModel[]) => {
         this.notificationList = notifications;
-        console.log(this.notificationList); 
+        console.log(this.notificationList);
         this.isLoading = false;
       });
 
@@ -58,7 +58,7 @@ export class NotificationListComponent {
     } else {
       this.notificationRgpdService.fetchAllNotificationsForAdmin(this.userId).subscribe((notifications: NotificationRgpdModel[]) => {
         this.notificationList = notifications;
-        console.log(this.notificationList); 
+        console.log(this.notificationList);
         this.isLoading = false;
       });
 
@@ -85,19 +85,19 @@ export class NotificationListComponent {
   public displayWarning(idNotif: number, state: number): void {
     this.displayButton = true;
     this.displayMessage = true;
-    this.idNotif = idNotif; 
-    this.state = state; 
-    this.message = "Etes-vous sûr de vouloir effectuer cette opération ?"; 
+    this.idNotif = idNotif;
+    this.state = state;
+    this.message = "Etes-vous sûr de vouloir effectuer cette opération ?";
   }
 
   public sendNotificationToUser(): void {
     this.notificationRgpdService.fetchSendNotificationByAdmin(this.userId, this.idNotif, this.state).subscribe((data) => {
-      this.displayButton = false; 
+      this.displayButton = false;
       if (data) {
-        this.message = "Votre réponse a été envoyé à l'utilisateur"; 
+        this.message = "Votre réponse a été envoyé à l'utilisateur";
         this.notificationRgpdService.modifyNotification(data);
       } else {
-        this.message = "Cette demande a déjà été traité"; 
+        this.message = "Cette demande a déjà été traité";
       }
     });
   }
@@ -108,11 +108,11 @@ export class NotificationListComponent {
 
   onClickPopUp() {
     this.displayMessage = false;
-    this.displayButton = false; 
+    this.displayButton = false;
   }
 
   onClickInPopUp(event : Event) {
-    event.stopPropagation(); 
+    event.stopPropagation();
   }
 
 

@@ -20,7 +20,7 @@ export const routes: Routes = [
   },
   {
     path: "rgpd",
-    loadChildren: () => import('./rgpd/rgpd-routing.module').then((m) => m.RgpdRoutingModule),
+    loadChildren: () => import('./features/rgpd/rgpd-routing.module').then((m) => m.RgpdRoutingModule),
   },
   { path: 'test', component: CsvReaderComponent },
   {

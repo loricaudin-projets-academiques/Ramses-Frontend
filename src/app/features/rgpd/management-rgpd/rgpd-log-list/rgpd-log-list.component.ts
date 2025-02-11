@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { RgpdButtonComponent } from '../../rgpd-button/rgpd-button.component';
-import { AbstractManagementRgpd } from '../../management-rgpd/abstract-management-rgpd';
+import { AbstractManagementRgpd } from '../abstract-management-rgpd';
 import { RgpdLogModel } from '../../models/rgpd-log.model';
 import { RgpdLogComponent } from '../rgpd-log/rgpd-log.component';
 import { RgpdLogService } from '../../services/rgpd-log/rgpd-log.service';

@@ -61,7 +61,7 @@ export class NotificationRgpdService {
               userId: notification.userId,
               message: notification.message,
               state: notification.stateNotif,
-              date: notification.createdAt, 
+              date: notification.createdAt,
               purpose : notification.purpose
             });
           });
@@ -83,7 +83,7 @@ export class NotificationRgpdService {
               userId: notification.userId,
               message: notification.message,
               state: notification.stateNotif,
-              date: notification.createdAt, 
+              date: notification.createdAt,
               purpose : notification.purpose
             });
           });
@@ -118,7 +118,7 @@ export class NotificationRgpdService {
           userId: data.userId,
           message: data.message,
           state: data.stateNotif,
-          date: data.createdAt, 
+          date: data.createdAt,
           purpose : data.purpose
         }
         return notification;
@@ -136,7 +136,7 @@ export class NotificationRgpdService {
           userId: data.userId,
           message: data.message,
           state: data.stateNotif,
-          date: data.createdAt, 
+          date: data.createdAt,
           purpose : data.purpose
         }
         return notification;
@@ -168,7 +168,7 @@ export class NotificationRgpdService {
   }
 
   public modifyNotification(notif : NotificationRgpdModel) : void {
-    const index = this.notificationList.findIndex((not) => not.id === notif.id); 
-    this.notificationList[index] = notif; 
+    const index = this.notificationList.findIndex((not) => not.id === notif.id);
+    this.notificationList[index] = notif;
   }
 }

@@ -1,10 +1,10 @@
 import { Component, ViewChild, Input, numberAttribute } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { MessageRgpdModel } from '../../../../rgpd/models/message-rgpd.model';
-import { MessageRgpdService } from '../../../../rgpd/services/message-rgpd/message-rgpd.service';
+import { MessageRgpdModel } from '../../../../features/rgpd/models/message-rgpd.model';
+import { MessageRgpdService } from '../../../../features/rgpd/services/message-rgpd/message-rgpd.service';
 import { NgClass } from '@angular/common';
-import { MessageListComponent } from '../../../../rgpd/message-management/message-list/message-list.component';
-import { UserIdRgpdService } from '../../../../rgpd/services/user-id-rgpd/user-id-rgpd.service';
+import { MessageListComponent } from '../../../../features/rgpd/message-management/message-list/message-list.component';
+import { UserIdRgpdService } from '../../../../features/rgpd/services/user-id-rgpd/user-id-rgpd.service';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { User } from '../../../../features/users/models/user';
@@ -12,9 +12,9 @@ import { UserAdminService } from '../../services/user-admin.service';
 import { DatePipe } from '@angular/common';
 import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { TemplateTableComponent } from '../../../../shared/components/template-table/template-table.component';
-import { NotificationListComponent } from '../../../../rgpd/notification-list/notification-list.component';
-import { NbNotificationComponent } from '../../../../rgpd/nb-notification/nb-notification.component';
-import { NotificationRgpdService } from '../../../../rgpd/services/notification-rgpd/notification-rgpd.service';
+import { NotificationListComponent } from '../../../../features/rgpd/notification-list/notification-list.component';
+import { NbNotificationComponent } from '../../../../features/rgpd/nb-notification/nb-notification.component';
+import { NotificationRgpdService } from '../../../../features/rgpd/services/notification-rgpd/notification-rgpd.service';
 
 @Component({
   selector: 'app-chat-admin',

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { UserService } from '../../../features/users/services/user.service';
+import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 
 @Injectable({
