@@ -9,6 +9,7 @@ import {GroupAdminService} from "./groups/services/group-admin.service";
 import {AuthService} from "../core/services/auth.service";
 import {AdminService} from "./admin.service";
 import {ActivatedRoute, Router} from "@angular/router";
+import {AbstractComponent} from "../shared/components/common-component/abstract/abstract.component";
 
 @Component({
   selector: 'app-groups-admin-abstract',
@@ -16,14 +17,7 @@ import {ActivatedRoute, Router} from "@angular/router";
   template: ``,
   imports: []
 })
-export class AdminAbstractComponent {
-    loading: boolean = false;
-    softLoading: boolean = false;
-    errorMessage: string | undefined;
-    softErrorMessage: string | undefined;
-    successMessage: string | undefined;
-    titlePage: string | undefined;
-    menuItems: MenuItem[] = [];
+export class AdminAbstractComponent extends AbstractComponent{
     protected userService = inject(UserService);
     protected userAdminService = inject(UserAdminService);
     protected noteService = inject(NoteService);
@@ -39,26 +33,7 @@ export class AdminAbstractComponent {
 
 
     constructor(
-    ) {}
-    onChangeLoading(loading: boolean) {
-      this.loading = loading;
-    }
-    onChangeErrorMessage(message: string | undefined) {
-      this.errorMessage = message;
-    }
-    onChangeSoftLoading(loading: boolean): void {
-      this.softLoading = loading;
-    }
-    onChangeSoftErrorMessage(message: string | undefined): void {
-      this.softErrorMessage = message;
-    }
-    onChangeSuccessMessage(message: string | undefined): void {
-      this.successMessage = message;
-    }
-    setTitlePage(titlePage: string): void {
-      this.titlePage = titlePage;
-    }
-    setMenuItems(menuItems: MenuItem[]): void {
-      this.menuItems = menuItems;
+    ) {
+      super();
     }
 }
