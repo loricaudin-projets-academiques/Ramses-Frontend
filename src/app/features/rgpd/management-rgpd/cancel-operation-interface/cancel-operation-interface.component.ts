@@ -6,6 +6,7 @@ import { PersonelDataService } from '../../services/personel-data/personel-data.
 import { PopupRgpdService } from '../../services/popup-rgpd/popup-rgpd.service';
 import { UserIdRgpdService } from '../../services/user-id-rgpd/user-id-rgpd.service';
 import { Subscription } from 'rxjs';
+import { NotificationRgpdService } from '../../services/notification-rgpd/notification-rgpd.service';
 
 @Component({
   selector: 'app-cancel-operation-interface',
@@ -23,7 +24,8 @@ export class CancelOperationInterfaceComponent {
   constructor(private rgpdLogService: RgpdLogService,
     private personelDataService: PersonelDataService,
     private popupRgpdService: PopupRgpdService,
-    private userIdRgpdService: UserIdRgpdService
+    private userIdRgpdService: UserIdRgpdService,
+    private notificationRgpdService: NotificationRgpdService
   ) { }
 
   ngOnInit(): void {
@@ -33,6 +35,7 @@ export class CancelOperationInterfaceComponent {
       if (data >= 0) {
         this.rgpdLogService.fetchRgpdLogToCancelOperationn(data).subscribe(data => {
           this.rgpdLogList = data;
+          console.log(this.rgpdLogList);
         });
       }
     });
