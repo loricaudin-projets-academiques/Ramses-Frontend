@@ -170,7 +170,7 @@ export class NotesAdminComponent implements OnInit{
       this.noteAdminService.createNote(createNoteData, cleanedValues["semestre"]).subscribe(note => {
         this.loading = false;
         this.errorMessage = undefined;
-        this.router.navigate(['/admin/notes'])
+        this.router.navigate(['/admin']) // TODO - Renvoyer sur la note nouvellement crée
         
       })
 
