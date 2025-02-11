@@ -11,4 +11,5 @@ export interface Field {
   detectChanges: boolean,
   control?: FormControl,
   options?: Option[],
+  hide?: boolean,
 }

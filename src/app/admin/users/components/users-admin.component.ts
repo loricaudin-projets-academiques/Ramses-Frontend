@@ -5,19 +5,15 @@ import {TableUsersAdminComponent} from "./table/table-users.component";
 import {Field} from "../../../shared/components/common-form/models/field";
 import {InputType} from "../../../shared/components/common-form/models/TypeInput";
 import {User} from "../../../features/users/models/user";
-import {UserService} from "../../../features/users/services/user.service";
-import {AuthService} from "../../../core/services/auth.service";
-import {AdminService} from "../../admin.service";
 import {filter} from "rxjs";
-import {UserAdminService} from "../services/user-admin.service";
 import {FormGroup} from "@angular/forms";
 import {Role} from "../../../features/users/models/role";
-import {Router} from "@angular/router";
 import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.component";
 import {ParseResult} from "papaparse";
 import {MenuItem} from "../../../shared/models/menu-item";
 import {Option} from "../../../shared/components/common-form/models/option";
 import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
+import {AdminAbstractComponent} from "../../admin-abstract.component";
 
 @Component({
   selector: 'app-users-admin',
@@ -32,11 +28,7 @@ import {TemplateModalComponent} from "../../../shared/components/template-modal/
   templateUrl: './users-admin.component.html',
   styleUrl: './users-admin.component.css'
 })
-export class UsersAdminComponent implements OnInit{
-  loading: boolean = false;
-  softLoading = false;
-  errorMessage: string | undefined;
-  successMessage: string | undefined;
+export class UsersAdminComponent extends AdminAbstractComponent implements OnInit{
   users: User[] = [];
   optionsRole: Option[] = [];
   optionsGroup: Option[] = [];
@@ -75,13 +67,6 @@ export class UsersAdminComponent implements OnInit{
       detectChanges: false,
     },
   ]
-  menuItems: MenuItem[] = [
-    {
-      side: false,
-      type: 'back',
-      link: '/admin',
-    },
-  ]
   menuItempsModalAjouter: MenuItem[] = [
     {
       side: false,
@@ -95,16 +80,15 @@ export class UsersAdminComponent implements OnInit{
     }
   ]
   constructor(
-    private userService: UserService,
-    private userAdminService: UserAdminService,
-    private authService: AuthService,
-    private adminService: AdminService,
-    private router: Router,
   ) {
-  }
-
-  onChangeSoftLoading(loading: boolean) {
-    this.softLoading = loading;
+    super();
+    this.menuItems = [
+      {
+        side: false,
+        type: 'back',
+        link: '/admin',
+      },
+    ]
   }
   onSubmit(form: FormGroup) {
     if (form.valid) {

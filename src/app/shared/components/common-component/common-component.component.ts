@@ -16,12 +16,12 @@ import {MenuItem} from "../../models/menu-item";
 })
 export class CommonComponentComponent implements AfterViewChecked {
   @Input() errorMessage?: string;
+  @Input() softErrorMessage?: string;
   @Input() loading: boolean = false;
   @Input() softLoading: boolean = false;
   @Input() successMessage?: string;
   @Input() titlePage: string = '';
   @Input() menuItems: MenuItem[] = [];
-  @Input() errorFormMessage?: string;
   ngAfterViewChecked() {
     initFlowbite();
   }

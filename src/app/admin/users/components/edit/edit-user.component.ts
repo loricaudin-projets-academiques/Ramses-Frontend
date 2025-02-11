@@ -1,19 +1,13 @@
 import {Component, OnInit} from '@angular/core';
 import {User} from "../../../../features/users/models/user";
 import {filter} from "rxjs";
-import {UserService} from "../../../../features/users/services/user.service";
-import {AdminService} from "../../../admin.service";
-import {ActivatedRoute, Router} from "@angular/router";
-import {UserAdminService} from "../../services/user-admin.service";
-import {AuthService} from "../../../../core/services/auth.service";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
 import {Field} from "../../../../shared/components/common-form/models/field";
 import {FormGroup} from "@angular/forms";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
-import {MenuItem} from "../../../../shared/models/menu-item";
 import {Option} from "../../../../shared/components/common-form/models/option";
-import {Role} from "../../../../features/users/models/role";
+import {AdminAbstractComponent} from "../../../admin-abstract.component";
 
 @Component({
   selector: 'app-edit-user-admin',
@@ -25,16 +19,17 @@ import {Role} from "../../../../features/users/models/role";
   templateUrl: './edit-user.component.html',
   styleUrl: './edit-user.component.css'
 })
-export class EditUserAdminComponent implements OnInit {
-  loading: boolean = false;
+export class EditUserAdminComponent extends AdminAbstractComponent implements OnInit {
   user: User | undefined;
-  errorMessage: string | undefined;
   id: number | null = null;
   optionsRole: Option[] = [];
   optionsGroup: Option[] = [];
   optionsSecondRole: Option[] = [];
   fields:Field[] = []
-  menuItems: MenuItem[] = [
+  constructor(
+  ) {
+    super();
+    this.menuItems = [
     {
       side: false,
       type: 'save',
@@ -59,14 +54,6 @@ export class EditUserAdminComponent implements OnInit {
       }
     }
   ]
-  constructor(
-    private userAdminService: UserAdminService,
-    private userService: UserService,
-    private adminService: AdminService,
-    private route: ActivatedRoute,
-    private authService: AuthService,
-    private router: Router,
-  ) {
   }
   onInputChange(event: {
     form: FormGroup,
@@ -117,7 +104,7 @@ export class EditUserAdminComponent implements OnInit {
       filter(user => user !== null)
     ).subscribe(user => {
       this.adminService.checkPermissions(user);
-      const userId = this.route.snapshot.paramMap.get('id');
+      const userId = this.activatedRoute.snapshot.paramMap.get('id');
       if (userId) {
         this.id = parseInt(userId);
         if (isNaN(this.id)) {

@@ -2,18 +2,12 @@ import {Component, OnInit} from '@angular/core';
 import {Field} from "../../../shared/components/common-form/models/field";
 import {InputType} from "../../../shared/components/common-form/models/TypeInput";
 import {SecondRole} from "../../../features/second-role/models/second-role";
-import {Role} from "../../../features/users/models/role";
-import {AdminService} from "../../admin.service";
 import {filter} from "rxjs";
-import {UserService} from "../../../features/users/services/user.service";
 import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
 import {CommonFormComponent} from "../../../shared/components/common-form/common-form.component";
 import {FormGroup} from "@angular/forms";
-import {SecondRoleAdminService} from "../services/second-role-admin.service";
-import {Option} from "../../../shared/components/common-form/models/option";
-import {AuthService} from "../../../core/services/auth.service";
 import {TableSecondRolesComponent} from "./table/table-second-roles.component";
-import {MenuItem} from "../../../shared/models/menu-item";
+import {AdminAbstractComponent} from "../../admin-abstract.component";
 
 @Component({
   selector: 'app-second-role-admin',
@@ -26,9 +20,7 @@ import {MenuItem} from "../../../shared/models/menu-item";
   templateUrl: './second-role.component.html',
   styleUrl: './second-role.component.css'
 })
-export class SecondRoleAdminComponent implements OnInit {
-  loading: boolean = false;
-  errorMessage: string | undefined;
+export class SecondRoleAdminComponent extends AdminAbstractComponent implements OnInit {
   secondRoles: SecondRole[] = [];
   fields:Field[] = [
     {
@@ -40,20 +32,16 @@ export class SecondRoleAdminComponent implements OnInit {
       detectChanges: false,
     },
   ]
-  menuItems: MenuItem[] = [
-    {
-      side: false,
-      type: 'back',
-      link: '/admin',
-    },
-  ]
   constructor(
-    private adminService: AdminService,
-    private userService: UserService,
-    private secondRoleAdminService: SecondRoleAdminService,
-    private authService: AuthService,
   ) {
-
+    super();
+    this.menuItems = [
+      {
+        side: false,
+        type: 'back',
+        link: '/admin',
+      },
+    ]
   }
 
   onSubmit(form: FormGroup) {

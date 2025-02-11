@@ -1,19 +1,12 @@
 import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, Router} from "@angular/router";
-import {GroupAdminService} from "../../services/group-admin.service";
 import {Group} from "../../../../features/groups/models/group";
-import {FormGroupAdminComponent} from "../form/form-group.component";
 import {filter} from "rxjs";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
-import {AuthService} from "../../../../core/services/auth.service";
-import {AdminService} from "../../../admin.service";
-import {UserService} from "../../../../features/users/services/user.service";
 import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
 import {Field} from "../../../../shared/components/common-form/models/field";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
 import {FormGroup} from "@angular/forms";
-import {MenuItem} from "../../../../shared/models/menu-item";
-import {User} from "../../../../features/users/models/user";
+import {AdminAbstractComponent} from "../../../admin-abstract.component";
 
 @Component({
   selector: 'app-group-edit-admin',
@@ -25,46 +18,38 @@ import {User} from "../../../../features/users/models/user";
   templateUrl: './edit-group.component.html',
   styleUrl: './edit-group.component.css'
 })
-export class EditGroupAdminComponent implements OnInit {
-  loading: boolean = false;
+export class EditGroupAdminComponent extends AdminAbstractComponent implements OnInit {
   group: Group | undefined;
-  errorMessage: string | undefined;
   id: number | null = null;
   fields:Field[] = []
-  menuItems: MenuItem[] = [
-    {
-      side: false,
-      type: 'save',
-      onClick: () => {
-        const submit = document.getElementById('groupsubmit');
-        if (submit) {
-          submit.click();
+  constructor() {
+    super();
+    this.menuItems = [
+      {
+        side: false,
+        type: 'save',
+        onClick: () => {
+          const submit = document.getElementById('groupsubmit');
+          if (submit) {
+            submit.click();
+          }
         }
-      }
-    },
-    {
-      side: false,
-      type: 'delete',
-      onClick: () => {
-        if (this.group && confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
+      },
+      {
+        side: false,
+        type: 'delete',
+        onClick: () => {
+          if (this.group && confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
 
-          this.groupAdminService.deleteGroupeById(this.group.id).subscribe(
-            (group) => {
-              this.router.navigate(['/admin/groups']);
-            }
-          )
+            this.groupAdminService.deleteGroupeById(this.group.id).subscribe(
+              (group) => {
+                this.router.navigate(['/admin/groups']);
+              }
+            )
+          }
         }
       }
-    }
-  ]
-  constructor(
-      private route: ActivatedRoute,
-      private groupAdminService: GroupAdminService,
-      private router: Router,
-      private authService: AuthService,
-      private adminService: AdminService,
-      private userService: UserService,
-    ) {
+    ]
   }
   onSubmit(form: FormGroup) {
     if (form.valid && this.group && this.group.id) {
@@ -100,7 +85,7 @@ export class EditGroupAdminComponent implements OnInit {
       filter(user => user !== null)
     ).subscribe(user => {
      this.adminService.checkPermissions(user);
-      const groupId = this.route.snapshot.paramMap.get('id');
+      const groupId = this.activatedRoute.snapshot.paramMap.get('id');
       if (groupId) {
         this.id = parseInt(groupId);
         if (isNaN(this.id)) {

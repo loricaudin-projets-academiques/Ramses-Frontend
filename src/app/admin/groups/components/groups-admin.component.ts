@@ -1,18 +1,13 @@
 import {Component, OnInit} from '@angular/core';
 import {Group} from "../../../features/groups/models/group";
 import {TableGroupsAdminComponent} from "./table/table-groups.component";
-import {GroupAdminService} from "../services/group-admin.service";
-import {FormGroupAdminComponent} from "./form/form-group.component";
 import {filter} from "rxjs";
 import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
-import {UserService} from "../../../features/users/services/user.service";
-import {AuthService} from "../../../core/services/auth.service";
-import {AdminService} from "../../admin.service";
 import {CommonFormComponent} from "../../../shared/components/common-form/common-form.component";
 import {Field} from "../../../shared/components/common-form/models/field";
 import {InputType} from "../../../shared/components/common-form/models/TypeInput";
 import {FormGroup} from "@angular/forms";
-import {MenuItem} from "../../../shared/models/menu-item";
+import {AdminAbstractComponent} from "../../admin-abstract.component";
 
 @Component({
   selector: 'app-groups-admin',
@@ -25,9 +20,8 @@ import {MenuItem} from "../../../shared/models/menu-item";
   templateUrl: './groups-admin.component.html',
   styleUrl: './groups-admin.component.css'
 })
-export class GroupsAdminComponent implements OnInit {
-  loading: boolean = false;
-  errorMessage: string | undefined;
+export class GroupsAdminComponent extends AdminAbstractComponent implements OnInit {
+
   groups: Group[] = [];
   fields:Field[] = [
     {
@@ -39,19 +33,19 @@ export class GroupsAdminComponent implements OnInit {
       detectChanges: false,
     },
   ]
-  menuItems: MenuItem[] = [
-    {
-      side: false,
-      type: 'back',
-      link: '/admin',
-    },
-  ]
   constructor(
-    private userService: UserService,
-    private groupService: GroupAdminService,
-    private authService: AuthService,
-    private adminService: AdminService,
   ) {
+    super();
+    this.menuItems = [
+      {
+        side: false,
+        type: 'back',
+        link: '/admin',
+      },
+    ]
+  }
+  onSoftErrorMessage(message: string | undefined): void {
+    this.softErrorMessage = message;
   }
   onSubmit(form: FormGroup) {
     if (form.valid) {
@@ -62,7 +56,7 @@ export class GroupsAdminComponent implements OnInit {
         return acc;
       }, {} as Record<string, any>);
 
-      this.groupService.createGroupe(cleanedValues).subscribe(
+      this.groupAdminService.createGroupe(cleanedValues).subscribe(
         groupe => {
           this.loading = false;
           this.errorMessage = undefined;
@@ -100,7 +94,7 @@ export class GroupsAdminComponent implements OnInit {
           detectChanges: false,
         },
       )
-      this.groupService.getAllGroups().subscribe(
+      this.groupAdminService.getAllGroups().subscribe(
         groups => {
           this.groups = groups;
           this.loading = false;
