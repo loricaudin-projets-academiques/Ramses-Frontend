@@ -119,6 +119,7 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Identifiant Universitaire",
                 required: true,
                 default: user.casId,
+                detectChanges: false,
               },
               {
                 name: "user-lastName",
@@ -126,6 +127,7 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Nom de famille",
                 required: true,
                 default: user.lastName,
+                detectChanges: false,
               },
               {
                 name: "user-firstName",
@@ -133,6 +135,7 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Prénom",
                 required: true,
                 default: user.firstName,
+                detectChanges: false,
               },
               {
                 name: "user-email",
@@ -140,6 +143,7 @@ export class EditUserAdminComponent implements OnInit {
                 label: "E-Mail",
                 required: true,
                 default: user.email,
+                detectChanges: false,
               },
               {
                 name: "user-role",
@@ -148,6 +152,7 @@ export class EditUserAdminComponent implements OnInit {
                 required: true,
                 default: user.role,
                 options: optionsRole,
+                detectChanges: true,
               },
               {
                 name: "user-groupId",
@@ -156,6 +161,7 @@ export class EditUserAdminComponent implements OnInit {
                 required: false,
                 default: user.group?.id,
                 options: optionsGroup,
+                detectChanges: false,
               },
               {
                 name: "user-secondRoleId",
@@ -164,6 +170,7 @@ export class EditUserAdminComponent implements OnInit {
                 required: false,
                 default: user.secondRole?.id,
                 options: optionsSecondRole,
+                detectChanges: false,
               },
             )
             this.loading = false;

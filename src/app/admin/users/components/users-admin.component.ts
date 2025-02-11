@@ -10,7 +10,7 @@ import {AuthService} from "../../../core/services/auth.service";
 import {AdminService} from "../../admin.service";
 import {filter} from "rxjs";
 import {UserAdminService} from "../services/user-admin.service";
-import {FormGroup} from "@angular/forms";
+import {FormControl, FormGroup} from "@angular/forms";
 import {Role} from "../../../features/users/models/role";
 import {Router} from "@angular/router";
 import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.component";
@@ -41,6 +41,7 @@ export class UsersAdminComponent implements OnInit{
       label: "Identifiant Universitaire",
       required: true,
       default: "",
+      detectChanges: false,
     },
     {
       name: "user-lastName",
@@ -48,6 +49,7 @@ export class UsersAdminComponent implements OnInit{
       label: "Nom de famille",
       required: true,
       default: "",
+      detectChanges: false,
     },
     {
       name: "user-firstName",
@@ -55,6 +57,7 @@ export class UsersAdminComponent implements OnInit{
       label: "Prénom",
       required: true,
       default: "",
+      detectChanges: false,
     },
     {
       name: "user-email",
@@ -62,6 +65,7 @@ export class UsersAdminComponent implements OnInit{
       label: "E-Mail",
       required: true,
       default: "",
+      detectChanges: false,
     },
   ]
   menuItems: MenuItem[] = [
@@ -124,6 +128,9 @@ export class UsersAdminComponent implements OnInit{
       }
     )
   }
+  onInputChange(input: FormControl) {
+    console.log('UsersAdmin received:', input);
+  }
 
   ngOnInit() {
     this.loading = true;
@@ -143,6 +150,7 @@ export class UsersAdminComponent implements OnInit{
           required: true,
           default: Role.STUDENT,
           options: optionsRole,
+          detectChanges: true,
         },
         {
           name: "user-secondRoleId",
@@ -151,6 +159,7 @@ export class UsersAdminComponent implements OnInit{
           required: false,
           default: "",
           options: optionsSecondRole,
+          detectChanges: false,
         },
         {
           name: "user-groupId",
@@ -159,6 +168,7 @@ export class UsersAdminComponent implements OnInit{
           required: false,
           default: "",
           options: optionsGroup,
+          detectChanges: false,
         },
       )
       this.userAdminService.getAllUsers().subscribe(

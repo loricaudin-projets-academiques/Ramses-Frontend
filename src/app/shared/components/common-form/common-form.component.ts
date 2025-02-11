@@ -29,6 +29,7 @@ export class CommonFormComponent implements OnInit {
     @Input() submitValue!: string;
     @Input() entityName?: string;
     @Output() pushResultToParent: EventEmitter<FormGroup> = new EventEmitter();
+    @Output() inputChanged2:EventEmitter<FormControl> = new EventEmitter<FormControl>();
     constructor(private fb: FormBuilder) {}
     ngOnInit() {
       this.form = this.fb.group(
@@ -41,7 +42,10 @@ export class CommonFormComponent implements OnInit {
       );
     }
 
-
+    onInputChange(field: FormControl) {
+      console.log('CommonForm received:', field)
+      this.inputChanged2.emit(field);
+    }
     getFormControl(control: AbstractControl | undefined): FormControl {
         return <FormControl<any>>control
     }

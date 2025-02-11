@@ -37,6 +37,7 @@ export class SecondRoleAdminComponent implements OnInit {
       label: "Nom",
       required: true,
       default: "",
+      detectChanges: false,
     },
   ]
   menuItems: MenuItem[] = [
@@ -100,6 +101,7 @@ export class SecondRoleAdminComponent implements OnInit {
           required: true,
           default: '',
           options: optionsRole,
+          detectChanges: false,
         },
       )
       this.secondRoleAdminService.getAllSecondRoles().subscribe(

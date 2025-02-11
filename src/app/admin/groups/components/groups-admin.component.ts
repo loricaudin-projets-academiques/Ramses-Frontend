@@ -36,6 +36,7 @@ export class GroupsAdminComponent implements OnInit {
       label: "Nom",
       required: true,
       default: "",
+      detectChanges: false,
     },
   ]
   menuItems: MenuItem[] = [
@@ -96,6 +97,7 @@ export class GroupsAdminComponent implements OnInit {
           required: true,
           default: "",
           options: options,
+          detectChanges: false,
         },
       )
       this.groupService.getAllGroups().subscribe(

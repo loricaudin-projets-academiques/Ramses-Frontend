@@ -118,11 +118,12 @@ export class EditGroupAdminComponent implements OnInit {
 
             this.fields.push(
               {
-              name: "group-name",
-              type: InputType.Text,
-              label: "Nom",
-              required: true,
-              default: group.name,
+                name: "group-name",
+                type: InputType.Text,
+                label: "Nom",
+                required: true,
+                default: group.name,
+                detectChanges: false,
               },
               {
                 name: "group-semester",
@@ -131,6 +132,7 @@ export class EditGroupAdminComponent implements OnInit {
                 required: true,
                 default: group.semester,
                 options: options,
+                detectChanges: false,
               },
             )
             this.loading = false;

@@ -129,6 +129,7 @@ export class EditSecondRoleAdminComponent implements OnInit {
                 label: "Nom",
                 required: true,
                 default: secondRole.name,
+                detectChanges: false,
               },
               {
                 name: "second-role-mainRole",
@@ -137,6 +138,7 @@ export class EditSecondRoleAdminComponent implements OnInit {
                 required: true,
                 default: secondRole.mainRole,
                 options: optionsRole,
+                detectChanges: false,
               },
             )
             this.loading = false;

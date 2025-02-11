@@ -17,11 +17,6 @@
         id="accordion-collapse-body-user"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-user">
-        <button class="text-yellow-700 hover:text-yellow-900"
-                [routerLink]="['/admin/users']">
-          <span class="text-xl">Gestion </span>
-          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
-        </button>
         <app-table-users-admin [users]="users"/>
       </div>
     </div>
@@ -42,13 +37,7 @@
         id="accordion-collapse-body-second-roles"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-second-roles">
-        <button class="text-yellow-700 hover:text-yellow-900"
-                [routerLink]="['/admin/second-roles']">
-          <span class="text-xl">Gestion </span>
-          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
-        </button>
         <app-table-second-roles-admin [secondRoles]="secondRoles"/>
-
       </div>
     </div>
     <div class="alternate-odd-even">
@@ -68,11 +57,6 @@
         id="accordion-collapse-body-groups"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-groups">
-        <button class="text-yellow-700 hover:text-yellow-900"
-                [routerLink]="['/admin/groups']">
-          <span class="text-xl">Gestion </span>
-          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
-        </button>
         <app-table-groups-admin [groups]="groups" />
 
       </div>
@@ -94,11 +78,6 @@
         id="accordion-collapse-body-notes"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-notes">
-        <button class="text-yellow-700 hover:text-yellow-900"
-                [routerLink]="['/admin/notes']">
-          <span class="text-xl">Gestion </span>
-          <i class="fas fa-gear fa-lg hover:animate-spin"></i>
-        </button>
         <app-table-notes-admin [notes]="notes" />
       </div>
     </div>

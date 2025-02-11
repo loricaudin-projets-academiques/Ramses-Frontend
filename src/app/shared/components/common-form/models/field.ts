@@ -8,6 +8,7 @@ export interface Field {
   label: string,
   required: boolean,
   default: any,
+  detectChanges: boolean,
   control?: FormControl,
   options?: Option[],
 }

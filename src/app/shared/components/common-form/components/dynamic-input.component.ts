@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import { FormControl } from '@angular/forms';
 import {InputType} from "../models/TypeInput";
 import {CheckboxInputComponent} from "./combobox-input.component";
@@ -18,6 +18,7 @@ import {Option} from "../models/option";
         [id]="id"
         [required]="required"
         [value]="value"
+        (change)="onChange(control)"
       ></app-text-input>
       <app-text-input
         *ngSwitchCase="InputType.Password"
@@ -27,6 +28,7 @@ import {Option} from "../models/option";
         type="password"
         [required]="required"
         [value]="value"
+        (change)="onChange(control)"
       ></app-text-input>
       <app-checkbox-input
         *ngSwitchCase="InputType.Checkbox"
@@ -35,6 +37,7 @@ import {Option} from "../models/option";
         [id]="id"
         [required]="required"
         [value]="value"
+        (change)="onChange(control)"
       ></app-checkbox-input>
       <app-select-input
         *ngSwitchCase="InputType.Select"
@@ -44,8 +47,9 @@ import {Option} from "../models/option";
         [required]="required"
         [value]="value"
         [options]="options"
+        (change)="onChange(control)"
       ></app-select-input>
-      <div *ngSwitchDefault>Type d'input non pris en charge : {{ type }}</div>
+      <div *ngSwitchDefault>Type d'input non pris ou pas en encore pris en charge : {{ type }}</div>
     </ng-container>
   `,
   imports: [
@@ -68,6 +72,13 @@ export class DynamicInputComponent {
   @Input() required!: boolean;
   @Input() value!: string;
   @Input() options?: Option[];
-
+  @Input() detectChanges?: boolean = false;
   InputType = InputType;
+
+  @Output() inputChanged = new EventEmitter<FormControl>();
+
+  onChange(control: FormControl) {
+    this.inputChanged.emit(control);
+  }
+
 }
