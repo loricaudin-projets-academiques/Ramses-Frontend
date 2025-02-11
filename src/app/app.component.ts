@@ -9,11 +9,12 @@ import {User} from "./features/users/models/user";
 import {AsyncPipe} from "@angular/common";
 import { Observable} from "rxjs";
 import {LoadingComponent} from "./shared/components/loading/loading.component";
+import {NotifierComponent} from "./features/notes/components/notifier/notifier.component";
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, FormsModule, HeaderComponent, FooterComponent, AsyncPipe, LoadingComponent],
+  imports: [RouterOutlet, FormsModule, HeaderComponent, FooterComponent, AsyncPipe, LoadingComponent, NotifierComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   providers: []

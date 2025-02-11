@@ -1,0 +1,12 @@
+<div class="fixed bottom-4 right-4 bg-white border border-gray-200 rounded-lg shadow-md p-4 w-80 mb-24" (click)="toggleNotifications()">
+  <h3 class="font-bold mb-2">Notifications</h3>
+  <div *ngIf="showNotifications">
+    <div *ngFor="let note of notes" [ngClass]="{
+      'bg-red-200': isPastDepositDate(note.depositDateTime, note.isDeposited),
+      'bg-orange-200': isEcheanceProche(note.depositDateTime, note.isDeposited),
+      'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited)
+    }" class="p-2 mb-2 rounded" (click)="redirectToTable()">
+      <p>{{ note.subject }} - {{ note.depositDateTime | date }}</p>
+    </div>
+  </div>
+</div>
