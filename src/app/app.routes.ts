@@ -3,10 +3,9 @@ import {NotesComponent} from "./features/notes/components/notes.component";
 import {NoteDetailsComponent} from "./features/notes/components/details/details.component";
 import { NoteEditComponent } from './features/notes/components/note-edit/note-edit.component';
 import {adminGuard} from "./core/guards/admin.guard";
-import {CsvReaderComponent} from "./test/test.component";
-import { AvailableTeacherComponent } from './edt/pages/available-teacher/available-teacher.component';
-import { EditEdtComponent } from './edt/pages/edit-edt/edit-edt.component';
-import { RoomMonitoringComponent } from './edt/pages/room-monitoring/room-monitoring.component';
+import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
+import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
+import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -22,7 +21,6 @@ export const routes: Routes = [
     path: "rgpd",
     loadChildren: () => import('./features/rgpd/rgpd-routing.module').then((m) => m.RgpdRoutingModule),
   },
-  { path: 'test', component: CsvReaderComponent },
   {
     path: 'edt',
     children: [

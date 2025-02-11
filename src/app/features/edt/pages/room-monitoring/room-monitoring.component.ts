@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import { RoomService } from '../../../services/room.service';
+import { RoomService } from '../../services/room.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
@@ -17,10 +17,10 @@ import { startOfWeek, addWeeks, format, addDays } from 'date-fns';
   styleUrl: './room-monitoring.component.css',
 })
 export class RoomMonitoringComponent {
-  
+
   selectedRoom: any;
-  selectedMonth: string = '';  
-  selectedWeek: string = '';   
+  selectedMonth: string = '';
+  selectedWeek: string = '';
 
   events: EventInput[] = [];
 
@@ -31,7 +31,7 @@ export class RoomMonitoringComponent {
   allRooms: any[] = [];
 
   monthNames = [
-    'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 
+    'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
     'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
   ];
 
@@ -70,16 +70,16 @@ export class RoomMonitoringComponent {
 
   onRoomSelect() {
     console.log('Selected Room:', this.selectedRoom);
-  
+
     if (this.selectedRoom) {
       console.log('Fetching stats for room with resourceId:', this.selectedRoom);
-  
+
       this.roomService.makeStats(this.selectedRoom).subscribe(statsArray => {
         const statsArrayFine = JSON.parse(JSON.stringify(statsArray))
 
-        this.hoursByWeek = statsArrayFine.week; 
-        this.hoursByMonth = statsArrayFine.month; 
-        this.hoursByYear = statsArrayFine.year; 
+        this.hoursByWeek = statsArrayFine.week;
+        this.hoursByMonth = statsArrayFine.month;
+        this.hoursByYear = statsArrayFine.year;
         this.events = statsArrayFine.events.map((event: { courseName: any; startTime: any; endTime: any; room: { name: any; }; teacher: { firstName: string; lastName: string; }; }) => (
           {
             title: event.courseName,
@@ -91,18 +91,18 @@ export class RoomMonitoringComponent {
             },
           }
         ));
-        
+
 
         this.events = JSON.parse(JSON.stringify(this.events));
         this.calendarOptions.events = [...this.events];
     }, error => {
         console.error('Error fetching room stats:', error);
       });
-  
+
     } else {
       console.error('No room selected or invalid resourceId');
     }
-  }  
+  }
 
   getRooms(): any[] {
     this.roomService.getRooms().subscribe((rooms) => {
@@ -125,13 +125,13 @@ export class RoomMonitoringComponent {
       });
   }
 
-  
+
   getWeekKeys(): string[] {
     return Object.keys(this.hoursByWeek)
       .sort((a, b) => {
         const [yearA, weekA] = a.split('-W');
         const [yearB, weekB] = b.split('-W');
-        
+
         if (yearA === yearB) {
           return parseInt(weekA, 10) - parseInt(weekB, 10);
         }
@@ -141,24 +141,24 @@ export class RoomMonitoringComponent {
 
 
   getFormattedMonth(monthKey: string): string {
-    const [year, month] = monthKey.split('-').map(Number);  
-    return `${this.monthNames[month - 1]} ${year}`;  
+    const [year, month] = monthKey.split('-').map(Number);
+    return `${this.monthNames[month - 1]} ${year}`;
   }
-  
+
   getFormattedWeek(weekKey: string): string {
-    const [year, week] = weekKey.split('-W');  
+    const [year, week] = weekKey.split('-W');
     const yearNumber = parseInt(year, 10);
     const firstDayOfYear = new Date(yearNumber, 0, 1);
-   
+
     const startOfFirstWeek = startOfWeek(firstDayOfYear, { weekStartsOn: 1 });
     const startOfCurrentWeek = addWeeks(startOfFirstWeek, parseInt(week, 10) - 1);
-    
+
     const endOfCurrentWeek = addDays(startOfCurrentWeek, 4);
-    
-    
-    const startDateFormatted = format(startOfCurrentWeek, 'd MMMM');  
-    const endDateFormatted = format(endOfCurrentWeek, 'd MMMM');  
-    
+
+
+    const startDateFormatted = format(startOfCurrentWeek, 'd MMMM');
+    const endDateFormatted = format(endOfCurrentWeek, 'd MMMM');
+
     return `Semaine ${week}, ${startDateFormatted} - ${endDateFormatted}`;
   }
 
