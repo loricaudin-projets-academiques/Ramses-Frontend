@@ -70,10 +70,17 @@
                 Voir sur Tomuss
               </a>
             }
-            <a class="text-yellow-500 hover:underline"
+            @if(currentUser && currentUser.role === 'ADMIN') {
+              <a class="text-yellow-500 hover:underline"
                [routerLink]="['/admin/note', note.id, 'show']">
               Détails
             </a>
+            } @else if (currentUser && currentUser.role === 'TEACHER') {
+              <a class="text-yellow-500 hover:underline"
+               [routerLink]="['/note/', note.id, 'details']">
+              Détails
+            </a>
+            }
           </div>
         </td>
       </tr>

@@ -4,6 +4,8 @@ import {DatePipe} from "@angular/common";
 import {Note} from "../../models/note";
 import {RouterLink} from "@angular/router";
 import { CommonModule } from '@angular/common';
+import { UserService } from '../../../users/services/user.service';
+import { User } from '../../../users/models/user';
 
 @Component({
   selector: 'app-table-notes-admin',
@@ -26,6 +28,16 @@ export class TableNoteAdminComponent {
       'Déposé',
       'Professeur',
     ]
+
+    public currentUser?: User | null;
+
+    constructor(private userService: UserService) {
+      this.userService.currentUser$.subscribe((user) => {
+        this.currentUser = user;
+        console.log(this.currentUser);
+
+      })
+    }
 
     public notesStatus = {
       nonRendu: 0,
