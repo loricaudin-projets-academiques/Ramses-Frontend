@@ -11,7 +11,7 @@
         labelButton="Ajouter une note"
         title="<i class='fa-solid fa-graduation-cap'></i> Ajouter une note"
         [menuItems]="menuItempsModalAjouter">
-        <app-common-form entityName='note' submitValue="Ajouter" (inputChanged2)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+        <app-common-form entityName='user' submitValue="Ajouter" (inputChanged2)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
       </app-template-modal>
     </div>
   }

@@ -20,6 +20,8 @@ import { UserAdminService } from "../../users/services/user-admin.service";
 import { Option } from "../../../shared/components/common-form/models/option";
 import { TableNoteAdminComponent } from "../../../features/notes/components/table/table-note.component";
 import { Note } from "../../../features/notes/models/note";
+import { NoteAdminService } from "../services/note-admin.service";
+import { CreateNote } from "../../../features/notes/models/createNote";
 
 
 @Component({
@@ -37,7 +39,7 @@ import { Note } from "../../../features/notes/models/note";
   styleUrl: './notes-admin.component.css'
 })
 export class NotesAdminComponent implements OnInit{
-  loading: boolean = false;
+  loading = false;
   notes: Note[] = [];
   softLoading = false;
   errorMessage: string | undefined;
@@ -82,6 +84,39 @@ export class NotesAdminComponent implements OnInit{
       detectChanges: false,
     },
 
+    {
+      name: "note-assignedTeacher",
+      type: InputType.Select,
+      label: "Professeur assigné",
+      required: true,
+      default: "",
+      options: [],
+      detectChanges: false,
+    },
+
+    {
+      name: "note-assignedGroup",
+      type: InputType.Select,
+      label: "Groupe",
+      required: true,
+      default: "",
+      options: [],
+      detectChanges: false,
+    },
+
+    {
+      name: "note-semestre",
+      type: InputType.Select,
+      label: "Groupe",
+      required: true,
+      default: "",
+      options: [
+        {name: "Automne", id: "Automne"},
+        {name: "Printemps", id: "Printemps"},
+      ],
+      detectChanges: false,
+    },
+
   ]
   menuItems: MenuItem[] = [
     {
@@ -107,6 +142,7 @@ export class NotesAdminComponent implements OnInit{
     private userAdminService: UserAdminService,
     private authService: AuthService,
     private adminService: AdminService,
+    private noteAdminService: NoteAdminService,
     private router: Router,
   ) {
   }
@@ -115,16 +151,25 @@ export class NotesAdminComponent implements OnInit{
     this.softLoading = loading;
   }
   onSubmit(form: FormGroup) {
-    console.log(form)
-    /*
     if (form.valid) {
       this.loading = true;
       const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
-        const newKey = key.replace(/^user-/, '');
+        const newKey = key.replace(/^note-/, '');
         acc[newKey] = value;
         return acc;
       }, {} as Record<string, any>);
 
+      const createNoteData: CreateNote = {
+        subject: cleanedValues["module"],
+        testDateTime: new Date(cleanedValues["dateStart"]),
+        depositDateTime: new Date(cleanedValues["dateEnd"]),
+        assignedTeacherId: Number(cleanedValues["assignedTeacher"]),
+        groupId: Number(cleanedValues["assignedGroup"])
+      }
+      
+      this.noteAdminService.createNote(createNoteData, cleanedValues["semestre"])
+
+      /*
       this.userAdminService.createUser(cleanedValues).subscribe(
         user => {
           this.loading = false;
@@ -138,15 +183,36 @@ export class NotesAdminComponent implements OnInit{
           console.error('Erreur lors de l\'ajout d\'un user : ', error);
 
         }
-      );
+      );*/
     } else {
       this.errorMessage = 'Formulaire invalide';
     }
-      */
+      
   }
+// PAS BESOIN DU CSV POUR LE MOMENT; INUTILISE
+/*
+  onInputCsv(result: ParseResult<unknown>) {
+    this.loading = true;
+    this.errorMessage = undefined;
+    this.successMessage = undefined;
+    this.userAdminService.createUsersCsv(result.data).subscribe(
+      res => {
+        this.loading = false;
+        this.successMessage = `Ajout de ${res.count} utilisateurs.`;
+        this.errorMessage = undefined;
+      },
+      error => {
+        this.loading = false;
+        this.errorMessage = error.error.message;
+        this.successMessage = undefined;
+      }
+    )
+  }
+*/
+// INUTILISE POUR LES NOTES
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
-    /*
+    
     const {form, input} = event
     switch (input.id) {
       case "user-role":
@@ -159,8 +225,9 @@ export class NotesAdminComponent implements OnInit{
       default:
         break;
     }
-        */
+    
   }
+
 
   ngOnInit() {
     this.loading = true;
@@ -172,42 +239,19 @@ export class NotesAdminComponent implements OnInit{
       this.optionsRole = this.adminService.getRoleOptions();
       this.optionsGroup = await this.adminService.getGroupOptions();
       this.optionsSecondRole = await this.adminService.getSecondRoleOptions();
-      /*
-      this.fields.push(
-        {
-          name: "note-teacherId",
-          type: InputType.Select,
-          label: "Professeur en charge du dépot",
-          required: true,
-          default: Role.STUDENT,
-          options: this.optionsProf,
-          detectChanges: true,
-        },
-        // {
-        //   name: "user-secondRoleId",
-        //   type: InputType.Select,
-        //   label: "Deuxième rôle",
-        //   required: false,
-        //   default: "",
-        //   options: this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(Role.STUDENT.toLowerCase())),
-        //   detectChanges: false,
-        // },
-        {
-          name: "note-groupId",
-          type: InputType.Select,
-          label: "Groupe",
-          required: false,
-          default: "",
-          options: this.optionsGroup,
-          detectChanges: false,
-        },
-      )
-        */
+
       this.userAdminService.getAllUsers().subscribe(
         users => {
           this.users = users;
           this.loading = false;
           this.errorMessage = undefined;
+
+          // Champ selection profs
+          this.fields[4].options = this.users.filter((user) => user.role === 'TEACHER').map(user => ({name: `${user.firstName} ${user.lastName}`, id: user.id} as Option));
+
+          // Champ selection groupe
+          this.fields[5].options = this.optionsGroup;
+          
         },
         error => {
           const notConnected = this.authService.getNotConnectedUser(error);
@@ -224,7 +268,8 @@ export class NotesAdminComponent implements OnInit{
           }
         },
       )
+
     });
   }
-}
 
+}
