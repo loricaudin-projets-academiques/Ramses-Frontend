@@ -14,7 +14,7 @@ const routes: Routes = [
         component: OfferListComponent
       },
       {
-        path: 'my-offer',
+        path: 'mes-candidatures',
         component: MyOfferComponent
       },
       {
