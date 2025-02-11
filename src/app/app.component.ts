@@ -6,7 +6,7 @@ import {UserService} from "./features/users/services/user.service";
 import {HeaderComponent} from "./shared/components/header/header.component";
 import {FooterComponent} from "./shared/components/footer/footer.component";
 import {User} from "./features/users/models/user";
-import {AsyncPipe} from "@angular/common";
+import {AsyncPipe, Location} from "@angular/common";
 import { Observable} from "rxjs";
 import {LoadingComponent} from "./shared/components/loading/loading.component";
 import {BackgroundAnimationComponent} from "./shared/background-animation/background-animation.component";
@@ -25,6 +25,7 @@ export class AppComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private userService: UserService,
+    private location: Location
   ) {
     this.currentUser$ = this.userService.currentUser$;
   }
@@ -33,6 +34,9 @@ export class AppComponent implements OnInit {
     this.loading = true;
     this.authService.checkTicket().subscribe(loggedInUser => {
       this.userService.setCurrentUser(loggedInUser);
+      const url = new URL(window.location.href);
+      url.searchParams.delete('ticket');
+      this.location.replaceState(url.pathname + url.search);
       this.loading = false;
     });
   }
