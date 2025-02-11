@@ -1,0 +1,99 @@
+@if (menuItems.length > 0) {
+  <div class="text-center flex justify-start gap-2">
+
+  <button *ngIf="hasSide" class="text-white bg-orange-500 hover:bg-orange-600 focus:ring-4 focus:ring-orange-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-orange-500 dark:hover:bg-orange-600 focus:outline-none dark:focus:ring-orange-300"
+          type="button"
+          data-drawer-target="drawer-navigation"
+          data-drawer-show="drawer-navigation"
+          aria-controls="drawer-navigation">
+    <i class="fas fa-bars" aria-hidden="true"></i>
+  </button>
+  @for (menuItem of menuItems; track $index) {
+    @if (!menuItem.side) {
+      @if (menuItem.onClick) {
+        <button *ngIf="menuItem.type && menuItem.type == 'delete'"
+                class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
+                type="button"
+                (click)="menuItem.onClick()">
+          <i class="fa-solid fa-trash" aria-hidden="true"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'show'"
+                class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
+                type="button"
+                (click)="menuItem.onClick()">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'edit'"
+                class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
+                type="button"
+                (click)="menuItem.onClick()">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'back'"
+                class="text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none dark:focus:ring-gray-300"
+                type="button"
+                (click)="menuItem.onClick()">
+          <i class="fa-solid fa-arrow-left-long"></i>
+
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'save'"
+                class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-green-500 dark:hover:bg-green-600 focus:outline-none dark:focus:ring-green-300"
+                type="button"
+                (click)="menuItem.onClick()">
+        <i class="fa-solid fa-floppy-disk"></i>
+        </button>
+      } @else if (menuItem.link) {
+        <button *ngIf="menuItem.type && menuItem.type == 'delete'"
+                class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
+                type="button"
+                [routerLink]="menuItem.link">
+          <i class="fa-solid fa-trash" aria-hidden="true"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'show'"
+                class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
+                type="button"
+                [routerLink]="menuItem.link">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'edit'"
+                class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
+                type="button"
+                [routerLink]="menuItem.link">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'back'"
+                class="text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none dark:focus:ring-gray-300"
+                type="button"
+                [routerLink]="menuItem.link">
+          <i class="fa-solid fa-arrow-left-long"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'save'"
+                class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-green-500 dark:hover:bg-green-600 focus:outline-none dark:focus:ring-green-300"
+                type="button"
+                [routerLink]="menuItem.link">
+          <i class="fa-solid fa-floppy-disk"></i>
+        </button>
+      }
+    }
+  }
+  </div>
+
+  <div *ngIf="hasSide" id="drawer-navigation" class="fixed top-0 left-0 z-40 w-64 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-yellow-50 dark:bg-gray-800" tabindex="-1" aria-labelledby="drawer-navigation-label">
+    <h5 id="drawer-navigation-label" class="text-base font-semibold text-yellow-700 uppercase dark:text-gray-400">Menu</h5>
+    <button type="button" data-drawer-hide="drawer-navigation" aria-controls="drawer-navigation" class="text-yellow-700 bg-transparent hover:bg-yellow-200 hover:text-yellow-900 rounded-lg text-sm p-1.5 absolute top-2.5 end-2.5 inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white" >
+      <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+      <span class="sr-only">Close menu</span>
+    </button>
+    <div class="py-4 overflow-y-auto">
+      <ul class="space-y-2 font-medium">
+          @for (menuItem of menuItems; track $index) {
+              <li *ngIf="menuItem.side">
+                <a [routerLink]="menuItem.link" class="flex items-center p-2 text-yellow-700 rounded-lg dark:text-white hover:bg-yellow-200 dark:hover:bg-gray-700 group">
+                  <span *ngIf="menuItem.name" class="ms-3">{{menuItem.name}}</span>
+                </a>
+              </li>
+          }
+      </ul>
+    </div>
+  </div>
+}

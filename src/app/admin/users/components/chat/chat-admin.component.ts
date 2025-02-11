@@ -1,10 +1,10 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, Input, numberAttribute } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { MessageRgpdModel } from '../../../../rgpd/models/message-rgpd.model';
-import { MessageRgpdService } from '../../../../rgpd/services/message-rgpd/message-rgpd.service';
+import { MessageRgpdModel } from '../../../../features/rgpd/models/message-rgpd.model';
+import { MessageRgpdService } from '../../../../features/rgpd/services/message-rgpd/message-rgpd.service';
 import { NgClass } from '@angular/common';
-import { MessageListComponent } from '../../../../rgpd/message-management/message-list/message-list.component';
-import { UserIdRgpdService } from '../../../../rgpd/services/user-id-rgpd/user-id-rgpd.service';
+import { MessageListComponent } from '../../../../features/rgpd/message-management/message-list/message-list.component';
+import { UserIdRgpdService } from '../../../../features/rgpd/services/user-id-rgpd/user-id-rgpd.service';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { User } from '../../../../features/users/models/user';
@@ -12,16 +12,18 @@ import { UserAdminService } from '../../services/user-admin.service';
 import { DatePipe } from '@angular/common';
 import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { TemplateTableComponent } from '../../../../shared/components/template-table/template-table.component';
+import { NotificationListComponent } from '../../../../features/rgpd/notification-list/notification-list.component';
+import { NbNotificationComponent } from '../../../../features/rgpd/nb-notification/nb-notification.component';
+import { NotificationRgpdService } from '../../../../features/rgpd/services/notification-rgpd/notification-rgpd.service';
 
 @Component({
   selector: 'app-chat-admin',
   standalone: true,
-  imports: [TemplateTableComponent, ReactiveFormsModule, NgClass, MessageListComponent, DatePipe, TitleCasePipe, UpperCasePipe],
+  imports: [NbNotificationComponent, TemplateTableComponent, ReactiveFormsModule, NgClass, MessageListComponent, DatePipe, TitleCasePipe, UpperCasePipe, NotificationListComponent],
   templateUrl: './chat-admin.component.html',
   styleUrl: './chat-admin.component.css'
 })
 export class ChatAdminComponent {
-
   formGroup!: FormGroup;
   messageValue: string = '';
   messages: MessageRgpdModel[] = [];
@@ -41,13 +43,19 @@ export class ChatAdminComponent {
     'Mis à jour le',
   ];
 
+  displayMessageOrNotificationPage: boolean = true;
+  nbMessage: number = 0;
+  nbNotif: number = 0;
+  time: number = 500;
+
   @ViewChild(MessageListComponent) childMessageList!: MessageListComponent;
 
   constructor(private fb: FormBuilder,
     private messageRgpdService: MessageRgpdService,
     private userIdRgpdService: UserIdRgpdService,
     private route: ActivatedRoute,
-    private userAdminService: UserAdminService
+    private userAdminService: UserAdminService,
+    private notificationRgpdService: NotificationRgpdService
   ) { }
 
   ngOnInit(): void {
@@ -68,7 +76,19 @@ export class ChatAdminComponent {
       });
     });
 
-    this.messageRgpdService.fetchNotifViewResetAdmin(this.userId).subscribe((data) => { });
+    this.messageRgpdService.fetchNbNotifMessageNotViewByAdmin(this.userId).subscribe((nb: number) => {
+      this.nbMessage = nb;
+    });
+
+    this.messageRgpdService.fetchNotifViewResetAdmin(this.userId).subscribe((data) => {
+      setTimeout(() => {
+        this.nbMessage = 0;
+      }, this.time)
+    });
+
+    this.notificationRgpdService.fetchNbNotificationsNotViewByAdmin(this.userId).subscribe((nb: number) => {
+      this.nbNotif = nb;
+    });
   }
 
   setUser(): void {
@@ -83,8 +103,13 @@ export class ChatAdminComponent {
     )
   }
 
+  resetNbNotif(): void {
+    this.nbNotif = 0;
+  }
+
   ngOnDestroy(): void {
     this.messageRgpdService.resetMessageList();
+    this.notificationRgpdService.resetNotification();
   }
 
   public loadInput(): void {
@@ -98,7 +123,7 @@ export class ChatAdminComponent {
   }
 
   onButtonSendClick(): void {
-    if (this.messageValue != '') {
+    if (this.messageValue != '' && this.displayMessageOrNotificationPage) {
       this.animationZoom = !this.animationZoom;
       this.messageRgpdService.fetchSendMessageByAdmin(this.adminId, this.userId, this.messageValue).subscribe((data) => {
         if (data.state) {
@@ -110,4 +135,13 @@ export class ChatAdminComponent {
       });
     }
   }
+
+  changePageToMessage(): void {
+    this.displayMessageOrNotificationPage = true;
+  }
+
+  changePageToNotification(): void {
+    this.displayMessageOrNotificationPage = false;
+  }
+
 }

@@ -11,10 +11,9 @@ import {CommonFormComponent} from "../../../../shared/components/common-form/com
 import {Field} from "../../../../shared/components/common-form/models/field";
 import {FormGroup} from "@angular/forms";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
+import {MenuItem} from "../../../../shared/models/menu-item";
 import {Option} from "../../../../shared/components/common-form/models/option";
 import {Role} from "../../../../features/users/models/role";
-import {GroupAdminService} from "../../../groups/services/group-admin.service";
-import {SecondRoleAdminService} from "../../../second-role/services/second-role-admin.service";
 
 @Component({
   selector: 'app-edit-user-admin',
@@ -31,17 +30,60 @@ export class EditUserAdminComponent implements OnInit {
   user: User | undefined;
   errorMessage: string | undefined;
   id: number | null = null;
+  optionsRole: Option[] = [];
+  optionsGroup: Option[] = [];
+  optionsSecondRole: Option[] = [];
   fields:Field[] = []
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'save',
+      onClick: () => {
+        const submit = document.getElementById('usersubmit');
+        if (submit) {
+          submit.click();
+        }
+      }
+    },
+    {
+      side: false,
+      type: 'delete',
+      onClick: () => {
+        if (this.user && confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
+          this.userAdminService.deleteUserById(this.user?.id).subscribe(
+            (user: User) => {
+              this.router.navigate(['/admin/users']);
+            }
+          )
+        }
+      }
+    }
+  ]
   constructor(
     private userAdminService: UserAdminService,
     private userService: UserService,
-    private groupAdminService: GroupAdminService,
-    private secondRoleService: SecondRoleAdminService,
     private adminService: AdminService,
     private route: ActivatedRoute,
     private authService: AuthService,
     private router: Router,
   ) {
+  }
+  onInputChange(event: {
+    form: FormGroup,
+    input: HTMLInputElement,
+  }) {
+    const {form, input} = event
+    switch (input.id) {
+      case "user-role":
+        this.fields[5].options = this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(input.value.toLowerCase()));
+        const inputSecondRole = document.getElementById('user-secondRoleId') as HTMLInputElement;
+        inputSecondRole.value = ''
+        inputSecondRole.defaultValue = '';
+        form.value['user-secondRoleId'] = '';
+        break;
+      default:
+        break;
+    }
   }
   onSubmit(form: FormGroup) {
     if (form.valid && this.user && this.user.id) {
@@ -89,9 +131,9 @@ export class EditUserAdminComponent implements OnInit {
         userObservable.subscribe(
           async (user: User) => {
             this.user = user;
-            const optionsRole = this.adminService.getRoleOptions();
-            const optionsGroup = await this.adminService.getGroupOptions();
-            const optionsSecondRole = await this.adminService.getSecondRoleOptions();
+            this.optionsRole = this.adminService.getRoleOptions();
+            this.optionsGroup = await this.adminService.getGroupOptions();
+            this.optionsSecondRole = await this.adminService.getSecondRoleOptions();
             this.fields.push(
               {
                 name: "user-casId",
@@ -99,6 +141,7 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Identifiant Universitaire",
                 required: true,
                 default: user.casId,
+                detectChanges: false,
               },
               {
                 name: "user-lastName",
@@ -106,6 +149,7 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Nom de famille",
                 required: true,
                 default: user.lastName,
+                detectChanges: false,
               },
               {
                 name: "user-firstName",
@@ -113,6 +157,7 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Prénom",
                 required: true,
                 default: user.firstName,
+                detectChanges: false,
               },
               {
                 name: "user-email",
@@ -120,6 +165,7 @@ export class EditUserAdminComponent implements OnInit {
                 label: "E-Mail",
                 required: true,
                 default: user.email,
+                detectChanges: false,
               },
               {
                 name: "user-role",
@@ -127,15 +173,8 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Role",
                 required: true,
                 default: user.role,
-                options: optionsRole,
-              },
-              {
-                name: "user-groupId",
-                type: InputType.Select,
-                label: "Groupe",
-                required: false,
-                default: user.group?.id,
-                options: optionsGroup,
+                options: this.optionsRole,
+                detectChanges: true,
               },
               {
                 name: "user-secondRoleId",
@@ -143,8 +182,19 @@ export class EditUserAdminComponent implements OnInit {
                 label: "Deuxième rôle",
                 required: false,
                 default: user.secondRole?.id,
-                options: optionsSecondRole,
+                options: this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(user.role.toLowerCase())),
+                detectChanges: false,
               },
+              {
+                name: "user-groupId",
+                type: InputType.Select,
+                label: "Groupe",
+                required: false,
+                default: user.group?.id,
+                options: this.optionsGroup,
+                detectChanges: false,
+              },
+
             )
             this.loading = false;
             this.errorMessage = undefined;

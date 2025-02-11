@@ -1,15 +1,19 @@
-<header>
-  <app-header [currentUser]="currentUser$ | async"/>
-</header>
-<main>
-  @if (!loading) {
-    <router-outlet />
-    <app-notifier></app-notifier>
-  } @else {
-    <app-loading />
+<div class="flex flex-col h-screen justify-between">
+  <header>
+    <app-header [currentUser]="currentUser$ | async"/>
+  </header>
+  <main class="mb-auto">
+    @if (!loading) {
+      <app-background-animation />
+      <router-outlet />
+      <app-notifier></app-notifier>
+    } @else {
+      <app-loading />
 
-  }
-</main>
-<footer>
-  <app-footer />
-</footer>
+    }
+  </main>
+  <footer>
+    <app-footer />
+  </footer>
+</div>
+

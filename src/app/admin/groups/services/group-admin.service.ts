@@ -41,7 +41,7 @@ export class GroupAdminService extends BaseapiService {
       });
   }
 
-  deleteGroupeById(id: number): Observable<Group> {
+    deleteGroupeById(id: number | undefined): Observable<Group> {
     return this.http.delete<any>(`${this.adminUrl}/group/${id}`, {
       headers: this.headers
     });

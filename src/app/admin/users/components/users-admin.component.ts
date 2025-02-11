@@ -11,13 +11,13 @@ import {AdminService} from "../../admin.service";
 import {filter} from "rxjs";
 import {UserAdminService} from "../services/user-admin.service";
 import {FormGroup} from "@angular/forms";
-import {GroupAdminService} from "../../groups/services/group-admin.service";
-import {Option} from "../../../shared/components/common-form/models/option";
 import {Role} from "../../../features/users/models/role";
 import {Router} from "@angular/router";
 import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.component";
 import {ParseResult} from "papaparse";
-import {SecondRoleAdminService} from "../../second-role/services/second-role-admin.service";
+import {MenuItem} from "../../../shared/models/menu-item";
+import {Option} from "../../../shared/components/common-form/models/option";
+import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
 
 @Component({
   selector: 'app-users-admin',
@@ -26,16 +26,21 @@ import {SecondRoleAdminService} from "../../second-role/services/second-role-adm
     CommonComponentComponent,
     CommonFormComponent,
     TableUsersAdminComponent,
-    CsvInputComponent
+    CsvInputComponent,
+    TemplateModalComponent
   ],
   templateUrl: './users-admin.component.html',
   styleUrl: './users-admin.component.css'
 })
 export class UsersAdminComponent implements OnInit{
   loading: boolean = false;
+  softLoading = false;
   errorMessage: string | undefined;
   successMessage: string | undefined;
   users: User[] = [];
+  optionsRole: Option[] = [];
+  optionsGroup: Option[] = [];
+  optionsSecondRole: Option[] = [];
   fields:Field[] = [
     {
       name: "user-casId",
@@ -43,6 +48,7 @@ export class UsersAdminComponent implements OnInit{
       label: "Identifiant Universitaire",
       required: true,
       default: "",
+      detectChanges: false,
     },
     {
       name: "user-lastName",
@@ -50,6 +56,7 @@ export class UsersAdminComponent implements OnInit{
       label: "Nom de famille",
       required: true,
       default: "",
+      detectChanges: false,
     },
     {
       name: "user-firstName",
@@ -57,6 +64,7 @@ export class UsersAdminComponent implements OnInit{
       label: "Prénom",
       required: true,
       default: "",
+      detectChanges: false,
     },
     {
       name: "user-email",
@@ -64,17 +72,39 @@ export class UsersAdminComponent implements OnInit{
       label: "E-Mail",
       required: true,
       default: "",
+      detectChanges: false,
     },
+  ]
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'back',
+      link: '/admin',
+    },
+  ]
+  menuItempsModalAjouter: MenuItem[] = [
+    {
+      side: false,
+      type: 'save',
+      onClick: () => {
+          const submit = document.getElementById('usersubmit');
+          if (submit) {
+            submit.click();
+          }
+      },
+    }
   ]
   constructor(
     private userService: UserService,
     private userAdminService: UserAdminService,
-    private groupAdminService: GroupAdminService,
-    private secondRoleService: SecondRoleAdminService,
     private authService: AuthService,
     private adminService: AdminService,
     private router: Router,
   ) {
+  }
+
+  onChangeSoftLoading(loading: boolean) {
+    this.softLoading = loading;
   }
   onSubmit(form: FormGroup) {
     if (form.valid) {
@@ -122,6 +152,21 @@ export class UsersAdminComponent implements OnInit{
     )
   }
 
+  onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+    const {form, input} = event
+    switch (input.id) {
+      case "user-role":
+        this.fields[5].options = this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(input.value.toLowerCase()));
+        const inputSecondRole = document.getElementById('user-secondRoleId') as HTMLInputElement;
+        inputSecondRole.value = ''
+        inputSecondRole.defaultValue = '';
+        form.value['user-secondRoleId'] = '';
+        break;
+      default:
+        break;
+    }
+  }
+
   ngOnInit() {
     this.loading = true;
     this.errorMessage = undefined;
@@ -129,9 +174,9 @@ export class UsersAdminComponent implements OnInit{
       filter(user => user !== null)
     ).subscribe(async user => {
       this.adminService.checkPermissions(user);
-      const optionsRole = this.adminService.getRoleOptions();
-      const optionsGroup= await this.adminService.getGroupOptions();
-      const optionsSecondRole = await this.adminService.getSecondRoleOptions();
+      this.optionsRole = this.adminService.getRoleOptions();
+      this.optionsGroup = await this.adminService.getGroupOptions();
+      this.optionsSecondRole = await this.adminService.getSecondRoleOptions();
       this.fields.push(
         {
           name: "user-role",
@@ -139,7 +184,8 @@ export class UsersAdminComponent implements OnInit{
           label: "Role",
           required: true,
           default: Role.STUDENT,
-          options: optionsRole,
+          options: this.optionsRole,
+          detectChanges: true,
         },
         {
           name: "user-secondRoleId",
@@ -147,7 +193,8 @@ export class UsersAdminComponent implements OnInit{
           label: "Deuxième rôle",
           required: false,
           default: "",
-          options: optionsSecondRole,
+          options: this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(Role.STUDENT.toLowerCase())),
+          detectChanges: false,
         },
         {
           name: "user-groupId",
@@ -155,7 +202,8 @@ export class UsersAdminComponent implements OnInit{
           label: "Groupe",
           required: false,
           default: "",
-          options: optionsGroup,
+          options: this.optionsGroup,
+          detectChanges: false,
         },
       )
       this.userAdminService.getAllUsers().subscribe(

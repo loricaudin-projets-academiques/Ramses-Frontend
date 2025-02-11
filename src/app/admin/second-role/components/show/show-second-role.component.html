@@ -1,8 +1,5 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user-gear\'></i> Rôle ' + secondRole?.name + ' venant de ' + secondRole?.mainRole">
   @if (secondRole) {
-    <div style="display: flex; justify-content: center;">
-      <a [routerLink]="['/admin/second-roles']">Retour</a>
-    </div>
     <p style="text-align: center">Rôle principal: {{secondRole.mainRole}}</p>
     <p style="text-align: center">Nom: {{secondRole.name}}</p>
   }

@@ -4,6 +4,8 @@ import {AuthService} from "../../../../core/services/auth.service";
 import {GroupAdminService} from "../../services/group-admin.service";
 import {Group} from "../../../../features/groups/models/group";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
+import {MenuItem} from "../../../../shared/models/menu-item";
+import {User} from "../../../../features/users/models/user";
 
 @Component({
   selector: 'app-show-group-admin',
@@ -20,6 +22,35 @@ export class ShowGroupAdminComponent implements OnInit{
   group: Group | null = null;
   loading: boolean = false;
   errorMessage: string | undefined;
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'back',
+      link: '/admin/groups',
+    },
+    {
+      side: false,
+      type: 'delete',
+      onClick: () => {
+        if (this.group && confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
+          this.groupAdminService.deleteGroupeById(this.group?.id).subscribe(
+            (group) => {
+              this.router.navigate(['/admin/groups']);
+            }
+          )
+        }
+      }
+    },
+    {
+      side: false,
+      type: 'edit',
+      onClick: () => {
+        if (this.group) {
+          this.router.navigate(['/admin/group', this.group.id, 'edit']);
+        }
+      }
+    }
+  ]
   constructor(
     private route: ActivatedRoute,
     private groupAdminService: GroupAdminService,

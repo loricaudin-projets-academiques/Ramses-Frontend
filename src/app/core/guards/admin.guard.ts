@@ -10,14 +10,15 @@ export const adminGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
 
   return userService.currentUser$.pipe(
-    take(1),
-    filter(user => user !== null),
+    take(3),
+    filter(user => user !== null && user !== undefined),
     map(user => {
       if (user && user.role === Role.ADMIN) {
         return true;
       } else {
         return router.createUrlTree(['/']);
       }
+
     })
   );
 };

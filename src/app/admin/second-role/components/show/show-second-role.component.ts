@@ -6,6 +6,8 @@ import {GroupAdminService} from "../../../groups/services/group-admin.service";
 import {AuthService} from "../../../../core/services/auth.service";
 import {SecondRoleAdminService} from "../../services/second-role-admin.service";
 import {UserService} from "../../../../features/users/services/user.service";
+import {MenuItem} from "../../../../shared/models/menu-item";
+import {User} from "../../../../features/users/models/user";
 
 @Component({
   selector: 'app-show-second-role-admin',
@@ -22,6 +24,35 @@ export class ShowSecondRoleAdminComponent implements OnInit {
   secondRole: SecondRole | null = null;
   loading: boolean = false;
   errorMessage: string | undefined;
+  menuItems: MenuItem[] = [
+    {
+      side: false,
+      type: 'back',
+      link: '/admin/second-roles',
+    },
+    {
+      side: false,
+      type: 'delete',
+      onClick: () => {
+        if (this.secondRole && confirm('Êtes-vous sûr de vouloir supprimer ce rôle ?')) {
+          this.secondRoleService.deleteSecondRoleById(this.secondRole?.id).subscribe(
+            (secondRole) => {
+              this.router.navigate(['/admin/second-roles']);
+            }
+          )
+        }
+      }
+    },
+    {
+      side: false,
+      type: 'edit',
+      onClick: () => {
+        if (this.secondRole) {
+          this.router.navigate(['/admin/second-role', this.secondRole.id, 'edit']);
+        }
+      }
+    }
+  ]
   constructor(
     private route: ActivatedRoute,
     private secondRoleService: SecondRoleAdminService,

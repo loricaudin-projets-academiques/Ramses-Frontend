@@ -1,0 +1,29 @@
+<div class="containerDeleteData">
+    @if(popUpWarningIsDisplayed && operation) {
+        <div class="containerPopUpWarning">
+            <p>{{operation.message}}<br> Êtes-vous sûr de continuer ? </p>
+            <div class="containerButton">
+                <button (click)="askForDelete()">Oui</button>
+                <button (click)="notDisplayPopUpWarning()">Non</button>
+            </div>
+        </div>
+    }
+    <p class="title">Quelles données voulez-vous supprimer ?</p>
+    <div class="containerActionDeleteList">
+        <div class="containerActionDelete" (click)="displayPopUpWarning(1)">
+            <p>Données des Notes</p>
+        </div>
+        <div class="containerActionDelete" (click)="displayPopUpWarning(2)">
+            <p>Données de l’emploi du temps</p>
+        </div>
+        <div class="containerActionDelete" (click)="displayPopUpWarning(3)">
+            <p>Données personnelles <br> (ex :nom, email ...)</p>
+        </div>
+        <div class="containerActionDelete" (click)="displayPopUpWarning(4)">
+            <p>Données sur les stages / alternances</p>
+        </div>
+    </div>
+    <div class="containerActionDeleteAll" (click)="displayPopUpWarning(5)">
+        <p>Supprimer toutes vos données</p>
+    </div>
+</div>

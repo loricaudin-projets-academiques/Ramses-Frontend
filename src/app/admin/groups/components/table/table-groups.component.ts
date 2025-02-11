@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Group} from "../../../../features/groups/models/group";
 import {RouterLink} from "@angular/router";
 import {GroupAdminService} from "../../services/group-admin.service";
@@ -16,6 +16,8 @@ import {TemplateTableComponent} from "../../../../shared/components/template-tab
 })
 export class TableGroupsAdminComponent {
   @Input() groups: Group[] = []
+  @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
+  @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
   headers: string[] = [
     'Nom',
     'Semestre',
@@ -25,13 +27,24 @@ export class TableGroupsAdminComponent {
   ) {
   }
   deleteGroup(id: number) {
-    this.groupService.deleteGroupeById(id).subscribe(group => {
-      const index = this.groups.findIndex(groupFind => {
-        return groupFind.id === group.id;
-      })
-      if (index > -1) {
-        this.groups.splice(index, 1);
-      }
-    })
+    if (confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
+      this.errorMessage.emit(undefined);
+      this.changeLoading.emit(true);
+      this.groupService.deleteGroupeById(id).subscribe(
+        group => {
+          const index = this.groups.findIndex(groupFind => {
+            return groupFind.id === group.id;
+          })
+          if (index > -1) {
+            this.groups.splice(index, 1);
+          }
+          this.changeLoading.emit(false);
+        },
+        error => {
+          this.errorMessage.emit(error.error.message);
+          this.changeLoading.emit(false);
+        }
+      )
+    }
   }
 }

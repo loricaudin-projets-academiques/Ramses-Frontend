@@ -1,11 +1,11 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
+import {Component, EventEmitter, Input, Output, SimpleChanges} from '@angular/core';
 import { User } from "../../../../features/users/models/user";
 import { TemplateTableComponent } from "../../../../shared/components/template-table/template-table.component";
 import { RouterLink } from "@angular/router";
 import { DatePipe, TitleCasePipe, UpperCasePipe } from "@angular/common";
 import { UserAdminService } from "../../services/user-admin.service";
-import { MessageRgpdService } from '../../../../rgpd/services/message-rgpd/message-rgpd.service';
-import { Observable } from 'rxjs';
+import { MessageRgpdService } from '../../../../features/rgpd/services/message-rgpd/message-rgpd.service';
+import { NotificationRgpdService } from '../../../../features/rgpd/services/notification-rgpd/notification-rgpd.service';
 
 @Component({
   selector: 'app-table-users-admin',
@@ -22,22 +22,24 @@ import { Observable } from 'rxjs';
 })
 export class TableUsersAdminComponent {
   @Input() users: User[] = [];
+  @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
 
   nbNotifByUser: { id: number, nb: number }[] = [];
   headers: string[] = [
-      'CasId',
-      'Nom',
-      'E-mail',
-      'Role',
-      'Deuxième Rôle',
-      'Crée le',
-      'Mis à jour le',
-      'Groupe'
+    'CasId',
+    'Nom',
+    'E-mail',
+    'Role',
+    'Deuxième Rôle',
+    'Crée le',
+    'Mis à jour le',
+    'Groupe'
   ]
 
   constructor(
     private userAdminService: UserAdminService,
-    private messageRgpdService: MessageRgpdService
+    private messageRgpdService: MessageRgpdService,
+    private notificationRgpdService: NotificationRgpdService
   ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -47,23 +49,30 @@ export class TableUsersAdminComponent {
   }
 
   deleteUser(id: number) {
-    this.userAdminService.deleteUserById(id).subscribe(user => {
-      const index = this.users.findIndex(userFind => {
-        return userFind.id === user.id;
+    if (confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
+      this.changeLoading.emit(true);
+      this.userAdminService.deleteUserById(id).subscribe(user => {
+        const index = this.users.findIndex(userFind => {
+          return userFind.id === user.id;
+        })
+        if (index > -1) {
+          this.users.splice(index, 1);
+        }
+        this.changeLoading.emit(false);
       })
-      if (index > -1) {
-        this.users.splice(index, 1);
-      }
-    })
+    }
+
   }
 
   setNbNotifByUser(): void {
     this.users.forEach((user) => {
-      this.messageRgpdService.fetchNotifMessageByAdmin(user.id).subscribe((data) => {
-        this.nbNotifByUser.push({
-          id: user.id,
-          nb: data
-        })
+      this.messageRgpdService.fetchNbNotifMessageNotViewByAdmin(user.id).subscribe((nbMessage: number) => {
+        this.notificationRgpdService.fetchNbNotificationsNotViewByAdmin(user.id).subscribe((nbNotification: number) => {
+          this.nbNotifByUser.push({
+            id: user.id,
+            nb: nbMessage + nbNotification
+          })
+        });
       })
     })
   }

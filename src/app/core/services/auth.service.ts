@@ -4,7 +4,6 @@ import {catchError, EMPTY, map, Observable, of, switchMap, tap, throwError} from
 import { parseString } from 'xml2js';
 import {UserService} from "../../features/users/services/user.service";
 import {User} from "../../features/users/models/user";
-import {Router} from "@angular/router";
 @Injectable({
   providedIn: 'root'
 })
@@ -19,7 +18,6 @@ export class AuthService extends BaseapiService {
   };
   constructor(
     private userService: UserService,
-    private router: Router
   ) {
     super();
   }

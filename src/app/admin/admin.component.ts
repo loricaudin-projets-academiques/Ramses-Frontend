@@ -18,6 +18,7 @@ import {NoteAdminService} from "./notes/services/note-admin.service";
 import {TableSecondRolesComponent} from "./second-role/components/table/table-second-roles.component";
 import {SecondRoleAdminService} from "./second-role/services/second-role-admin.service";
 import {SecondRole} from "../features/second-role/models/second-role";
+import {MenuItem} from "../shared/models/menu-item";
 
 @Component({
   selector: 'app-admin',
@@ -35,11 +36,35 @@ import {SecondRole} from "../features/second-role/models/second-role";
 })
 export class AdminComponent implements OnInit {
   loading: boolean = false;
+  softLoading: boolean = false;
   errorMessage: string | undefined;
+  formErrorMessage: string | undefined;
   groups: Group[] = []
   notes: Note[] = []
   users: User[] = []
   secondRoles: SecondRole[] = []
+  menuItems: MenuItem[] = [
+    {
+      name: 'Gestion utilisateurs',
+      link: '/admin/users',
+      side: true,
+    },
+    {
+      name: 'Gestion groupes',
+      link: '/admin/groups',
+      side: true,
+    },
+    {
+      name: 'Gestion deuxième rôle',
+      link: '/admin/second-roles',
+      side: true,
+    },
+    {
+      name: 'Gestion notes',
+      link: '/admin/notes',
+      side: true,
+    },
+  ]
   constructor(
     private userService: UserService,
     private userAdminService: UserAdminService,
@@ -50,9 +75,19 @@ export class AdminComponent implements OnInit {
     private authService: AuthService,
     private adminService: AdminService,
   ) {}
+  onChangeLoading(loading: boolean) {
+    this.loading = loading;
+  }
+  onChangeSoftLoading(loading: boolean) {
+    this.softLoading = loading;
+  }
+  onTableErrorMessage(message: string | undefined): void {
+    this.formErrorMessage = message;
+  }
   ngOnInit() {
     this.loading = true;
     this.errorMessage = undefined;
+    this.formErrorMessage = undefined;
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
@@ -62,6 +97,8 @@ export class AdminComponent implements OnInit {
           this.groups = groups;
           this.loading = false;
           this.errorMessage = undefined;
+          this.formErrorMessage = undefined;
+
         },
         error => {
           const notConnected = this.authService.getNotConnectedUser(error);

@@ -1,0 +1,166 @@
+/* Container global pour la page */
+.container {
+    display: flex;
+    justify-content: space-between; /* Pour espacer le calendrier et les stats */
+    padding: 20px;
+}
+
+/* Style du conteneur du calendrier */
+.calendar-container {
+    width: 70%; /* Le calendrier occupe 70% de la largeur */
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Styles des statistiques (à droite) */
+.stats-container {
+    width: 28%; /* Les statistiques occupent 28% de la largeur */
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-left: 20px; /* Espacement entre le calendrier et les stats */
+}
+
+/* Titre des statistiques */
+.stats-container h3 {
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+/* Style pour les sections statistiques */
+.yearly-stats, .monthly-stats, .weekly-stats {
+    margin-bottom: 15px;
+}
+
+h4 {
+    color: #343a40;
+}
+
+/* Applique une couleur de fond légère sur les sections */
+.stats-container div {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Sélection de la salle */
+.room-selection,
+.month-selection,
+.week-selection,
+.yearly-stats {
+    margin: 15px 0;
+    text-align: center;
+}
+
+
+
+.room-selection select,
+.month-selection select,
+.week-selection select {
+    font-size: 1rem;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+    background-color: #f8f9fa;
+    width: 200px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+/* Effet au survol du menu déroulant */
+.room-selection select:hover,
+.month-selection select:hover,
+.week-selection select:hover {
+    background-color: #e9ecef;
+}
+
+/* Option sélectionnée dans le menu déroulant */
+.room-selection select:focus,
+.month-selection select:focus,
+.week-selection select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Style pour les labels (réutilisé pour tous les <select> avec label) */
+.room-selection label,
+.month-selection label,
+.week-selection label {
+    font-size: 1rem;
+    color: #495057;
+    font-weight: bold;
+}
+
+/* Styles pour le calendrier */
+.fc-event {
+    font-size: 0.9rem;
+    color: white;
+    border: none;
+}
+
+.fc-toolbar-title {
+    font-size: 1.5rem;
+    color: #343a40;
+}
+
+.fc-toolbar button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.fc-toolbar button:hover {
+    background-color: #0056b3;
+}
+
+
+.calendar-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3 {
+    color: #007bff;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    font-size: 1rem;
+    color: #495057;
+}
+
+.fc-event {
+    font-size: 0.9rem;
+    color: white;
+    border: none;
+    padding: 5px;
+}
+
+.fc-event:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+/* Rendre tout responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Empile les éléments en une colonne sur les petits écrans */
+    }
+    .calendar-container, .stats-container {
+        width: 100%; /* Chaque section occupe 100% de la largeur */
+        margin-bottom: 20px; /* Ajoute de l'espace entre le calendrier et les stats */
+    }
+}

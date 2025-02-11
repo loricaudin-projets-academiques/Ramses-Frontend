@@ -1,4 +1,4 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage">
+<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-user-gear'></i> Gestion des seconds rôles">
   @if (fields.length == 2) {
     <div style="width: 60%; margin: auto">
       <app-common-form submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
