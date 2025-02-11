@@ -17,6 +17,7 @@ import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.
 import {ParseResult} from "papaparse";
 import {MenuItem} from "../../../shared/models/menu-item";
 import {Option} from "../../../shared/components/common-form/models/option";
+import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
 
 @Component({
   selector: 'app-users-admin',
@@ -25,13 +26,15 @@ import {Option} from "../../../shared/components/common-form/models/option";
     CommonComponentComponent,
     CommonFormComponent,
     TableUsersAdminComponent,
-    CsvInputComponent
+    CsvInputComponent,
+    TemplateModalComponent
   ],
   templateUrl: './users-admin.component.html',
   styleUrl: './users-admin.component.css'
 })
 export class UsersAdminComponent implements OnInit{
   loading: boolean = false;
+  softLoading = false;
   errorMessage: string | undefined;
   successMessage: string | undefined;
   users: User[] = [];
@@ -79,6 +82,18 @@ export class UsersAdminComponent implements OnInit{
       link: '/admin',
     },
   ]
+  menuItempsModalAjouter: MenuItem[] = [
+    {
+      side: false,
+      type: 'save',
+      onClick: () => {
+          const submit = document.getElementById('usersubmit');
+          if (submit) {
+            submit.click();
+          }
+      },
+    }
+  ]
   constructor(
     private userService: UserService,
     private userAdminService: UserAdminService,
@@ -86,6 +101,10 @@ export class UsersAdminComponent implements OnInit{
     private adminService: AdminService,
     private router: Router,
   ) {
+  }
+
+  onChangeSoftLoading(loading: boolean) {
+    this.softLoading = loading;
   }
   onSubmit(form: FormGroup) {
     if (form.valid) {
@@ -133,10 +152,7 @@ export class UsersAdminComponent implements OnInit{
     )
   }
 
-  onInputChange(event: {
-    form: FormGroup,
-    input: HTMLInputElement,
-  }) {
+  onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
     const {form, input} = event
     switch (input.id) {
       case "user-role":

@@ -36,6 +36,7 @@ import {MenuItem} from "../shared/models/menu-item";
 })
 export class AdminComponent implements OnInit {
   loading: boolean = false;
+  softLoading: boolean = false;
   errorMessage: string | undefined;
   formErrorMessage: string | undefined;
   groups: Group[] = []
@@ -74,7 +75,13 @@ export class AdminComponent implements OnInit {
     private authService: AuthService,
     private adminService: AdminService,
   ) {}
-  onTableErrorMessage(message: string): void {
+  onChangeLoading(loading: boolean) {
+    this.loading = loading;
+  }
+  onChangeSoftLoading(loading: boolean) {
+    this.softLoading = loading;
+  }
+  onTableErrorMessage(message: string | undefined): void {
     this.formErrorMessage = message;
   }
   ngOnInit() {

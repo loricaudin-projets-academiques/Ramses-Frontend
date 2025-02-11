@@ -1,4 +1,4 @@
-<app-common-component [errorFormMessage]="formErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-lock'></i> Page Admin">
+<app-common-component [softLoading]="softLoading"  [errorFormMessage]="formErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-lock'></i> Page Admin">
   <div id="accordion-collapse" data-accordion="collapse">
     <div class="alternate-odd-even">
       <h2 id="accordion-collapse-heading-user">
@@ -17,7 +17,7 @@
         id="accordion-collapse-body-user"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-user">
-        <app-table-users-admin [users]="users"/>
+        <app-table-users-admin (changeLoading)="onChangeSoftLoading($event)" [users]="users"/>
       </div>
     </div>
     <div class="alternate-odd-even">
@@ -37,7 +37,7 @@
         id="accordion-collapse-body-second-roles"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-second-roles">
-        <app-table-second-roles-admin [secondRoles]="secondRoles"/>
+        <app-table-second-roles-admin (changeLoading)="onChangeSoftLoading($event)" (errorMessage)="onTableErrorMessage($event)" [secondRoles]="secondRoles"/>
       </div>
     </div>
     <div class="alternate-odd-even">
@@ -57,7 +57,7 @@
         id="accordion-collapse-body-groups"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-groups">
-        <app-table-groups-admin [groups]="groups" />
+        <app-table-groups-admin (changeLoading)="onChangeSoftLoading($event)" (errorMessage)="onTableErrorMessage($event)" [groups]="groups" />
 
       </div>
     </div>

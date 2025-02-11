@@ -4,11 +4,14 @@
       {{ errorMessage }}
     </div>
   } @else {
+    @if (softLoading) {
+      <app-loading />
+    }
     <div style="position: relative !important;">
       <app-sub-header [menuItems]="menuItems" [titlePage]="titlePage"></app-sub-header>
       @if (errorFormMessage) {
-        <div style="width: 50% !important;" class="mx-auto bg-red-100 text-red-700 border border-red-300 p-4 rounded-md">
-          {{ errorFormMessage }}
+        <div style="width: 50% !important;" class="mx-auto mt-2 bg-red-100 text-red-700 border border-red-300 p-4 rounded-md">
+          <p [innerHTML]="errorFormMessage" ></p>
         </div>
       }
       @if (successMessage) {

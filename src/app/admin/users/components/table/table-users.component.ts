@@ -1,4 +1,4 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
+import {Component, EventEmitter, Input, Output, SimpleChanges} from '@angular/core';
 import { User } from "../../../../features/users/models/user";
 import { TemplateTableComponent } from "../../../../shared/components/template-table/template-table.component";
 import { RouterLink } from "@angular/router";
@@ -22,6 +22,7 @@ import { Observable } from 'rxjs';
 })
 export class TableUsersAdminComponent {
   @Input() users: User[] = [];
+  @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
 
   nbNotifByUser: { id: number, nb: number }[] = [];
   headers: string[] = [
@@ -48,6 +49,7 @@ export class TableUsersAdminComponent {
 
   deleteUser(id: number) {
     if (confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
+      this.changeLoading.emit(true);
       this.userAdminService.deleteUserById(id).subscribe(user => {
         const index = this.users.findIndex(userFind => {
           return userFind.id === user.id;
@@ -55,6 +57,7 @@ export class TableUsersAdminComponent {
         if (index > -1) {
           this.users.splice(index, 1);
         }
+        this.changeLoading.emit(false);
       })
     }
 
