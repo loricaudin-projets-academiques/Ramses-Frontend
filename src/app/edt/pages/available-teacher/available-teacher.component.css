@@ -1,143 +1,168 @@
-.calendar-container {
+/* Conteneur principal */
+.availability-container {
     max-width: 900px;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    /* Plus large */
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
 }
 
-.fc-event {
-    font-size: 0.9rem;
-    color: white;
-    border: none;
+/* Conteneur du calendrier */
+.calendar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
 }
 
-.fc-event-time {
-    display: none;
-    /* Supprime l'heure des événements si non nécessaire */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: 150px repeat(5, 1fr);
+    /* Plus de place pour les heures */
+    gap: 8px;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    width: 100%;
 }
 
-.fc-toolbar-title {
-    font-size: 1.5rem;
-    color: #343a40;
-}
-
-.fc-toolbar button {
+/* En-têtes */
+.day-header {
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
     background-color: #007bff;
     color: white;
-    border: none;
     border-radius: 5px;
-    padding: 5px 10px;
-    font-size: 0.9rem;
+}
+
+/* Colonne des heures */
+.hour-column {
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+    background: #e9ecef;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1.1rem;
+}
+
+/* Créneaux horaires */
+.hour-slot {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #ccc;
     cursor: pointer;
-}
-
-.fc-toolbar button:hover {
-    background-color: #0056b3;
-}
-
-
-.calendar-container {
-    max-width: 900px;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: #ffffff;
+    transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-h2 {
-    color: #007bff;
-    text-align: center;
-}
-
-p {
-    text-align: center;
     font-size: 1rem;
-    color: #495057;
+    font-weight: bold;
 }
 
-.fc-event {
-    font-size: 0.9rem;
+.hour-slot:hover {
+    transform: scale(1.05);
+}
+
+/* Statuts des créneaux */
+.available {
+    background-color: #28a745;
     color: white;
-    border: none;
-    padding: 5px;
 }
 
-.fc-event:hover {
-    opacity: 0.8;
-    cursor: pointer;
+.unavailable {
+    background-color: #dc3545;
+    color: white;
 }
 
-/* Conteneur de la popup */
-.popup {
+.maybe {
+    background-color: #ffc107;
+    color: black;
+}
+
+.selected {
+    background-color: yellow;
+    border: 2px solid black;
+}
+
+/* Styles du popup */
+.popup-overlay {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     background: rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
 }
 
-/* Contenu de la popup */
-.popup-content {
+.popup {
     background: white;
-    padding: 20px;
-    border-radius: 8px;
-    width: 300px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    border-radius: 12px;
     text-align: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    animation: fadeIn 0.3s ease-in-out;
 }
 
-.popup-content h3 {
-    margin-top: 0;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.popup-content label {
-    display: block;
-    margin-bottom: 15px;
-    font-size: 14px;
-    text-align: left;
-}
-
-.popup-content input,
-.popup-content select {
-    width: 100%;
-    padding: 8px;
-    margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.popup-actions {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 15px;
-}
-
-.popup-actions button {
-    padding: 8px 12px;
+/* Boutons */
+.btn {
+    margin: 10px;
+    padding: 12px 18px;
     border: none;
-    border-radius: 4px;
     cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: transform 0.1s ease-in-out, opacity 0.2s;
 }
 
-.popup-actions button:hover {
+.btn:hover {
+    transform: scale(1.08);
     opacity: 0.9;
 }
 
-.popup-actions button:first-child {
-    background: #f44336;
+.btn-available {
+    background: #28a745;
     color: white;
 }
 
-.popup-actions button:last-child {
-    background: #4caf50;
+.btn-unavailable {
+    background: #dc3545;
     color: white;
+}
+
+.btn-maybe {
+    background: #ffc107;
+    color: black;
+}
+
+.btn-close {
+    background: gray;
+    color: white;
+}
+
+.btn-confirm {
+    background: blue;
+    color: white;
+    padding: 12px 18px;
+    margin-top: 10px;
 }
