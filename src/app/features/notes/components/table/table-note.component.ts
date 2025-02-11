@@ -1,6 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {TemplateTableComponent} from "../../../../shared/components/template-table/template-table.component";
-import {DatePipe, TitleCasePipe} from "@angular/common";
+import {DatePipe} from "@angular/common";
 import {Note} from "../../models/note";
 import {RouterLink} from "@angular/router";
 import { CommonModule } from '@angular/common';
@@ -32,8 +32,11 @@ export class TableNoteAdminComponent {
       retard: 0
     }
 
-    constructor() {}
+    public hideDepositedNotes = false;
 
+    switchDepositVisibility() {
+      this.hideDepositedNotes = !this.hideDepositedNotes
+    }
 
 
     /**
@@ -42,8 +45,8 @@ export class TableNoteAdminComponent {
     getAmountNotesNearDepositDate(): number {
       let total = 0;
       this.notes.forEach(note => {
-        let timeDiff = new Date(note.depositDateTime).getTime() - new Date().getTime()
-        let dayDiff = Math.round(timeDiff / (1000 * 3600 * 24))
+        const timeDiff = new Date(note.depositDateTime).getTime() - new Date().getTime()
+        const dayDiff = Math.round(timeDiff / (1000 * 3600 * 24))
 
         if (dayDiff <= 20 && dayDiff > 0 && !note.isDeposited) {
           total++;
