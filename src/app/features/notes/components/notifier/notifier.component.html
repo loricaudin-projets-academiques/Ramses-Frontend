@@ -1,4 +1,4 @@
-<div class="fixed bottom-4 right-4 bg-white border border-gray-200 rounded-lg shadow-md p-4 w-80" (click)="toggleNotifications()">
+<div class="fixed bottom-4 right-4 bg-white border border-gray-200 rounded-lg shadow-md p-4 w-80 mb-24" (click)="toggleNotifications()">
   <h3 class="font-bold mb-2">Notifications</h3>
   <div *ngIf="showNotifications">
     <div *ngFor="let note of notes" [ngClass]="{
