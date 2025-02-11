@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PostulationComponent } from './postulation.component';
+import { StagesDashboardComponent } from './stages-dashboard.component';
 
-describe('PostulationComponent', () => {
-  let component: PostulationComponent;
-  let fixture: ComponentFixture<PostulationComponent>;
+describe('StagesDashboardComponent', () => {
+  let component: StagesDashboardComponent;
+  let fixture: ComponentFixture<StagesDashboardComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PostulationComponent]
+      imports: [StagesDashboardComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PostulationComponent);
+    fixture = TestBed.createComponent(StagesDashboardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

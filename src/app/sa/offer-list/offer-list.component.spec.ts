@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OffreDetailComponent } from './offre-detail.component';
+import { OfferListComponent } from './offer-list.component';
 
-describe('OffreDetailComponent', () => {
-  let component: OffreDetailComponent;
-  let fixture: ComponentFixture<OffreDetailComponent>;
+describe('OfferListComponent', () => {
+  let component: OfferListComponent;
+  let fixture: ComponentFixture<OfferListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OffreDetailComponent]
+      imports: [OfferListComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(OffreDetailComponent);
+    fixture = TestBed.createComponent(OfferListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
