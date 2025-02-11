@@ -1,0 +1,79 @@
+<div class="absence-form-container">
+    <h2>Formulaire de Déclaration d'Absence</h2>
+    
+    <form [formGroup]="absenceForm" (ngSubmit)="onSubmit()" class="absence-form">
+      <div class="form-group">
+        <label for="date">Date de l'absence</label>
+        <input 
+          type="date" 
+          id="date" 
+          formControlName="date" 
+          class="form-control"
+          [class.is-invalid]="isFieldInvalid('date')"
+        >
+        <div *ngIf="isFieldInvalid('date')" class="invalid-feedback">
+          {{ getErrorMessage('date') }}
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="motif">Motif de l'absence</label>
+        <select 
+          id="motif" 
+          formControlName="motif" 
+          class="form-control"
+          [class.is-invalid]="isFieldInvalid('motif')"
+        >
+          <option value="">Sélectionnez un motif</option>
+          <option *ngFor="let motif of motifOptions" [value]="motif">
+            {{ motif }}
+          </option>
+        </select>
+        <div *ngIf="isFieldInvalid('motif')" class="invalid-feedback">
+          {{ getErrorMessage('motif') }}
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="justificatif">Justificatif (optionnel)</label>
+        <input 
+          type="file" 
+          id="justificatif" 
+          formControlName="justificatif" 
+          class="form-control-file"
+        >
+      </div>
+  
+      <div class="form-group">
+        <label for="enseignantId">ID de l'enseignant</label>
+        <input 
+          type="number" 
+          id="enseignantId" 
+          formControlName="enseignantId" 
+          class="form-control"
+          [class.is-invalid]="isFieldInvalid('enseignantId')"
+        >
+        <div *ngIf="isFieldInvalid('enseignantId')" class="invalid-feedback">
+          {{ getErrorMessage('enseignantId') }}
+        </div>
+      </div>
+  
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="absenceForm.invalid"
+        >
+          Soumettre l'absence
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-secondary"
+          (click)="absenceForm.reset()"
+        >
+          Réinitialiser
+        </button>
+      </div>
+    </form>
+  </div>
+  
