@@ -1,89 +1,70 @@
 import { Component } from '@angular/core';
-import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import timeGridPlugin from '@fullcalendar/timegrid';
-import interactionPlugin from '@fullcalendar/interaction';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { FullCalendarModule } from '@fullcalendar/angular';
+
+interface AvailabilitySlot {
+  time: string;
+  title?: string;
+  status: 'AVAILABLE' | 'UNAVAILABLE' | 'MAYBE' | 'NEUTRAL';
+  selected?: boolean;
+}
 
 @Component({
   selector: 'app-available-teacher',
   standalone: true,
   templateUrl: './available-teacher.component.html',
   styleUrls: ['./available-teacher.component.css'],
-  imports: [CommonModule, FormsModule, FullCalendarModule],
+  imports: [CommonModule, FormsModule],
 })
 export class AvailableTeacherComponent {
-  currentUser = 'zissure'; // Nom d'utilisateur par défaut recuperer le user actuel
-  startDate = '2025-02-03'
-  endDate = '2025-02-08'
-  availabilityTypes = {
-    FULLY_AVAILABLE: { label: '100% Disponible', color: '#28a745' },
-    PARTIALLY_AVAILABLE: { label: 'Disponible mais non idéal', color: '#ffc107' },
-    NOT_AVAILABLE: { label: 'Indisponible', color: '#dc3545' },
-  };
 
-  events: EventInput[] = [];
-  calendarOptions: CalendarOptions = {
-    initialView: 'timeGridWeek',
-    headerToolbar: {
-      left: 'prev,next today',
-      right: 'timeGridWeek,timeGridDay',
-    },
-    plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
-    events: this.events,
-    selectable: true,
-    editable: true,
-    select: this.handleSelect.bind(this),
+  currentUser = 'zissure';
+  days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi']; 
+  hours = ['08:00 - 10:00', '10:00 - 12:00', '12:00 - 14:00', '14:00 - 16:00', '16:00 - 18:00'];
+  availability: { [key: string]: AvailabilitySlot[] } = {};
 
+  selectedSlots: { day: string, slot: AvailabilitySlot }[] = [];
+  showPopup = false;
+  selectedTitle = '';
 
-    slotMinTime: '08:00:00',
-    slotMaxTime: '19:00:00',
-    hiddenDays: [0,6],
-
-    validRange: {
-      start: this.startDate,
-      end: this.endDate,
-    },
-  };
-
-  isPopupVisible = false; // Contrôle de la visibilité de la popup
-  popupData = {
-    title: '',
-    type: '' as keyof typeof this.availabilityTypes, // Typage explicite
-    start: '',
-    end: '',
-  };
-
-  handleSelect(arg: any) {
-    this.isPopupVisible = true; // Affiche la popup
-    this.popupData.start = arg.startStr;
-    this.popupData.end = arg.endStr;
+  constructor() {
+    this.days.forEach(day => {
+      this.availability[day] = this.hours.map(hour => ({ time: hour, title: '', status: 'NEUTRAL' }));
+    });
   }
 
-  saveEvent() {
-    const type = this.availabilityTypes[this.popupData.type];
-    if (this.popupData.title && type) {
-      const newEvent: EventInput = {
-        title: `${this.popupData.title} (${type.label}) - ${this.currentUser}`,
-        start: this.popupData.start,
-        end: this.popupData.end,
-        backgroundColor: type.color,
-      };
-      this.events.push(newEvent);
-      this.calendarOptions.events = [...this.events];
+  toggleAvailability(day: string, slot: AvailabilitySlot) {
+
+    const selectedSlot = this.selectedSlots.find(s => s.day === day && s.slot === slot);
+    if (selectedSlot) {
+      this.selectedSlots = this.selectedSlots.filter(s => s !== selectedSlot);
+      slot.selected = false;
+    } else {
+      this.selectedSlots.push({ day, slot });
+      slot.selected = true;
     }
-    this.closePopup();
+  }
+
+  openPopup() {
+    if (this.selectedSlots.length > 0) {
+      this.showPopup = true;
+      this.selectedTitle = ''; // Reset du champ titre
+    }
+  }
+
+  saveSelection(status: 'AVAILABLE' | 'UNAVAILABLE' | 'MAYBE' | 'NEUTRAL') {
+    this.selectedSlots.forEach(({ slot }) => {
+      slot.status = status;
+      slot.title = this.selectedTitle.trim() || ''; // Ajoute le titre si renseigné
+      slot.selected = false;
+    });
+    this.selectedSlots = [];
+    this.showPopup = false;
   }
 
   closePopup() {
-    this.isPopupVisible = false; // Masque la popup
-    this.popupData = {
-      title: '',
-      type: '' as keyof typeof this.availabilityTypes,
-      start: '',
-      end: '',
-    };
+    this.selectedSlots.forEach(({ slot }) => (slot.selected = false));
+    this.selectedSlots = [];
+    this.showPopup = false;
   }
 }
