@@ -55,14 +55,14 @@ export class NotificationRgpdService {
     if (this.notificationList.length <= 0) {
       return this.http.get<any[]>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNotificationsUser}/${userId}`).pipe(
         map((data) => {
-          console.log(data)
           data.forEach((notification: any) => {
             this.notificationList.push({
               id: notification.id,
               userId: notification.userId,
               message: notification.message,
-              state: notification.state,
-              date: notification.createdAt
+              state: notification.stateNotif,
+              date: notification.createdAt, 
+              purpose : notification.purpose
             });
           });
           return this.notificationList;
@@ -77,14 +77,14 @@ export class NotificationRgpdService {
     if (this.notificationList.length <= 0) {
       return this.http.get<any[]>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNotificationsAdmin}/${userId}`).pipe(
         map((data) => {
-          console.log(data)
           data.forEach((notification: any) => {
             this.notificationList.push({
               id: notification.id,
               userId: notification.userId,
               message: notification.message,
-              state: notification.state,
-              date: notification.createdAt
+              state: notification.stateNotif,
+              date: notification.createdAt, 
+              purpose : notification.purpose
             });
           });
           return this.notificationList;
@@ -117,8 +117,9 @@ export class NotificationRgpdService {
           id: data.id,
           userId: data.userId,
           message: data.message,
-          state: data.state,
-          date: data.date
+          state: data.stateNotif,
+          date: data.createdAt, 
+          purpose : data.purpose
         }
         return notification;
       }),
@@ -134,8 +135,9 @@ export class NotificationRgpdService {
           id: data.id,
           userId: data.userId,
           message: data.message,
-          state: data.state,
-          date: data.date
+          state: data.stateNotif,
+          date: data.createdAt, 
+          purpose : data.purpose
         }
         return notification;
       }),
@@ -163,5 +165,10 @@ export class NotificationRgpdService {
         return data
       })
     )
+  }
+
+  public modifyNotification(notif : NotificationRgpdModel) : void {
+    const index = this.notificationList.findIndex((not) => not.id === notif.id); 
+    this.notificationList[index] = notif; 
   }
 }

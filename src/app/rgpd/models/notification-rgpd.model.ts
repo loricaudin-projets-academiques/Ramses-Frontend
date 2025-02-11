@@ -2,7 +2,7 @@ export interface NotificationRgpdModel {
     id : number,
     userId : number, 
     message : String,
-    state : boolean, 
+    state : String,
     date : Date
-
+    purpose : String,
 }

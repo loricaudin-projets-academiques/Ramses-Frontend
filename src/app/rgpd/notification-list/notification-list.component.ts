@@ -27,6 +27,16 @@ export class NotificationListComponent {
   isLoading: boolean = true;
   srcImageDate: String = 'icon/date.png';
   timer: number = 0;
+  displayMessage : boolean = false;
+  displayButton : boolean = false; 
+  message : String = ""; 
+
+  state !: number; 
+  idNotif !: number; 
+
+  srcAccepted : String = "icon/accepted.png"; 
+  srcRefused : String = "icon/refused.png";
+  srcProgress : String = "icon/progress.png"
 
   constructor(private notificationRgpdService: NotificationRgpdService,
     private popupRgpdService: PopupRgpdService
@@ -36,6 +46,7 @@ export class NotificationListComponent {
     if (!this.type) {
       this.notificationRgpdService.fetchAllNotificationsForUser(this.userId).subscribe((notifications: NotificationRgpdModel[]) => {
         this.notificationList = notifications;
+        console.log(this.notificationList); 
         this.isLoading = false;
       });
 
@@ -47,6 +58,7 @@ export class NotificationListComponent {
     } else {
       this.notificationRgpdService.fetchAllNotificationsForAdmin(this.userId).subscribe((notifications: NotificationRgpdModel[]) => {
         this.notificationList = notifications;
+        console.log(this.notificationList); 
         this.isLoading = false;
       });
 
@@ -70,12 +82,22 @@ export class NotificationListComponent {
     }, 200);
   }
 
-  public sendNotificationToUser(idNotif: number, state: number): void {
-    this.notificationRgpdService.fetchSendNotificationByAdmin(this.userId, idNotif, state).subscribe((data) => {
+  public displayWarning(idNotif: number, state: number): void {
+    this.displayButton = true;
+    this.displayMessage = true;
+    this.idNotif = idNotif; 
+    this.state = state; 
+    this.message = "Etes-vous sûr de vouloir effectuer cette opération ?"; 
+  }
+
+  public sendNotificationToUser(): void {
+    this.notificationRgpdService.fetchSendNotificationByAdmin(this.userId, this.idNotif, this.state).subscribe((data) => {
+      this.displayButton = false; 
       if (data) {
-        this.popupRgpdService.openPopupMessage("Votre réponse a été envoyé à l'utilisateur");
+        this.message = "Votre réponse a été envoyé à l'utilisateur"; 
+        this.notificationRgpdService.modifyNotification(data);
       } else {
-        this.popupRgpdService.openPopupMessage("Cette demande a déjà été traité");
+        this.message = "Cette demande a déjà été traité"; 
       }
     });
   }
@@ -83,5 +105,15 @@ export class NotificationListComponent {
   nbOnDestroy(): void {
     this.notificationRgpdService.resetNotification();
   }
+
+  onClickPopUp() {
+    this.displayMessage = false;
+    this.displayButton = false; 
+  }
+
+  onClickInPopUp(event : Event) {
+    event.stopPropagation(); 
+  }
+
 
 }

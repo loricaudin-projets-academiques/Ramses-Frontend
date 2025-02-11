@@ -1,7 +1,6 @@
-<div class="containerUserSupport">
+<div class="containerUserSupport" [ngClass]="{'displayInterfaceUser' : buttonIsClicked, 'notdisplayInterfaceUser' : !buttonIsClicked}">
 
-    <div class="containerInterfaceUserSupport"
-        [ngClass]="{'displayInterfaceUser' : buttonIsClicked, 'notdisplayInterfaceUser' : !buttonIsClicked}">
+    <div class="containerInterfaceUserSupport">
         <div class="containerTitle">
             <p> Support utilisateur </p>
         </div>
@@ -67,7 +66,7 @@
         </div>
     </div>
 
-    <div class="containerButton">
+    <div class="containerButton" [ngClass]="{'buttonClicked' : buttonIsClicked, 'buttonNotClicked' : !buttonIsClicked}">
         @if(!hasBeenHover) {
         <div class="containerButtonDisplaySupport" [ngClass]="{'animationFloating' : true}"
             (mouseenter)="buttonIsHover()" (click)="onClickButton()">

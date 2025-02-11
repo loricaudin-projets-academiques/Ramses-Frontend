@@ -1,20 +1,49 @@
+@if(displayMessage) {
+<div class="containerPopUp" (click)="onClickPopUp()">
+        <div class="popup" (click)="onClickInPopUp($event)">
+            <p> {{ message }} </p>
+            @if(displayButton) {
+                <div class="containerButton">
+                    <button (click)="sendNotificationToUser()">Oui</button>
+                    <button (click)="onClickPopUp()">Non</button>
+                </div>
+            }
+        </div>
+</div>
+}
 <div class="conntainerNotificationList" #scrollChat>
     @if(!isLoading) {
     @if(notificationList.length > 0) {
     @for (notif of notificationList; track notif.id) {
     <div class="containerNotification" [ngClass]="{'heightTrue' : type, 'heightFalse' : !type}">
-        <div class="containerTitle">
-            <p> Suppression </p>
+        <div class="containerTitleState">
+            @if(notif.purpose === 'CANCELED') {
+                <div class="containerTitle" [ngClass]="{'backround-title-clear' : true}">
+                    <p> Annulation de la Suppression </p>
+                </div>
+            }@else {
+                <div class="containerTitle" [ngClass]="{'backround-title-dark' : true}">
+                    <p> Suppression </p>
+                </div>
+            }
+            @if(notif.state === 'ACCEPTED') {
+                <img [src]="srcAccepted">
+            }@else if(notif.state === 'REFUSED') {
+                <img [src]="srcRefused">
+            }@else {
+                <img [src]="srcProgress">
+            }
         </div>
+        
         <div class="containerInfo">
             <p> {{ notif.message }}</p>
         </div>
         @if(type) {
         <div class="containerButton">
-            <div class="button" (click)="sendNotificationToUser(notif.id, 0)">
+            <div class="button" (click)="displayWarning(notif.id, 0)" [ngClass]="{'isAlreadyClicked' : notif.state === 'ACCEPTED'}">
                 <p>Accepté</p>
             </div>
-            <div class="button" (click)="sendNotificationToUser(notif.id, 1)">
+            <div class="button" (click)="displayWarning(notif.id, 1)" [ngClass]="{'isAlreadyClicked' : notif.state === 'REFUSED'}">
                 <p>Refusé</p>
             </div>
         </div>
