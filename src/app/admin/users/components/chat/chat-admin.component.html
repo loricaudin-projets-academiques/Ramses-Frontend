@@ -30,6 +30,7 @@
         </div>
 
         <div class="containerChat">
+            @if(displayMessageOrNotificationPage) {
             @if(loader) {
             <div class="containerLoading">
                 <div class="loading">
@@ -47,6 +48,10 @@
             </div>
             }
             }
+            }@else {
+            <app-notification-list [userId]="userId" [type]="true"
+                (resetNbNotif)="resetNbNotif()"></app-notification-list>
+            }
         </div>
 
         <div class="containerSendMessage">
@@ -63,14 +68,16 @@
         </div>
 
         <div class="containerOnglet">
-            <div class="ongletMessage">
+            <div class="ongletMessage" (click)="changePageToMessage()"
+                [ngClass]="{'pageClicked' : displayMessageOrNotificationPage, 'pageNotClicked': !displayMessageOrNotificationPage}">
                 <p>Message</p>
+                <app-nb-notification [nbNotif]="nbMessage"></app-nb-notification>
             </div>
-            <div class="ongletNotif">
+            <div class="ongletNotif" (click)="changePageToNotification()"
+                [ngClass]="{'pageClicked' : !displayMessageOrNotificationPage, 'pageNotClicked': displayMessageOrNotificationPage}">
                 <p>Notification</p>
+                <app-nb-notification [nbNotif]="nbNotif"></app-nb-notification>
             </div>
         </div>
     </div>
-
-
 </div>

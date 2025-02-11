@@ -65,8 +65,8 @@ p {
     justify-content: center;
     align-items: center;
     font-size: 15px;
-    background-color: #FEF9C3;
     cursor: pointer;
+    gap: 10px;
 }
 
 .ongletNotif {
@@ -76,8 +76,16 @@ p {
     justify-content: center;
     align-items: center;
     font-size: 15px;
-    background-color: white;
     cursor: pointer;
+    gap: 10px;
+}
+
+.pageClicked {
+    background-color: #FFE48A;
+}
+
+.pageNotClicked {
+    background-color: #E6E6E6;
 }
 
 .containerInputMessage {

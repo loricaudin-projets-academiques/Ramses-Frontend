@@ -59,11 +59,6 @@ export class ModifyDataInterfaceComponent {
         this.personelDataService.changeLastName(value);
       }
     });
-    this.formGroup.get('emailValue')?.valueChanges.subscribe(value => {
-      if (this.personalData != undefined) {
-        this.personelDataService.changeEmail(value);
-      }
-    });
     this.formGroup.get('dateValue')?.valueChanges.subscribe(value => {
       if (this.personalData != undefined) {
         this.personelDataService.changeDateBorn(value);

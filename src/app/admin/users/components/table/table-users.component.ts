@@ -5,7 +5,7 @@ import { RouterLink } from "@angular/router";
 import { DatePipe, TitleCasePipe, UpperCasePipe } from "@angular/common";
 import { UserAdminService } from "../../services/user-admin.service";
 import { MessageRgpdService } from '../../../../rgpd/services/message-rgpd/message-rgpd.service';
-import { Observable } from 'rxjs';
+import { NotificationRgpdService } from '../../../../rgpd/services/notification-rgpd/notification-rgpd.service';
 
 @Component({
   selector: 'app-table-users-admin',
@@ -26,19 +26,20 @@ export class TableUsersAdminComponent {
 
   nbNotifByUser: { id: number, nb: number }[] = [];
   headers: string[] = [
-      'CasId',
-      'Nom',
-      'E-mail',
-      'Role',
-      'Deuxième Rôle',
-      'Crée le',
-      'Mis à jour le',
-      'Groupe'
+    'CasId',
+    'Nom',
+    'E-mail',
+    'Role',
+    'Deuxième Rôle',
+    'Crée le',
+    'Mis à jour le',
+    'Groupe'
   ]
 
   constructor(
     private userAdminService: UserAdminService,
-    private messageRgpdService: MessageRgpdService
+    private messageRgpdService: MessageRgpdService,
+    private notificationRgpdService: NotificationRgpdService
   ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -65,11 +66,13 @@ export class TableUsersAdminComponent {
 
   setNbNotifByUser(): void {
     this.users.forEach((user) => {
-      this.messageRgpdService.fetchNotifMessageByAdmin(user.id).subscribe((data) => {
-        this.nbNotifByUser.push({
-          id: user.id,
-          nb: data
-        })
+      this.messageRgpdService.fetchNbNotifMessageNotViewByAdmin(user.id).subscribe((nbMessage: number) => {
+        this.notificationRgpdService.fetchNbNotificationsNotViewByAdmin(user.id).subscribe((nbNotification: number) => {
+          this.nbNotifByUser.push({
+            id: user.id,
+            nb: nbMessage + nbNotification
+          })
+        });
       })
     })
   }

@@ -22,7 +22,7 @@ export class MessageListComponent {
   state: boolean = false;
 
   @Output()
-  resetNotif = new EventEmitter<void>;
+  resetNotifMessage = new EventEmitter<void>;
 
   timer: number = 0;
   incrementationTimer: number = 600;
@@ -33,7 +33,7 @@ export class MessageListComponent {
   ngOnInit(): void {
     this.messageRgpdService.fetchNotifViewResetForUser(this.userId).subscribe(data => { });
     setTimeout(() => {
-      this.resetNotif.emit();
+      this.resetNotifMessage.emit();
     }, 400)
   }
 

@@ -7,6 +7,8 @@
     z-index: 9999999;
     gap: 10px;
     width: 600px;
+    transform: translateX(850px);
+    transition: 0.8s transform;
 }
 
 p {
@@ -24,8 +26,6 @@ p {
     grid-template: 50px 650px 65px 50px / 1fr;
     overflow: hidden;
     box-shadow: -5px 0px 15px rgb(0, 0, 0, 0.25);
-    transform: translateX(850px);
-    transition: 0.8s transform;
 }
 
 .displayInterfaceUser {
@@ -72,8 +72,9 @@ p {
     justify-content: center;
     align-items: center;
     font-size: 15px;
-    background-color: #FFE48A;
+    gap: 10px;
     cursor: pointer;
+    transition: 0.3s background-color;
 }
 
 .ongletNotif {
@@ -83,8 +84,25 @@ p {
     justify-content: center;
     align-items: center;
     font-size: 15px;
-    background-color: #E6E6E6;
     cursor: pointer;
+    gap: 10px;
+    transition: 0.3s background-color;
+}
+
+.pageClicked {
+    background-color: #FFE48A;
+}
+
+.pageNotClicked {
+    background-color: #E6E6E6;
+}
+
+.buttonClicked {
+    transform: translateX(0px);
+}
+
+.buttonNotClicked {
+    transform: translateX(-850px);
 }
 
 .containerButton {
