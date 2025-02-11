@@ -1,0 +1,28 @@
+<app-background-animation></app-background-animation>
+
+<div class="banner">
+  Gestion des stages et des alternances
+</div>
+
+<div class="dashboard-container">
+  <div class="dashboard-grid">
+    <button class="dashboard-card" [routerLink]="['mes-candidatures']">
+      <h3>Mes candidatures</h3>
+    </button>
+    <button class="dashboard-card" [routerLink]="['mon-profil']">
+      <h3>Mon profil</h3>
+    </button>
+    <button class="dashboard-card" [routerLink]="['gerer-les-offres']">
+      <h3>Gérer les offres</h3>
+    </button>
+    <button class="dashboard-card" [routerLink]="['favoris']">
+      <h3>Favoris</h3>
+    </button>
+    <button class="dashboard-card" [routerLink]="['liste-offres']">
+      <h3>Voir les offres</h3>
+    </button>
+  </div>
+</div>
+
+
+<router-outlet></router-outlet>

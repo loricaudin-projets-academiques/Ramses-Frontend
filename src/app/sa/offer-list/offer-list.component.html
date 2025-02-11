@@ -1,0 +1,14 @@
+<div class="offer-list-container">
+  <div class="offer-grid">
+    <div *ngFor="let offer of offers" class="offer-card">
+      <h3>{{ offer.title }}</h3>
+      <p>{{ offer.description }}</p>
+      <p><strong>Entreprise :</strong> {{ offer.company }}</p>
+      <p><strong>Localisation :</strong> {{ offer.location }}</p>
+      <p><strong>Type de contrat :</strong> {{ offer.contractType }}</p>
+      <p><strong>Date de début :</strong> {{ offer.startDate }}</p>
+      <p><strong>Durée :</strong> {{ offer.duration }} mois</p>
+      <p><strong>Statut :</strong> {{ offer.status }}</p>
+    </div>
+  </div>
+</div>
