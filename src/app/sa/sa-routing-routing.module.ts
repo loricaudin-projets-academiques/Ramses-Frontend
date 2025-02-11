@@ -4,6 +4,7 @@ import { StagesDashboardComponent } from '@sa/stages-dashboard/stages-dashboard.
 import { OfferListComponent } from '@sa/offer-list/offer-list.component';
 import { MyOfferComponent } from '@sa/my-offer/my-offer.component';
 import { OfferProfilComponent } from '@sa/offer-profil/offer-profil.component';
+import { OfferPageComponent } from '@sa/offer-page/offer-page.component';
 const routes: Routes = [
   {
     path: '',
@@ -20,6 +21,10 @@ const routes: Routes = [
       {
         path: 'mon-profil',
         component: OfferProfilComponent
+      },
+      {
+        path: 'offer',
+        component: OfferPageComponent
       }
     ]
   }
