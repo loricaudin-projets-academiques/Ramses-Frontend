@@ -7,6 +7,11 @@ import { CreateNote } from '../../../features/notes/models/createNote';
 @Injectable({
   providedIn: 'root'
 })
+//
+//
+// TODO - FIX LES ROUTES ET LE BACKEND POUR TOUT AVOIR DANS UN CONTROLLER ADMIN
+//
+//
 export class NoteAdminService extends BaseapiService {
 
   constructor() {
@@ -15,13 +20,13 @@ export class NoteAdminService extends BaseapiService {
   private adminUrl = this.baseUrl + "/notes"; // TODO - Ajouter des méthodes admin pour notes sur le backend
 
   getAllNotes():Observable<Note[]> {
-    return this.http.get<Note[]>(`${this.adminUrl}/notes`, {
+    return this.http.get<Note[]>(`/api/admin/notes`, {
       headers: this.headers
     })
   }
 
   createNote(note: CreateNote, semestre: string): Observable<Note>  {
-      return this.http.post<Note>(`${this.adminUrl}/${semestre}`, note, {
+      return this.http.post<Note>(`api/notes/${semestre}`, note, {
         headers: this.headers
       });
   

@@ -167,7 +167,12 @@ export class NotesAdminComponent implements OnInit{
         groupId: Number(cleanedValues["assignedGroup"])
       }
       
-      this.noteAdminService.createNote(createNoteData, cleanedValues["semestre"])
+      this.noteAdminService.createNote(createNoteData, cleanedValues["semestre"]).subscribe(note => {
+        this.loading = false;
+        this.errorMessage = undefined;
+        this.router.navigate(['/admin/notes'])
+        
+      })
 
       /*
       this.userAdminService.createUser(cleanedValues).subscribe(
@@ -239,6 +244,12 @@ export class NotesAdminComponent implements OnInit{
       this.optionsRole = this.adminService.getRoleOptions();
       this.optionsGroup = await this.adminService.getGroupOptions();
       this.optionsSecondRole = await this.adminService.getSecondRoleOptions();
+
+      this.noteAdminService.getAllNotes().subscribe(notes => {
+        this.notes = notes;
+        this.loading = false;
+        this.errorMessage = undefined;
+      })
 
       this.userAdminService.getAllUsers().subscribe(
         users => {
