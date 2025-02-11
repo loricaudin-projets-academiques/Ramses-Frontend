@@ -7,6 +7,7 @@ import { PlanningGridComponent } from './features/planification/component/planni
 import { RessourceListComponent } from './features/ressource/component/ressource-list/ressource-list.component';
 import { RessourceFormComponent } from './features/ressource/component/ressource-form/ressource-form.component';
 import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
+import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -41,5 +42,9 @@ export const routes: Routes = [
   {
     path: 'ressource/edit/:idRessource',
     component: RessourceEditComponent
+  },
+  {
+    path: 'maquettes/edit/:maquetteId',
+    component: MaquetteEditFormComponent
   }
 ];

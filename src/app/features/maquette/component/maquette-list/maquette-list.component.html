@@ -29,8 +29,8 @@
             <p class="text-gray-600">Semestre: {{ maquette.semestre }}</p>
           </div>
           <div class="flex space-x-2">
-            <a 
-              [routerLink]="['/maquettes', maquette.id]"
+            <a
+              [routerLink]="['/maquettes/edit', maquette.id]"
               class="text-blue-500 hover:text-blue-600">
               Éditer
             </a>
