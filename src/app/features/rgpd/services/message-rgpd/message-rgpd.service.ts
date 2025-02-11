@@ -1,15 +1,14 @@
 import { Injectable } from '@angular/core';
 import { MessageRgpdModel } from '../../models/message-rgpd.model';
 import { Observable, of, map, catchError } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import {BaseapiService} from "../../../../shared/services/baseapi.service";
 
 @Injectable({
   providedIn: 'root'
 })
-export class MessageRgpdService {
+export class MessageRgpdService extends BaseapiService {
 
   private messages: MessageRgpdModel[] = [];
-  private baseUrl = 'http://localhost:3000';
   private urlMessage: String = 'message-rgpd';
   private getAllMessage: String = 'message-normale-user';
   private urlSendMessageByNormalUser: String = 'send-message-by-user';
@@ -21,11 +20,15 @@ export class MessageRgpdService {
   private urlNotifMessageAdmin: String = 'notif-message-for-admin';
   private urlNotiViewResetAdmin: String = 'notif-view-reset-for-admin';
 
-  constructor(private http: HttpClient) { }
+  constructor() {
+    super();
+  }
 
   public fetchAllMessagesForNormalUser(userId: number): Observable<MessageRgpdModel[]> {
     if (this.messages.length <= 0) {
-      return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.getAllMessage}/${userId}`).pipe(
+      return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.getAllMessage}/${userId}`, {
+        headers: this.headers
+      }).pipe(
         map((data: any) => {
           if (data.state) {
             let nbOrder: number = 1;
@@ -53,7 +56,9 @@ export class MessageRgpdService {
     const encodedMessage = encodeURIComponent(message);
     const url = `${this.baseUrl}/${this.urlMessage}/${this.urlSendMessageByNormalUser}/${userId}/${encodedMessage}`;
 
-    return this.http.post<any>(url, {}).pipe(
+    return this.http.post<any>(url, {}, {
+      headers: this.headers
+    }).pipe(
       map((data) => {
         return data;
       })
@@ -64,7 +69,9 @@ export class MessageRgpdService {
   public fetchSendMessageByAdmin(admin: number, userId: number, message: string): Observable<any> {
     const encodedMessage = encodeURIComponent(message);
     const url = `${this.baseUrl}/${this.urlMessage}/${this.urlSendMessageByAdmin}/${admin}/${userId}/${encodedMessage}`;
-    return this.http.post<any>(url, {}).pipe(
+    return this.http.post<any>(url, {}, {
+      headers: this.headers
+    }).pipe(
       map((data) => {
         return data;
       })
@@ -88,14 +95,18 @@ export class MessageRgpdService {
   }
 
   public fetchNbNotifMessageNotViewByUser(userId: number): Observable<number> {
-    return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageForUser}/${userId}`).pipe(
+    return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageForUser}/${userId}`, {
+      headers: this.headers
+    }).pipe(
       map((data: any) => data.notif),
       catchError(() => of(0))
     );
   }
 
   public fetchNbNotifMessageNotViewByAdmin(userId: number): Observable<number> {
-    return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageAdmin}/${userId}`).pipe(
+    return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageAdmin}/${userId}`, {
+      headers: this.headers
+    }).pipe(
       map((data: any) => data.notif),
       catchError(() => of(0))
     );
@@ -103,7 +114,9 @@ export class MessageRgpdService {
 
   public fetchNotifViewResetForUser(userId: number): Observable<any> {
     const url = `${this.baseUrl}/${this.urlMessage}/${this.urlNotifViewResetUser}/${userId}`;
-    return this.http.post<any>(url, {}).pipe(
+    return this.http.post<any>(url, {}, {
+      headers: this.headers
+    }).pipe(
       map((data) => {
         return data;
       })
@@ -112,7 +125,9 @@ export class MessageRgpdService {
 
   public fetchNotifViewResetAdmin(userId: number): Observable<any> {
     const url = `${this.baseUrl}/${this.urlMessage}/${this.urlNotiViewResetAdmin}/${userId}`;
-    return this.http.post<any>(url, {}).pipe(
+    return this.http.post<any>(url, {}, {
+      headers: this.headers
+    }).pipe(
       map((data) => {
         return data;
       })

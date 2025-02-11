@@ -1,17 +1,16 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { NotificationRgpdModel } from '../../models/notification-rgpd.model';
 import { map, catchError } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { TypeOperationModel } from '../../models/type-operation.model';
+import {BaseapiService} from "../../../../shared/services/baseapi.service";
 
 @Injectable({
   providedIn: 'root'
 })
-export class NotificationRgpdService {
+export class NotificationRgpdService extends BaseapiService {
 
   private notificationList: NotificationRgpdModel[] = [];
-  private urlBase: string = "http://localhost:3000";
   private urlNotification: string = "notification-rgpd";
   private urlGetNotificationsUser: string = "notification-user";
   private urlGetNotificationsAdmin: string = "notification-admin";
@@ -45,7 +44,9 @@ export class NotificationRgpdService {
     }
   ];
 
-  constructor(private http: HttpClient) { }
+  constructor() {
+    super();
+  }
 
   public getAllTypeMessageDeleting(): TypeOperationModel[] {
     return this.messageDelete;
@@ -53,7 +54,9 @@ export class NotificationRgpdService {
 
   public fetchAllNotificationsForUser(userId: number): Observable<NotificationRgpdModel[]> {
     if (this.notificationList.length <= 0) {
-      return this.http.get<any[]>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNotificationsUser}/${userId}`).pipe(
+      return this.http.get<any[]>(`${this.baseUrl}/${this.urlNotification}/${this.urlGetNotificationsUser}/${userId}`, {
+        headers: this.headers
+      }).pipe(
         map((data) => {
           data.forEach((notification: any) => {
             this.notificationList.push({
@@ -75,7 +78,9 @@ export class NotificationRgpdService {
 
   public fetchAllNotificationsForAdmin(userId: number): Observable<NotificationRgpdModel[]> {
     if (this.notificationList.length <= 0) {
-      return this.http.get<any[]>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNotificationsAdmin}/${userId}`).pipe(
+      return this.http.get<any[]>(`${this.baseUrl}/${this.urlNotification}/${this.urlGetNotificationsAdmin}/${userId}`, {
+        headers: this.headers
+      }).pipe(
         map((data) => {
           data.forEach((notification: any) => {
             this.notificationList.push({
@@ -96,22 +101,28 @@ export class NotificationRgpdService {
   }
 
   public fetchNbNotificationsNotViewByUser(userId: number): Observable<number> {
-    return this.http.get<any>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewUser}/${userId}`).pipe(
+    return this.http.get<any>(`${this.baseUrl}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewUser}/${userId}`, {
+      headers: this.headers
+    }).pipe(
       map((data) => data.nbNotif || 0),
       catchError(() => of(0))
     );
   }
 
   public fetchNbNotificationsNotViewByAdmin(userId: number): Observable<number> {
-    return this.http.get<any>(`${this.urlBase}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewAdmin}/${userId}`).pipe(
+    return this.http.get<any>(`${this.baseUrl}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewAdmin}/${userId}`, {
+      headers: this.headers
+    }).pipe(
       map((data) => data.nbNotif || 0),
       catchError(() => of(0))
     );
   }
 
   public fetchSendNotificationByUser(userId: number, typeData: number): Observable<NotificationRgpdModel | null> {
-    const url = `${this.urlBase}/${this.urlNotification}/${this.urlSendNotificationUser}/${userId}/${typeData}`;
-    return this.http.post<any>(url, {}).pipe(
+    const url = `${this.baseUrl}/${this.urlNotification}/${this.urlSendNotificationUser}/${userId}/${typeData}`;
+    return this.http.post<any>(url, {}, {
+      headers: this.headers
+    }).pipe(
       map((data) => {
         const notification: NotificationRgpdModel = {
           id: data.id,
@@ -128,8 +139,10 @@ export class NotificationRgpdService {
   }
 
   public fetchSendNotificationByAdmin(userId: number, idNotif: number, state: number): Observable<NotificationRgpdModel | null> {
-    const url = `${this.urlBase}/${this.urlNotification}/${this.urlSendNotificationAdmin}/${userId}/${idNotif}/${state}`;
-    return this.http.post<any>(url, {}).pipe(
+    const url = `${this.baseUrl}/${this.urlNotification}/${this.urlSendNotificationAdmin}/${userId}/${idNotif}/${state}`;
+    return this.http.post<any>(url, {}, {
+      headers: this.headers
+    }).pipe(
       map((data) => {
         const notification: NotificationRgpdModel = {
           id: data.id,
@@ -150,8 +163,10 @@ export class NotificationRgpdService {
   }
 
   public fetchResetAllNotifNotViewByUser(userId: number): Observable<any> {
-    const url = `${this.urlBase}/${this.urlNotification}/${this.urlResetNotifNotViewUser}/${userId}`;
-    return this.http.post<any>(url, {}).pipe(
+    const url = `${this.baseUrl}/${this.urlNotification}/${this.urlResetNotifNotViewUser}/${userId}`;
+    return this.http.post<any>(url, {}, {
+      headers: this.headers
+    }).pipe(
       map((data) => {
         return data
       }),
@@ -159,8 +174,10 @@ export class NotificationRgpdService {
   }
 
   public fetchResetAllNotifNotViewByAdmin(userId: number): Observable<any> {
-    const url = `${this.urlBase}/${this.urlNotification}/${this.urlResetNotifNotViewAdmin}/${userId}`;
-    return this.http.post<any>(url, {}).pipe(
+    const url = `${this.baseUrl}/${this.urlNotification}/${this.urlResetNotifNotViewAdmin}/${userId}`;
+    return this.http.post<any>(url, {}, {
+      headers: this.headers
+    }).pipe(
       map((data) => {
         return data
       })

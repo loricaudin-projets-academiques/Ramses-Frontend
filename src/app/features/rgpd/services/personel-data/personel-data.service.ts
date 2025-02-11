@@ -1,14 +1,12 @@
 import { Injectable } from '@angular/core';
 import { PersonalDataRgpdModel } from '../../models/personel-data-rgpd.model';
-import { HttpClient } from '@angular/common/http';
 import { Observable, map, catchError, of, BehaviorSubject } from 'rxjs';
+import {BaseapiService} from "../../../../shared/services/baseapi.service";
 
 @Injectable({
   providedIn: 'root'
 })
-export class PersonelDataService {
-
-  private baseUrl = 'http://localhost:3000';
+export class PersonelDataService extends BaseapiService {
 
   private personalDataSubject: BehaviorSubject<PersonalDataRgpdModel> = new BehaviorSubject<PersonalDataRgpdModel>({
     userId: 0
@@ -17,12 +15,16 @@ export class PersonelDataService {
 
   private newPersonalData !: PersonalDataRgpdModel;
 
-  constructor(private http: HttpClient) { }
+  constructor() {
+    super();
+  }
 
 
   public fetchUserById(userId: number): Observable<PersonalDataRgpdModel> {
     if (this.personalDataSubject.value.firstName == undefined) {
-      return this.http.get<any>(`${this.baseUrl}/user/${userId}/show`).pipe(
+      return this.http.get<any>(`${this.baseUrl}/user/${userId}/show`, {
+        headers: this.headers
+      }).pipe(
         map((data: any) => {
           this.personalDataSubject.next({
             userId: data.id || 404,
@@ -58,7 +60,9 @@ export class PersonelDataService {
   public fetchUpdateDataPerso(userId: number): Observable<any> {
     const dataPersoChanged: PersonalDataRgpdModel = this.getChangedDataPerso(userId);
     if (dataPersoChanged.firstName || dataPersoChanged.lastName || dataPersoChanged.email || dataPersoChanged.dateBorn) {
-      return this.http.put<any>(`${this.baseUrl}/old-personal-data/save-old-data`, dataPersoChanged).pipe(
+      return this.http.put<any>(`${this.baseUrl}/old-personal-data/save-old-data`, dataPersoChanged, {
+        headers: this.headers
+      }).pipe(
         map((response) => {
           return response;
         }),
@@ -72,7 +76,9 @@ export class PersonelDataService {
   }
 
   public fetchCancelOperationByLogRgpd(idLog: number): Observable<any> {
-    return this.http.put<any>(`${this.baseUrl}/old-personal-data/cancel-operation`, { logId: idLog }).pipe(
+    return this.http.put<any>(`${this.baseUrl}/old-personal-data/cancel-operation`, { logId: idLog }, {
+      headers: this.headers
+    }).pipe(
       map((response) => {
         return response;
       }),

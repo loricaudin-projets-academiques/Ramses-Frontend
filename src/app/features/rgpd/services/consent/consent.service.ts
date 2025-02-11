@@ -1,26 +1,29 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable, map, catchError, of } from 'rxjs';
 import { ConsentModel } from '../../models/consent.model';
 import { UpdateConsentModel } from '../../models/update-consent.model';
 import { RgpdLogService } from '../rgpd-log/rgpd-log.service';
+import {BaseapiService} from "../../../../shared/services/baseapi.service";
 
 @Injectable({
   providedIn: 'root'
 })
-export class ConsentService {
+export class ConsentService extends BaseapiService {
 
-  private baseUrl = 'http://localhost:3000';
   private consentList: ConsentModel[] = []
   private newConsentList: ConsentModel[] = [];
 
-  constructor(private http: HttpClient,
+  constructor(
     private rgpdLogService: RgpdLogService
-  ) { }
+  ) {
+    super();
+  }
 
   public fetchAllConsentByUser(userId: number): Observable<ConsentModel[]> {
     if (this.consentList.length <= 0) {
-      return this.http.get<any[]>(`${this.baseUrl}/consent/${userId}`).pipe(
+      return this.http.get<any[]>(`${this.baseUrl}/consent/${userId}`, {
+        headers: this.headers
+      }).pipe(
         map((data) => {
           data.forEach((consent: any) => {
             this.consentList.push({
@@ -57,7 +60,9 @@ export class ConsentService {
     });
 
     if (updateConsent.length > 0) {
-      return this.http.put<any>(`${this.baseUrl}/consent/update-many`, updateConsent).pipe(
+      return this.http.put<any>(`${this.baseUrl}/consent/update-many`, updateConsent, {
+        headers: this.headers
+      }).pipe(
         map((response) => {
           this.consentList = JSON.parse(JSON.stringify(this.newConsentList));
           this.rgpdLogService.resetRgpdLogList();
