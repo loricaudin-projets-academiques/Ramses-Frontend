@@ -37,5 +37,9 @@ export const routes: Routes = [
   {
     path: 'maquettes/new',
     component: MaquetteFormComponent
+  },
+  {
+    path: 'ressource/edit/:idRessource',
+    component: RessourceEditComponent
   }
 ];

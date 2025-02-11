@@ -109,6 +109,26 @@ export class PlanningGridComponent implements OnInit {
       });
   }
 
+  onEditRessource(ressource: Ressource): void {
+    const modifications: Partial<Ressource> = {
+      heuresCM: ressource.heuresCM ? ressource.heuresCM + 1 : 1
+    };
+
+    this.ressourceService.update(ressource.id, modifications).subscribe({
+      next: (updatedRessource) => {
+        console.log('Ressource mise à jour', updatedRessource);
+        const index = this.ressources.findIndex(r => r.id === ressource.id);
+        if (index !== -1) {
+          this.ressources[index] = updatedRessource;
+        }
+      },
+      error: (err) => {
+        console.error("Erreur lors de la mise à jour de la ressource", err);
+      }
+    });
+  }
+
+
   deleteRessource(id: number): void {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
       this.ressourceService.delete(id).subscribe({

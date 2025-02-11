@@ -3,13 +3,13 @@
   <!-- Partie gauche : Utilisateur et Déconnexion -->
   <div class="flex items-center gap-1">
     <img src="icon/logo.png" alt="Logo" class="h-8">
-    <p class="text-cyan-700 ml-4">Bonjour {{ currentUser.firstName| titlecase }} {{ currentUser.lastName | titlecase }}</p>
+    <p class="text-cyan-700 ml-4">Bonjour {{ currentUser.firstName | titlecase }} {{ currentUser.lastName | titlecase }}</p>
   </div>
 
   <div class="flex justify-center items-center gap-3">
-    <span class="text-black font-semibold text-lg">Votre espace [{{ currentUser.role | titlecase }}]</span>
+    <span class="text-black font-semibold text-lg">Votre espace - {{ currentUser.role | titlecase }}</span>
     <div class="flex items-center gap-3">
-      <span>RAMSES 2</span>
+      <span> IUT Informatique </span>
     </div>
   </div>
 
