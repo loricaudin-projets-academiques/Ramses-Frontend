@@ -6,6 +6,12 @@ import {adminGuard} from "./core/guards/admin.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
 import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
 import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
+import { PlanningGridComponent } from './features/planification/component/planning-grid/planning-grid.component';
+import { RessourceListComponent } from './features/ressource/component/ressource-list/ressource-list.component';
+import { RessourceFormComponent } from './features/ressource/component/ressource-form/ressource-form.component';
+import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
+import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
+import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -39,4 +45,28 @@ export const routes: Routes = [
     ],
   },
 
+  {
+    path: 'planning',
+    component: PlanningGridComponent
+  },
+  {
+    path: 'ressource',
+    component: RessourceListComponent
+  },
+  {
+    path: 'ressources/maquettes/:maquetteId/ressources/new',
+    component: RessourceFormComponent
+  },
+  {
+    path: 'maquettes/new',
+    component: MaquetteFormComponent
+  },
+  {
+    path: 'ressource/edit/:idRessource',
+    component: RessourceEditComponent
+  },
+  {
+    path: 'maquettes/edit/:maquetteId',
+    component: MaquetteEditFormComponent
+  }
 ];
