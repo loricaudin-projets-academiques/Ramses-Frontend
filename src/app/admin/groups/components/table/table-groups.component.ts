@@ -43,11 +43,12 @@ export class TableGroupsAdminComponent {
             } else {
               this.errorMessage.emit('Groupe introuvable dans le tableau')
             }
+            this.changeLoading.emit(false)
           },
           error: error => {
             this.errorMessage.emit(error.error.message);
-          },
-          complete: () => this.changeLoading.emit(false)
+            this.changeLoading.emit(false)
+          }
       });
     }
   }

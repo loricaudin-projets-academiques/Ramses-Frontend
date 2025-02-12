@@ -59,11 +59,12 @@ export class SecondRoleAdminComponent extends AdminAbstractComponent implements 
             this.softErrorMessage = undefined;
             this.successMessage = `Second rôle ${secondRole.name} crée avec succes`
             this.secondRoles.push(secondRole);
+            this.softLoading = false;
           },
           error: error => {
             this.softErrorMessage = error.error.message;
-          },
-          complete: () => this.softLoading = false,
+            this.softLoading = false;
+          }
       });
     } else {
       this.softErrorMessage = 'Formulaire non valide';

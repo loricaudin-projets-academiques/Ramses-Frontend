@@ -42,9 +42,12 @@ export class TableSecondRolesComponent {
           } else {
             this.errorMessage.emit('Second Rôle introuvable dans le tableau')
           }
+          this.changeLoading.emit(false);
         },
-        error: (error) => this.errorMessage.emit(error.error.message),
-        complete: () => this.changeLoading.emit(false),
+        error: (error) => {
+          this.errorMessage.emit(error.error.message)
+          this.changeLoading.emit(false);
+        }
       });
     }
   }

@@ -65,9 +65,12 @@ export class TableUsersAdminComponent {
           } else {
             this.errorMessage.emit('Utilisateur introuvable dans le tableau')
           }
+          this.changeLoading.emit(false);
         },
-        error: (error) => this.errorMessage.emit(error.error.message),
-        complete: () => this.changeLoading.emit(false),
+        error: (error) => {
+          this.errorMessage.emit(error.error.message);
+          this.changeLoading.emit(false);
+        }
       });
     }
 
