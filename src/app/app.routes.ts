@@ -8,6 +8,7 @@ import { RessourceListComponent } from './features/ressource/component/ressource
 import { RessourceFormComponent } from './features/ressource/component/ressource-form/ressource-form.component';
 import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
 import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
+import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },

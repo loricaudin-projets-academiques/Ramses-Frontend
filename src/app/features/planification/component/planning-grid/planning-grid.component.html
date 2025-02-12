@@ -63,19 +63,18 @@
             {{ ressource.heuresCM || 0 }}h
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            {{  ressource.heuresTD  || 0 }}h
+            {{ ressource.heuresTD || 0 }}h
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            {{  ressource.heuresTP || 0 }}h
+            {{ ressource.heuresTP || 0 }}h
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            {{ressource.heuresTP + ressource.heuresTD +ressource.heuresCM  }}h
+            {{ ressource.heuresCM + ressource.heuresTD + ressource.heuresTP }}h
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
             <ng-container *ngIf="ressource.affectations?.length; else aucunProf">
               <ng-container *ngFor="let affectation of ressource.affectations; let last = last">
                 {{ affectation.enseignant?.email }}<span *ngIf="!last">, </span>
-                <script>console.log("dfdf",affectation) </script>
               </ng-container>
             </ng-container>
             <ng-template #aucunProf>
@@ -85,7 +84,7 @@
           
           <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
             <button 
-            (click)="onEditRessource(ressource)"
+              (click)="onEditRessource(ressource)"
               class="text-blue-600 hover:text-blue-900">
               Éditer
             </button>

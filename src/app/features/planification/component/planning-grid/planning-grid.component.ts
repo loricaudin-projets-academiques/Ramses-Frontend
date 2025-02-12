@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { PlanificationService } from '../../service/planification.service';
 import { RessourceService } from '../../../ressource/service/ressource.service';
 import { Ressource } from '../../../ressource/models/ressource.model';
@@ -20,7 +20,7 @@ import { finalize } from 'rxjs';
 export class PlanningGridComponent implements OnInit {
   planifications: Planification[] = [];
   ressources: Ressource[] = [];
-  semaines: number[] = Array.from({length: 30}, (_, i) => i + 1); // 30 semaines par défaut
+  semaines: number[] = Array.from({ length: 30 }, (_, i) => i + 1); // 30 semaines par défaut
   loading = false;
   error: string | null = null;
   selectedSemaine = 1;
@@ -29,6 +29,7 @@ export class PlanningGridComponent implements OnInit {
     private planificationService: PlanificationService,
     private ressourceService: RessourceService,
     private maquetteService: MaquetteService,
+    private router: Router  // Injection du Router pour naviguer
   ) {}
 
   ngOnInit(): void {
@@ -63,8 +64,6 @@ export class PlanningGridComponent implements OnInit {
     });
   }
 
-  
-
   onSemaineChange(semaine: number): void {
     this.selectedSemaine = semaine;
     this.loadPlanifications(semaine);
@@ -78,8 +77,6 @@ export class PlanningGridComponent implements OnInit {
     return planification.nbHeuresCM + planification.nbHeuresTD + planification.nbHeuresTP;
   }
 
-  
-
   deletePlanification(ressourceId: number): void {
     const planification = this.getRessourcePlanification(ressourceId);
     if (!planification) {
@@ -91,7 +88,6 @@ export class PlanningGridComponent implements OnInit {
       return;
     }
 
-    // Réinitialise l'erreur et active le spinner de chargement
     this.error = null;
     this.loading = true;
 
@@ -99,7 +95,6 @@ export class PlanningGridComponent implements OnInit {
       .pipe(finalize(() => this.loading = false))
       .subscribe({
         next: () => {
-          // Recharge la liste des planifications après suppression
           this.loadPlanifications(this.selectedSemaine);
         },
         error: (err) => {
@@ -110,30 +105,14 @@ export class PlanningGridComponent implements OnInit {
   }
 
   onEditRessource(ressource: Ressource): void {
-    const modifications: Partial<Ressource> = {
-      heuresCM: ressource.heuresCM ? ressource.heuresCM + 1 : 1
-    };
-
-    this.ressourceService.update(ressource.id, modifications).subscribe({
-      next: (updatedRessource) => {
-        console.log('Ressource mise à jour', updatedRessource);
-        const index = this.ressources.findIndex(r => r.id === ressource.id);
-        if (index !== -1) {
-          this.ressources[index] = updatedRessource;
-        }
-      },
-      error: (err) => {
-        console.error("Erreur lors de la mise à jour de la ressource", err);
-      }
-    });
+    // Navigue vers le composant ressource-edit en passant l'id de la ressource dans l'URL
+    this.router.navigate(['/ressource/edit', ressource.id]);
   }
-
 
   deleteRessource(id: number): void {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
       this.ressourceService.delete(id).subscribe({
         next: () => {
-          // Supprime la ressource supprimée de la liste
           this.ressources = this.ressources.filter(r => r.id !== id);
         },
         error: err => {
