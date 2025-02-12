@@ -22,6 +22,7 @@ export class TableGroupsAdminComponent {
   headers: string[] = [
     'Nom',
     'Semestre',
+    'Code ressource (EDT)'
   ]
   constructor(
     private groupService: GroupAdminService,

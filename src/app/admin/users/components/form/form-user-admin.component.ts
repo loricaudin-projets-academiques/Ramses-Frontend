@@ -1,5 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {Field} from "../../../../shared/components/common-form/models/field";
+import {Component, Input, OnInit} from '@angular/core';
 import {User} from "../../../../features/users/models/user";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
 import {Role} from "../../../../features/users/models/role";
@@ -8,6 +7,7 @@ import {Option} from "../../../../shared/components/common-form/models/option";
 import {FormGroup} from "@angular/forms";
 import {UserAdminService} from "../../services/user-admin.service";
 import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
+import {AbstractFormComponent} from "../../../../shared/components/common-form/AbstractFormComponent";
 
 @Component({
   selector: 'app-form-user-admin',
@@ -18,23 +18,17 @@ import {CommonFormComponent} from "../../../../shared/components/common-form/com
   templateUrl: './form-user-admin.component.html',
   styleUrl: './form-user-admin.component.css'
 })
-export class FormUserAdminComponent implements OnInit {
-  fields:Field[] = [];
+export class FormUserAdminComponent extends AbstractFormComponent implements OnInit {
   optionsRole: Option[] = [];
   optionsGroup: Option[] = [];
   optionsSecondRole: Option[] = [];
-  nbInputs: number = 0;
-  submitValue: string = "Ajouter";
-  @Input() type: 'update' | 'create' = 'create'
-  @Input()  user?:User;
-  @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
-  @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
-  @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
-  @Output() userUpdated: EventEmitter<User> = new EventEmitter();
+  @Input() user?:User;
   constructor(
     private optionsService: OptionsService,
     private userAdminService: UserAdminService,
-  ) {}
+  ) {
+    super();
+  }
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
     this.userAdminService.onInputChange(event.form, event.input, this.fields, this.optionsSecondRole);
@@ -152,9 +146,9 @@ export class FormUserAdminComponent implements OnInit {
         observable.subscribe({
           next: async user => {
             this.errorMessage.emit(undefined)
-            this.successMessage.emit(`Utilisateur ${user.firstName} ${user.lastName} (${user.id}) crée avec succes.`);
+            this.successMessage.emit(`Utilisateur ${user.firstName} ${user.lastName} (${user.id}) ${this.type == 'create' ? 'crée' : 'modifié'} avec succes.`);
             this.changeLoading.emit(false);
-            this.userUpdated.emit(user)
+            this.updated.emit(user)
             await this.resetFields(form);
 
           },

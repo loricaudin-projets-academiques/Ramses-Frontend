@@ -61,12 +61,17 @@ export class GroupAdminService extends BaseapiService {
     fields[1].options = optionsSemester
     const inputName = document.getElementById('group-name') as HTMLInputElement;
     const inputSemester = document.getElementById('group-semester') as HTMLInputElement;
+    const inputResourceCode = document.getElementById('group-resourceCode') as HTMLInputElement;
+
     inputName.value = fields[0].default
     inputName.defaultValue = fields[0].default;
     form.value['group-name'] = fields[0].default;
     inputSemester.value = fields[1].default;
     inputSemester.defaultValue = fields[1].default;
     form.value['group-semester'] = fields[1].default;
+    inputResourceCode.value = fields[2].default;
+    inputResourceCode.defaultValue = fields[2].default;
+    form.value['group-resourceCode'] = fields[2].default;
 
     return {
       optionsSemester: optionsSemester,

@@ -1,16 +1,20 @@
 <app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-people-group'></i> Gestion Groupes">
 
-  @if (fields.length == 2) {
     <div class="flex justify-center gap-5">
       <app-template-modal
         labelButton="Ajouter un groupe"
         title="<i class='fa-solid fa-people-group'></i> Ajouter un groupe"
         [menuItems]="menuItempsModalAjouter"
       >
-          <app-common-form entityName='group' submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+        <app-form-group-admin
+          (errorMessage)="onChangeSoftErrorMessage($event)"
+          (successMessage)="onChangeSuccessMessage($event)"
+          (changeLoading)="onChangeSoftLoading($event)"
+          (updated)="onCreateGroup($event)"
+        />
+
       </app-template-modal>
     </div>
-  }
   <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
       <app-table-groups-admin (changeLoading)="onChangeSoftLoading($event)" (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onSoftErrorMessage($event)" [groups]="groups" />
   </div>

@@ -6,6 +6,7 @@ export interface Group {
   id?: number
   name: string,
   semester: Semester,
+  resourceCode?: number,
   students?: User[]
   notes?: Note[]
 }

@@ -3,10 +3,8 @@ import {Group} from "../../../../features/groups/models/group";
 import {filter} from "rxjs";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
-import {Field} from "../../../../shared/components/common-form/models/field";
-import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
-import {FormGroup} from "@angular/forms";
 import {AdminAbstractComponent} from "../../../admin-abstract.component";
+import {FormGroupAdminComponent} from "../form/form-group-admin.component";
 
 @Component({
   selector: 'app-group-edit-admin',
@@ -14,6 +12,7 @@ import {AdminAbstractComponent} from "../../../admin-abstract.component";
   imports: [
     CommonComponentComponent,
     CommonFormComponent,
+    FormGroupAdminComponent,
   ],
   templateUrl: './edit-group.component.html',
   styleUrl: './edit-group.component.css'
@@ -21,7 +20,6 @@ import {AdminAbstractComponent} from "../../../admin-abstract.component";
 export class EditGroupAdminComponent extends AdminAbstractComponent implements OnInit {
   group: Group | undefined;
   id: number | null = null;
-  fields:Field[] = []
   constructor() {
     super();
     this.menuItems = [
@@ -53,27 +51,8 @@ export class EditGroupAdminComponent extends AdminAbstractComponent implements O
       }
     ]
   }
-  onSubmit(form: FormGroup) {
-    if (form.valid && this.group && this.group.id) {
-      this.softLoading = true;
-      this.successMessage = undefined;
-      this.softErrorMessage = undefined;
-      const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
-        const newKey = key.replace(/^group-/, '');
-        acc[newKey] = value;
-        return acc;
-      }, {} as Record<string, any>);
-
-      this.groupAdminService.updateGroupeById(this.group.id, cleanedValues).subscribe({
-          next: () => this.router.navigate(['/admin/groups']),
-          error: (error) => {
-            this.softErrorMessage = error.error.message;
-            this.softLoading = false;
-          },
-      });
-    } else {
-      this.softErrorMessage = 'Formulaire invalide';
-    }
+  onUpdateGroup(group: any): void {
+    this.router.navigate(['/admin/group', group.id, 'show']);
   }
   ngOnInit() {
     this.loading = true;
@@ -98,27 +77,6 @@ export class EditGroupAdminComponent extends AdminAbstractComponent implements O
         groupObservable.subscribe({
           next: (group) => {
               this.group = group;
-              const options = this.optionsService.getSemesterOptions();
-
-              this.fields.push(
-                {
-                  name: "group-name",
-                  type: InputType.Text,
-                  label: "Nom",
-                  required: true,
-                  default: group.name,
-                  detectChanges: false,
-                },
-                {
-                  name: "group-semester",
-                  type: InputType.Select,
-                  label: "Semestre",
-                  required: true,
-                  default: group.semester,
-                  options: options,
-                  detectChanges: false,
-                },
-              )
               this.loading = false;
               this.errorMessage = undefined;
             },
