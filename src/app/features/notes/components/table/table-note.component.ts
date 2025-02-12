@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import { TemplateTableComponent } from '../../../../shared/components/template-table/template-table.component';
 import { DatePipe, TitleCasePipe } from '@angular/common';
 import { Note } from '../../models/note';
@@ -19,6 +19,10 @@ import { CommonModule } from '@angular/common';
 })
 export class TableNoteAdminComponent {
     @Input() notes: Note[] = []
+    @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
+    @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
+    @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
+
     headers: string[] = [
       'Sujet',
       'Date du test',
