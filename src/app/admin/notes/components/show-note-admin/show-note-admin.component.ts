@@ -23,7 +23,7 @@ import { Note } from '../../../../features/notes/models/note';
 export class ShowNoteAdminComponent implements OnInit {
   id: number | null = null;
   note: Note | null = null;
-  loading: boolean = false;
+  loading = false;
   errorMessage: string | undefined;
   menuItems: MenuItem[] = [
     {

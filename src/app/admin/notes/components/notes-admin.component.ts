@@ -164,6 +164,7 @@ export class NotesAdminComponent implements OnInit{
         testDateTime: new Date(cleanedValues["dateStart"]),
         depositDateTime: new Date(cleanedValues["dateEnd"]),
         assignedTeacherId: Number(cleanedValues["assignedTeacher"]),
+        description: cleanedValues["description"],
         groupId: Number(cleanedValues["assignedGroup"])
       }
 
