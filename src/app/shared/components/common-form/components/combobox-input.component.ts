@@ -14,12 +14,9 @@ import {FormControl, ReactiveFormsModule} from "@angular/forms";
         class="mr-2 leading-tight"
       />
         <span class="text-sm">{{ label }}</span>
-
         @if (required) {
           <sup class="required" title="Ce champ est requis" style="color: red; margin-right: 5px;"> * </sup>
         }
-
-
       </label>
     </div>
   `,

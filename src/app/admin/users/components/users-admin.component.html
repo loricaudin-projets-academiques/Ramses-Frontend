@@ -6,7 +6,6 @@
   [softLoading]="softLoading"
   [softErrorMessage]="softErrorMessage"
   titlePage="<i class='fa-solid fa-user'></i> Gestion Utilisateurs">
-  @if (fields.length == 7) {
     <div class="flex justify-center gap-5">
       <app-csv-reader
         (onInputChange)="onInputCsv($event)"
@@ -17,12 +16,15 @@
         title="<i class='fa-solid fa-user'></i> Ajouter un utilisateur"
         [menuItems]="menuItempsModalAjouter"
         >
-        @if (fields.length == 7) {
-          <app-common-form entityName='user' submitValue="Ajouter" (inputChanged)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
-        }
+        <app-form-user-admin
+          (errorMessage)="onChangeSoftErrorMessage($event)"
+          (successMessage)="onChangeSuccessMessage($event)"
+          (changeLoading)="onChangeSoftLoading($event)"
+          (userUpdated)="onUpdateUser($event)"
+          type="create"
+        />
       </app-template-modal>
     </div>
-  }
   <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
     <app-table-users-admin (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" (changeLoading)="onChangeSoftLoading($event)" [users]="users" />
   </div>

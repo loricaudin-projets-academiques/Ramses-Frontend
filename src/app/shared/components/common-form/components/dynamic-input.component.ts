@@ -6,6 +6,7 @@ import {NgSwitch, NgSwitchCase, NgSwitchDefault} from "@angular/common";
 import {TextInputComponent} from "./text-input.component";
 import {SelectInputComponent} from "./select-input.component";
 import {Option} from "../models/option";
+import {NumberInputComponent} from "./number-input.component";
 
 @Component({
   selector: 'app-dynamic-input',
@@ -49,6 +50,15 @@ import {Option} from "../models/option";
         [options]="options"
         (change)="onChange($event)"
       ></app-select-input>
+      <app-number-input
+        *ngSwitchCase="InputType.Number"
+        [control]="control"
+        [label]="label"
+        [id]="id"
+        [required]="required"
+        [value]="value"
+        (change)="onChange($event)"
+      ></app-number-input>
       <div *ngSwitchDefault>Type d'input non pris ou pas en encore pris en charge : {{ type }}</div>
     </ng-container>
   `,
@@ -60,7 +70,8 @@ import {Option} from "../models/option";
     NgSwitchDefault,
     TextInputComponent,
     TextInputComponent,
-    SelectInputComponent
+    SelectInputComponent,
+    NumberInputComponent
   ],
   standalone: true
 })

@@ -31,11 +31,12 @@ export class TableUsersAdminComponent {
     'CasId',
     'Nom',
     'E-mail',
-    'Role',
-    'Deuxième Rôle',
-    'Crée le',
-    'Mis à jour le',
-    'Groupe'
+    'Rôle',
+    'Groupe',
+    'Date de naissance',
+    'Code ressource (EDT)',
+    'Autres',
+
   ]
 
   constructor(
