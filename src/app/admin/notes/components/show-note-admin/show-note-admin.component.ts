@@ -35,14 +35,14 @@ export class ShowNoteAdminComponent implements OnInit {
       side: false,
       type: 'delete',
       onClick: () => {
-        if (this.note && confirm('Êtes-vous sûr de vouloir supprimer la note ?')) {
-          /*
-          this.userAdminService.deleteUserById(this.user?.id).subscribe(
-            (user: User) => {
-              this.router.navigate(['/admin/users']);
+        if (this.note && confirm('Êtes-vous sûr de vouloir supprimer cette note ?') && this.id) {
+
+          this.noteAdminService.deleteNoteById(this.id).subscribe(
+            (note: Note) => {
+              this.router.navigate(['/admin/notes']);
             }
           )
-            */
+          
         }
       }
     },

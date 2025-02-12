@@ -39,10 +39,15 @@ export class NoteAdminService extends BaseapiService {
   }
 
   updateNoteById(id: number, note: any): Observable<Note> {
-    console.log(`api/notes/${id}`);
-    console.log(note);
     
     return this.http.put<Note>(`api/notes/${id}`, note, {
+      headers: this.headers
+    })
+  }
+
+
+  deleteNoteById(id: number): Observable<Note> {
+    return this.http.delete<Note>(`api/notes/${id}`, {
       headers: this.headers
     })
   }
