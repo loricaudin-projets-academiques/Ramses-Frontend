@@ -15,8 +15,11 @@
       <app-template-modal
         labelButton="Ajouter un utilisateur"
         title="<i class='fa-solid fa-user'></i> Ajouter un utilisateur"
-        [menuItems]="menuItempsModalAjouter">
-        <app-common-form entityName='user' submitValue="Ajouter" (inputChanged)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+        [menuItems]="menuItempsModalAjouter"
+        >
+        @if (fields.length == 7) {
+          <app-common-form entityName='user' submitValue="Ajouter" (inputChanged)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+        }
       </app-template-modal>
     </div>
   }

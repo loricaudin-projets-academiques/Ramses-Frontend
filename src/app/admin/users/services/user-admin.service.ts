@@ -6,13 +6,16 @@ import {Role} from "../../../features/users/models/role";
 import {Form, FormGroup} from "@angular/forms";
 import {Field} from "../../../shared/components/common-form/models/field";
 import {Option} from "../../../shared/components/common-form/models/option";
+import {AdminService} from "../../admin.service";
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserAdminService extends BaseapiService {
 
-  constructor() {
+  constructor(
+    private adminService: AdminService,
+  ) {
     super();
   }
   private adminUrl = this.baseUrl + "/admin";
@@ -73,6 +76,55 @@ export class UserAdminService extends BaseapiService {
         break;
       default:
         break;
+    }
+  }
+
+  async resetInputs(form: FormGroup, fields: Field[]):Promise<{
+    roleOptions: Option[];
+    secondRoleOptions: Option[];
+    groupOptions: Option[];
+  }> {
+    const secondRoleOptions = await this.adminService.getSecondRoleOptions();
+    const groupOptions = await this.adminService.getGroupOptions();
+    const roleOptions = await this.adminService.getRoleOptions();
+    fields[4].options = roleOptions;
+    fields[5].options = secondRoleOptions.filter(value => value.name.toLowerCase().includes(fields[4].default.toLowerCase()))
+    fields[6].hide = fields[4].default != Role.STUDENT;
+    fields[6].options = groupOptions;
+
+    const inputCasId = document.getElementById('user-casId') as HTMLInputElement;
+    const inputLastName = document.getElementById('user-lastName') as HTMLInputElement;
+    const inputFirstName = document.getElementById('user-firstName') as HTMLInputElement;
+    const inputEmail = document.getElementById('user-email') as HTMLInputElement;
+    const inputRole = document.getElementById('user-role') as HTMLInputElement;
+    const inputSecondRole = document.getElementById('user-secondRoleId') as HTMLInputElement;
+    const inputGroupId = document.getElementById('user-groupId') as HTMLInputElement;
+
+    inputCasId.value = fields[0].default
+    inputCasId.defaultValue = fields[0].default;
+    form.value['user-casId'] = fields[0].default;
+    inputLastName.value = fields[1].default;
+    inputLastName.defaultValue = fields[1].default;
+    form.value['user-lastName'] = fields[1].default;
+    inputFirstName.value = fields[2].default;
+    inputFirstName.defaultValue = fields[2].default;
+    form.value['user-firstName'] = fields[2].default;
+    inputEmail.value = fields[3].default;
+    inputEmail.defaultValue = fields[3].default;
+    form.value['user-email'] = fields[3].default;
+    inputRole.value = fields[4].default;
+    inputRole.defaultValue = fields[4].default;
+    form.value['user-role'] = fields[4].default;
+    inputSecondRole.value = fields[5].default;
+    inputSecondRole.defaultValue = fields[5].default;
+    form.value['user-secondRoleId'] = fields[5].default;
+    inputGroupId.value = fields[6].default
+    inputGroupId.defaultValue = fields[6].default;
+    form.value['user-groupId'] = fields[6].default;
+    return {
+      roleOptions: roleOptions,
+      secondRoleOptions: secondRoleOptions,
+      groupOptions: groupOptions,
     }
   }
 
