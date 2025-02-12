@@ -80,7 +80,8 @@
     width: auto;
     box-shadow: 1px 1px 1px rgb(0, 0, 0, 0.25);
     padding-inline: 15px;
-    p {     
+
+    p {
         font-size: 18px;
         padding-inline: 10px;
         padding-block: 12px;
@@ -171,9 +172,10 @@
     flex-direction: column;
     border-radius: 10px;
     padding-inline: 25px;
-    padding-block: 40px; 
-    gap: 15px; 
-    animation : enter 0.3s ease;
+    padding-block: 40px;
+    gap: 15px;
+    animation: enter 0.3s ease;
+
     p {
         margin: 0;
         font-size: 20px;
@@ -189,10 +191,19 @@
     align-items: center;
 
     button {
-        background-color: black;
-        color: white;
+        background-color: #FEF9C3;
         padding-inline: 10px;
-        padding-block: 2px;
+        padding-block: 5px;
+        max-width: 200px;
+        border: none;
+        box-shadow: 4px 4px 4px rgb(0, 0, 0, 0.25);
+        border-radius: 5px;
+        transition: 0.3s background-color;
+        font-weight: bold;
+
+        &:hover {
+            background-color: #FEF08A;
+        }
     }
 }
 

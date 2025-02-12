@@ -6,6 +6,8 @@ import { Router } from '@angular/router';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatDialogRef } from '@angular/material/dialog';
 import { ElementRef } from '@angular/core';
+import { ConsentService } from '../../services/consent/consent.service';
+import { UserIdRgpdService } from '../../services/user-id-rgpd/user-id-rgpd.service';
 
 @Component({
   selector: 'app-popup-consent',
@@ -22,9 +24,11 @@ export class PopupConsentComponent extends AbstractPopup {
     private router: Router,
     override dialogRef: MatDialogRef<AbstractPopup>,
     @Inject(MAT_DIALOG_DATA) override data: any,
-    override elementRef: ElementRef
+    override elementRef: ElementRef,
+    override consentService: ConsentService,
+    override userIdRgpdService: UserIdRgpdService
   ) {
-    super(dialogRef, data, elementRef);
+    super(dialogRef, consentService, data, elementRef, userIdRgpdService);
     if (data.numPagination) {
       this.numPagination = data.numPagination
     } else {
