@@ -1,0 +1,11 @@
+<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-graduation-cap'></i> Note">
+  @if (note) {
+    <p style="text-align: center">Module/Nom: {{ note.subject }}</p>
+    <p style="text-align: center">Description: {{ note.description }}</p>
+    <p style="text-align: center">Date de l'évaluation: {{ note.testDateTime | date }}</p>
+    <p style="text-align: center">Date limite de dépot: {{ note.depositDateTime | date }}</p>
+    <p style="text-align: center">Statut du dépot: {{ note.isDeposited }}</p>
+    <p style="text-align: center">Nom du professeur assigné: {{ note.assignedTeacher.firstName }} {{ note.assignedTeacher.lastName }}</p>
+
+  }
+</app-common-component>

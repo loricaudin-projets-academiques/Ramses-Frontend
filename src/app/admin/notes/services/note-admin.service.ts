@@ -25,10 +25,16 @@ export class NoteAdminService extends BaseapiService {
     })
   }
 
+  getNoteById(id: number): Observable<Note> {
+    return this.http.get<Note>(`/api/notes/${id}/details`, {
+      headers: this.headers
+    })
+  }
+
   createNote(note: CreateNote, semestre: string): Observable<Note>  {
       return this.http.post<Note>(`api/notes/${semestre}`, note, {
         headers: this.headers
       });
-  
+
     }
 }

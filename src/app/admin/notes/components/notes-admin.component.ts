@@ -107,7 +107,7 @@ export class NotesAdminComponent implements OnInit{
     {
       name: "note-semestre",
       type: InputType.Select,
-      label: "Groupe",
+      label: "Semestre",
       required: true,
       default: "",
       options: [
@@ -147,7 +147,7 @@ export class NotesAdminComponent implements OnInit{
   ) {
   }
 
-  onChangeSoftLoading(loading: boolean) {
+  onChangeSoftLoading(loading: any) {
     this.softLoading = loading;
   }
   onSubmit(form: FormGroup) {
@@ -166,12 +166,12 @@ export class NotesAdminComponent implements OnInit{
         assignedTeacherId: Number(cleanedValues["assignedTeacher"]),
         groupId: Number(cleanedValues["assignedGroup"])
       }
-      
+
       this.noteAdminService.createNote(createNoteData, cleanedValues["semestre"]).subscribe(note => {
         this.loading = false;
         this.errorMessage = undefined;
         this.router.navigate(['/admin']) // TODO - Renvoyer sur la note nouvellement crée
-        
+
       })
 
       /*
@@ -192,7 +192,7 @@ export class NotesAdminComponent implements OnInit{
     } else {
       this.errorMessage = 'Formulaire invalide';
     }
-      
+
   }
 // PAS BESOIN DU CSV POUR LE MOMENT; INUTILISE
 /*
@@ -217,7 +217,7 @@ export class NotesAdminComponent implements OnInit{
 // INUTILISE POUR LES NOTES
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
-    
+
     const {form, input} = event
     switch (input.id) {
       case "user-role":
@@ -230,7 +230,7 @@ export class NotesAdminComponent implements OnInit{
       default:
         break;
     }
-    
+
   }
 
 
@@ -262,7 +262,7 @@ export class NotesAdminComponent implements OnInit{
 
           // Champ selection groupe
           this.fields[5].options = this.optionsGroup;
-          
+
         },
         error => {
           const notConnected = this.authService.getNotConnectedUser(error);
