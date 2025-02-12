@@ -24,5 +24,9 @@ export class CommonComponentComponent implements AfterViewChecked {
   @Input() menuItems: MenuItem[] = [];
   ngAfterViewChecked() {
     initFlowbite();
+    const body = document.getElementsByTagName('body')[0];
+    if (body && body.classList.contains('overflow-hidden')) {
+        body.classList.remove('overflow-hidden');
+    }
   }
 }
