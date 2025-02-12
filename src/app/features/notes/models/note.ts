@@ -9,4 +9,5 @@ export interface Note {
   isDeposited: boolean
   description?:string
   assignedTeacher:User
+  groupId: number
 }

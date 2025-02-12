@@ -16,10 +16,10 @@ import {MenuItem} from "../../models/menu-item";
 })
 export class CommonComponentComponent implements AfterViewChecked {
   @Input() errorMessage?: string;
-  @Input() loading: boolean = false;
-  @Input() softLoading: boolean = false;
+  @Input() loading = false;
+  @Input() softLoading = false;
   @Input() successMessage?: string;
-  @Input() titlePage: string = '';
+  @Input() titlePage = '';
   @Input() menuItems: MenuItem[] = [];
   @Input() errorFormMessage?: string;
   ngAfterViewChecked() {
