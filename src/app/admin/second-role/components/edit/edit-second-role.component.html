@@ -1,7 +1,13 @@
 <app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user-gear\'></i> Rôle ' + secondRole?.name + ' venant de ' + secondRole?.mainRole">
-  @if (fields.length == 2)  {
-    <div style="width: 60%; margin: auto">
-      <app-common-form entityName="secondrole" submitValue="Modifier" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
-    </div>
+  @if (secondRole) {
+    <app-form-second-role-admin
+      (errorMessage)="onChangeSoftErrorMessage($event)"
+      (successMessage)="onChangeSuccessMessage($event)"
+      (changeLoading)="onChangeSoftLoading($event)"
+      (updated)="onUpdateSecondRole($event)"
+      [secondRole]="secondRole"
+      type="update"
+    />
   }
+
 </app-common-component>

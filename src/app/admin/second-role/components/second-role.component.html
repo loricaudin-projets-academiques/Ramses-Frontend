@@ -1,15 +1,18 @@
 <app-common-component [successMessage]="successMessage" [softErrorMessage]="softErrorMessage" [softLoading]="softLoading" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-user-gear'></i> Gestion des seconds rôles">
-  @if (fields.length == 2) {
-    <div class="flex justify-center gap-5">
-      <app-template-modal
-        labelButton="Ajouter un second rôle"
-        title="<i class='fa-solid fa-people-group'></i> Ajouter un second rôle"
-        [menuItems]="menuItempsModalAjouter"
-      >
-        <app-common-form entityName='second-role' submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
-      </app-template-modal>
-    </div>
-  }
+  <div class="flex justify-center gap-5">
+    <app-template-modal
+      labelButton="Ajouter un second rôle"
+      title="<i class='fa-solid fa-people-group'></i> Ajouter un second rôle"
+      [menuItems]="menuItempsModalAjouter"
+    >
+      <app-form-second-role-admin
+        (errorMessage)="onChangeSoftErrorMessage($event)"
+        (successMessage)="onChangeSuccessMessage($event)"
+        (changeLoading)="onChangeSoftLoading($event)"
+        (updated)="onCreateSecondRole($event)"
+      />
+    </app-template-modal>
+  </div>
   <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
       <app-table-second-roles-admin (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" [secondRoles]="secondRoles"/>
   </div>
