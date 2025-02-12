@@ -98,7 +98,7 @@ export class EditGroupAdminComponent extends AdminAbstractComponent implements O
         groupObservable.subscribe({
           next: (group) => {
               this.group = group;
-              const options = this.adminService.getSemesterOptions();
+              const options = this.optionsService.getSemesterOptions();
 
               this.fields.push(
                 {

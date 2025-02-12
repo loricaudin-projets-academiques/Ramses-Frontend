@@ -7,6 +7,7 @@ import {Form, FormGroup} from "@angular/forms";
 import {Field} from "../../../shared/components/common-form/models/field";
 import {Option} from "../../../shared/components/common-form/models/option";
 import {AdminService} from "../../admin.service";
+import {OptionsService} from "../../../shared/services/options.service";
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ import {AdminService} from "../../admin.service";
 export class UserAdminService extends BaseapiService {
 
   constructor(
-    private adminService: AdminService,
+    private optionsService: OptionsService,
   ) {
     super();
   }
@@ -84,9 +85,9 @@ export class UserAdminService extends BaseapiService {
     secondRoleOptions: Option[];
     groupOptions: Option[];
   }> {
-    const secondRoleOptions = await this.adminService.getSecondRoleOptions();
-    const groupOptions = await this.adminService.getGroupOptions();
-    const roleOptions = await this.adminService.getRoleOptions();
+    const secondRoleOptions = await this.optionsService.getSecondRoleOptions();
+    const groupOptions = await this.optionsService.getGroupOptions();
+    const roleOptions = this.optionsService.getRoleOptions();
     fields[4].options = roleOptions;
     fields[5].options = secondRoleOptions.filter(value => value.name.toLowerCase().includes(fields[4].default.toLowerCase()))
     fields[6].hide = fields[4].default != Role.STUDENT;

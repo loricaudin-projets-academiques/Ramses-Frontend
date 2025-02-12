@@ -114,9 +114,9 @@ export class UsersAdminComponent extends AdminAbstractComponent implements OnIni
   }
 
   async createFields() {
-    this.optionsRole = this.adminService.getRoleOptions();
-    this.optionsGroup = await this.adminService.getGroupOptions();
-    this.optionsSecondRole = await this.adminService.getSecondRoleOptions();
+    this.optionsRole = this.optionsService.getRoleOptions();
+    this.optionsGroup = await this.optionsService.getGroupOptions();
+    this.optionsSecondRole = await this.optionsService.getSecondRoleOptions();
     this.fields = [
       {
         name: "user-casId",

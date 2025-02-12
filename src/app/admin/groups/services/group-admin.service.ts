@@ -2,13 +2,21 @@ import { Injectable } from '@angular/core';
 import {Group} from "../../../features/groups/models/group";
 import {EMPTY, Observable} from "rxjs";
 import {BaseapiService} from "../../../shared/services/baseapi.service";
+import {FormGroup} from "@angular/forms";
+import {Field} from "../../../shared/components/common-form/models/field";
+import {Option} from "../../../shared/components/common-form/models/option";
+import {Role} from "../../../features/users/models/role";
+import {AdminService} from "../../admin.service";
+import {OptionsService} from "../../../shared/services/options.service";
 
 @Injectable({
   providedIn: 'root'
 })
 export class GroupAdminService extends BaseapiService {
 
-  constructor() {
+  constructor(
+    private optionsService: OptionsService,
+  ) {
     super();
   }
   private adminUrl = this.baseUrl + "/admin";
@@ -41,9 +49,27 @@ export class GroupAdminService extends BaseapiService {
       });
   }
 
-    deleteGroupeById(id: number | undefined): Observable<Group> {
+  deleteGroupeById(id: number | undefined): Observable<Group> {
     return this.http.delete<any>(`${this.adminUrl}/group/${id}`, {
       headers: this.headers
     });
+  }
+  async resetInputs(form: FormGroup, fields: Field[]): Promise<{
+    optionsSemester: Option[]
+  }> {
+    const optionsSemester = this.optionsService.getSemesterOptions();
+    fields[1].options = optionsSemester
+    const inputName = document.getElementById('group-name') as HTMLInputElement;
+    const inputSemester = document.getElementById('group-semester') as HTMLInputElement;
+    inputName.value = fields[0].default
+    inputName.defaultValue = fields[0].default;
+    form.value['group-name'] = fields[0].default;
+    inputSemester.value = fields[1].default;
+    inputSemester.defaultValue = fields[1].default;
+    form.value['group-semester'] = fields[1].default;
+
+    return {
+      optionsSemester: optionsSemester,
+    }
   }
 }

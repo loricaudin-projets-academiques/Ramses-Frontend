@@ -8,6 +8,9 @@ import {CommonFormComponent} from "../../../shared/components/common-form/common
 import {FormGroup} from "@angular/forms";
 import {TableSecondRolesComponent} from "./table/table-second-roles.component";
 import {AdminAbstractComponent} from "../../admin-abstract.component";
+import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
+import {MenuItem} from "../../../shared/models/menu-item";
+import {Option} from "../../../shared/components/common-form/models/option";
 
 @Component({
   selector: 'app-second-role-admin',
@@ -16,21 +19,26 @@ import {AdminAbstractComponent} from "../../admin-abstract.component";
     CommonComponentComponent,
     CommonFormComponent,
     TableSecondRolesComponent,
+    TemplateModalComponent,
   ],
   templateUrl: './second-role.component.html',
   styleUrl: './second-role.component.css'
 })
 export class SecondRoleAdminComponent extends AdminAbstractComponent implements OnInit {
   secondRoles: SecondRole[] = [];
-  fields:Field[] = [
+  optionsRole: Option[] = [];
+  fields:Field[] = []
+  menuItempsModalAjouter: MenuItem[] = [
     {
-      name: "second-role-name",
-      type: InputType.Text,
-      label: "Nom",
-      required: true,
-      default: "",
-      detectChanges: false,
-    },
+      side: false,
+      type: 'save',
+      onClick: () => {
+        const submit = document.getElementById('groupsubmit');
+        if (submit) {
+          submit.click();
+        }
+      },
+    }
   ]
   constructor(
   ) {
@@ -55,11 +63,16 @@ export class SecondRoleAdminComponent extends AdminAbstractComponent implements 
       }, {} as Record<string, any>);
 
       this.secondRoleAdminService.createSecondRole(cleanedValues).subscribe({
-          next: secondRole => {
+          next: async secondRole => {
             this.softErrorMessage = undefined;
             this.successMessage = `Second rôle ${secondRole.name} crée avec succes`
             this.secondRoles.push(secondRole);
+            await this.resetFields(form);
             this.softLoading = false;
+            const modal = document.getElementById("static-modal");
+            if (modal) {
+              modal.classList.add("hidden");
+            }
           },
           error: error => {
             this.softErrorMessage = error.error.message;
@@ -70,26 +83,40 @@ export class SecondRoleAdminComponent extends AdminAbstractComponent implements 
       this.softErrorMessage = 'Formulaire non valide';
     }
   }
-
+  async resetFields(form: FormGroup) {
+    const {optionsRole} = await this.secondRoleAdminService.resetInputs(form, this.fields);
+    this.optionsRole = optionsRole
+  }
+  async createFields() {
+    this.optionsRole = this.optionsService.getRoleOptions();
+    this.fields = [
+      {
+        name: "second-role-name",
+        type: InputType.Text,
+        label: "Nom",
+        required: true,
+        default: "",
+        detectChanges: false,
+      },
+      {
+        name: "second-role-mainRole",
+        type: InputType.Select,
+        label: "Role",
+        required: true,
+        default: '',
+        options: this.optionsRole,
+        detectChanges: false,
+      },
+    ];
+  }
   ngOnInit() {
     this.loading = true;
     this.errorMessage = undefined;
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
-    ).subscribe(user => {
+    ).subscribe(async user => {
       this.adminService.checkPermissions(user);
-      const optionsRole = this.adminService.getRoleOptions();
-      this.fields.push(
-        {
-          name: "second-role-mainRole",
-          type: InputType.Select,
-          label: "Role",
-          required: true,
-          default: '',
-          options: optionsRole,
-          detectChanges: false,
-        },
-      )
+      await this.createFields();
       this.secondRoleAdminService.getAllSecondRoles().subscribe({
         next: secondRoles => {
           this.secondRoles = secondRoles;

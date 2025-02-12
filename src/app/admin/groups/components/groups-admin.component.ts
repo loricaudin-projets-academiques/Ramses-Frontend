@@ -8,6 +8,12 @@ import {Field} from "../../../shared/components/common-form/models/field";
 import {InputType} from "../../../shared/components/common-form/models/TypeInput";
 import {FormGroup} from "@angular/forms";
 import {AdminAbstractComponent} from "../../admin-abstract.component";
+import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
+import {MenuItem} from "../../../shared/models/menu-item";
+import {Option} from "../../../shared/components/common-form/models/option";
+import {AdminService} from "../../admin.service";
+import {OptionsService} from "../../../shared/services/options.service";
+import {Role} from "../../../features/users/models/role";
 
 @Component({
   selector: 'app-groups-admin',
@@ -15,23 +21,27 @@ import {AdminAbstractComponent} from "../../admin-abstract.component";
   imports: [
     TableGroupsAdminComponent,
     CommonComponentComponent,
-    CommonFormComponent
+    CommonFormComponent,
+    TemplateModalComponent
   ],
   templateUrl: './groups-admin.component.html',
   styleUrl: './groups-admin.component.css'
 })
 export class GroupsAdminComponent extends AdminAbstractComponent implements OnInit {
-
+  optionsSemester: Option[] = []
   groups: Group[] = [];
-  fields:Field[] = [
+  fields:Field[] = []
+  menuItempsModalAjouter: MenuItem[] = [
     {
-      name: "group-name",
-      type: InputType.Text,
-      label: "Nom",
-      required: true,
-      default: "",
-      detectChanges: false,
-    },
+      side: false,
+      type: 'save',
+      onClick: () => {
+        const submit = document.getElementById('groupsubmit');
+        if (submit) {
+          submit.click();
+        }
+      },
+    }
   ]
   constructor(
   ) {
@@ -50,7 +60,9 @@ export class GroupsAdminComponent extends AdminAbstractComponent implements OnIn
   onSubmit(form: FormGroup) {
     if (form.valid) {
       this.softErrorMessage = undefined;
-      this.loading = true;
+      this.successMessage = undefined;
+      this.errorMessage = undefined;
+      this.softLoading = true;
       const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
         const newKey = key.replace(/^group-/, '');
         acc[newKey] = value;
@@ -58,14 +70,18 @@ export class GroupsAdminComponent extends AdminAbstractComponent implements OnIn
       }, {} as Record<string, any>);
 
       this.groupAdminService.createGroupe(cleanedValues).subscribe({
-        next: (group: Group) => {
-          this.loading = false;
-          this.softErrorMessage = undefined;
+        next: async (group: Group) => {
+          this.softLoading = false;
           this.successMessage = `Groupe ${group.name} crée avec succes.`;
           this.groups.push(group);
+          await this.resetFields(form);
+          const modal = document.getElementById("static-modal");
+          if (modal) {
+            modal.classList.add("hidden");
+          }
         },
         error: (error) => {
-          this.loading = false;
+          this.softLoading = false;
           this.softErrorMessage = error.error.message;
         }
       });
@@ -73,47 +89,52 @@ export class GroupsAdminComponent extends AdminAbstractComponent implements OnIn
       this.softErrorMessage = 'Formulaire invalide';
     }
   }
-
+  async resetFields(form: FormGroup) {
+    const {optionsSemester} = await this.groupAdminService.resetInputs(form, this.fields);
+    this.optionsSemester = optionsSemester
+  }
+  async createFields() {
+    this.optionsSemester = this.optionsService.getSemesterOptions();
+    this.fields = [
+      {
+        name: "group-name",
+        type: InputType.Text,
+        label: "Nom",
+        required: true,
+        default: "",
+        detectChanges: false,
+      },
+      {
+        name: "group-semester",
+        type: InputType.Select,
+        label: "Semestre",
+        required: true,
+        default: "",
+        options: this.optionsSemester,
+        detectChanges: false,
+      },
+    ];
+  }
   ngOnInit() {
     this.loading = true;
     this.errorMessage = undefined;
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
-    ).subscribe(user => {
+    ).subscribe(async user => {
       this.adminService.checkPermissions(user);
-      const options = this.adminService.getSemesterOptions();
-      this.fields.push(
-        {
-          name: "group-semester",
-          type: InputType.Select,
-          label: "Semestre",
-          required: true,
-          default: "",
-          options: options,
-          detectChanges: false,
-        },
-      )
-      this.groupAdminService.getAllGroups().subscribe(
-        groups => {
+      await this.createFields()
+      this.groupAdminService.getAllGroups().subscribe({
+        next: (groups: Group[]) => {
           this.groups = groups;
           this.loading = false;
           this.errorMessage = undefined;
         },
-        error => {
-          const notConnected = this.authService.getNotConnectedUser(error);
-          if (notConnected) {
-            notConnected.subscribe(user => {
-              this.userService.setCurrentUser(user);
-              window.location.reload();
-            })
-          } else {
-            this.groups = [];
-            this.errorMessage = error.message;
-            this.loading = false;
-            console.error('Erreur lors du chargement des groupes:', error);
-          }
-        },
-      )
+        error: (error) => {
+          this.groups = [];
+          this.errorMessage = error.message;
+          this.loading = false;
+        }
+      });
     });
 
   }

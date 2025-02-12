@@ -97,7 +97,7 @@ export class EditSecondRoleAdminComponent extends AdminAbstractComponent impleme
         secondRoleObservable.subscribe({
             next: secondRole => {
               this.secondRole = secondRole;
-              const optionsRole = this.adminService.getRoleOptions();
+              const optionsRole = this.optionsService.getRoleOptions();
               this.fields.push(
                 {
                   name: "second-role-name",

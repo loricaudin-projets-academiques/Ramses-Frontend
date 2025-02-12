@@ -1,5 +1,7 @@
-import {Component} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {MenuItem} from "../../../models/menu-item";
+import {NoteService} from "../../../../features/notes/services/note.service";
+import {OptionsService} from "../../../services/options.service";
 
 @Component({
   selector: 'app-abstract-component',
@@ -15,6 +17,7 @@ export class AbstractComponent {
   successMessage: string | undefined;
   titlePage: string | undefined;
   menuItems: MenuItem[] = [];
+  protected optionsService = inject(OptionsService);
 
   constructor(
   ) {}
