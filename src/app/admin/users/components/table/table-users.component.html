@@ -1,0 +1,60 @@
+<app-template-table [headers]="headers">
+  @if (users.length > 0) {
+    @for (user of users; track user.id) {
+      <tr class="bg-white border-b last:border-none hover:bg-yellow-100">
+        <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+          {{user.casId}}
+        </td>
+        <td class="px-6 py-4">
+          {{ user.firstName | titlecase }} {{ user.lastName | uppercase }}
+        </td>
+        <td class="px-6 py-4">
+          {{ user.email }}
+        </td>
+        <td class="px-6 py-4 text-center">
+          {{ user.role | titlecase }}
+        </td>
+        <td class="px-6 py-4">
+          {{ user.createdAt | date }}
+        </td>
+        <td class="px-6 py-4">
+          {{ user.updatedAt | date }}
+        </td>
+        <td class="px-6 py-4">
+          @if (user.group) {
+              <a class="text-blue-500 hover:underline"
+                 [routerLink]="['/admin/group', user.group.id, 'show']">
+                {{ user.group.name }}
+              </a>
+
+          } @else {
+            -
+          }
+        </td>
+        <td class="px-6 py-4">
+          <div class="flex justify-center gap-4">
+            <a class="text-blue-500 hover:underline"
+               [routerLink]="['/admin/user', user.id, 'show']">
+              Détails
+            </a>
+            <a class="text-yellow-500 hover:underline"
+               [routerLink]="['/admin/user', user.id, 'edit']">
+              Modifier
+            </a>
+            <a class="text-red-500 hover:underline"
+              href="javascript:void(0);"
+               (click)="deleteUser(user.id)">
+              Supprimer
+            </a>
+          </div>
+        </td>
+      </tr>
+    }
+  } @else {
+    <tr class="bg-white border-b last:border-none">
+      <td [attr.colspan]="headers.length + 1" class="px-6 py-4 text-center">
+        Aucun user enregistré
+      </td>
+    </tr>
+  }
+</app-template-table>

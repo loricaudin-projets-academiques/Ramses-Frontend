@@ -1,0 +1,99 @@
+.headerColor {
+    background-color: #FFECAC;
+}
+
+.clearGreyCercleDecoration {
+    height: 300px;
+    width: 300px;
+    border-radius: 100%;
+    background-color: #FFF5D3;
+    position: absolute;
+    bottom: 40px;
+    left: -150px;
+    z-index: 0;
+}
+
+.whiteBackground {
+    background-color: white;
+}
+
+.yellowBackground {
+    background-color: #FFECAC;
+}
+
+.containerInterface {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template: 100% / 34.5% 0.5% 65%;
+    position: relative;
+    z-index: 100;
+}
+
+.containerParameters {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.containerParameter {
+    height: 50px;
+    width: 320px;
+    box-shadow: 4px 4px 15px rgb(0, 0, 0, 0.25);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    transition: 0.3s background-color;
+    cursor: pointer;
+
+    &:hover {
+        animation: 0.3s tilt-shaking;
+        background-color: #FFECAC;
+    }
+
+    p {
+        font-size: 18px;
+        padding-left: 30px;
+    }
+
+}
+
+p {
+    margin: 0;
+    font-weight: bold;
+}
+
+@keyframes tilt-shaking {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.separationBar {
+    height: 100%;
+    width: 100%;
+    background-color: #ECECEC;
+    border-radius: 15px;
+}
+
+.containerOperation {
+    height: 100%;
+    width: 100%;
+}

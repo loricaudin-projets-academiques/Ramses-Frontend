@@ -1,9 +1,9 @@
 <header>
-  <app-header [currentUser]="currentUser" />
+  <app-header [currentUser]="currentUser$ | async"/>
 </header>
 <main>
   <router-outlet />
 </main>
 <footer>
-  <p>Mettre le footer</p>
+  <app-footer />
 </footer>

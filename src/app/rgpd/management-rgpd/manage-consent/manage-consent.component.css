@@ -1,0 +1,149 @@
+.headerColor {
+    background-color: #FFE17D;
+}
+
+.darkYellowCercleDecoration {
+    height: 300px;
+    width: 300px;
+    border-radius: 100%;
+    background-color: #FFE17D;
+    position: absolute;
+    bottom: 40px;
+    left: -150px;
+    z-index: 0;
+}
+
+.clearGreyCercleDecoration {
+    height: 300px;
+    width: 300px;
+    border-radius: 100%;
+    background-color: #FFF5D3;
+    position: absolute;
+    top: 40px;
+    right: -150px;
+    z-index: 0;
+}
+
+.containerAllConsent {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template: repeat(11, 70px) / 90%;
+    flex-direction: column;
+    gap: 35px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.containerConsent {
+    height: 100%;
+    width: 100%;
+    background-color: #FFF5D3;
+    display: grid;
+    grid-template: 100% / 60% 40%;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    box-shadow: 0 4px 4px rgb(0, 0, 0, 0.25);
+}
+
+.containerConsentText {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+
+    p {
+        margin: 0;
+        font-weight: bold;
+        font-size: 16px;
+        margin-left: 30px;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.color-class-1 {
+    background-color: #FFF7DC;
+}
+
+.color-class-2 {
+    background-color: #FFEFBC;
+}
+
+/* CSS RADIO BUTTON
+*/
+
+
+label {
+    margin: 0;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    font-size: 18px;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group label {
+    position: relative;
+    cursor: pointer;
+    padding-left: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.radio-group label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border: 2px solid black;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: 0.3s;
+}
+
+.radio-group input[type="radio"]:checked+label::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: black;
+    border-radius: 50%;
+    animation: fade-in 0.3s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-50%) scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+    }
+}

@@ -1,0 +1,9 @@
+<form (ngSubmit)="submitConsent()">
+    <label for="consent">Acceptez-vous le traitement de vos données pour :</label>
+    <select id="purpose" [(ngModel)]="consent.purpose" name="purpose">
+        <option value="email_notifications">Notifications par email</option>
+        <option value="data_analysis">Analyse de données</option>
+    </select>
+    <input type="checkbox" [(ngModel)]="consent.consented" name="consented"> J'accepte
+    <button type="submit">Envoyer</button>
+</form>
