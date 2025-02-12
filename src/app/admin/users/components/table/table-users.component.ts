@@ -23,6 +23,8 @@ import { NotificationRgpdService } from '../../../../features/rgpd/services/noti
 export class TableUsersAdminComponent {
   @Input() users: User[] = [];
   @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
+  @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
+  @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
 
   nbNotifByUser: { id: number, nb: number }[] = [];
   headers: string[] = [
@@ -50,16 +52,23 @@ export class TableUsersAdminComponent {
 
   deleteUser(id: number) {
     if (confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
+      this.errorMessage.emit(undefined);
       this.changeLoading.emit(true);
-      this.userAdminService.deleteUserById(id).subscribe(user => {
-        const index = this.users.findIndex(userFind => {
-          return userFind.id === user.id;
-        })
-        if (index > -1) {
-          this.users.splice(index, 1);
-        }
-        this.changeLoading.emit(false);
-      })
+      this.userAdminService.deleteUserById(id).subscribe({
+        next: user => {
+          const index = this.users.findIndex(userFind => {
+            return userFind.id === user.id;
+          })
+          if (index > -1) {
+            this.users.splice(index, 1);
+            this.successMessage.emit(`Utilisateur ${user.firstName} ${user.lastName} (${user.id}) supprimé`);
+          } else {
+            this.errorMessage.emit('Utilisateur introuvable dans le tableau')
+          }
+        },
+        error: (error) => this.errorMessage.emit(error.error.message),
+        complete: () => this.changeLoading.emit(false),
+      });
     }
 
   }

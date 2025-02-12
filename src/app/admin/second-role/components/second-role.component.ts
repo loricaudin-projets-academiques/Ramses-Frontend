@@ -45,8 +45,8 @@ export class SecondRoleAdminComponent extends AdminAbstractComponent implements 
   }
 
   onSubmit(form: FormGroup) {
-    this.loading = true;
-    this.errorMessage = undefined;
+    this.softLoading = true;
+    this.softErrorMessage = undefined;
     if (form.valid) {
       const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
         const newKey = key.replace(/^second-role-/, '');
@@ -54,22 +54,19 @@ export class SecondRoleAdminComponent extends AdminAbstractComponent implements 
         return acc;
       }, {} as Record<string, any>);
 
-      this.secondRoleAdminService.createSecondRole(cleanedValues).subscribe(
-        secondRole => {
-          this.loading = false;
-          this.errorMessage = undefined;
-          this.secondRoles.push(secondRole);
-        },
-        error => {
-          this.authService.getNotConnectedUser(error);
-          this.loading = false;
-          this.errorMessage = error.error.message;
-          console.error('Erreur lors de la création d\'un deuxième rôle : ', error);
-
-        }
-      )
+      this.secondRoleAdminService.createSecondRole(cleanedValues).subscribe({
+          next: secondRole => {
+            this.softErrorMessage = undefined;
+            this.successMessage = `Second rôle ${secondRole.name} crée avec succes`
+            this.secondRoles.push(secondRole);
+          },
+          error: error => {
+            this.softErrorMessage = error.error.message;
+          },
+          complete: () => this.softLoading = false,
+      });
     } else {
-      this.errorMessage = 'Formulaire non valide';
+      this.softErrorMessage = 'Formulaire non valide';
     }
   }
 
@@ -92,28 +89,18 @@ export class SecondRoleAdminComponent extends AdminAbstractComponent implements 
           detectChanges: false,
         },
       )
-      this.secondRoleAdminService.getAllSecondRoles().subscribe(
-        secondRoles => {
+      this.secondRoleAdminService.getAllSecondRoles().subscribe({
+        next: secondRoles => {
           this.secondRoles = secondRoles;
           this.loading = false;
           this.errorMessage = undefined;
         },
-        error => {
-          const notConnected = this.authService.getNotConnectedUser(error);
-          if (notConnected) {
-            notConnected.subscribe(user => {
-              this.userService.setCurrentUser(user);
-              window.location.reload();
-            })
-          } else {
-            this.secondRoles = [];
-            this.errorMessage = error.message;
-            this.loading = false;
-            console.error('Erreur lors du chargement des second roles:', error);
-          }
-
+        error: error => {
+          this.secondRoles = [];
+          this.errorMessage = error.error.message;
+          this.loading = false;
         }
-      )
+      });
     });
 
   }

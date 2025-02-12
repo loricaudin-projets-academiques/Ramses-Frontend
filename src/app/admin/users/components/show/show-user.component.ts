@@ -31,11 +31,13 @@ export class ShowUserAdminComponent extends AdminAbstractComponent implements On
         type: 'delete',
         onClick: () => {
           if (this.user && confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
-            this.userAdminService.deleteUserById(this.user?.id).subscribe(
-              (user: User) => {
-                this.router.navigate(['/admin/users']);
+            this.userAdminService.deleteUserById(this.user.id).subscribe({
+              next: () => {this.router.navigate(['/admin/users'])},
+              error: (error) => {
+                this.softErrorMessage = error.error.message;
+                this.softLoading = false;
               }
-            )
+            });
           }
         }
       },
@@ -63,19 +65,17 @@ export class ShowUserAdminComponent extends AdminAbstractComponent implements On
       }
     }
 
-    this.userAdminService.getUserById(this.id).subscribe(
-      user => {
+    this.userAdminService.getUserById(this.id).subscribe({
+      next: user => {
         this.user = user;
         this.loading = false;
         this.errorMessage = undefined;
       },
-      error => {
-        this.authService.getNotConnectedUser(error);
+      error: (error) => {
         this.user = null;
         this.loading = false;
-        this.errorMessage = this.authService.getErrorMessage(error);
-        console.error('Erreur lors du chargement des notes:', error);
+        this.errorMessage = error.error.message;
       }
-    )
+    });
   }
 }

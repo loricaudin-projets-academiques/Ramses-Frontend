@@ -17,7 +17,7 @@
         id="accordion-collapse-body-user"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-user">
-        <app-table-users-admin (changeLoading)="onChangeSoftLoading($event)" [users]="users"/>
+        <app-table-users-admin (changeLoading)="onChangeSoftLoading($event)" (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" [users]="users"/>
       </div>
     </div>
     <div class="alternate-odd-even">
@@ -37,7 +37,7 @@
         id="accordion-collapse-body-second-roles"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-second-roles">
-        <app-table-second-roles-admin (changeLoading)="onChangeSoftLoading($event)" (errorMessage)="onChangeSoftErrorMessage($event)" [secondRoles]="secondRoles"/>
+        <app-table-second-roles-admin (changeLoading)="onChangeSoftLoading($event)" (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" [secondRoles]="secondRoles"/>
       </div>
     </div>
     <div class="alternate-odd-even">
@@ -57,7 +57,7 @@
         id="accordion-collapse-body-groups"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-groups">
-        <app-table-groups-admin (changeLoading)="onChangeSoftLoading($event)" (errorMessage)="onChangeSoftErrorMessage($event)" [groups]="groups" />
+        <app-table-groups-admin (changeLoading)="onChangeSoftLoading($event)" (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" [groups]="groups" />
 
       </div>
     </div>

@@ -10,6 +10,7 @@ import {AuthService} from "../core/services/auth.service";
 import {AdminService} from "./admin.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {AbstractComponent} from "../shared/components/common-component/abstract/abstract.component";
+import {SecondRole} from "../features/second-role/models/second-role";
 
 @Component({
   selector: 'app-groups-admin-abstract',

@@ -4,6 +4,7 @@
   [successMessage]="successMessage"
   [menuItems]="menuItems"
   [softLoading]="softLoading"
+  [softErrorMessage]="softErrorMessage"
   titlePage="<i class='fa-solid fa-user'></i> Gestion Utilisateurs">
   @if (fields.length == 7) {
     <div class="flex justify-center gap-5">
@@ -15,11 +16,11 @@
         labelButton="Ajouter un utilisateur"
         title="<i class='fa-solid fa-user'></i> Ajouter un utilisateur"
         [menuItems]="menuItempsModalAjouter">
-        <app-common-form entityName='user' submitValue="Ajouter" (inputChanged2)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+        <app-common-form entityName='user' submitValue="Ajouter" (inputChanged)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
       </app-template-modal>
     </div>
   }
   <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
-    <app-table-users-admin (changeLoading)="onChangeSoftLoading($event)" [users]="users" />
+    <app-table-users-admin (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" (changeLoading)="onChangeSoftLoading($event)" [users]="users" />
   </div>
 </app-common-component>

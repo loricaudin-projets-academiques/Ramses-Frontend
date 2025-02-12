@@ -10,7 +10,7 @@ import {TableSecondRolesComponent} from "./second-role/components/table/table-se
 import {TableGroupsAdminComponent} from "./groups/components/table/table-groups.component";
 import {TableNoteAdminComponent} from "../features/notes/components/table/table-note.component";
 import {AdminAbstractComponent} from "./admin-abstract.component";
-
+// Faire hide input
 @Component({
   selector: 'app-admin',
   standalone: true,

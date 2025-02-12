@@ -137,18 +137,7 @@ export class UsersAdminComponent extends AdminAbstractComponent implements OnIni
   }
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
-    const {form, input} = event
-    switch (input.id) {
-      case "user-role":
-        this.fields[5].options = this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(input.value.toLowerCase()));
-        const inputSecondRole = document.getElementById('user-secondRoleId') as HTMLInputElement;
-        inputSecondRole.value = ''
-        inputSecondRole.defaultValue = '';
-        form.value['user-secondRoleId'] = '';
-        break;
-      default:
-        break;
-    }
+    this.userAdminService.onInputChange(event.form, event.input, this.fields, this.optionsSecondRole);
   }
 
   ngOnInit() {

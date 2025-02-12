@@ -1,4 +1,4 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user-gear\'></i> Rôle ' + secondRole?.name + ' venant de ' + secondRole?.mainRole">
+<app-common-component [successMessage]="successMessage" [softErrorMessage]="softErrorMessage" [softLoading]="softLoading" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user-gear\'></i> Rôle ' + secondRole?.name + ' venant de ' + secondRole?.mainRole">
   @if (secondRole) {
     <p style="text-align: center">Rôle principal: {{secondRole.mainRole}}</p>
     <p style="text-align: center">Nom: {{secondRole.name}}</p>

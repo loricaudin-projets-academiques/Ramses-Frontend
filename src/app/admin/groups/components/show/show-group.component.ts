@@ -29,11 +29,10 @@ export class ShowGroupAdminComponent extends AdminAbstractComponent implements O
         type: 'delete',
         onClick: () => {
           if (this.group && confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
-            this.groupAdminService.deleteGroupeById(this.group?.id).subscribe(
-              (group) => {
-                this.router.navigate(['/admin/groups']);
-              }
-            )
+            this.groupAdminService.deleteGroupeById(this.group?.id).subscribe({
+              next: () => this.router.navigate(['/admin/groups']),
+              error: error => this.softErrorMessage = error.error.message,
+            });
           }
         }
       },
@@ -61,19 +60,17 @@ export class ShowGroupAdminComponent extends AdminAbstractComponent implements O
         this.router.navigate(['/']);
       }
     }
-    this.groupAdminService.getGroupById(this.id).subscribe(
-        group => {
+    this.groupAdminService.getGroupById(this.id).subscribe({
+        next: (group) => {
           this.group = group;
           this.loading = false;
           this.errorMessage = undefined;
         },
-        error => {
-          this.authService.getNotConnectedUser(error);
+        error: (error) => {
           this.group = null;
           this.loading = false;
-          this.errorMessage = this.authService.getErrorMessage(error);
-          console.error('Erreur lors du chargement des notes:', error);
+          this.errorMessage = error.error.message;
         }
-    )
-    }
+    });
+  }
 }

@@ -8,6 +8,7 @@ import {FormGroup} from "@angular/forms";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
 import {Option} from "../../../../shared/components/common-form/models/option";
 import {AdminAbstractComponent} from "../../../admin-abstract.component";
+import {Role} from "../../../../features/users/models/role";
 
 @Component({
   selector: 'app-edit-user-admin',
@@ -45,11 +46,14 @@ export class EditUserAdminComponent extends AdminAbstractComponent implements On
       type: 'delete',
       onClick: () => {
         if (this.user && confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
-          this.userAdminService.deleteUserById(this.user?.id).subscribe(
-            (user: User) => {
-              this.router.navigate(['/admin/users']);
+          this.softLoading = true;
+          this.userAdminService.deleteUserById(this.user.id).subscribe({
+            next: () => {this.router.navigate(['/admin/users'])},
+            error: (error) => {
+              this.softErrorMessage = error.error.message;
+              this.softLoading = false;
             }
-          )
+          });
         }
       }
     }
@@ -59,41 +63,28 @@ export class EditUserAdminComponent extends AdminAbstractComponent implements On
     form: FormGroup,
     input: HTMLInputElement,
   }) {
-    const {form, input} = event
-    switch (input.id) {
-      case "user-role":
-        this.fields[5].options = this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(input.value.toLowerCase()));
-        const inputSecondRole = document.getElementById('user-secondRoleId') as HTMLInputElement;
-        inputSecondRole.value = ''
-        inputSecondRole.defaultValue = '';
-        form.value['user-secondRoleId'] = '';
-        break;
-      default:
-        break;
-    }
+    this.userAdminService.onInputChange(event.form, event.input, this.fields, this.optionsSecondRole);
   }
   onSubmit(form: FormGroup) {
     if (form.valid && this.user && this.user.id) {
-      this.loading = true;
+      this.softLoading = true;
+      this.softErrorMessage = undefined;
+      this.successMessage = undefined;
       const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
         const newKey = key.replace(/^user-/, '');
         acc[newKey] = value;
         return acc;
       }, {} as Record<string, any>);
-      this.userAdminService.updateUserById(this.user?.id, cleanedValues).subscribe(
-        user => {
-          this.router.navigate(['/admin/user', user.id, 'show'])
-        },
-        error => {
-          this.authService.getNotConnectedUser(error);
-          this.loading = false;
-          this.errorMessage = error.error.message;
-          console.error('Erreur lors de l\'ajout d\'un user : ', error);
-
+      this.userAdminService.updateUserById(this.user?.id, cleanedValues).subscribe({
+        next: (user) => this.router.navigate(['/admin/user', user.id, 'show']),
+        error: (error) => {
+          this.softLoading = false;
+          this.softErrorMessage = error.error.message;
         }
-      );
+      });
+    } else {
+      this.softErrorMessage = 'Formulaire invalide';
     }
-
   }
   ngOnInit(): void {
     this.loading = true;
@@ -115,8 +106,8 @@ export class EditUserAdminComponent extends AdminAbstractComponent implements On
       }
       const userObservable = this.userAdminService.getUserById(this.id);
       if (userObservable) {
-        userObservable.subscribe(
-          async (user: User) => {
+        userObservable.subscribe({
+          next: async (user) => {
             this.user = user;
             this.optionsRole = this.adminService.getRoleOptions();
             this.optionsGroup = await this.adminService.getGroupOptions();
@@ -180,26 +171,17 @@ export class EditUserAdminComponent extends AdminAbstractComponent implements On
                 default: user.group?.id,
                 options: this.optionsGroup,
                 detectChanges: false,
+                hide: user.role != Role.STUDENT
               },
-
             )
             this.loading = false;
             this.errorMessage = undefined;
           },
-          (error: any) => {
-            const notConnected = this.authService.getNotConnectedUser(error);
-            if (notConnected) {
-              notConnected.subscribe(user => {
-                this.userService.setCurrentUser(user);
-                window.location.reload();
-              })
-            } else {
-              this.errorMessage = error.message;
-              this.loading = false;
-              console.error('Erreur lors du chargement du group:', error);
-            }
+          error: (error) => {
+            this.errorMessage = error.error.message;
+            this.loading = false;
           }
-        )
+        })
       }
     });
   }

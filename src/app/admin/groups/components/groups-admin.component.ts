@@ -49,6 +49,7 @@ export class GroupsAdminComponent extends AdminAbstractComponent implements OnIn
   }
   onSubmit(form: FormGroup) {
     if (form.valid) {
+      this.softErrorMessage = undefined;
       this.loading = true;
       const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
         const newKey = key.replace(/^group-/, '');
@@ -56,22 +57,20 @@ export class GroupsAdminComponent extends AdminAbstractComponent implements OnIn
         return acc;
       }, {} as Record<string, any>);
 
-      this.groupAdminService.createGroupe(cleanedValues).subscribe(
-        groupe => {
+      this.groupAdminService.createGroupe(cleanedValues).subscribe({
+        next: (group: Group) => {
           this.loading = false;
-          this.errorMessage = undefined;
-          this.groups.push(groupe);
+          this.softErrorMessage = undefined;
+          this.successMessage = `Groupe ${group.name} crée avec succes.`;
+          this.groups.push(group);
         },
-        error => {
-          this.authService.getNotConnectedUser(error);
+        error: (error) => {
           this.loading = false;
-          this.errorMessage = error.error.message;
-          console.error('Erreur lors de l\'édition d\'un groupe : ', error);
-
+          this.softErrorMessage = error.error.message;
         }
-      );
+      });
     } else {
-      this.errorMessage = 'Formulaire invalide';
+      this.softErrorMessage = 'Formulaire invalide';
     }
   }
 

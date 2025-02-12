@@ -41,19 +41,23 @@ export class EditSecondRoleAdminComponent extends AdminAbstractComponent impleme
         type: 'delete',
         onClick: () => {
           if (this.secondRole && confirm('Êtes-vous sûr de vouloir supprimer ce rôle ?')) {
-            this.secondRoleService.deleteSecondRoleById(this.secondRole?.id).subscribe(
-              (secondRole) => {
-                this.router.navigate(['/admin/second-roles']);
+            this.softLoading = true;
+            this.secondRoleService.deleteSecondRoleById(this.secondRole?.id).subscribe({
+              next: () => this.router.navigate(['/admin/second-roles']),
+              error: error => {
+                this.softErrorMessage = error.error.message
+                this.softLoading = false;
               }
-            )
+            });
           }
         }
       }
     ]
   }
   onSubmit(form: FormGroup) {
-    this.loading = true;
-    this.errorMessage = undefined;
+    this.softLoading = true;
+    this.softErrorMessage = undefined;
+    this.successMessage = undefined;
     if (form.valid && this.secondRole && this.secondRole.id) {
       const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
         const newKey = key.replace(/^second-role-/, '');
@@ -61,27 +65,15 @@ export class EditSecondRoleAdminComponent extends AdminAbstractComponent impleme
         return acc;
       }, {} as Record<string, any>);
 
-      this.secondRoleService.updateSecondRoleById(this.secondRole?.id, cleanedValues).subscribe(
-        secondRole => {
-          this.router.navigate(['/admin/second-role', secondRole.id, 'show'])
-        },
-        error => {
-          const notConnected = this.authService.getNotConnectedUser(error);
-          if (notConnected) {
-            notConnected.subscribe(user => {
-              this.userService.setCurrentUser(user);
-              window.location.reload();
-            })
-          } else {
-            this.loading = false;
-            this.errorMessage = error.error.message;
-            console.error('Erreur lors de l\'édition du second role : ', error);
-
+      this.secondRoleService.updateSecondRoleById(this.secondRole?.id, cleanedValues).subscribe({
+          next: secondRole => this.router.navigate(['/admin/second-role', secondRole.id, 'show']),
+          error: error => {
+              this.softLoading = false;
+              this.softErrorMessage = error.error.message;
           }
-        }
-      );
+      });
     } else {
-      this.errorMessage = 'Formulaire non valide';
+      this.softErrorMessage = 'Formulaire non valide';
     }
   }
   ngOnInit() {
@@ -102,51 +94,39 @@ export class EditSecondRoleAdminComponent extends AdminAbstractComponent impleme
       }
       const secondRoleObservable = this.secondRoleService.getSecondRoleById(this.id);
       if (secondRoleObservable) {
-        secondRoleObservable.subscribe(
-          secondRole => {
-            this.secondRole = secondRole;
-            const optionsRole = this.adminService.getRoleOptions();
-            this.fields.push(
-              {
-                name: "second-role-name",
-                type: InputType.Text,
-                label: "Nom",
-                required: true,
-                default: secondRole.name,
-                detectChanges: false,
-              },
-              {
-                name: "second-role-mainRole",
-                type: InputType.Select,
-                label: "Role",
-                required: true,
-                default: secondRole.mainRole,
-                options: optionsRole,
-                detectChanges: false,
-              },
-            )
-            this.loading = false;
-            this.errorMessage = undefined;
-          },
-          error => {
-            const notConnected = this.authService.getNotConnectedUser(error);
-            if (notConnected) {
-              notConnected.subscribe(user => {
-                this.userService.setCurrentUser(user);
-                window.location.reload();
-              })
-            } else {
+        secondRoleObservable.subscribe({
+            next: secondRole => {
+              this.secondRole = secondRole;
+              const optionsRole = this.adminService.getRoleOptions();
+              this.fields.push(
+                {
+                  name: "second-role-name",
+                  type: InputType.Text,
+                  label: "Nom",
+                  required: true,
+                  default: secondRole.name,
+                  detectChanges: false,
+                },
+                {
+                  name: "second-role-mainRole",
+                  type: InputType.Select,
+                  label: "Role",
+                  required: true,
+                  default: secondRole.mainRole,
+                  options: optionsRole,
+                  detectChanges: false,
+                },
+              )
+              this.loading = false;
+              this.errorMessage = undefined;
+            },
+            error: error => {
               this.secondRole = null;
               this.errorMessage = error.message;
               this.loading = false;
-              console.error('Erreur lors du chargement des second roles:', error);
             }
-          }
-        )
-      } else {
-
+        });
       }
-
     });
 
   }

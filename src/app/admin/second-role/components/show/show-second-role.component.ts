@@ -29,11 +29,14 @@ export class ShowSecondRoleAdminComponent extends AdminAbstractComponent impleme
         type: 'delete',
         onClick: () => {
           if (this.secondRole && confirm('Êtes-vous sûr de vouloir supprimer ce rôle ?')) {
-            this.secondRoleService.deleteSecondRoleById(this.secondRole?.id).subscribe(
-              (secondRole) => {
-                this.router.navigate(['/admin/second-roles']);
-              }
-            )
+            this.softLoading = true;
+            this.secondRoleService.deleteSecondRoleById(this.secondRole?.id).subscribe({
+                next: () => this.router.navigate(['/admin/second-roles']),
+                error: error => {
+                  this.softErrorMessage = error.error.message
+                  this.softLoading = false;
+                }
+            });
           }
         }
       },
@@ -60,26 +63,16 @@ export class ShowSecondRoleAdminComponent extends AdminAbstractComponent impleme
         this.router.navigate(['/']);
       }
     }
-    this.secondRoleService.getSecondRoleById(this.id).subscribe(
-      secondRole => {
-        this.secondRole = secondRole;
-        this.loading = false;
-        this.errorMessage = undefined;
-      },
-      error => {
-        const notConnected = this.authService.getNotConnectedUser(error);
-        if (notConnected) {
-          notConnected.subscribe(user => {
-            this.userService.setCurrentUser(user);
-            window.location.reload();
-          })
-        } else {
-          this.secondRole = null;
+    this.secondRoleService.getSecondRoleById(this.id).subscribe({
+        next: secondRole => {
+          this.secondRole = secondRole;
           this.loading = false;
-          this.errorMessage = this.authService.getErrorMessage(error);
-          console.error('Erreur lors du chargement des notes:', error);
+          this.errorMessage = undefined;
+        },
+        error: error => {
+          this.loading = false;
+          this.errorMessage = error.error.message;
         }
-      }
-    )
+    });
   }
 }

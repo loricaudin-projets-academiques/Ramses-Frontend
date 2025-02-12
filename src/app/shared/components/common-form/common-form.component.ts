@@ -8,7 +8,7 @@ import {
   Validators
 } from "@angular/forms";
 import {DynamicInputComponent} from "./components/dynamic-input.component";
-import {NgForOf} from "@angular/common";
+import {NgForOf, NgIf} from "@angular/common";
 import {Field} from "./models/field";
 import {InputType} from "./models/TypeInput";
 
@@ -19,6 +19,7 @@ import {InputType} from "./models/TypeInput";
     ReactiveFormsModule,
     DynamicInputComponent,
     NgForOf,
+    NgIf,
   ],
   templateUrl: './common-form.component.html',
   styleUrl: './common-form.component.css'
@@ -29,7 +30,7 @@ export class CommonFormComponent implements OnInit {
     @Input() submitValue!: string;
     @Input() entityName?: string;
     @Output() pushResultToParent: EventEmitter<FormGroup> = new EventEmitter();
-    @Output() inputChanged2 = new EventEmitter<{
+    @Output() inputChanged = new EventEmitter<{
       form: FormGroup;
       input: HTMLInputElement;
     }>();
@@ -47,7 +48,7 @@ export class CommonFormComponent implements OnInit {
 
     onInputChange(field: HTMLInputElement) {
       if (this.form) {
-        this.inputChanged2.emit({
+        this.inputChanged.emit({
           form: this.form,
           input: field,
         });

@@ -1,4 +1,4 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-people-group\'></i> Groupe ' + group?.name">
+<app-common-component [successMessage]="successMessage" [softErrorMessage]="softErrorMessage" [softLoading]="softLoading" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-people-group\'></i> Groupe ' + group?.name">
   @if (group) {
     <p style="text-align: center">Nom: {{group.name}}</p>
   }

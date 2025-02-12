@@ -1,9 +1,9 @@
-<app-common-component [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-people-group'></i> Gestion Groupes">
+<app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-people-group'></i> Gestion Groupes">
   <h1 class="text-center text-3xl">Ajouter un groupe</h1>
   <div style="width: 60%; margin: auto">
     <app-common-form submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
   </div>
   <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
-    <app-table-groups-admin (changeLoading)="onChangeSoftLoading($event)" (errorMessage)="onSoftErrorMessage($event)" [groups]="groups" />
+    <app-table-groups-admin (changeLoading)="onChangeSoftLoading($event)" (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onSoftErrorMessage($event)" [groups]="groups" />
   </div>
 </app-common-component>

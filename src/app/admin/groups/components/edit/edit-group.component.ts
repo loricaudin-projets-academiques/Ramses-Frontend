@@ -40,12 +40,14 @@ export class EditGroupAdminComponent extends AdminAbstractComponent implements O
         type: 'delete',
         onClick: () => {
           if (this.group && confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
-
-            this.groupAdminService.deleteGroupeById(this.group.id).subscribe(
-              (group) => {
-                this.router.navigate(['/admin/groups']);
+            this.softLoading = true;
+            this.groupAdminService.deleteGroupeById(this.group.id).subscribe({
+              next: () => this.router.navigate(['/admin/groups']),
+              error: (error) => {
+                this.softErrorMessage = error.error.message;
+                this.softLoading = false;
               }
-            )
+            });
           }
         }
       }
@@ -53,27 +55,24 @@ export class EditGroupAdminComponent extends AdminAbstractComponent implements O
   }
   onSubmit(form: FormGroup) {
     if (form.valid && this.group && this.group.id) {
-      this.loading = true;
+      this.softLoading = true;
+      this.successMessage = undefined;
+      this.softErrorMessage = undefined;
       const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
         const newKey = key.replace(/^group-/, '');
         acc[newKey] = value;
         return acc;
       }, {} as Record<string, any>);
 
-      this.groupAdminService.updateGroupeById(this.group.id, cleanedValues).subscribe(
-        groupe => {
-          this.router.navigate(['/admin/groups'])
-        },
-        error => {
-          this.authService.getNotConnectedUser(error);
-          this.loading = false;
-          this.errorMessage = error.error.message;
-          console.error('Erreur lors de l\'édition d\'un groupe : ', error);
-
-        }
-      );
+      this.groupAdminService.updateGroupeById(this.group.id, cleanedValues).subscribe({
+          next: () => this.router.navigate(['/admin/groups']),
+          error: (error) => {
+            this.softErrorMessage = error.error.message;
+            this.softLoading = false;
+          },
+      });
     } else {
-      this.errorMessage = 'Formulaire invalide';
+      this.softErrorMessage = 'Formulaire invalide';
     }
   }
   ngOnInit() {
@@ -96,47 +95,38 @@ export class EditGroupAdminComponent extends AdminAbstractComponent implements O
       }
       const groupObservable = this.groupAdminService.getGroupById(this.id);
       if (groupObservable) {
-        groupObservable.subscribe(
-          (group: Group) => {
-            this.group = group;
-            const options = this.adminService.getSemesterOptions();
+        groupObservable.subscribe({
+          next: (group) => {
+              this.group = group;
+              const options = this.adminService.getSemesterOptions();
 
-            this.fields.push(
-              {
-                name: "group-name",
-                type: InputType.Text,
-                label: "Nom",
-                required: true,
-                default: group.name,
-                detectChanges: false,
-              },
-              {
-                name: "group-semester",
-                type: InputType.Select,
-                label: "Semestre",
-                required: true,
-                default: group.semester,
-                options: options,
-                detectChanges: false,
-              },
-            )
-            this.loading = false;
-            this.errorMessage = undefined;
-          },
-          (error: any) => {
-            const notConnected = this.authService.getNotConnectedUser(error);
-            if (notConnected) {
-              notConnected.subscribe(user => {
-                this.userService.setCurrentUser(user);
-                window.location.reload();
-              })
-            } else {
-              this.errorMessage = error.message;
+              this.fields.push(
+                {
+                  name: "group-name",
+                  type: InputType.Text,
+                  label: "Nom",
+                  required: true,
+                  default: group.name,
+                  detectChanges: false,
+                },
+                {
+                  name: "group-semester",
+                  type: InputType.Select,
+                  label: "Semestre",
+                  required: true,
+                  default: group.semester,
+                  options: options,
+                  detectChanges: false,
+                },
+              )
               this.loading = false;
-              console.error('Erreur lors du chargement du group:', error);
-            }
+              this.errorMessage = undefined;
+            },
+          error: (error) => {
+            this.errorMessage = error.error.message;
+            this.loading = false;
           }
-        )
+        });
       }
     });
   }
