@@ -12,6 +12,9 @@ import { RessourceFormComponent } from './features/ressource/component/ressource
 import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
 import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
 import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
+import { ValidatedHoursComponent } from './features/schedule/component/validated-hours/validated-hours.component';
+import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
+import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -46,9 +49,10 @@ export const routes: Routes = [
   },
 
   {
-    path: 'planning',
+    path: 'planning/:teacherId',
     component: PlanningGridComponent
   },
+  { path: 'planning', component: PlanningGridComponent },
   {
     path: 'ressource',
     component: RessourceListComponent
@@ -68,5 +72,18 @@ export const routes: Routes = [
   {
     path: 'maquettes/edit/:maquetteId',
     component: MaquetteEditFormComponent
-  }
+  },
+  { 
+    path: 'schedule/validated/:teacherId/resource/:resourceId', 
+    component: ValidatedHoursComponent 
+  },
+  { 
+    path: 'schedule/validated/professor/:teacherId/all', 
+    component: ValidatedHoursAllComponent
+   },
+   { 
+    path: 'schedule/validate', 
+    component: AdminValidateSessionsComponent, canActivate: [adminGuard]
+   }
+
 ];

@@ -1,0 +1,18 @@
+<div class="p-6 bg-white rounded-lg shadow-md">
+  <h3 class="text-2xl font-bold mb-4">Heures validées pour la ressource</h3>
+  
+  <div class="mb-4">
+    <span class="font-medium">CM validées :</span>
+    <span class="ml-2">{{ validatedHours?.CM || 0 }} h / {{ totalCM }} h</span>
+  </div>
+  
+  <div class="mb-4">
+    <span class="font-medium">TD validées :</span>
+    <span class="ml-2">{{ validatedHours?.TD || 0 }} h / {{ totalTD }} h</span>
+  </div>
+  
+  <div class="mb-4">
+    <span class="font-medium">TP validées :</span>
+    <span class="ml-2">{{ validatedHours?.TP || 0 }} h / {{ totalTP }} h</span>
+  </div>
+</div>

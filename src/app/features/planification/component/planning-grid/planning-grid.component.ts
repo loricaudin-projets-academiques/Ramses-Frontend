@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
@@ -9,6 +9,17 @@ import { Planification } from '../../models/planification.model';
 import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { MaquetteService } from '../../../maquette/service/maquette.service';
 import { finalize } from 'rxjs';
+import { AuthService } from '../../../../core/services/auth.service';
+import { ActivatedRoute } from '@angular/router';
+import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
+import { User } from '../../../users/models/user';
+import { Route } from '@angular/router';
+import { Role } from '../../../users/models/role';
+import { PersonalDataRgpdModel } from '../../../rgpd/models/personel-data-rgpd.model';
+import { PersonelDataService } from '../../../rgpd/services/personel-data/personel-data.service';
+import { Subscription } from 'rxjs';
+import { UserService } from '../../../users/services/user.service';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-planning-grid',
@@ -18,23 +29,62 @@ import { finalize } from 'rxjs';
   styleUrls: []
 })
 export class PlanningGridComponent implements OnInit {
+  personalData !: PersonalDataRgpdModel;
+  teacherId!: number;
   planifications: Planification[] = [];
   ressources: Ressource[] = [];
   semaines: number[] = Array.from({ length: 30 }, (_, i) => i + 1); // 30 semaines par défaut
   loading = false;
   error: string | null = null;
+  subsrciptionIdUser !: Subscription;
   selectedSemaine = 1;
+  user !: User;
+  protected readonly Role = Role;
+  @Input() currentUser: User | null = null;
+  maquettes: any[] = [];
+  selectedMaquette: number | null = null;
 
   constructor(
+    private personelDataService: PersonelDataService,
     private planificationService: PlanificationService,
     private ressourceService: RessourceService,
     private maquetteService: MaquetteService,
-    private router: Router  // Injection du Router pour naviguer
+    private router: Router,
+    private route: ActivatedRoute,
+    private authService: AuthService,
+    private userService : UserService
   ) {}
 
   ngOnInit(): void {
-    this.loadRessources();
+    this.userService.currentUser$.pipe(
+            filter(user => user !== null)
+          ).subscribe(user => {
+            this.user = user; 
+            console.log("User : " + user.role)
+          });
+
+    const teacherIdParam = this.route.snapshot.paramMap.get('teacherId');
+    if (teacherIdParam) {
+     
+      this.teacherId = +teacherIdParam;
+      this.loadResourcesByTeacher(this.teacherId);
+    } else {
+    
+      this.loadMaquettes();
+    }
     this.loadPlanifications(this.selectedSemaine);
+  }
+
+  loadResourcesByTeacher(teacherId: number): void {
+    this.ressourceService.getResourcesByTeacher(teacherId).subscribe({
+      next: (data) => {
+        this.ressources = data;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des ressources';
+        console.error('Erreur:', err);
+      }
+    });
   }
 
   loadRessources(): void {
@@ -47,6 +97,36 @@ export class PlanningGridComponent implements OnInit {
         console.error('Erreur:', err);
       }
     });
+  }
+
+  loadMaquettes(): void {
+    this.maquetteService.getAll().subscribe({
+      next: (data) => {
+        this.maquettes = data;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des maquettes';
+        console.error('Erreur:', err);
+      }
+    });
+  }
+
+  loadResourcesByMaquette(maquetteId: number): void {
+    this.ressourceService.getByMaquette(maquetteId).subscribe({
+      next: (data) => {
+        this.ressources = data;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des ressources par maquette';
+        console.error('Erreur:', err);
+      }
+    });
+  }
+
+  onMaquetteChange(): void {
+    if (this.selectedMaquette !== null) {
+      this.loadResourcesByMaquette(this.selectedMaquette);
+    }
   }
 
   loadPlanifications(semaine: number): void {

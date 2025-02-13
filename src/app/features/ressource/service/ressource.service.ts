@@ -37,4 +37,9 @@ export class RessourceService extends BaseapiService {
  delete(id: number): Observable<void> {
    return this.http.delete<void>(`${this.apiUrl}/${id}`);
  }
+
+ getResourcesByTeacher(teacherId: number): Observable<Ressource[]> {
+  return this.http.get<Ressource[]>(`${this.apiUrl}/by-teacher/${teacherId}`);
+}
+
 }
