@@ -74,6 +74,14 @@
           }
         </td>
         <td class="px-6 py-4">
+          @if (note.group) {
+            <a class="text-blue-500 hover:underline"
+               [routerLink]="['/admin/group', note.group.id, 'show']">
+              {{ note.group.name | titlecase }} ({{ note.group.semester | titlecase }})
+            </a>
+          }
+        </td>
+        <td class="px-6 py-4">
           <div class="flex justify-center gap-4">
             @if (note.linkTomuss) {
               <a [href]="note.linkTomuss"
@@ -91,6 +99,7 @@
               Modifier
             </a>
             <a class="text-red-500 hover:underline"
+               href="javascript:void(0)"
                (click)="deleteNote(note.id)">
               Supprimer
             </a>

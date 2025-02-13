@@ -1,0 +1,24 @@
+<app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
+  @if (currentUser) {
+    <div class="flex justify-center align-top w-full">
+    @switch (currentUser.role) {
+      @case (Role.STUDENT) {
+          <p class="text-center text-3xl">ESPACE ETUDIANT <br> STATE/ALTERNANCE</p>
+      }
+      @default {
+        <div class="w-full text-center">
+          <app-edit-edt />
+        </div>
+        @if (currentUser.role == Role.TEACHER) {
+          <div class="text-center w-full">
+            <p class="text-2xl">Mes Notes</p>
+            <div class="text-left w-full">
+              <app-table-note (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" (changeLoading)="onChangeSoftLoading($event)" [notes]="notesTeacher"/>
+            </div>
+          </div>
+        }
+      }
+    }
+    </div>
+  }
+</app-common-component>

@@ -79,6 +79,7 @@ export class EditNoteAdminComponent extends AdminAbstractComponent implements On
             this.note = note;
             this.loading = false;
             this.errorMessage = undefined;
+
           },
           error: (error) => {
             this.errorMessage = error.error.message;

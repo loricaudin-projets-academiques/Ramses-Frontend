@@ -42,6 +42,18 @@
                 (click)="menuItem.onClick()">
         <i class="fa-solid fa-floppy-disk"></i>
         </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'home'"
+                  class="text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none dark:focus:ring-gray-300"
+                  type="button"
+                  (click)="menuItem.onClick()">
+            <i class="fa-solid fa-home"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'add'"
+                class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
+                type="button"
+                (click)="menuItem.onClick()">
+          <i class="fa-solid fa-plus"></i>
+        </button>
       } @else if (menuItem.link) {
         <button *ngIf="menuItem.type && menuItem.type == 'delete'"
                 class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
@@ -72,6 +84,18 @@
                 type="button"
                 [routerLink]="menuItem.link">
           <i class="fa-solid fa-floppy-disk"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'home'"
+                class="text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none dark:focus:ring-gray-300"
+                type="button"
+                [routerLink]="menuItem.link">
+          <i class="fa-solid fa-home"></i>
+        </button>
+        <button *ngIf="menuItem.type && menuItem.type == 'add'"
+                class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
+                type="button"
+                [routerLink]="menuItem.link">
+          <i class="fa-solid fa-plus"></i>
         </button>
       }
     }

@@ -12,8 +12,10 @@ import { RessourceFormComponent } from './features/ressource/component/ressource
 import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
 import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
 import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
+import {HomePageComponent} from "./home-page/home-page.component";
 
 export const routes: Routes = [
+  { path: '', component: HomePageComponent },
   { path: 'note/teacher/:id', component: NotesComponent },
   { path: 'note/:id/details', component: NoteDetailsComponent },
   { path: 'note/:id/edit', component: NoteEditComponent },
