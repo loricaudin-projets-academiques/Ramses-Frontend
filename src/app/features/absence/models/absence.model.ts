@@ -1,18 +1,18 @@
 import { User } from "../../users/models/user";
 
 export interface Absence {
-    id: number;
-    date: Date;
-    motif: string;
-    justificatif?: string;
-    status: AbsenceStatus;
-    enseignant: User;
-    remplacant?: User;
-  }
-  
-  export enum AbsenceStatus {
-    EN_ATTENTE = 'en attente',
-    VALIDEE = 'validée',
-    REJETEE = 'rejetée'  
-  }
-  
+  id: number;
+  dateDebut: Date;
+  dateFin: Date;
+  justification: string;
+  justificationURL?: string | null;
+  status: AbsenceStatus;
+  user: User;
+  remplacant?: User;
+}
+
+export enum AbsenceStatus {
+  EN_ATTENTE = 'PENDING', 
+  VALIDEE = 'VALIDATED',  
+  REJETEE = 'REJECTED',   
+}

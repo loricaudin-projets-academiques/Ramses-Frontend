@@ -152,10 +152,11 @@ export class AbsenceFormComponent implements OnInit {
         // Construire un objet conforme au type `Absence`
         const absence: Absence = {
             id: cleanedValues['id'] || null,
-            date: cleanedValues['date'] || new Date(),
-            motif: cleanedValues['motif'] || '',
+            dateDebut: cleanedValues['date'] || new Date(),
+            dateFin: cleanedValues['date'] || new Date(),
+            justification: cleanedValues['motif'] || '',
             status: cleanedValues['status'] || AbsenceStatus.EN_ATTENTE,
-            enseignant: cleanedValues['enseignant'] || null
+            user: cleanedValues['enseignant'] || null
         };
 
         // Appel au service pour enregistrer l'absence
