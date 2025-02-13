@@ -14,12 +14,15 @@
   }
   
   .dashboard-grid {
-    display: grid;
+    display: flex;
+    flex-wrap: nowrap;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
   
   .dashboard-card {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
     background-color: rgba(255, 228, 138, 0.8);
     border: none;
     border-radius: 8px;

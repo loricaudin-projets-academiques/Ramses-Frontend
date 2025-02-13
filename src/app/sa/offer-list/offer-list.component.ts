@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { OffreService } from '@sa/services/offre.service';
 
 @Component({
   selector: 'app-offer-list',
@@ -7,19 +9,16 @@ import { Component } from '@angular/core';
   styleUrls: ['./offer-list.component.css']
 })
 export class OfferListComponent {
-  // This property holds the list of job offers.
-  offers = [
-    {
-      id: 1,
-      title: 'Développeur Python',
-      description: '5 ans d\'expérience',
-      company: 'Areva',
-      location: 'Paris',
-      contractType: 'APPRENTICESHIP',
-      startDate: '2025-02-19 13:28:55',
-      duration: 5,
-      status: 'OPEN'
-    }
-    // Add additional offers here as needed.
-  ];
+  constructor(private router: Router, private offreService: OffreService) {}
+  Offers?: any[];
+
+  ngOnInit() {
+    this.offreService.getAllOffres().subscribe((offers: any[]) => {
+      this.Offers = offers;
+    });
+  }
+
+  showOfferDetails(offer: any) {
+    this.router.navigate(['/offer', offer.id]);
+  }
 }

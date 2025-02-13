@@ -1,14 +1,15 @@
-<div class="offer-list-container">
-  <div class="offer-grid">
-    <div *ngFor="let offer of offers" class="offer-card">
-      <h3>{{ offer.title }}</h3>
-      <p>{{ offer.description }}</p>
-      <p><strong>Entreprise :</strong> {{ offer.company }}</p>
-      <p><strong>Localisation :</strong> {{ offer.location }}</p>
-      <p><strong>Type de contrat :</strong> {{ offer.contractType }}</p>
-      <p><strong>Date de début :</strong> {{ offer.startDate }}</p>
-      <p><strong>Durée :</strong> {{ offer.duration }} mois</p>
-      <p><strong>Statut :</strong> {{ offer.status }}</p>
+<h1 class="text-center">Mes offres</h1>
+@for (offer of Offers; track $index) {
+    <div class="card">
+        <div class="card-img-container">
+            <img class="card-img" src="https://i.imgur.com/f91aPB2g.jpg" alt="Card image cap">
+        </div>
+        <div class="card-body">
+            <h4 class="card-title">{{ offer.title }}</h4>
+            <h5 class="card-subtitle mb-2 text-muted">{{ offer.company }}</h5>
+            <p class="card-text">{{ offer.description }}</p>
+            <p class="card-status">{{ offer.status }}</p>
+            <button class="btn btn-primary" (click)="showOfferDetails(offer)">Détails</button>
+        </div>
     </div>
-  </div>
-</div>
+}
