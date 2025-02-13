@@ -12,9 +12,7 @@ import { OptionsService } from '../../../shared/services/options.service';
   providedIn: 'root'
 })
 export class AbsenceService {
-  delete(id: number) {
-    throw new Error('Method not implemented.');
-  }
+  
   private baseUrl = '/api/absences';
 
   constructor(
@@ -39,7 +37,7 @@ export class AbsenceService {
 
   // Supprimer une absence
   deleteAbsence(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    return this.http.delete<void>(`${this.baseUrl}/remove/${id}`);
   }
 
   // Récupérer toutes les absences

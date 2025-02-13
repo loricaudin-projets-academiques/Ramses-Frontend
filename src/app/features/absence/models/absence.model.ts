@@ -14,6 +14,6 @@ export interface Absence {
 
 export enum AbsenceStatus {
   EN_ATTENTE = 'PENDING', 
-  VALIDEE = 'VALIDATED',  
-  REJETEE = 'REJECTED',   
+  VALIDEE = 'JUSTIFIED',  
+  REJETEE = 'UNJUSTIFIED',   
 }

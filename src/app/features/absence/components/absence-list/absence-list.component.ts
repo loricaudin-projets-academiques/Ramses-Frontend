@@ -23,6 +23,32 @@ export class AbsenceListComponent implements OnInit {
     console.log(this.absences);
   }
 
+  onDelete(id: number): void {
+    if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
+      this.absenceService.deleteAbsence(id).subscribe({
+        next: () => {
+          this.absences = this.absences.filter(r => r.id !== id);
+        },
+        error: (err) => {
+          this.error = 'Erreur lors de la suppression';
+          console.error('Erreur:', err);
+        }
+      });
+    }
+  }
+  
+  refreshAbsences(): void {
+    this.absenceService.getAllAbsences().subscribe({
+      next: (absences) => {
+        this.absences = absences; // Supposons que `absences` est une propriété du composant
+      },
+      error: (error) => {
+        console.error('Erreur lors du rafraîchissement des absences :', error);
+      },
+    });
+  }
+  
+
   loadAbsences(): void {
     this.loading = true;
     this.absenceService.getAllAbsences().subscribe({

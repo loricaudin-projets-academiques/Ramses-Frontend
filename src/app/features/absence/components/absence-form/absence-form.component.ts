@@ -14,6 +14,7 @@ import { AbstractFormComponent } from '../../../../shared/components/common-form
 import {Option} from "../../../../shared/components/common-form/models/option";
 import { OptionsService } from '../../../../shared/services/options.service';
 import { filter } from 'rxjs';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -30,7 +31,8 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
   constructor(
     private optionsService: OptionsService,
     private absenceService: AbsenceService,
-    private userService: UserService
+    private userService: UserService,
+    private router: Router
   ) {
     super();
   }
@@ -136,38 +138,55 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
   }
 
   // Soumission du formulaire
-  onSubmit(formValue: FormGroup): void {
-    console.log(formValue)
-    // Nettoyer les clés du formulaire
-    const cleanedValues = Object.entries(formValue).reduce((acc, [key, value]) => {
-        const newKey = key.replace(/^abs-/, ''); 
-        acc[newKey] = value;
-        return acc;
+  onSubmit(formGroup: FormGroup): void {
+    if (formGroup.invalid) {
+      console.error('Le formulaire est invalide. Veuillez vérifier les champs.');
+      return;
+    }
+  
+    // Récupérer les valeurs brutes du formulaire
+    const formValues = formGroup.getRawValue();
+  
+    // Nettoyer les clés pour enlever le préfixe `abs-`
+    const cleanedValues = Object.entries(formValues).reduce((acc, [key, value]) => {
+      const newKey = key.replace(/^abs-/, '');
+      acc[newKey] = value;
+      return acc;
     }, {} as Record<string, any>);
-
-    // Construire un objet conforme au type `Absence`
-    const absence: Absence = {
-        userId: cleanedValues['id'] || 0,
-        dateDebut: cleanedValues['dateD'] || new Date(),
-        dateFin: cleanedValues['dateF'] || new Date(),
-        justification: cleanedValues['motif'] || '',
-        status: cleanedValues['status'] || AbsenceStatus.EN_ATTENTE,
+  
+    const statusMapping: Record<string, AbsenceStatus> = {
+      'Non justifié': AbsenceStatus.REJETEE,
+      'Justifié': AbsenceStatus.VALIDEE,
+      'En attente': AbsenceStatus.EN_ATTENTE,
     };
-
-    console.log("abs",absence);
-
-    // Appel au service pour enregistrer l'absence
-    /*this.absenceService.createAbsence(absence).subscribe({
+    
+    const statusForm = statusMapping[cleanedValues['statut']] || AbsenceStatus.EN_ATTENTE;
+    
+    // Construire un objet conforme au modèle `Absence`
+    const absence: Absence = {
+      userId: Number(cleanedValues['id']),
+      dateDebut: new Date(cleanedValues['dateD']),
+      dateFin: new Date(cleanedValues['dateF']),  
+      justification: cleanedValues['motif'] || null,
+      justificationURL: cleanedValues['justificatif'] || null,
+      status: statusForm,
+    };
+    
+  
+    console.log("Objet absence préparé :", absence);
+  
+    this.absenceService.createAbsence(absence).subscribe({
       next: () => {
-          this.successMessage = 'Absence ajoutée avec succès.';
-          this.submitting = false;
+        console.log('Absence ajoutée avec succès.');
+        alert('Absence ajoutée avec succès.');
+        this.router.navigate(['/absences']);
       },
       error: (error) => {
-          this.errorMessage = 'Une erreur est survenue : ' + error.message;
-          this.submitting = false;
+        console.error('Erreur lors de l\'ajout de l\'absence :', error);
+        alert('Une erreur est survenue : ' + error.message);
       },
-    });*/
-  }
+    });
+  }   
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
     this.absenceService.onInputChange(event.form, event.input, this.fields);
