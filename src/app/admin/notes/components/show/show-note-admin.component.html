@@ -1,0 +1,13 @@
+<app-common-component [successMessage]="successMessage" [softErrorMessage]="softErrorMessage" [softLoading]="softLoading" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="
+'<i class=\'fa-solid fa-book\'></i> Note ' + note?.subject + ' de ' + note?.assignedTeacher?.casId + ' pour ' +note?.group?.name">
+  @if (note) {
+    <p style="text-align: center">Sujet: {{note.subject}}</p>
+    <p style="text-align: center">Date de test: {{note.testDateTime | date}}</p>
+    <p style="text-align: center">Date de dépôt: {{note.depositDateTime | date}}</p>
+    <p style="text-align: center">Lien tomuss: {{note.linkTomuss}}</p>
+    <p style="text-align: center">Est déposé ?: {{note.isDeposited}}</p>
+    <p style="text-align: center">Description: {{note.description}}</p>
+    <p style="text-align: center">Professeur: {{note.assignedTeacher.casId}}</p>
+    <p style="text-align: center">Groupe: {{note.group.name}}</p>
+  }
+</app-common-component>

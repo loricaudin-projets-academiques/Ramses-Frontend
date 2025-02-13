@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { FormControl } from '@angular/forms';
 import {InputType} from "../models/TypeInput";
 import {CheckboxInputComponent} from "./combobox-input.component";
@@ -7,6 +7,8 @@ import {TextInputComponent} from "./text-input.component";
 import {SelectInputComponent} from "./select-input.component";
 import {Option} from "../models/option";
 import { DateInputComponent } from './date-input.component';
+import {NumberInputComponent} from "./number-input.component";
+import {TextAreaInputComponent} from "./text-area-input.component";
 import { FileInputComponent } from './file-input.component';
 
 @Component({
@@ -60,6 +62,15 @@ import { FileInputComponent } from './file-input.component';
         [value]="value"
         (change)="onChange($event)"
       ></app-date-input>
+      <app-number-input
+        *ngSwitchCase="InputType.Number"
+        [control]="control"
+        [label]="label"
+        [id]="id"
+        [required]="required"
+        [value]="value"
+        (change)="onChange($event)"
+      ></app-number-input>
       <app-file-input
         *ngSwitchCase="InputType.File"
         [label]="label"
@@ -67,6 +78,17 @@ import { FileInputComponent } from './file-input.component';
         [required]="required"
         (fileChanged)="onChangeFile($event)"
       ></app-file-input>
+      <app-text-area-input
+        *ngSwitchCase="InputType.Textarea"
+        [control]="control"
+        [label]="label"
+        [id]="id"
+        [required]="required"
+        [value]="value"
+        (change)="onChange($event)"
+      >
+
+      </app-text-area-input>
       <div *ngSwitchDefault>Type d'input non pris ou pas en encore pris en charge : {{ type }}</div>
     </ng-container>
   `,
@@ -80,7 +102,9 @@ import { FileInputComponent } from './file-input.component';
     TextInputComponent,
     DateInputComponent,
     FileInputComponent,
-    SelectInputComponent
+    SelectInputComponent,
+    NumberInputComponent,
+    TextAreaInputComponent,
   ],
   standalone: true
 })

@@ -1,0 +1,59 @@
+<div class="container mx-auto p-4">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold">Liste des Maquettes</h1>
+      <a 
+        [routerLink]="['/maquettes/new']" 
+        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+        Nouvelle Maquette
+      </a>
+    </div>
+  
+    <!-- Loading spinner -->
+    <div *ngIf="loading" class="flex justify-center py-4">
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+    </div>
+  
+    <!-- Error message -->
+    <div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+      {{ error }}
+    </div>
+  
+    <!-- Maquettes list -->
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div *ngFor="let maquette of maquettes" 
+           class="bg-white rounded-lg shadow p-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <h2 class="text-xl font-semibold mb-2">{{ maquette.formation }}</h2>
+            <p class="text-gray-600">Année: {{ maquette.annee }}</p>
+            <p class="text-gray-600">Semestre: {{ maquette.semestre }}</p>
+          </div>
+          <div class="flex space-x-2">
+            <a 
+              [routerLink]="['/maquettes', maquette.id]"
+              class="text-blue-500 hover:text-blue-600">
+              Éditer
+            </a>
+            <button 
+              (click)="deleteMaquette(maquette.id)"
+              class="text-red-500 hover:text-red-600">
+              Supprimer
+            </button>
+          </div>
+        </div>
+        <div class="mt-4">
+          <a 
+            [routerLink]="['/maquettes', maquette.id, 'ressources']"
+            class="text-blue-500 hover:text-blue-600 text-sm">
+            Voir les ressources
+          </a>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Empty state -->
+    <div *ngIf="!loading && maquettes.length === 0" 
+         class="text-center py-8 text-gray-500">
+      Aucune maquette n'a été créée.
+    </div>
+  </div>

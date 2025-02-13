@@ -12,5 +12,8 @@ export interface User {
   createdAt: Date,
   updatedAt: Date,
   secondRole?: SecondRole,
-  group?: Group
+  group?: Group,
+  dateBorn?: Date,
+  status?: string,
+  resourceCode?:number
 }

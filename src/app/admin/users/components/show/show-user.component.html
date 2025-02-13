@@ -1,4 +1,4 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user\'></i> Utilisateur ' + user?.casId">
+<app-common-component [successMessage]="successMessage" [softErrorMessage]="softErrorMessage" [softLoading]="softLoading" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user\'></i> Utilisateur ' + user?.casId">
   @if (user) {
     <p style="text-align: center">Nom: {{user.lastName}}</p>
     <p style="text-align: center">Prénom: {{user.firstName}}</p>

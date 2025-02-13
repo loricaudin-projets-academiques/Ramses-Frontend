@@ -5,8 +5,15 @@
         <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
           {{ group.name }}
         </td>
-        <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
           {{ group.semester }}
+        </td>
+        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+          @if (group.resourceCode) {
+            {{ group.resourceCode }}
+          } @else {
+            -
+          }
         </td>
         <td class="px-6 py-4">
           @if (group.id) {

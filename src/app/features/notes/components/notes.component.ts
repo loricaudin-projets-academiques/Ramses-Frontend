@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Note} from "../models/note";
 import {ActivatedRoute, Router} from "@angular/router";
 import {NoteService} from "../services/note.service";
-import {TableNoteAdminComponent} from "./table/table-note.component";
+import {TableNoteAdminComponent} from "../../../admin/notes/components/table/table-notes-admin.component";
 import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
 import {AuthService} from "../../../core/services/auth.service";
 
@@ -19,7 +19,7 @@ import {AuthService} from "../../../core/services/auth.service";
 export class NotesComponent implements OnInit {
   id: number | null = null;
   notes: Note[] = [];
-  loading: boolean = false;
+  loading = false;
   errorMessage: string | undefined;
   constructor(
     private route: ActivatedRoute,

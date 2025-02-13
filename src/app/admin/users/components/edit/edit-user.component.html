@@ -1,7 +1,12 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user\'></i> Utilisateur ' + user?.casId">
-  @if (fields.length == 7)  {
-    <div style="width: 60%; margin: auto">
-      <app-common-form entityName="user" (inputChanged2)="onInputChange($event)" submitValue="Modifier" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
-    </div>
+<app-common-component [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [successMessage]="successMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user\'></i> Utilisateur ' + user?.casId">
+  @if (user) {
+    <app-form-user-admin
+      (errorMessage)="onChangeSoftErrorMessage($event)"
+      (successMessage)="onChangeSuccessMessage($event)"
+      (changeLoading)="onChangeSoftLoading($event)"
+      (updated)="onUpdateUser($event)"
+      [user]="user"
+      type="update"
+    />
   }
 </app-common-component>

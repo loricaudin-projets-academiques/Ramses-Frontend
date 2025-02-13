@@ -40,7 +40,7 @@ import {FormControl, ReactiveFormsModule} from '@angular/forms';
   standalone: true
 })
 export class DateInputComponent {
-  @Input() control!: FormControl; 
+  @Input() control!: FormControl;
   @Input() label!: string;
   @Input() id!: string;
   @Input() type = 'text';

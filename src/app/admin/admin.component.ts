@@ -1,30 +1,20 @@
 import {Component, OnInit} from '@angular/core';
-import {RouterLink} from "@angular/router";
-import {UserService} from "../features/users/services/user.service";
-import {AuthService} from "../core/services/auth.service";
-import {AdminService} from "./admin.service";
 import {CommonComponentComponent} from "../shared/components/common-component/common-component.component";
 import {filter} from "rxjs";
-import {NoteService} from "../features/notes/services/note.service";
 import {Note} from "../features/notes/models/note";
-import {TableNoteAdminComponent} from "../features/notes/components/table/table-note.component";
-import {TableGroupsAdminComponent} from "./groups/components/table/table-groups.component";
 import {Group} from "../features/groups/models/group";
-import {GroupAdminService} from "./groups/services/group-admin.service";
 import {User} from "../features/users/models/user";
-import {TableUsersAdminComponent} from "./users/components/table/table-users.component";
-import {UserAdminService} from "./users/services/user-admin.service";
-import {NoteAdminService} from "./notes/services/note-admin.service";
-import {TableSecondRolesComponent} from "./second-role/components/table/table-second-roles.component";
-import {SecondRoleAdminService} from "./second-role/services/second-role-admin.service";
 import {SecondRole} from "../features/second-role/models/second-role";
-import {MenuItem} from "../shared/models/menu-item";
-
+import {TableUsersAdminComponent} from "./users/components/table/table-users.component";
+import {TableSecondRolesComponent} from "./second-role/components/table/table-second-roles.component";
+import {TableGroupsAdminComponent} from "./groups/components/table/table-groups.component";
+import {TableNoteAdminComponent} from "./notes/components/table/table-notes-admin.component";
+import {AdminAbstractComponent} from "./admin-abstract.component";
+// Faire hide input
 @Component({
   selector: 'app-admin',
   standalone: true,
   imports: [
-    RouterLink,
     TableGroupsAdminComponent,
     CommonComponentComponent,
     TableNoteAdminComponent,
@@ -34,16 +24,14 @@ import {MenuItem} from "../shared/models/menu-item";
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })
-export class AdminComponent implements OnInit {
-  loading: boolean = false;
-  softLoading: boolean = false;
-  errorMessage: string | undefined;
-  formErrorMessage: string | undefined;
+export class AdminComponent extends AdminAbstractComponent implements OnInit {
   groups: Group[] = []
   notes: Note[] = []
   users: User[] = []
   secondRoles: SecondRole[] = []
-  menuItems: MenuItem[] = [
+  constructor() {
+    super();
+    this.menuItems = [
     {
       name: 'Gestion utilisateurs',
       link: '/admin/users',
@@ -65,29 +53,11 @@ export class AdminComponent implements OnInit {
       side: true,
     },
   ]
-  constructor(
-    private userService: UserService,
-    private userAdminService: UserAdminService,
-    private noteService: NoteService,
-    private secondRoleService: SecondRoleAdminService,
-    private noteAdminService: NoteAdminService,
-    private groupAdminService: GroupAdminService,
-    private authService: AuthService,
-    private adminService: AdminService,
-  ) {}
-  onChangeLoading(loading: boolean) {
-    this.loading = loading;
-  }
-  onChangeSoftLoading(loading: boolean) {
-    this.softLoading = loading;
-  }
-  onTableErrorMessage(message: string | undefined): void {
-    this.formErrorMessage = message;
   }
   ngOnInit() {
     this.loading = true;
     this.errorMessage = undefined;
-    this.formErrorMessage = undefined;
+    this.softErrorMessage = undefined;
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
@@ -97,8 +67,7 @@ export class AdminComponent implements OnInit {
           this.groups = groups;
           this.loading = false;
           this.errorMessage = undefined;
-          this.formErrorMessage = undefined;
-
+          this.softErrorMessage = undefined;
         },
         error => {
           const notConnected = this.authService.getNotConnectedUser(error);

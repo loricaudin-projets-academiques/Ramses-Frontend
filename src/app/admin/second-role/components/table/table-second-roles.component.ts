@@ -17,6 +17,7 @@ import {RouterLink} from "@angular/router";
 export class TableSecondRolesComponent {
   @Input() secondRoles: SecondRole[] = []
   @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
+  @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
   headers: string[] = [
     'Rôle principal',
@@ -30,21 +31,24 @@ export class TableSecondRolesComponent {
     if (confirm('Êtes-vous sûr de vouloir supprimer ce rôle ?')) {
       this.errorMessage.emit(undefined);
       this.changeLoading.emit(true);
-      this.secondRoleAdminService.deleteSecondRoleById(id).subscribe(
-        secondRole => {
+      this.secondRoleAdminService.deleteSecondRoleById(id).subscribe({
+        next: (secondRole) => {
           const index = this.secondRoles.findIndex(secondRoleFind => {
             return secondRoleFind.id === secondRole.id;
           })
           if (index > -1) {
             this.secondRoles.splice(index, 1);
+            this.successMessage.emit(`Second Rôle ${secondRole.name} (${secondRole.id}) supprimé`);
+          } else {
+            this.errorMessage.emit('Second Rôle introuvable dans le tableau')
           }
           this.changeLoading.emit(false);
         },
-        error => {
+        error: (error) => {
           this.errorMessage.emit(error.error.message)
           this.changeLoading.emit(false);
         }
-      )
+      });
     }
   }
 }

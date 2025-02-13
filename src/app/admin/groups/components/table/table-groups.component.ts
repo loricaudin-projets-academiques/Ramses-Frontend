@@ -17,10 +17,12 @@ import {TemplateTableComponent} from "../../../../shared/components/template-tab
 export class TableGroupsAdminComponent {
   @Input() groups: Group[] = []
   @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
+  @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
   headers: string[] = [
     'Nom',
     'Semestre',
+    'Code ressource (EDT)'
   ]
   constructor(
     private groupService: GroupAdminService,
@@ -29,22 +31,26 @@ export class TableGroupsAdminComponent {
   deleteGroup(id: number) {
     if (confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
       this.errorMessage.emit(undefined);
+      this.successMessage.emit(undefined);
       this.changeLoading.emit(true);
-      this.groupService.deleteGroupeById(id).subscribe(
-        group => {
-          const index = this.groups.findIndex(groupFind => {
-            return groupFind.id === group.id;
-          })
-          if (index > -1) {
-            this.groups.splice(index, 1);
+      this.groupService.deleteGroupeById(id).subscribe({
+          next: (group) => {
+            const index = this.groups.findIndex(groupFind => {
+              return groupFind.id === group.id;
+            })
+            if (index > -1) {
+              this.groups.splice(index, 1);
+              this.successMessage.emit(`Groupe ${group.name} (${group.id}) supprimé`);
+            } else {
+              this.errorMessage.emit('Groupe introuvable dans le tableau')
+            }
+            this.changeLoading.emit(false)
+          },
+          error: error => {
+            this.errorMessage.emit(error.error.message);
+            this.changeLoading.emit(false)
           }
-          this.changeLoading.emit(false);
-        },
-        error => {
-          this.errorMessage.emit(error.error.message);
-          this.changeLoading.emit(false);
-        }
-      )
+      });
     }
   }
 }

@@ -11,37 +11,54 @@
         <td class="px-6 py-4">
           {{ user.email }}
         </td>
-        <td class="px-6 py-4 text-center">
-          {{ user.role | titlecase }}
-        </td>
-        <td class="px-6 py-4 text-center">
+        <td class="px-6 py-4 text-left">
+          <div>
+            <span><strong>Principal:</strong> {{ user.role | titlecase }}</span>
+          </div>
           @if (user.secondRole) {
+            <div>
+              <span>
+                <strong>Second: </strong>
+                <a class="text-blue-500 hover:underline"
+                   [routerLink]="['/admin/second-role', user.secondRole.id, 'show']">
+                  {{ user.secondRole.name | titlecase }}
+                </a>
+              </span>
+            </div>
+          }
+        </td>
+        <td class="px-6 py-4">
+          @if (user.group) {
             <a class="text-blue-500 hover:underline"
-               [routerLink]="['/admin/second-role', user.secondRole.id, 'show']">
-              {{ user.secondRole.name | titlecase }}
+               [routerLink]="['/admin/group', user.group.id, 'show']">
+              {{ user.group.name }}
             </a>
-
           } @else {
             -
           }
         </td>
         <td class="px-6 py-4">
-          {{ user.createdAt | date }}
+          @if (user.dateBorn) {
+            {{ user.dateBorn | date }}
+          } @else {
+            -
+          }
         </td>
         <td class="px-6 py-4">
-          {{ user.updatedAt | date }}
+          @if (user.resourceCode) {
+            {{ user.resourceCode }}
+          } @else {
+            -
+          }
         </td>
-        <td class="px-6 py-4">
-          @if (user.group) {
-              <a class="text-blue-500 hover:underline"
-                 [routerLink]="['/admin/group', user.group.id, 'show']">
-                {{ user.group.name }}
-              </a>
-
-      } @else {
-      -
-      }
-    </td>
+        <td class="px-6 py-4 text-left">
+          <div>
+            <span><strong>Création:</strong>  {{ user.createdAt | date }}</span>
+          </div>
+          <div>
+            <span><strong>Mis à jour:</strong> {{ user.updatedAt | date }}</span>
+          </div>
+        </td>
     <td class="px-6 py-4">
       <div class="flex justify-center gap-4">
         <a class="text-blue-500 hover:underline" [routerLink]="['/admin/user', user.id, 'show']">
@@ -59,7 +76,7 @@
       </div>
     </td>
   </tr>
-  }
+    }
   } @else {
   <tr class="bg-white border-b last:border-none">
     <td [attr.colspan]="headers.length + 1" class="px-6 py-4 text-center">

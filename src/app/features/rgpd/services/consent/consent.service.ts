@@ -3,7 +3,7 @@ import { Observable, map, catchError, of } from 'rxjs';
 import { ConsentModel } from '../../models/consent.model';
 import { UpdateConsentModel } from '../../models/update-consent.model';
 import { RgpdLogService } from '../rgpd-log/rgpd-log.service';
-import {BaseapiService} from "../../../../shared/services/baseapi.service";
+import { BaseapiService } from "../../../../shared/services/baseapi.service";
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +12,10 @@ export class ConsentService extends BaseapiService {
 
   private consentList: ConsentModel[] = []
   private newConsentList: ConsentModel[] = [];
+  private urlConsent: String = 'consent';
+  private urlUpdateManyConsent: String = 'update-many';
+  private urlGetOneConsent: String = 'get-consent-by-purpose';
+  private urlUpdateOneConsent: String = 'update-one-consent';
 
   constructor(
     private rgpdLogService: RgpdLogService
@@ -21,7 +25,7 @@ export class ConsentService extends BaseapiService {
 
   public fetchAllConsentByUser(userId: number): Observable<ConsentModel[]> {
     if (this.consentList.length <= 0) {
-      return this.http.get<any[]>(`${this.baseUrl}/consent/${userId}`, {
+      return this.http.get<any[]>(`${this.baseUrl}/${this.urlConsent}/${userId}`, {
         headers: this.headers
       }).pipe(
         map((data) => {
@@ -60,7 +64,7 @@ export class ConsentService extends BaseapiService {
     });
 
     if (updateConsent.length > 0) {
-      return this.http.put<any>(`${this.baseUrl}/consent/update-many`, updateConsent, {
+      return this.http.put<any>(`${this.baseUrl}/${this.urlConsent}/${this.urlUpdateManyConsent}`, updateConsent, {
         headers: this.headers
       }).pipe(
         map((response) => {
@@ -76,6 +80,37 @@ export class ConsentService extends BaseapiService {
     } else {
       return of({ message: "Aucun consentement n'a été modifié" });
     }
+  }
+
+  public getConsentGlobalRgpdRule(userId: number): Observable<ConsentModel> {
+    return this.fetchGetOneConsent(userId, 1);
+  }
+
+  public getConsentGlobalWarning(userId: number): Observable<ConsentModel> {
+    return this.fetchGetOneConsent(userId, 2);
+  }
+
+  public fetchGetOneConsent(userId: number, typeData: number): Observable<ConsentModel> {
+    return this.http.get<any>(`${this.baseUrl}/${this.urlConsent}/${this.urlGetOneConsent}/${userId}/${typeData}`).pipe(
+      map((data) => {
+        const consent: ConsentModel = {
+          id: data.id,
+          value: data.consented,
+          purposeId: data.purposeId,
+          purpose: data.purpose,
+        }
+        return consent;
+      }),
+      catchError((error) => {
+        const consent: ConsentModel = {
+          id: -1,
+          value: false,
+          purposeId: -1,
+          purpose: 'ERROR',
+        }
+        return of(consent);
+      })
+    )
   }
 
   public consentAccepted(id: number): void {
@@ -98,6 +133,17 @@ export class ConsentService extends BaseapiService {
   public resetConsentList(): void {
     this.consentList = [];
     this.newConsentList = [];
+  }
+
+  updateConsent(userId: number, purposeId: number, consented: boolean): Observable<any> {
+    let value: number;
+    if (consented) {
+      value = 0;
+    } else {
+      value = 1;
+    }
+    const url = `${this.baseUrl}/${this.urlConsent}/${this.urlUpdateOneConsent}/${userId}/${purposeId}/${value}`;
+    return this.http.post(url, {});
   }
 
 }

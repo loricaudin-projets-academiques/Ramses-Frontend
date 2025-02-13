@@ -17,7 +17,7 @@
     @for (notif of notificationList; track notif.id) {
     <div class="containerNotification" [ngClass]="{'heightTrue' : type, 'heightFalse' : !type}">
         <div class="containerTitleState">
-            @if(notif.purpose === 'CANCELED') {
+            @if(notif.purpose === 'CANCELED_DELETED_PERSONAL_DATA' || notif.purpose === 'CANCELED_DELETED_TIMETABLE' || notif.purpose === 'CANCELED_DELETED_GRADES' || notif.purpose === 'CANCELED_DELETED_INTERNSHIP' || notif.purpose === 'CANCELED_DELETED_ALL') {
                 <div class="containerTitle" [ngClass]="{'backround-title-clear' : true}">
                     <p> Annulation de la Suppression </p>
                 </div>

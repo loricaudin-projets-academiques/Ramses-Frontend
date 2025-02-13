@@ -133,8 +133,17 @@
                 par
                 un large public, y compris des étudiants ou des personnes sans expertise juridique.
             </p>
+
+            <div class="containerCheckBox">
+                <label>
+                    <input type="checkbox" (change)="updateConsent()" [checked]="consented" />
+                    J'accepte les conditions
+                </label>
+            </div>
             }
+
         </div>
+
         <div class="yellowCercleDecoration"></div>
         <div class="greyCercleDecoration"></div>
 

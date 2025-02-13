@@ -1,3 +1,8 @@
+<app-ask-verif-consent [displayButton]="true" [nameFirstButton]="buttonNameFirst" [nameSecondButton]="buttonNameSecond"
+    (emitFirstButton)="onClickFirstButtonPopUp()" (emitSecondButton)="onClickSecondButtonPopUp()"
+    [message]="messageWarning"></app-ask-verif-consent>
+
+
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="containerModifyData">
     <div class="containerInput">
         <label>Nom</label>

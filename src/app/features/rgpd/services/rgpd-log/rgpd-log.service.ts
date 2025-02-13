@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, map, catchError, of } from 'rxjs';
 import { RgpdLogModel } from '../../models/rgpd-log.model';
-import {BaseapiService} from "../../../../shared/services/baseapi.service";
+import { BaseapiService } from "../../../../shared/services/baseapi.service";
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +25,7 @@ export class RgpdLogService extends BaseapiService {
               title: log.action,
               type: log.typeAction,
               description: log.details,
-              date: log.createdAt
+              date: log.createdAt,
             });
           });
           return this.rgpdLogList;

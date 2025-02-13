@@ -6,6 +6,7 @@ import {Option} from "../shared/components/common-form/models/option";
 import {GroupAdminService} from "./groups/services/group-admin.service";
 import {SecondRoleAdminService} from "./second-role/services/second-role-admin.service";
 import {Semester} from "../features/groups/models/semester";
+import { UserService } from '../features/users/services/user.service';
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +17,7 @@ export class AdminService {
     private router: Router,
     private groupAdminService: GroupAdminService,
     private secondRoleAdminService: SecondRoleAdminService,
+    private userService: UserService
   ) { }
 
 
@@ -27,16 +29,6 @@ export class AdminService {
     }
   }
 
-  getRoleOptions() {
-    const optionsRole: Option[] = []
-    for (const role of Object.values(Role)) {
-      optionsRole.push({
-        id: role,
-        name: role,
-      })
-    }
-    return optionsRole
-  }
 
   getSemesterOptions() {
     const optionsSemester: Option[] = []
@@ -58,6 +50,7 @@ export class AdminService {
       }));
     });
   }
+
   async getSecondRoleOptions(): Promise<Option[]> {
     return this.secondRoleAdminService.getAllSecondRoles().toPromise().then(secondRoles => {
       // @ts-ignore

@@ -59,6 +59,13 @@
                 • Vous pouvez également consulter notre Politique de Confidentialité pour en savoir plus sur vos droits
                 et
                 sur la gestion de vos données personnelles.</p>
+
+            <div class="containerCheckBox">
+                <label>
+                    <input type="checkbox" (change)="updateConsent()" [checked]="consented" />
+                    J'accepte les conditions
+                </label>
+            </div>
         </div>
         <div class="yellowCercleDecoration"></div>
         <div class="greyCercleDecoration"></div>
