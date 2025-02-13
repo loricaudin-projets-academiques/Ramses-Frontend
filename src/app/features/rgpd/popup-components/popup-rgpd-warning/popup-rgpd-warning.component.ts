@@ -25,7 +25,7 @@ export class PopupRgpdWarningComponent extends AbstractPopup {
   }
 
   override setTypeConsent(): void {
-    this.consentService.getConsentGlobalRgpdRule(this.userId).subscribe((data) => {
+    this.consentService.getConsentGlobalWarning(this.userId).subscribe((data) => {
       this.consented = data.value;
     })
   }

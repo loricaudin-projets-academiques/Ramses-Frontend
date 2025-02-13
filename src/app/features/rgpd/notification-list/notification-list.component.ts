@@ -46,6 +46,7 @@ export class NotificationListComponent {
     if (!this.type) {
       this.notificationRgpdService.fetchAllNotificationsForUser(this.userId).subscribe((notifications: NotificationRgpdModel[]) => {
         this.notificationList = notifications;
+        console.log(notifications); 
         this.isLoading = false;
       });
 
@@ -57,6 +58,7 @@ export class NotificationListComponent {
     } else {
       this.notificationRgpdService.fetchAllNotificationsForAdmin(this.userId).subscribe((notifications: NotificationRgpdModel[]) => {
         this.notificationList = notifications;
+        console.log(notifications); 
         this.isLoading = false;
       });
 
