@@ -43,10 +43,11 @@
           [ngClass]=
             "{'bg-red-200': isPastDepositDate(note.depositDateTime, note.isDeposited),
       'bg-amber-200': isEcheanceProche(note.depositDateTime, note.isDeposited),
-      'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited)}"
+      'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited) && !isEcheanceProche(note.depositDateTime, note.isDeposited)} "
       >
         <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
-          {{note.subject}}
+          {{note.subject.label}} ({{note.subject.codeApogee}})
+
         </td>
         <td class="px-6 py-4">
           {{note.testDateTime | date }}

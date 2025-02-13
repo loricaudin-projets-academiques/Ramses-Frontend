@@ -2,14 +2,12 @@ import { Injectable } from '@angular/core';
 import {EMPTY, Observable} from "rxjs";
 import {Note} from "../../../features/notes/models/note";
 import {BaseapiService} from "../../../shared/services/baseapi.service";
-import {User} from "../../../features/users/models/user";
 import {FormGroup} from "@angular/forms";
 import {Field} from "../../../shared/components/common-form/models/field";
 import {Option} from "../../../shared/components/common-form/models/option";
 import {OptionsService} from "../../../shared/services/options.service";
 import {Role} from "../../../features/users/models/role";
-import {Group} from "../../../features/groups/models/group";
-import { CreateNote } from '../../../features/notes/models/createNote';
+import {GroupService} from "../../../features/groups/services/group.service";
 
 @Injectable({
   providedIn: 'root'
@@ -23,6 +21,7 @@ export class NoteAdminService extends BaseapiService {
 
   constructor(
     private optionsService: OptionsService,
+    private groupService: GroupService
   ) {
     super();
   }
@@ -61,15 +60,19 @@ export class NoteAdminService extends BaseapiService {
       headers: this.headers
     });
   }
+
   async resetInputs(form: FormGroup, fields: Field[]): Promise<{
     optionsTeachers: Option[],
     groupOptions: Option[],
+    optionsSubject: Option[],
   }> {
     const optionsGroup = await this.optionsService.getGroupOptions();
     const optionsTeachers = await this.optionsService.getUserOptions(Role.TEACHER)
+    const optionsSubject = await this.optionsService.getResourceApogeeOptions();
 
-    fields[5].options = optionsTeachers;
-    fields[6].options = optionsGroup;
+    fields[6].options = optionsTeachers;
+    fields[0].options = optionsGroup;
+    fields[1].options = []
 
     for (const field of fields) {
       const input = document.getElementById(field.name) as HTMLInputElement;
@@ -83,6 +86,7 @@ export class NoteAdminService extends BaseapiService {
     return {
       optionsTeachers: optionsTeachers,
       groupOptions: optionsGroup,
+      optionsSubject: optionsSubject
     }
   }
 }

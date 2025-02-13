@@ -6,6 +6,7 @@ import {BaseapiService} from "./baseapi.service";
 import {Group} from "../../features/groups/models/group";
 import {SecondRole} from "../../features/second-role/models/second-role";
 import {User} from "../../features/users/models/user";
+import {ResourceApogee} from "../../features/groups/models/resourceApogee";
 
 @Injectable({
   providedIn: 'root'
@@ -46,7 +47,7 @@ export class OptionsService extends BaseapiService {
       // @ts-ignore
       return groups.map(group => ({
         id: group.id,
-        name: group.name,
+        name: `${group.name} (${group.semester.toLowerCase()})`,
       }));
     });
   }
@@ -73,5 +74,17 @@ export class OptionsService extends BaseapiService {
         name: `${user.firstName} ${user.lastName} (${user.casId}).`,
       }));
     });
+  }
+
+  async getResourceApogeeOptions(): Promise<Option[]> {
+      return this.http.get<ResourceApogee[]>(`${this.baseUrl}/admin/resource-apogees`, {
+        headers: this.headers
+      }).toPromise().then(data => {
+        // @ts-ignore
+        return data.map(src => ({
+          id: src.id,
+          name: `${src.label} (${src.codeApogee}).`,
+        }));
+      });
   }
 }

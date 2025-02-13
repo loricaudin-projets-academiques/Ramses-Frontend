@@ -20,6 +20,7 @@ import {User} from "../../../users/models/user";
 })
 export class FormNoteComponent extends AbstractFormComponent implements OnInit {
   optionsGroup:Option[] = []
+  optionsSubject: Option[] = []
   @Input() note?:Note;
   @Input() user!:User;
   constructor(
@@ -28,16 +29,29 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
   ) {
     super();
   }
-
+  onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+    this.noteService.onInputChange(event.form, event.input, this.fields, this.optionsSubject);
+  }
   async createFields() {
     this.optionsGroup = await this.optionsService.getGroupOptions();
+    this.optionsSubject = await this.optionsService.getResourceApogeeOptions();
     this.fields = [
       {
-        name: "note-subject",
-        type: InputType.Text,
+        name: "note-groupId",
+        type: InputType.Select,
+        label: "Groupe étudiant",
+        required: true,
+        default: this.note ? this.note.group.id : '',
+        options: this.optionsGroup,
+        detectChanges: true,
+      },
+      {
+        name: "note-subjectId",
+        type: InputType.Select,
         label: "Sujet",
         required: true,
-        default: this.note ? this.note.subject : '',
+        default: this.note ? this.note.subject.id : '',
+        options: [],
         detectChanges: false,
       },
       {
@@ -70,15 +84,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
         label: "Notes déjà déposés ?",
         required: false,
         default: this.note ? this.note.isDeposited : false,
-        detectChanges: false,
-      },
-      {
-        name: "note-groupId",
-        type: InputType.Select,
-        label: "Groupe étudiant",
-        required: true,
-        default: this.note ? this.note.group?.id : '',
-        options: this.optionsGroup,
         detectChanges: false,
       },
       {

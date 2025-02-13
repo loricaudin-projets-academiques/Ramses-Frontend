@@ -4,7 +4,7 @@
     <div *ngFor="let note of notes" [ngClass]="{
       'bg-red-200': isPastDepositDate(note.depositDateTime, note.isDeposited),
       'bg-orange-200': isEcheanceProche(note.depositDateTime, note.isDeposited),
-      'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited)
+      'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited) && !isEcheanceProche(note.depositDateTime, note.isDeposited)
     }" class="p-2 mb-2 rounded" (click)="redirectToTable()">
       <p>{{ note.subject }} - {{ note.depositDateTime | date }}</p>
     </div>

@@ -8,6 +8,7 @@ import {Field} from "../../../shared/components/common-form/models/field";
 import {Option} from "../../../shared/components/common-form/models/option";
 import {Role} from "../../users/models/role";
 import {OptionsService} from "../../../shared/services/options.service";
+import {GroupService} from "../../groups/services/group.service";
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,8 @@ import {OptionsService} from "../../../shared/services/options.service";
 export class NoteService extends BaseapiService{
 
   constructor(
-    private optionsService: OptionsService
+    private optionsService: OptionsService,
+    private groupService: GroupService,
   ) {
     super();
   }
@@ -78,6 +80,21 @@ export class NoteService extends BaseapiService{
 
     return {
       groupOptions: optionsGroup,
+    }
+  }
+  onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[], optionsSubject: Option[]) {
+    switch (input.id) {
+      case "note-groupId":
+        this.groupService.getGroupById(parseInt(input.value)).subscribe({
+          next: group => {
+            const resourceIds = group.resourceModules?.map((resource) => resource.id);
+            fields[1].options = optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id) );
+          }
+        })
+
+        break;
+      default:
+        break;
     }
   }
 
