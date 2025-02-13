@@ -13,3 +13,5 @@ export interface Field {
   options?: Option[],
   hide?: boolean,
 }
+
+export { InputType };

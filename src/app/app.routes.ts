@@ -4,6 +4,8 @@ import {notesGuard} from "./core/guards/notes.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
 import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
 import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
+import { AbsenceListComponent } from './features/absence/components/absence-list/absence-list.component';
+import { AbsenceFormComponent } from './features/absence/components/absence-form/absence-form.component';
 import { PlanningGridComponent } from './features/planification/component/planning-grid/planning-grid.component';
 import { RessourceListComponent } from './features/ressource/component/ressource-list/ressource-list.component';
 import { RessourceFormComponent } from './features/ressource/component/ressource-form/ressource-form.component';
@@ -11,6 +13,7 @@ import { MaquetteFormComponent } from './features/maquette/component/maquette-fo
 import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
 import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
 import {HomePageComponent} from "./home-page/home-page.component";
+import { AbsenceEditComponent } from './features/absence/components/absence-edit/absence-edit.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -69,5 +72,22 @@ export const routes: Routes = [
   {
     path: 'maquettes/edit/:maquetteId',
     component: MaquetteEditFormComponent
-  }
+  },
+  {
+    path: 'absences',
+    children: [
+      {
+        path: '',
+        component: AbsenceListComponent,
+      },
+      {
+        path: 'new',
+        component: AbsenceFormComponent,
+      },
+      { path: 'edit/:id',
+        component: AbsenceEditComponent,
+       }
+    ]
+  },
+
 ];

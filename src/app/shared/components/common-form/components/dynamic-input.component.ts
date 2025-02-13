@@ -9,6 +9,7 @@ import {Option} from "../models/option";
 import { DateInputComponent } from './date-input.component';
 import {NumberInputComponent} from "./number-input.component";
 import {TextAreaInputComponent} from "./text-area-input.component";
+import { FileInputComponent } from './file-input.component';
 
 @Component({
   selector: 'app-dynamic-input',
@@ -52,7 +53,6 @@ import {TextAreaInputComponent} from "./text-area-input.component";
         [options]="options"
         (change)="onChange($event)"
       ></app-select-input>
-
       <app-date-input
         *ngSwitchCase="InputType.Date"
         [control]="control"
@@ -62,7 +62,6 @@ import {TextAreaInputComponent} from "./text-area-input.component";
         [value]="value"
         (change)="onChange($event)"
       ></app-date-input>
-
       <app-number-input
         *ngSwitchCase="InputType.Number"
         [control]="control"
@@ -72,6 +71,13 @@ import {TextAreaInputComponent} from "./text-area-input.component";
         [value]="value"
         (change)="onChange($event)"
       ></app-number-input>
+      <app-file-input
+        *ngSwitchCase="InputType.File"
+        [label]="label"
+        [id]="id"
+        [required]="required"
+        (fileChanged)="onChangeFile($event)"
+      ></app-file-input>
       <app-text-area-input
         *ngSwitchCase="InputType.Textarea"
         [control]="control"
@@ -94,10 +100,11 @@ import {TextAreaInputComponent} from "./text-area-input.component";
     NgSwitchDefault,
     TextInputComponent,
     TextInputComponent,
+    DateInputComponent,
+    FileInputComponent,
     SelectInputComponent,
     NumberInputComponent,
     TextAreaInputComponent,
-    DateInputComponent
   ],
   standalone: true
 })
@@ -119,4 +126,7 @@ export class DynamicInputComponent {
     this.inputChanged.emit(target);
   }
 
+  onChangeFile(value: any) {
+    this.inputChanged.emit(value);
+  }
 }
