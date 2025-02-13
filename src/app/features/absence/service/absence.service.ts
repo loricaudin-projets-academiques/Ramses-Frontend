@@ -2,6 +2,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Absence } from '../models/absence.model';
+import { FormGroup } from '@angular/forms';
+import { Field } from '../../../shared/components/common-form/models/field';
+import { Role } from '../../users/models/role';
+import { OptionsService } from '../../../shared/services/options.service';
 
 
 @Injectable({
@@ -13,7 +17,10 @@ export class AbsenceService {
   }
   private baseUrl = '/api/absences';
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    private optionsService: OptionsService,
+  ) { }
 
   // Créer une nouvelle absence
   createAbsence(absence: Absence): Observable<Absence> {
@@ -79,4 +86,35 @@ export class AbsenceService {
   cancelAbsence(id: number): Observable<Absence> {
     return this.http.patch<Absence>(`${this.baseUrl}/${id}/cancel`, {});
   }
+
+  onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[]) {
+    switch (input.id) {
+      case "abs-role":
+        if (input.value.toLowerCase() === Role.STUDENT.toLowerCase()) {
+          // Charger les options pour STUDENT
+          this.optionsService.getUserOptions(Role.STUDENT).then((options) => {
+            fields[0].options = options;
+          });
+        } 
+        if (input.value.toLowerCase() === Role.TEACHER.toLowerCase()){
+          this.optionsService.getUserOptions(Role.TEACHER).then((options) => {
+            fields[0].options = options; 
+          });
+        }
+        if (input.value.toLowerCase() === Role.ADMIN.toLowerCase()){
+          this.optionsService.getUserOptions(Role.ADMIN).then((options) => {
+            fields[0].options = options; 
+          });
+        }
+        if (input.value.toLowerCase() === Role.STAFF.toLowerCase()){
+          this.optionsService.getUserOptions(Role.STAFF).then((options) => {
+            fields[0].options = options; 
+          });
+        }
+        break;
+  
+      default:
+        break;
+    }
+  }  
 }

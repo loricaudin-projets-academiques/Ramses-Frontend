@@ -55,7 +55,7 @@
         <tbody class="bg-white divide-y divide-gray-200">
           <tr *ngFor="let absence of absences">
             <td class="px-6 py-4 whitespace-nowrap">
-              {{ absence.user.firstName }} {{ absence.user.lastName }}
+              {{ absence.user?.firstName }} {{ absence.user?.lastName }}
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
               {{ absence.dateDebut | date: 'dd/MM/yyyy' }}
