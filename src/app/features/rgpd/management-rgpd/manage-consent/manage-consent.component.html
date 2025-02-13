@@ -18,7 +18,7 @@
             <div class="containerConsent"
                 [ngClass]="{'color-class-1': consent.id % 2 === 0, 'color-class-2': consent.id % 2 !== 0}">
                 <div class="containerConsentText">
-                    <p (click)="openPopConsent(consent.id)">{{consent.purpose}}</p>
+                    <p (click)="openPopConsent(consent.purposeId)">{{consent.purpose}}</p>
                 </div>
                 <form>
                     <div class="radio-group">

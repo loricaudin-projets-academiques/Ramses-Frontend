@@ -3,7 +3,7 @@ import { NotificationRgpdModel } from '../../models/notification-rgpd.model';
 import { map, catchError } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 import { TypeOperationModel } from '../../models/type-operation.model';
-import {BaseapiService} from "../../../../shared/services/baseapi.service";
+import { BaseapiService } from "../../../../shared/services/baseapi.service";
 
 @Injectable({
   providedIn: 'root'
@@ -58,6 +58,7 @@ export class NotificationRgpdService extends BaseapiService {
         headers: this.headers
       }).pipe(
         map((data) => {
+          console.log(data);
           data.forEach((notification: any) => {
             this.notificationList.push({
               id: notification.id,
@@ -65,7 +66,7 @@ export class NotificationRgpdService extends BaseapiService {
               message: notification.message,
               state: notification.stateNotif,
               date: notification.createdAt,
-              purpose : notification.purpose
+              purpose: notification.purpose
             });
           });
           return this.notificationList;
@@ -89,7 +90,7 @@ export class NotificationRgpdService extends BaseapiService {
               message: notification.message,
               state: notification.stateNotif,
               date: notification.createdAt,
-              purpose : notification.purpose
+              purpose: notification.purpose
             });
           });
           return this.notificationList;
@@ -130,7 +131,7 @@ export class NotificationRgpdService extends BaseapiService {
           message: data.message,
           state: data.stateNotif,
           date: data.createdAt,
-          purpose : data.purpose
+          purpose: data.purpose
         }
         return notification;
       }),
@@ -150,7 +151,7 @@ export class NotificationRgpdService extends BaseapiService {
           message: data.message,
           state: data.stateNotif,
           date: data.createdAt,
-          purpose : data.purpose
+          purpose: data.purpose
         }
         return notification;
       }),
@@ -184,8 +185,9 @@ export class NotificationRgpdService extends BaseapiService {
     )
   }
 
-  public modifyNotification(notif : NotificationRgpdModel) : void {
+  public modifyNotification(notif: NotificationRgpdModel): void {
     const index = this.notificationList.findIndex((not) => not.id === notif.id);
     this.notificationList[index] = notif;
   }
+
 }

@@ -14,7 +14,7 @@
     grid-template: 95px 95px / 275px 275px;
     align-items: center;
     gap: 30px;
-}   
+}
 
 .containerActionDelete {
     height: 100%;
@@ -93,8 +93,7 @@ p {
 
 .containerPopUpWarning {
     position: absolute;
-    height: auto
-    width: auto;
+    height: auto width: auto;
     background-color: white;
     box-shadow: 0 4px 10px rgb(0, 0, 0);
     display: flex;
@@ -102,13 +101,14 @@ p {
     align-items: center;
     flex-direction: column;
     border-radius: 10px;
-    top:  50%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     padding-inline: 25px;
-    padding-block : 40px; 
-    gap: 15px; 
-    animation : enter 0.3s ease;
+    padding-block: 40px;
+    gap: 15px;
+    animation: enter 0.3s ease;
+
     p {
         margin: 0;
         font-size: 20px;
@@ -124,10 +124,19 @@ p {
     align-items: center;
 
     button {
-        background-color: black;
-        color: white;
+        background-color: #FEF9C3;
         padding-inline: 10px;
-        padding-block: 2px;
+        padding-block: 5px;
+        max-width: 200px;
+        border: none;
+        box-shadow: 4px 4px 4px rgb(0, 0, 0, 0.25);
+        border-radius: 5px;
+        transition: 0.3s background-color;
+        font-weight: bold;
+
+        &:hover {
+            background-color: #FEF08A;
+        }
     }
 }
 

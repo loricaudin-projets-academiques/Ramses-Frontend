@@ -1,3 +1,25 @@
 .headerColor {
     background-color: #FFE17D;
 }
+
+.containerCheckBox {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    font-size: 16px;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #FFE48A;
+    /* Ajoute un fond jaune quand elle est cochée */
+    border: 2px solid #FFE48A;
+
+}
+
+/* Pour un changement de couleur même quand elle n'est pas cochée */
+input[type="checkbox"] {
+    accent-color: #FFE48A;
+    /* Applique une couleur d'accent jaune au checkbox */
+}

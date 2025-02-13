@@ -27,16 +27,16 @@ export class NotificationListComponent {
   isLoading: boolean = true;
   srcImageDate: String = 'icon/date.png';
   timer: number = 0;
-  displayMessage : boolean = false;
-  displayButton : boolean = false;
-  message : String = "";
+  displayMessage: boolean = false;
+  displayButton: boolean = false;
+  message: String = "";
 
   state !: number;
   idNotif !: number;
 
-  srcAccepted : String = "icon/accepted.png";
-  srcRefused : String = "icon/refused.png";
-  srcProgress : String = "icon/progress.png"
+  srcAccepted: String = "icon/accepted.png";
+  srcRefused: String = "icon/refused.png";
+  srcProgress: String = "icon/progress.png"
 
   constructor(private notificationRgpdService: NotificationRgpdService,
     private popupRgpdService: PopupRgpdService
@@ -46,7 +46,7 @@ export class NotificationListComponent {
     if (!this.type) {
       this.notificationRgpdService.fetchAllNotificationsForUser(this.userId).subscribe((notifications: NotificationRgpdModel[]) => {
         this.notificationList = notifications;
-        console.log(this.notificationList);
+        console.log(notifications); 
         this.isLoading = false;
       });
 
@@ -58,7 +58,7 @@ export class NotificationListComponent {
     } else {
       this.notificationRgpdService.fetchAllNotificationsForAdmin(this.userId).subscribe((notifications: NotificationRgpdModel[]) => {
         this.notificationList = notifications;
-        console.log(this.notificationList);
+        console.log(notifications); 
         this.isLoading = false;
       });
 
@@ -111,7 +111,7 @@ export class NotificationListComponent {
     this.displayButton = false;
   }
 
-  onClickInPopUp(event : Event) {
+  onClickInPopUp(event: Event) {
     event.stopPropagation();
   }
 
