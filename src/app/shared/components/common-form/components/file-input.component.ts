@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -36,7 +37,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
       color: red;
     }
   `,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule],
   standalone: true
 })
 export class FileInputComponent {

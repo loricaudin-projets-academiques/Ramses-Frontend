@@ -1,4 +1,4 @@
-import { User } from "../features/users/models/user";
+import { User } from "../../users/models/user";
 
 export interface Absence {
     id: number;

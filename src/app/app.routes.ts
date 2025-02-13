@@ -6,7 +6,8 @@ import {adminGuard} from "./core/guards/admin.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
 import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
 import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
-import { AbsenceFormComponent } from './absence/absence-form.component';
+import { AbsenceListComponent } from './features/absence/components/absence-list/absence-list.component';
+import { AbsenceFormComponent } from './features/absence/components/absence-form/absence-form.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -39,5 +40,17 @@ export const routes: Routes = [
       }
     ],
   },
-  { path: 'absences', component: AbsenceFormComponent },
+  { 
+    path: 'absences', 
+    children: [
+      {
+        path: '',
+        component: AbsenceListComponent,
+      },
+      {
+        path: 'new',
+        component: AbsenceFormComponent,
+      }
+    ]
+  }
 ];

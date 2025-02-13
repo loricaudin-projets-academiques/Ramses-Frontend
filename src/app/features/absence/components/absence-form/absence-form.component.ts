@@ -1,18 +1,21 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AbsenceService } from './absence.service';
-import { CommonFormComponent } from '../shared/components/common-form/common-form.component';
-import { Field, InputType } from '../shared/components/common-form/models/field';
-import { Role } from '../features/users/models/role'; 
-import { Absence, AbsenceStatus } from './absence.model';
-import { Motif } from '../features/absences/models/Motif';
-import { formatDate } from '@angular/common';
+import { AbsenceService } from '../../service/absence.service';
+import { CommonFormComponent } from '../../../../shared/components/common-form/common-form.component';
+import { Field, InputType } from '../../../../shared/components/common-form/models/field';
+import { Role } from '../../../users/models/role'; 
+import { Absence, AbsenceStatus } from '../../models/absence.model';
+import { Motif } from '../../models/Motif';
+import { Statut } from '../../models/Statut';
+import { BackgroundAnimationComponent } from "../../../../shared/background-animation/background-animation.component";
 
 @Component({
   selector: 'app-absence-form',
   standalone: true,
-  imports: [CommonFormComponent],
+  imports: [CommonModule, CommonFormComponent, BackgroundAnimationComponent],
   templateUrl: './absence-form.component.html',
+  styleUrl: './absence-form.component.css',
 })
 export class AbsenceFormComponent implements OnInit {
   absenceForm: FormGroup = new FormGroup({});
@@ -108,12 +111,29 @@ export class AbsenceFormComponent implements OnInit {
 
     // Champ select Role
     this.fields.push({
-        name: 'user-role',
+        name: 'abs-role',
         type: InputType.Select,
         label: 'Role',
         required: true,
         default: Role.STUDENT,
         options: optionsRole,
+        detectChanges: false
+      });
+
+    // Options pour le champ select
+    const optionsStatus = Object.values(Statut).map((statut) => ({
+      id: statut,
+      name: statut,
+    }));
+
+    // Champ select Statut
+    this.fields.push({
+        name: 'abs-statut',
+        type: InputType.Select,
+        label: 'Statut de l\'absence',
+        required: true,
+        default: Statut.PENDING,
+        options: optionsStatus,
         detectChanges: false
       });
   }

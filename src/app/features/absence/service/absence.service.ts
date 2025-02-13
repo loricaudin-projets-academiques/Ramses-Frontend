@@ -1,13 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Absence } from './absence.model';
+import { Absence } from '../models/absence.model';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class AbsenceService {
+  delete(id: number) {
+    throw new Error('Method not implemented.');
+  }
   private baseUrl = '/api/absences';
 
   constructor(private http: HttpClient) { }
