@@ -35,6 +35,10 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
   async createFields() {
     this.optionsGroup = await this.optionsService.getGroupOptions();
     this.optionsSubject = await this.optionsService.getResourceApogeeOptions();
+    let resourceIds;
+    if (this.note) {
+      resourceIds = this.note.group.resourceModules?.map((resource) => resource.id);
+    }
     this.fields = [
       {
         name: "note-groupId",
@@ -50,8 +54,8 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
         type: InputType.Select,
         label: "Sujet",
         required: true,
-        default: this.note ? this.note.subject.id : '',
-        options: [],
+        default: this.note && resourceIds ? this.note.subject.id : '',
+        options: this.note && resourceIds ? this.optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id)): [],
         detectChanges: false,
       },
       {

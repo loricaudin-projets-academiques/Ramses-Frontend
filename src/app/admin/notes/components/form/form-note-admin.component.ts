@@ -38,6 +38,10 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
     this.optionsGroup = await this.optionsService.getGroupOptions();
     this.optionsTeachers = await this.optionsService.getUserOptions(Role.TEACHER)
     this.optionsSubject = await this.optionsService.getResourceApogeeOptions();
+    let resourceIds;
+    if (this.note) {
+      resourceIds = this.note.group.resourceModules?.map((resource) => resource.id);
+    }
     this.fields = [
       {
         name: "note-groupId",
@@ -53,8 +57,8 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
         type: InputType.Select,
         label: "Sujet",
         required: true,
-        default: this.note ? this.note.subject.id : '',
-        options: [],
+        default: this.note && resourceIds ? this.note.subject.id : '',
+        options: this.note && resourceIds ? this.optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id)): [],
         detectChanges: false,
       },
       {
