@@ -58,9 +58,9 @@ export class EditNoteAdminComponent implements OnInit {
               this.router.navigate(['/admin/notes']);
             }
           )
-          
+
         }
-          
+
       }
     }
   ]
@@ -99,11 +99,11 @@ export class EditNoteAdminComponent implements OnInit {
         acc[newKey] = value;
         return acc;
       }, {} as Record<string, any>);
-      
+
       const createNoteTable = {
         assignedTeacherId: Number(cleanedValues["assignedTeacher"]),
         groupId: Number(cleanedValues["assignedGroup"]),
-        isDeposited: this.note?.isDeposited,
+        isDeposited: cleanedValues["depot"],
         subject: cleanedValues["module"],
         testDateTime: new Date(cleanedValues["dateStart"]),
         depositDateTime: new Date(cleanedValues["dateEnd"]),
@@ -113,10 +113,10 @@ export class EditNoteAdminComponent implements OnInit {
         console.log("Success modifying a note");
         this.router.navigate(['/admin/note', note.id, 'show'])
         console.log(note);
-        
+
       }, error => {
         console.log(error);
-        
+
       })
 
     }
@@ -179,7 +179,7 @@ export class EditNoteAdminComponent implements OnInit {
             default: new Date(this.note.testDateTime).toISOString().split('T')[0], // Hack; TS est confus sur le type a cause de la conversion auto date <-> string
             detectChanges: false,
           },
-      
+
           {
             name: "note-dateEnd",
             type: InputType.Date,
@@ -188,7 +188,16 @@ export class EditNoteAdminComponent implements OnInit {
             default: new Date(this.note.depositDateTime).toISOString().split('T')[0], // Hack; TS est confus sur le type a cause de la conversion auto date <-> string
             detectChanges: false,
           },
-      
+
+          {
+            name: "note-depot",
+            type: InputType.Checkbox,
+            label: "Note déposée?",
+            required: false,
+            default: this.note.isDeposited,
+            detectChanges: false,
+          },
+
           {
             name: "note-assignedTeacher",
             type: InputType.Select,
@@ -198,7 +207,7 @@ export class EditNoteAdminComponent implements OnInit {
             options: users.filter((user) => user.role === 'TEACHER').map(user => ({name: `${user.firstName} ${user.lastName}`, id: user.id} as Option)),
             detectChanges: false,
           },
-      
+
           {
             name: "note-assignedGroup",
             type: InputType.Select,
@@ -208,7 +217,7 @@ export class EditNoteAdminComponent implements OnInit {
             options: this.optionsGroup as Option[],
             detectChanges: false,
           },
-      
+
           {
             name: "note-semestre",
             type: InputType.Select,

@@ -1,8 +1,7 @@
 <app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-graduation-cap\'></i> Note'">
-    @if (fields.length == 7)  {
+    @if (fields.length == 8)  {
       <div style="width: 60%; margin: auto">
         <app-common-form entityName="note" (inputChanged2)="onInputChange($event)" submitValue="Modifier" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
       </div>
     }
   </app-common-component>
-  
