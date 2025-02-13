@@ -50,6 +50,11 @@ export class NoteAdminService extends BaseapiService {
     }
   }
 
+  deleteNoteById(id: number | undefined): Observable<Note> {
+    return this.http.delete<Note>(`${this.adminUrl}/note/${id}`, {
+      headers: this.headers
+    });
+  }
   async resetInputs(form: FormGroup, fields: Field[]): Promise<{
     optionsTeachers: Option[],
     groupOptions: Option[],
