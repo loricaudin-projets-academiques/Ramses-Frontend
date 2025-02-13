@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {Group} from "../../../../features/groups/models/group";
 import {filter} from "rxjs";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
-import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
 import {AdminAbstractComponent} from "../../../admin-abstract.component";
 import {FormGroupAdminComponent} from "../form/form-group-admin.component";
 
@@ -11,7 +10,6 @@ import {FormGroupAdminComponent} from "../form/form-group-admin.component";
   standalone: true,
   imports: [
     CommonComponentComponent,
-    CommonFormComponent,
     FormGroupAdminComponent,
   ],
   templateUrl: './edit-group.component.html',

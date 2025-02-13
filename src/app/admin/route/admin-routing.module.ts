@@ -12,6 +12,8 @@ import {SecondRoleAdminComponent} from "../second-role/components/second-role.co
 import {ShowSecondRoleAdminComponent} from "../second-role/components/show/show-second-role.component";
 import {EditSecondRoleAdminComponent} from "../second-role/components/edit/edit-second-role.component";
 import { ChatAdminComponent } from '../users/components/chat/chat-admin.component';
+import {ShowNoteAdminComponent} from "../notes/components/show/show-note-admin.component";
+import {EditNoteAdminComponent} from "../notes/components/edit/edit-note-admin.component";
 
 const routes: Routes = [
   { path: '', component: AdminComponent },
@@ -22,7 +24,8 @@ const routes: Routes = [
   { path: 'group/:id/show', component: ShowGroupAdminComponent },
   { path: 'group/:id/edit', component: EditGroupAdminComponent },
   { path: 'notes', component: NotesAdminComponent },
-  { path: 'note/:id/show', component: ShowGroupAdminComponent },
+  { path: 'note/:id/show', component: ShowNoteAdminComponent },
+  { path: 'note/:id/edit', component: EditNoteAdminComponent },
   { path: 'users', component: UsersAdminComponent },
   { path: 'user/:id/show', component: ShowUserAdminComponent },
   { path: 'user/:id/edit', component: EditUserAdminComponent },

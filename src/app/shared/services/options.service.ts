@@ -5,6 +5,7 @@ import {Semester} from "../../features/groups/models/semester";
 import {BaseapiService} from "./baseapi.service";
 import {Group} from "../../features/groups/models/group";
 import {SecondRole} from "../../features/second-role/models/second-role";
+import {User} from "../../features/users/models/user";
 
 @Injectable({
   providedIn: 'root'
@@ -57,6 +58,19 @@ export class OptionsService extends BaseapiService {
       return secondRoles.map(secondRole => ({
         id: secondRole.id,
         name: secondRole.name + " (" + secondRole.mainRole + ")",
+      }));
+    });
+  }
+
+  async getUserOptions(role?: Role): Promise<Option[]> {
+    return this.http.get<User[]>(`${this.baseUrl}/admin/users`, {
+      headers: this.headers,
+      params: { role: (role ? role : '') }
+    }).toPromise().then(users => {
+      // @ts-ignore
+      return users.map(user => ({
+        id: user.id,
+        name: `${user.firstName} ${user.lastName} (${user.casId}).`,
       }));
     });
   }

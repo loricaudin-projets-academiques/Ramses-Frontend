@@ -93,44 +93,14 @@ export class UserAdminService extends BaseapiService {
     fields[6].hide = fields[4].default != Role.STUDENT;
     fields[6].options = groupOptions;
 
-    const inputCasId = document.getElementById('user-casId') as HTMLInputElement;
-    const inputLastName = document.getElementById('user-lastName') as HTMLInputElement;
-    const inputFirstName = document.getElementById('user-firstName') as HTMLInputElement;
-    const inputEmail = document.getElementById('user-email') as HTMLInputElement;
-    const inputRole = document.getElementById('user-role') as HTMLInputElement;
-    const inputSecondRole = document.getElementById('user-secondRoleId') as HTMLInputElement;
-    const inputGroupId = document.getElementById('user-groupId') as HTMLInputElement;
-
-    const inputDateBorn = document.getElementById('user-dateBorn') as HTMLInputElement;
-    const inputRecourceCode = document.getElementById('user-recourceCode') as HTMLInputElement;
-
-    inputCasId.value = fields[0].default
-    inputCasId.defaultValue = fields[0].default;
-    form.value['user-casId'] = fields[0].default;
-    inputLastName.value = fields[1].default;
-    inputLastName.defaultValue = fields[1].default;
-    form.value['user-lastName'] = fields[1].default;
-    inputFirstName.value = fields[2].default;
-    inputFirstName.defaultValue = fields[2].default;
-    form.value['user-firstName'] = fields[2].default;
-    inputEmail.value = fields[3].default;
-    inputEmail.defaultValue = fields[3].default;
-    form.value['user-email'] = fields[3].default;
-    inputRole.value = fields[4].default;
-    inputRole.defaultValue = fields[4].default;
-    form.value['user-role'] = fields[4].default;
-    inputSecondRole.value = fields[5].default;
-    inputSecondRole.defaultValue = fields[5].default;
-    form.value['user-secondRoleId'] = fields[5].default;
-    inputGroupId.value = fields[6].default
-    inputGroupId.defaultValue = fields[6].default;
-    form.value['user-groupId'] = fields[6].default;
-    inputDateBorn.value = fields[7].default;
-    inputDateBorn.defaultValue = fields[7].default;
-    form.value['user-dateBorn'] = fields[7].default;
-    inputRecourceCode.value = fields[8].default
-    inputRecourceCode.defaultValue = fields[8].default;
-    form.value['user-recourceCode'] = fields[8].default;
+    for (const field of fields) {
+      const input = document.getElementById(field.name) as HTMLInputElement;
+      if (input) {
+        input.value = field.default
+        input.defaultValue = field.default;
+        form.value[field.name] = field.default;
+      }
+    }
     return {
       roleOptions: roleOptions,
       secondRoleOptions: secondRoleOptions,

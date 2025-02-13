@@ -60,15 +60,15 @@ export class SecondRoleAdminService extends BaseapiService {
   }> {
     const optionsRole = this.optionsService.getRoleOptions();
     fields[1].options = optionsRole
-    const inputName = document.getElementById('second-role-name') as HTMLInputElement;
-    const inputmainRole = document.getElementById('second-role-mainRole') as HTMLInputElement;
-    inputName.value = fields[0].default
-    inputName.defaultValue = fields[0].default;
-    form.value['group-name'] = fields[0].default;
-    inputmainRole.value = fields[1].default;
-    inputmainRole.defaultValue = fields[1].default;
-    form.value['group-semester'] = fields[1].default;
 
+    for (const field of fields) {
+      const input = document.getElementById(field.name) as HTMLInputElement;
+      if (input) {
+        input.value = field.default
+        input.defaultValue = field.default;
+        form.value[field.name] = field.default;
+      }
+    }
     return {
       optionsRole: optionsRole,
     }

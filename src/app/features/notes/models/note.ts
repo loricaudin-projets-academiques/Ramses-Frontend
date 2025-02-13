@@ -1,4 +1,5 @@
 import {User} from "../../users/models/user";
+import {Group} from "../../groups/models/group";
 
 export interface Note {
   id: number
@@ -9,4 +10,5 @@ export interface Note {
   isDeposited: boolean
   description?:string
   assignedTeacher:User
+  group:Group
 }
