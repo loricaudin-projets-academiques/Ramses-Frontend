@@ -2,12 +2,14 @@ import {Component, OnInit} from '@angular/core';
 import {Group} from "../../../../features/groups/models/group";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {AdminAbstractComponent} from "../../../admin-abstract.component";
+import {NgForOf} from "@angular/common";
 
 @Component({
   selector: 'app-show-group-admin',
   standalone: true,
   imports: [
     CommonComponentComponent,
+    NgForOf,
   ],
   templateUrl: './show-group.component.html',
   styleUrl: './show-group.component.css'
