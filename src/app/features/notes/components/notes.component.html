@@ -5,13 +5,17 @@
       title="<i class='fa-solid fa-book'></i> Ajouter une note"
       [menuItems]="menuItempsModalAjouter"
       [btnHide]="true">
-      <app-form-note
-        (errorMessage)="onChangeSoftErrorMessage($event)"
-        (successMessage)="onChangeSuccessMessage($event)"
-        (changeLoading)="onChangeSoftLoading($event)"
-        (updated)="onCreateNote($event)"
-        type="create"
-      />
+      @if (user) {
+        <app-form-note
+          (errorMessage)="onChangeSoftErrorMessage($event)"
+          (successMessage)="onChangeSuccessMessage($event)"
+          (changeLoading)="onChangeSoftLoading($event)"
+          (updated)="onCreateNote($event)"
+          [user]="user"
+          type="create"
+        />
+      }
+
     </app-template-modal>
   </div>
   <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">

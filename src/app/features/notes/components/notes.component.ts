@@ -11,6 +11,9 @@ import {FormNoteAdminComponent} from "../../../admin/notes/components/form/form-
 import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
 import {FormNoteComponent} from "./form/form-note.component";
 import {MenuItem} from "../../../shared/models/menu-item";
+import {filter} from "rxjs";
+import {UserService} from "../../users/services/user.service";
+import {User} from "../../users/models/user";
 
 @Component({
   selector: 'app-notes',
@@ -27,6 +30,7 @@ import {MenuItem} from "../../../shared/models/menu-item";
 export class NotesComponent extends AbstractComponent implements OnInit {
   id: number | null = null;
   notes: Note[] = [];
+  user?: User;
   menuItempsModalAjouter: MenuItem[] = [
     {
       side:false,
@@ -39,7 +43,8 @@ export class NotesComponent extends AbstractComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private noteService: NoteService,
-    private router: Router
+    private router: Router,
+    private userService: UserService
   ) {
     super();
     this.menuItems = [
@@ -62,31 +67,41 @@ export class NotesComponent extends AbstractComponent implements OnInit {
     this.titlePage = "<i class='fa-solid fa-book'></i> Mes Notes"
   }
   onCreateNote(note: Note) {
-    console.log(note)
+    this.notes.push(note);
+    const modal = document.getElementById("static-modal");
+    if (modal) {
+      modal.classList.add("hidden");
+    }
   }
   ngOnInit(): void {
-    const tmpId = this.route.snapshot.paramMap.get('id');
-    this.loading = true;
-    this.errorMessage = undefined;
-    if (tmpId) {
-      this.id = parseInt(tmpId);
-      if (isNaN(this.id)) {
-        this.id = null;
-        this.router.navigate(['/mesnotes']);
+    this.userService.currentUser$.pipe(
+      filter(user => user !== null)
+    ).subscribe(user => {
+      const tmpId = this.route.snapshot.paramMap.get('id');
+      this.loading = true;
+      this.errorMessage = undefined;
+      this.user = user;
+      if (tmpId) {
+        this.id = parseInt(tmpId);
+        if (isNaN(this.id)) {
+          this.id = null;
+          this.router.navigate(['/mesnotes']);
+        }
       }
-    }
-    this.noteService.getNotesOfTeacher(this.id).subscribe(
-      notes => {
-        this.notes = notes;
-        this.loading = false;
-        this.errorMessage = undefined;
-      },
-      error => {
-        this.notes = [];
-        this.loading = false;
-        this.errorMessage = error.error.message;
-      }
-    )
+      this.noteService.getNotesOfTeacher(this.id).subscribe(
+        notes => {
+          this.notes = notes;
+          this.loading = false;
+          this.errorMessage = undefined;
+        },
+        error => {
+          this.notes = [];
+          this.loading = false;
+          this.errorMessage = error.error.message;
+        }
+      )
+    });
+
 
   }
 }

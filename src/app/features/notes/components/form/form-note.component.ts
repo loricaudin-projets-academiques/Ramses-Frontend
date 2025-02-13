@@ -109,28 +109,27 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
         return acc;
       }, {} as Record<string, any>);
       let observable;
-      console.log(cleanedValues)
-      // if (this.type == 'create') {
-      //   observable = this.noteService.createNote(cleanedValues)
-      // } else if (this.type == 'update' && this.note) {
-      //   observable = this.noteService.editNoteDetails(this.note.id, cleanedValues)
-      // }
-      // if (observable) {
-      //   observable.subscribe({
-      //     next: async note => {
-      //       this.errorMessage.emit(undefined)
-      //       this.successMessage.emit(`Note ${note.subject} (groupe: ${note.group.name} | professeur: ${note.assignedTeacher.casId}) ${this.type == 'create' ? 'crée' : 'modifié'} avec succes.`);
-      //       this.changeLoading.emit(false);
-      //       this.updated.emit(note)
-      //       await this.resetFields(form);
-      //
-      //     },
-      //     error: error => {
-      //       this.errorMessage.emit(error.error.message)
-      //       this.changeLoading.emit(false);
-      //     }
-      //   });
-      // }
+      if (this.type == 'create') {
+        observable = this.noteService.createNote(cleanedValues)
+      } else if (this.type == 'update' && this.note) {
+        observable = this.noteService.editNoteDetails(this.note.id, cleanedValues)
+      }
+      if (observable) {
+        observable.subscribe({
+          next: async note => {
+            this.errorMessage.emit(undefined)
+            this.successMessage.emit(`Note ${note.subject} (groupe: ${note.group.name} | professeur: ${note.assignedTeacher.casId}) ${this.type == 'create' ? 'crée' : 'modifié'} avec succes.`);
+            this.changeLoading.emit(false);
+            this.updated.emit(note)
+            await this.resetFields(form);
+
+          },
+          error: error => {
+            this.errorMessage.emit(error.error.message)
+            this.changeLoading.emit(false);
+          }
+        });
+      }
     } else {
       this.errorMessage.emit('Formulaire invalide')
     }
@@ -139,7 +138,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
     if (this.note) {
       this.submitValue = 'Modifier';
     }
-    console.log('test')
     await this.createFields();
   }
 }

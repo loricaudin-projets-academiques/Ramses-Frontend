@@ -6,9 +6,6 @@
           <p class="text-center text-3xl">ESPACE ETUDIANT <br> STATE/ALTERNANCE</p>
       }
       @default {
-        <div class="w-full text-center">
-          <app-edit-edt />
-        </div>
         @if (currentUser.role == Role.TEACHER) {
           <div class="text-center w-full">
             <p class="text-2xl">Mes Notes</p>

@@ -53,8 +53,7 @@ export class NoteService extends BaseapiService{
     }
   }
 
-  createNote(note: CreateNote): Observable<Note>  {
-
+  createNote(note: any): Observable<Note>  {
     return this.http.post<Note>(this.noteUrl, note, {
       headers: this.headers
     });
