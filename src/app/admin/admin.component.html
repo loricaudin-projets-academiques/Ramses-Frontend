@@ -78,7 +78,7 @@
         id="accordion-collapse-body-notes"
         class="hidden p-5 rounded-b-xl text-left"
         aria-labelledby="accordion-collapse-heading-notes">
-        <app-table-notes-admin [notes]="notes" />
+        <app-table-notes-admin (changeLoading)="onChangeSoftLoading($event)" (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" [notes]="notes" />
       </div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TableNoteAdminComponent } from './table-note.component';
+import { TableNoteAdminComponent } from './table-notes-admin.component';
 
 describe('TableComponent', () => {
   let component: TableNoteAdminComponent;

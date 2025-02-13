@@ -1,9 +1,10 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import { TemplateTableComponent } from '../../../../shared/components/template-table/template-table.component';
 import { DatePipe, TitleCasePipe } from '@angular/common';
-import { Note } from '../../models/note';
+import { Note } from '../../../../features/notes/models/note';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import {NoteAdminService} from "../../services/note-admin.service";
 
 @Component({
   selector: 'app-table-notes-admin',
@@ -30,26 +31,41 @@ export class TableNoteAdminComponent {
       'Déposé',
       'Professeur',
     ]
-
+    constructor(
+      private noteAdminService: NoteAdminService,
+    ) {
+    }
     public notesStatus = {
       nonRendu: 0,
       retard: 0
     }
-
+    deleteNote(id:number) {
+      if (confirm('Êtes-vous sûr de vouloir supprimer la note ?')) {
+        this.errorMessage.emit(undefined);
+        this.changeLoading.emit(true);
+        this.noteAdminService.deleteNoteById(id).subscribe({
+          next: note => {
+            const index = this.notes.findIndex(noteFind => {
+              return noteFind.id === note.id;
+            })
+            if (index > -1) {
+              this.notes.splice(index, 1);
+              this.successMessage.emit(`Note ${note.subject} de ${note?.assignedTeacher?.casId} pour ${note?.group?.name} supprimé`);
+            } else {
+              this.errorMessage.emit('Note introuvable dans le tableau')
+            }
+            this.changeLoading.emit(false);
+          },
+          error: (error) => {
+            this.errorMessage.emit(error.error.message);
+            this.changeLoading.emit(false);
+          }
+        });
+      }
+    }
     isIntroModalOpen = false;
 
-    constructor() {}
-
     ngOnInit(): void {}
-
-    openIntroModal(): void {
-      this.isIntroModalOpen = true;
-    }
-
-    closeIntroModal(): void {
-      this.isIntroModalOpen = false;
-    }
-
     /**
      * Retourne le nombre de notes proches de l'échéance de rendu de 3 semaines
      */

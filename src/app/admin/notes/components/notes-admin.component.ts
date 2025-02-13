@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {CommonComponentComponent} from "../../../shared/components/common-component/common-component.component";
 import {AdminAbstractComponent} from "../../admin-abstract.component";
 import {Note} from "../../../features/notes/models/note";
-import {TableNoteAdminComponent} from "../../../features/notes/components/table/table-note.component";
+import {TableNoteAdminComponent} from "./table/table-notes-admin.component";
 import {filter} from "rxjs";
 import {MenuItem} from "../../../shared/models/menu-item";
 import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";

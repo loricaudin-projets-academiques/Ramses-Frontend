@@ -8,7 +8,7 @@ import {SecondRole} from "../features/second-role/models/second-role";
 import {TableUsersAdminComponent} from "./users/components/table/table-users.component";
 import {TableSecondRolesComponent} from "./second-role/components/table/table-second-roles.component";
 import {TableGroupsAdminComponent} from "./groups/components/table/table-groups.component";
-import {TableNoteAdminComponent} from "../features/notes/components/table/table-note.component";
+import {TableNoteAdminComponent} from "./notes/components/table/table-notes-admin.component";
 import {AdminAbstractComponent} from "./admin-abstract.component";
 // Faire hide input
 @Component({

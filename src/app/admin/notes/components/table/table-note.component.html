@@ -66,7 +66,12 @@
           }
         </td>
         <td class="px-6 py-4">
-          <!--          {{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }}-->
+          @if (note.assignedTeacher) {
+            <a class="text-blue-500 hover:underline"
+               [routerLink]="['/admin/user', note.assignedTeacher.id, 'show']">
+              {{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }} ({{note.assignedTeacher.casId}})
+            </a>
+          }
         </td>
         <td class="px-6 py-4">
           <div class="flex justify-center gap-4">
@@ -77,9 +82,17 @@
                 Voir sur Tomuss
               </a>
             }
-            <a class="text-yellow-500 hover:underline"
+            <a class="text-blue-500 hover:underline"
                [routerLink]="['/admin/note', note.id, 'show']">
               Détails
+            </a>
+            <a class="text-yellow-500 hover:underline"
+               [routerLink]="['/admin/note', note.id, 'edit']">
+              Modifier
+            </a>
+            <a class="text-red-500 hover:underline"
+               (click)="deleteNote(note.id)">
+              Supprimer
             </a>
           </div>
         </td>
