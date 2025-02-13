@@ -49,14 +49,6 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
         detectChanges: false,
       },
       {
-        name: "note-linkTomuss",
-        type: InputType.Text,
-        label: "Lien vers Tomuss",
-        required: false,
-        default: this.note ? this.note.linkTomuss : '',
-        detectChanges: false,
-      },
-      {
         name: "note-testDateTime",
         type: InputType.Date,
         label: "Date du test (DS/Contrôle)",

@@ -9,10 +9,16 @@ import {Option} from "../../../shared/components/common-form/models/option";
 import {OptionsService} from "../../../shared/services/options.service";
 import {Role} from "../../../features/users/models/role";
 import {Group} from "../../../features/groups/models/group";
+import { CreateNote } from '../../../features/notes/models/createNote';
 
 @Injectable({
   providedIn: 'root'
 })
+//
+//
+// TODO - FIX LES ROUTES ET LE BACKEND POUR TOUT AVOIR DANS UN CONTROLLER ADMIN
+//
+//
 export class NoteAdminService extends BaseapiService {
 
   constructor(
@@ -62,8 +68,8 @@ export class NoteAdminService extends BaseapiService {
     const optionsGroup = await this.optionsService.getGroupOptions();
     const optionsTeachers = await this.optionsService.getUserOptions(Role.TEACHER)
 
-    fields[6].options = optionsTeachers;
-    fields[7].options = optionsGroup;
+    fields[5].options = optionsTeachers;
+    fields[6].options = optionsGroup;
 
     for (const field of fields) {
       const input = document.getElementById(field.name) as HTMLInputElement;

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { FormControl } from '@angular/forms';
 import {InputType} from "../models/TypeInput";
 import {CheckboxInputComponent} from "./combobox-input.component";
@@ -6,6 +6,7 @@ import {NgSwitch, NgSwitchCase, NgSwitchDefault} from "@angular/common";
 import {TextInputComponent} from "./text-input.component";
 import {SelectInputComponent} from "./select-input.component";
 import {Option} from "../models/option";
+import { DateInputComponent } from './date-input.component';
 import {NumberInputComponent} from "./number-input.component";
 import {TextAreaInputComponent} from "./text-area-input.component";
 
@@ -51,6 +52,17 @@ import {TextAreaInputComponent} from "./text-area-input.component";
         [options]="options"
         (change)="onChange($event)"
       ></app-select-input>
+
+      <app-date-input
+        *ngSwitchCase="InputType.Date"
+        [control]="control"
+        [label]="label"
+        [id]="id"
+        [required]="required"
+        [value]="value"
+        (change)="onChange($event)"
+      ></app-date-input>
+
       <app-number-input
         *ngSwitchCase="InputType.Number"
         [control]="control"
@@ -84,7 +96,8 @@ import {TextAreaInputComponent} from "./text-area-input.component";
     TextInputComponent,
     SelectInputComponent,
     NumberInputComponent,
-    TextAreaInputComponent
+    TextAreaInputComponent,
+    DateInputComponent
   ],
   standalone: true
 })

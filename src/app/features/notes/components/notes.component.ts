@@ -19,7 +19,7 @@ import {AuthService} from "../../../core/services/auth.service";
 export class NotesComponent implements OnInit {
   id: number | null = null;
   notes: Note[] = [];
-  loading: boolean = false;
+  loading = false;
   errorMessage: string | undefined;
   constructor(
     private route: ActivatedRoute,
