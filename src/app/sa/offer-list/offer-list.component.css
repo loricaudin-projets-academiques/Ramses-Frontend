@@ -1,25 +1,61 @@
-/* Container for the entire list */
-.offer-list-container {
-  padding: 1rem;
+h2{
+  text-align: center;
+  color: #333;
+  font-size: 1.5em;
+  margin: 10px 0;
+  border: 1px solid #ccc;
 }
-
-/* Grid layout to display offer cards */
-.offer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-}
-
-/* Style for each offer card */
-.offer-card {
-  background-color: rgba(255, 228, 138, 0.8); /* #FFE48A with transparency */
-  border: 1px solid #e0c97f;
-  border-radius: 8px;
-  padding: 1rem;
+.card{
+  display: flex;
+  flex-direction: row;
+  max-width: 60%;
+  background-color: rgb(255, 255, 255);
+  margin: 10px auto;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  transition: transform 0.2s;
+  transition: box-shadow 0.3s;
 }
 
-.offer-card:hover {
-  transform: translateY(-5px);
+.card:hover{
+  box-shadow: 0 4px 8px rgba(0,0,0,0.8);
+}
+
+.card-img-container {
+  flex: 0 0 auto;
+  margin-right: 10px;
+}
+
+.card img{
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.card h3{
+  font-size: 1.2em;
+  color: #333;
+  margin: 10px 0;
+}
+
+.card p{
+  font-size: 1em;
+  color: #666;
+  margin: 10px 0;
+}
+
+.card button{
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.card button:hover{
+  background-color: #0056b3;
 }
