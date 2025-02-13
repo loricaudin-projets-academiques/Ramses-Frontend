@@ -4,6 +4,10 @@ import { AbsenceService } from '../../service/absence.service';
 import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { RouterModule } from '@angular/router';
+import { User } from '../../../users/models/user';
+import { Role } from '../../../users/models/role';
+import { UserService } from '../../../users/services/user.service';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-absence-list',
@@ -15,12 +19,30 @@ export class AbsenceListComponent implements OnInit {
   absences: Absence[] = [];
   loading = false;
   error: string | null = null;
+  user !: User;
+  protected readonly Role = Role;
 
-  constructor(private absenceService: AbsenceService) {}
+  constructor(
+    private absenceService: AbsenceService,
+    private userService : UserService
+  ) {}
 
   ngOnInit(): void {
-    this.loadAbsences();
-    console.log(this.absences);
+
+    this.userService.currentUser$.pipe(
+      filter(user => user !== null)
+    ).subscribe(user => {
+      this.user = user; 
+      console.log("Usersss : " + user.role)
+    });
+    
+    if (this.user.role !== 'ADMIN') {
+      
+      this.loadAbsencesByUser(this.user.id);
+    } else {
+    
+      this.loadAbsences();
+    }
   }
 
   onDelete(id: number): void {
@@ -48,6 +70,21 @@ export class AbsenceListComponent implements OnInit {
       },
     });
   }
+  loadAbsencesByUser(userId: number): void {
+    this.loading = true;
+    this.absenceService.getAbsencesByUserId(userId).subscribe({
+      next: (data) => {
+        this.absences = data; 
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des absences';
+        this.loading = false;
+        console.error('Erreur:', err);
+      }
+    });
+  }
+  
   
 
   loadAbsences(): void {

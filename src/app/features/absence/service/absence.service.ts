@@ -46,6 +46,10 @@ export class AbsenceService extends BaseapiService{
     return this.http.get<Absence[]>(this.apiUrl);
   }
 
+  getAbsencesByUserId(userId: number): Observable<Absence[]> {
+    return this.http.get<Absence[]>(`${this.apiUrl}/user/${userId}`);
+  }
+
   // Récupérer les absences avec des filtres
   getAbsencesWithFilters(filters: {
     employeeId?: number, 

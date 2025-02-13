@@ -20,7 +20,7 @@ import { finalize } from 'rxjs';
 export class PlanningGridComponent implements OnInit {
   planifications: Planification[] = [];
   ressources: Ressource[] = [];
-  semaines: number[] = Array.from({ length: 30 }, (_, i) => i + 1); // 30 semaines par défaut
+  semaines: number[] = Array.from({ length: 30 }, (_, i) => i + 1); 
   loading = false;
   error: string | null = null;
   selectedSemaine = 1;
@@ -29,7 +29,7 @@ export class PlanningGridComponent implements OnInit {
     private planificationService: PlanificationService,
     private ressourceService: RessourceService,
     private maquetteService: MaquetteService,
-    private router: Router  // Injection du Router pour naviguer
+    private router: Router  
   ) {}
 
   ngOnInit(): void {
