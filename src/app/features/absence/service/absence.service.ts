@@ -6,43 +6,44 @@ import { FormGroup } from '@angular/forms';
 import { Field } from '../../../shared/components/common-form/models/field';
 import { Role } from '../../users/models/role';
 import { OptionsService } from '../../../shared/services/options.service';
+import { BaseapiService } from '../../../shared/services/baseapi.service';
 
 
 @Injectable({
   providedIn: 'root'
 })
-export class AbsenceService {
+export class AbsenceService extends BaseapiService{
   
-  private baseUrl = '/api/absences';
+  private apiUrl = this.baseUrl + "/absences";
 
   constructor(
-    private http: HttpClient,
+ 
     private optionsService: OptionsService,
-  ) { }
+  ) {super(); }
 
   // Créer une nouvelle absence
   createAbsence(absence: Absence): Observable<Absence> {
-    return this.http.post<Absence>(this.baseUrl, absence);
+    return this.http.post<Absence>(this.apiUrl, absence);
   }
 
   // Récupérer une absence par son ID
   getAbsenceById(id: number): Observable<Absence> {
-    return this.http.get<Absence>(`${this.baseUrl}/${id}`);
+    return this.http.get<Absence>(`${this.apiUrl}/${id}`);
   }
 
   // Mettre à jour une absence
   updateAbsence(absence: Absence): Observable<Absence> {
-    return this.http.put<Absence>(`${this.baseUrl}/${absence.id}`, absence);
+    return this.http.put<Absence>(`${this.apiUrl}/${absence.id}`, absence);
   }
 
   // Supprimer une absence
   deleteAbsence(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/remove/${id}`);
+    return this.http.delete<void>(`${this.apiUrl}/remove/${id}`);
   }
 
   // Récupérer toutes les absences
   getAllAbsences(): Observable<Absence[]> {
-    return this.http.get<Absence[]>(this.baseUrl);
+    return this.http.get<Absence[]>(this.apiUrl);
   }
 
   // Récupérer les absences avec des filtres
@@ -72,24 +73,24 @@ export class AbsenceService {
 
   // Approuver une absence
   approveAbsence(id: number): Observable<Absence> {
-    return this.http.patch<Absence>(`${this.baseUrl}/${id}/approve`, {});
+    return this.http.patch<Absence>(`${this.apiUrl}/${id}/approve`, {});
   }
 
   // Refuser une absence
   rejectAbsence(id: number, reason?: string): Observable<Absence> {
-    return this.http.patch<Absence>(`${this.baseUrl}/${id}/reject`, { reason });
+    return this.http.patch<Absence>(`${this.apiUrl}/${id}/reject`, { reason });
   }
 
   // Annuler une absence
   cancelAbsence(id: number): Observable<Absence> {
-    return this.http.patch<Absence>(`${this.baseUrl}/${id}/cancel`, {});
+    return this.http.patch<Absence>(`${this.apiUrl}/${id}/cancel`, {});
   }
 
   onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[]) {
     switch (input.id) {
       case "abs-role":
         if (input.value.toLowerCase() === Role.STUDENT.toLowerCase()) {
-          // Charger les options pour STUDENT
+        
           this.optionsService.getUserOptions(Role.STUDENT).then((options) => {
             fields[0].options = options;
           });

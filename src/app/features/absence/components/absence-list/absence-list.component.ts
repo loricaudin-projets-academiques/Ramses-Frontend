@@ -25,6 +25,7 @@ export class AbsenceListComponent implements OnInit {
 
   onDelete(id: number): void {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
+      console.log("uyguy",this.absenceService.deleteAbsence(id));
       this.absenceService.deleteAbsence(id).subscribe({
         next: () => {
           this.absences = this.absences.filter(r => r.id !== id);
@@ -40,7 +41,7 @@ export class AbsenceListComponent implements OnInit {
   refreshAbsences(): void {
     this.absenceService.getAllAbsences().subscribe({
       next: (absences) => {
-        this.absences = absences; // Supposons que `absences` est une propriété du composant
+        this.absences = absences; 
       },
       error: (error) => {
         console.error('Erreur lors du rafraîchissement des absences :', error);
