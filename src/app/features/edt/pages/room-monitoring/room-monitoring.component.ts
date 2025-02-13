@@ -8,6 +8,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { startOfWeek, addWeeks, format, addDays } from 'date-fns';
+import { UserService } from '../../../users/services/user.service';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-room-monitoring',
@@ -21,6 +23,7 @@ export class RoomMonitoringComponent {
   selectedRoom: any;
   selectedMonth: string = '';
   selectedWeek: string = '';
+  currentUser: any;
 
   events: EventInput[] = [];
 
@@ -62,10 +65,15 @@ export class RoomMonitoringComponent {
     },
   };
 
-  constructor(private roomService: RoomService) {}
+  constructor(private roomService: RoomService, private userService: UserService) {}
 
   ngOnInit(): void {
-    console.log(this.getRooms());
+    this.getRooms();
+    this.userService.currentUser$.pipe(
+      filter(user => user !== null)
+    ).subscribe(user => {
+      this.currentUser = user;
+    });
   }
 
   onRoomSelect() {
@@ -80,16 +88,18 @@ export class RoomMonitoringComponent {
         this.hoursByWeek = statsArrayFine.week;
         this.hoursByMonth = statsArrayFine.month;
         this.hoursByYear = statsArrayFine.year;
-        this.events = statsArrayFine.events.map((event: { courseName: any; startTime: any; endTime: any; room: { name: any; }; teacher: { firstName: string; lastName: string; }; }) => (
-          {
-            title: event.courseName,
-            start: event.startTime,
-            end: event.endTime,
-            extendedProps: {
-              location: event.room.name,
-              description: event.teacher.firstName + ' ' + event.teacher.lastName,
-            },
-          }
+        this.events = statsArrayFine.events
+          .filter((event: { teacher: any; }) => event.teacher) // Filter out events without a teacher
+          .map((event: { courseName: any; startTime: any; endTime: any; room: { name: any; }; teacher: { firstName: string; lastName: string; }; }) => (
+            {
+              title: event.courseName,
+              start: event.startTime,
+              end: event.endTime,
+              extendedProps: {
+                location: event.room.name,
+                description: event.teacher.firstName + ' ' + event.teacher.lastName,
+              },
+            }
         ));
 
 

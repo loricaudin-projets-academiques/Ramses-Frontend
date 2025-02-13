@@ -6,6 +6,7 @@ import {adminGuard} from "./core/guards/admin.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
 import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
 import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
+import { MenuComponent } from './features/edt/pages/menu/menu.component';
 
 export const routes: Routes = [
   { path: 'note/teacher/:id', component: NotesComponent },
@@ -35,6 +36,10 @@ export const routes: Routes = [
       {
         path: 'room-monitoring',
         component: RoomMonitoringComponent,
+      },
+      {
+        path: '',
+        component: MenuComponent,
       }
     ],
   },

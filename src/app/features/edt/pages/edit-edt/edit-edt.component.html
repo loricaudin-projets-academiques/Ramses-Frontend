@@ -12,29 +12,39 @@
         </label>
         <label>
             Type :
-            <select [(ngModel)]="popupData.type">
-                <option value="MOVE">Déplacer le cours</option>
-                <option value="CHANGE">Modifier le cours</option>
-            </select>
-        </label>
-        <label>
-            Horaire :
-            <select [(ngModel)]="popupData.hour">
-                <option *ngFor="let hour of hours" [value]="hour">{{ hour }}</option>
+            <select [(ngModel)]="popupData.type" (change)="onChange(popupData.type)">
+                <option *ngFor="let modifType of modificationTypes | keyvalue" [value]="modifType.key">{{ modifType.value.label }}</option>
             </select>
         </label>
 
-        <!-- Affichage conditionnel de la salle si type == 'CHANGE' -->
-        <label *ngIf="popupData.type === 'CHANGE'">
+        <label *ngIf="popupData.type === 'MOVE'" for="dayInput">
+            Jour :
+            <input  id="dayInput" type="date" [(ngModel)]="popupData.day" [min]="minDate | date:'yyyy-MM-dd'" [max]="maxDate | date:'yyyy-MM-dd'" (change)="onDayChange()" />
+        </label>
+
+        <label id="room" *ngIf="popupData.type === 'CHANGE' || popupData.type === 'MOVE'"  style="display: none;">
             Salle :
-            <select [(ngModel)]="popupData.room">
-                <option *ngFor="let room of rooms" [value]="room">{{ room }}</option>
+            <select [(ngModel)]="popupData.room" (change)="onRoomChange()">
+                @if(popupData.type === 'CHANGE'){
+                    <option *ngFor="let room of rooms" [value]="room.name">{{ room.name }}</option>
+                }
+                @if(popupData.type === 'MOVE'){
+                    <option *ngFor="let room of roomsChange" [value]="room">{{ room }}</option>
+                }
             </select>
         </label>
+
+        <label id="hour" *ngIf="popupData.type === 'MOVE'" style="display: none;">
+            Horaire :
+            <select [(ngModel)]="popupData.hour">
+                <option *ngFor="let hour of hourChange" [value]="hour.start">{{ hour.start }} - {{ hour.end }}</option>
+            </select>
+        </label>
+        
 
         <div class="popup-actions">
             <button (click)="closePopup()">Annuler</button>
-            <button>Enregistrer</button>
+            <button (click)="addModifInDatabase()">Enregistrer</button>
         </div>
     </div>
 </div>

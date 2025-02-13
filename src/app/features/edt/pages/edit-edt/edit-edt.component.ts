@@ -7,6 +7,10 @@ import interactionPlugin from '@fullcalendar/interaction';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FullCalendarModule } from '@fullcalendar/angular';
+import { RoomService } from '../../services/room.service';
+import { UserService } from '../../../users/services/user.service';
+import { filter } from 'rxjs';
+import { min } from 'date-fns';
 
 @Component({
   selector: 'app-edit-edt',
@@ -16,21 +20,38 @@ import { FullCalendarModule } from '@fullcalendar/angular';
   styleUrl: './edit-edt.component.css',
 })
 export class EditEdtComponent implements OnInit {
-  currentUser = 'zissure';
+  rooms: any[] = [];
+  currentUser: any;
+  minDate: Date = new Date();
+  maxDate: Date = new Date();
+
+  roomsChange: any[] = [];
+  hourChange: any[] = [];
+
+  constructor(private readonly calendarService: CalendarService, private readonly roomService: RoomService, private readonly userService: UserService) {}
+
   modificationTypes = {
     MOVE: { label: 'Déplacer le cours' },
-    CHANGE: { label: 'Modifier le cours' },
+    CHANGE: { label: 'Modifier la salle' },
+    DELETE: { label: 'Supprimer le cours (en cours)' },
   };
 
-  rooms = [
-    'Salle informatique',
-    'Pas de préférence',
-    'Salle sans ordinateur',
-    '040',
-    ...Array.from({ length: 27 }, (_, i) => `S${(i + 1).toString().padStart(2, '0')}`),
+  getRooms(): any[] {
+    this.roomService.getRooms().subscribe((rooms) => {
+      this.rooms = rooms;
+    });
+
+    return this.rooms;
+  }
+
+  hours = [
+    { start: '08:00', end: '10:00' },
+    { start: '10:00', end: '12:00' },
+    { start: '14:00', end: '16:00' },
+    { start: '16:00', end: '18:00' },
   ];
 
-  hours = ['8h à 10h', '10h à 12h', '14h à 16h', '16h à 18h'];
+  best: any[] = [];
 
   events: EventInput[] = [];
   isPopupVisible = false;
@@ -39,6 +60,7 @@ export class EditEdtComponent implements OnInit {
     type: '' as keyof typeof this.modificationTypes,
     hour: '',
     room: '',
+    day: new Date(),
   };
 
   calendarOptions: CalendarOptions = {
@@ -52,7 +74,7 @@ export class EditEdtComponent implements OnInit {
     events: this.events,
     editable: true,
     selectable: true,
-    slotMinTime: '08:00:00',
+    slotMinTime: '07:00:00',
     slotMaxTime: '19:00:00',
     hiddenDays: [0],
     allDaySlot: false,
@@ -68,16 +90,100 @@ export class EditEdtComponent implements OnInit {
     },
   };
 
-  constructor(private calendarService: CalendarService) {}
+  onDayChange(){
+    this.roomsChange = [];
+    this.hourChange = [];
+    this.best = [];
+    const roomElement = document.getElementById('room');
+    if (roomElement) {
+      roomElement.style.display = 'block';
+    }
+
+    const hourElement = document.getElementById('hour');
+    if (hourElement) {
+      hourElement.style.display = 'block';
+    }
+
+    this.calendarService.getBestRoomAndHour(this.popupData.day.toString()).subscribe({
+      next: (data) => {
+        this.best = data;
+        data.forEach((element: { room: any; freeTimeSlots: any; }) => {
+          this.roomsChange.push(element.room);
+        });
+      }
+    });
+  }
+
+  onRoomChange() {
+    this.best = [];
+  
+    this.calendarService.getBestRoomAndHour(this.popupData.day.toString().replace('T', ' ').replace('Z', ''))
+      .subscribe({
+        next: (data) => {
+          this.best = data;
+  
+          this.roomsChange = [];
+          data.forEach((element: { room: any; freeTimeSlots: any; }) => {
+            this.roomsChange.push(element.room);
+          });
+  
+          const room = this.popupData.room;
+  
+          this.hourChange = this.best
+            .filter(element => element.room === room)
+            .flatMap(element => element.freeTimeSlots)
+            .map(slot => {
+              if (slot.start.substring(11, 16) === "08:00" && slot.end.substring(11, 16) === "18:00") {
+                return { start: 0, end: 0 };
+              } else {
+                return {
+                  start: slot.start.substring(11, 16),
+                  end: slot.end.substring(11, 16),
+                };
+              }
+            });
+  
+          if (this.hourChange.length > 0 && this.hourChange[0].start === 0 && this.hourChange[0].end === 0) {
+            this.hourChange = this.hours;
+          }
+        },
+        error: (err) => {
+          console.error("❌ Erreur lors de la récupération des données :", err);
+        }
+      });
+  }
+  
 
   ngOnInit() {
-    const icsUrl =
-      'https://adelb.univ-lyon1.fr/jsp/custom/modules/plannings/anonymous_cal.jsp?resources=6168&projectId=0&calType=ical&firstDate=2024-08-19&lastDate=2025-08-01';
+    this.getRooms();
 
-    this.calendarService.getCalendarEvents(icsUrl).subscribe({
+    this.minDate = new Date(Date.now());
+    this.maxDate = new Date(this.minDate);
+    this.maxDate.setMonth(this.maxDate.getMonth() + 1);
+
+    this.userService.currentUser$.pipe(
+      filter(user => user !== null)
+    ).subscribe(user => {
+      this.currentUser = user;
+    });
+
+    this.calendarService.getCalendarEvents({id: this.currentUser.id, role: this.currentUser.role}).subscribe({
       next: (events) => {
+        const colorCache: { [title: string]: string } = {};
         this.events = this.assignEventColors(events);
-        console.log('Evénements récupérés:', this.events);
+        this.events = this.events
+        .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
+        .map((event) => (
+          {
+            title: event['courseName'],
+            start: event['startTime'],
+            end: event['endTime'],
+            extendedProps: {
+              location: event['room'].name,
+              description: event['teacher'].firstName + ' ' + event['teacher'].lastName,
+            },
+          }
+        ));
         this.calendarOptions.events = [...this.events];
       },
       error: (err) => console.error('Erreur lors de la récupération des événements:', err),
@@ -86,11 +192,13 @@ export class EditEdtComponent implements OnInit {
 
   handleEventClick(info: any) {
     this.isPopupVisible = true;
+
     this.popupData = {
       title: info.event.title,
       type: 'MOVE',
       hour: info.event.start ? info.event.start.toTimeString().slice(0, 5) : '',
       room: info.event.extendedProps?.location || '',
+      day: info.event.start ? info.event.start.toISOString().split(' ')[0] : new Date().toISOString().split(' ')[0],
     };
   }
 
@@ -101,6 +209,7 @@ export class EditEdtComponent implements OnInit {
       type: '' as keyof typeof this.modificationTypes,
       hour: '',
       room: '',
+      day: new Date(),
     };
   }
 
@@ -127,5 +236,68 @@ export class EditEdtComponent implements OnInit {
         borderColor: colorCache[event.title as string],
       };
     });
+  }
+
+  addModifInDatabase() {
+    let info = {};
+    if(this.popupData.type === 'CHANGE') {
+      const eventStartTime = new Date(this.popupData.day);
+      const eventEndTime = new Date(eventStartTime);
+      eventStartTime.setHours(eventEndTime.getHours() - 1);
+      eventEndTime.setHours(eventEndTime.getHours() + 1);
+
+      const event = this.events.find(e => {
+        const eventTime = new Date(e.start as string);
+        return e.title === this.popupData.title && eventTime >= eventStartTime && eventTime <= eventEndTime;
+      });
+
+      if (event) {
+        info = { userId: this.currentUser.id, scheduleName: event.title, start: event.start, end: event.end, roomName: this.popupData.room, type: 'CHANGE' };
+      } else {
+        console.error('Événement non trouvé pour la mise à jour.');
+      }
+    } else if(this.popupData.type === 'MOVE') {
+      let eventStartTime = new Date(this.popupData.day);
+      let eventEndTime = new Date(eventStartTime);
+
+      eventStartTime.setHours(eventEndTime.getHours() - 1);
+      eventEndTime.setHours(eventEndTime.getHours() + 1);
+
+      eventStartTime = new Date(eventStartTime.toISOString());
+      eventEndTime = new Date(eventEndTime.toISOString());
+
+      const event = this.events.find(e => {
+        return e.title === this.popupData.title;
+      });
+      if (event) {
+        info = { userId: this.currentUser.id, scheduleName: event.title, start: event.start, end: event.end, roomName: this.popupData.room, type: 'MOVE' };
+      } else {
+        console.error('Événement non trouvé pour la mise à jour.');
+      }
+    }
+    
+    this.calendarService.createRequest(info).subscribe({
+      next: () => {
+        this.closePopup();
+        console.log('Requête de modification envoyée avec succès.');
+      },
+      error: (err) => {
+        console.error('Erreur lors de l\'envoi de la requête de modification:', err);
+      },
+    });
+  }
+
+  onChange(event: any) {
+    if(event === "CHANGE"){
+      const roomElement = document.getElementById('room');
+      if (roomElement) {
+        roomElement.style.display = 'block';
+      }
+    } else {
+      const roomElement = document.getElementById('room');
+      if (roomElement) {
+        roomElement.style.display = 'none';
+      }
+    }
   }
 }
