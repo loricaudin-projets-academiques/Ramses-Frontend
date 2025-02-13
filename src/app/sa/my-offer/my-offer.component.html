@@ -1,16 +1,5 @@
 <h2>Offres où vous avez postulé</h2>
 
 @for (offer of myOffers; track $index) {
-    <div class="card">
-        <div class="card-img-container">
-            <img class="card-img" src="https://img.freepik.com/vecteurs-premium/batiment-entreprise-illustration-vectorielle-bleu-clair_997502-1.jpg" alt="Card image cap">
-        </div>
-        <div class="card-body">
-            <h4 class="card-title">{{ offer.title }}</h4>
-            <h5 class="card-subtitle mb-2 text-muted">{{ offer.company }}</h5>
-            <p class="card-text">{{ offer.description }}</p>
-            <p class="card-status">{{ offer.status }}</p>
-            <button class="btn btn-primary" (click)="showOfferDetails(offer)">Détails</button>
-        </div>
-    </div>
+    <app-card-offer [offer]="offer" (click)="showOfferDetails(offer)"></app-card-offer>
 }

@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { OffreService } from '@sa/services/offre.service';
+import { CardOfferComponent } from '@sa/card-offer/card-offer.component';
 
 @Component({
   selector: 'app-offer-list',
   standalone: true,
+  imports: [CardOfferComponent],
   templateUrl: './offer-list.component.html',
   styleUrls: ['./offer-list.component.css']
 })
