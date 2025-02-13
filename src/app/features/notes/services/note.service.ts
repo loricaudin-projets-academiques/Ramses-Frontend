@@ -3,13 +3,22 @@ import {BaseapiService} from "../../../shared/services/baseapi.service";
 import {EMPTY, Observable} from "rxjs";
 import {Note} from "../models/note";
 import { CreateNote } from '../models/createNote';
+import {FormGroup} from "@angular/forms";
+import {Field} from "../../../shared/components/common-form/models/field";
+import {Option} from "../../../shared/components/common-form/models/option";
+import {Role} from "../../users/models/role";
+import {OptionsService} from "../../../shared/services/options.service";
+import {GroupService} from "../../groups/services/group.service";
 
 @Injectable({
   providedIn: 'root'
 })
 export class NoteService extends BaseapiService{
 
-  constructor() {
+  constructor(
+    private optionsService: OptionsService,
+    private groupService: GroupService,
+  ) {
     super();
   }
   private noteUrl = this.baseUrl + "/notes";
@@ -46,20 +55,47 @@ export class NoteService extends BaseapiService{
     }
   }
 
-
-
-  getAllNotesAdmin():Observable<Note[]> {
-    return this.http.get<Note[]>(`${this.noteUrl}/admin`, {
-      headers: this.headers
-    })
-  }
-
-  createNote(note: CreateNote, semestre: string): Observable<Note>  {
-
-    return this.http.post<Note>(this.noteUrl + semestre, note, {
+  createNote(note: any): Observable<Note>  {
+    return this.http.post<Note>(this.noteUrl, note, {
       headers: this.headers
     });
 
+  }
+
+  async resetInputs(form: FormGroup, fields: Field[]): Promise<{
+    groupOptions: Option[],
+  }> {
+    const optionsGroup = await this.optionsService.getGroupOptions();
+
+    fields[5].options = optionsGroup;
+
+    for (const field of fields) {
+      const input = document.getElementById(field.name) as HTMLInputElement;
+      if (input) {
+        input.value = field.default
+        input.defaultValue = field.default;
+        form.value[field.name] = field.default;
+      }
+    }
+
+    return {
+      groupOptions: optionsGroup,
+    }
+  }
+  onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[], optionsSubject: Option[]) {
+    switch (input.id) {
+      case "note-groupId":
+        this.groupService.getGroupById(parseInt(input.value)).subscribe({
+          next: group => {
+            const resourceIds = group.resourceModules?.map((resource) => resource.id);
+            fields[1].options = optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id) );
+          }
+        })
+
+        break;
+      default:
+        break;
+    }
   }
 
 }

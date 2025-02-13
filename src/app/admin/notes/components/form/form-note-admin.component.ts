@@ -8,6 +8,7 @@ import {Note} from "../../../../features/notes/models/note";
 import {Option} from "../../../../shared/components/common-form/models/option";
 import {Role} from "../../../../features/users/models/role";
 import {NoteAdminService} from "../../services/note-admin.service";
+import {NoteService} from "../../../../features/notes/services/note.service";
 
 @Component({
   selector: 'app-form-note-admin',
@@ -21,23 +22,39 @@ import {NoteAdminService} from "../../services/note-admin.service";
 export class FormNoteAdminComponent extends AbstractFormComponent implements OnInit {
   optionsGroup:Option[] = []
   optionsTeachers: Option[] = []
+  optionsSubject: Option[] = []
   @Input() note?:Note;
   constructor(
     private optionsService: OptionsService,
-    private notesAdminService: NoteAdminService
+    private notesAdminService: NoteAdminService,
+    private noteService: NoteService
   ) {
     super();
+  }
+  onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+    this.noteService.onInputChange(event.form, event.input, this.fields, this.optionsSubject);
   }
   async createFields() {
     this.optionsGroup = await this.optionsService.getGroupOptions();
     this.optionsTeachers = await this.optionsService.getUserOptions(Role.TEACHER)
+    this.optionsSubject = await this.optionsService.getResourceApogeeOptions();
     this.fields = [
       {
-        name: "note-subject",
-        type: InputType.Text,
+        name: "note-groupId",
+        type: InputType.Select,
+        label: "Groupe étudiant",
+        required: true,
+        default: this.note ? this.note.group.id : '',
+        options: this.optionsGroup,
+        detectChanges: true,
+      },
+      {
+        name: "note-subjectId",
+        type: InputType.Select,
         label: "Sujet",
         required: true,
-        default: this.note ? this.note.subject : '',
+        default: this.note ? this.note.subject.id : '',
+        options: [],
         detectChanges: false,
       },
       {
@@ -77,19 +94,11 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
         type: InputType.Select,
         label: "Professeur",
         required: true,
-        default: this.note ? this.note.assignedTeacher?.id : '',
+        default: this.note ? this.note.assignedTeacher.id : '',
         options: this.optionsTeachers,
         detectChanges: false,
       },
-      {
-        name: "note-groupId",
-        type: InputType.Select,
-        label: "Groupe étudiant",
-        required: true,
-        default: this.note ? this.note.group?.id : '',
-        options: this.optionsGroup,
-        detectChanges: false,
-      }
+
     ];
     this.nbInputs = this.fields.length
   }
@@ -119,7 +128,7 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
         observable.subscribe({
           next: async note => {
             this.errorMessage.emit(undefined)
-            this.successMessage.emit(`Note ${note.subject} (groupe: ${note.group.name} | professeur: ${note.assignedTeacher.casId}) ${this.type == 'create' ? 'crée' : 'modifié'} avec succes.`);
+            this.successMessage.emit(`Note ${note.subject.label} (groupe: ${note.group.name} | professeur: ${note.assignedTeacher.casId}) ${this.type == 'create' ? 'crée' : 'modifié'} avec succes.`);
             this.changeLoading.emit(false);
             this.updated.emit(note)
             await this.resetFields(form);

@@ -1,4 +1,9 @@
-<button data-modal-target="static-modal" data-modal-toggle="static-modal" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline cursor-pointer inline-block" type="button">
+<button id="btn-static-modal"
+        data-modal-target="static-modal"
+        data-modal-toggle="static-modal"
+        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline cursor-pointer inline-block"
+        type="button"
+        [ngStyle]="{'display': btnHide ? 'none' : 'block'}">
   {{labelButton}}
 </button>
 

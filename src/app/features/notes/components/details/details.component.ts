@@ -1,10 +1,11 @@
 import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {NoteService} from "../../services/note.service";
 import {Note} from "../../models/note";
 import {NoteComponent} from "../note/note.component";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {AuthService} from "../../../../core/services/auth.service";
+import {AbstractComponent} from "../../../../shared/components/common-component/abstract/abstract.component";
 
 @Component({
   selector: 'app-note-details',
@@ -16,16 +17,33 @@ import {AuthService} from "../../../../core/services/auth.service";
   templateUrl: './details.component.html',
   styleUrl: './details.component.css'
 })
-export class NoteDetailsComponent implements OnInit {
-  loading: boolean = false;
+export class NoteDetailsComponent extends AbstractComponent implements OnInit {
   note: Note | undefined;
-  errorMessage: string | undefined;
   id: number | null = null;
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private noteService: NoteService,
     private authService: AuthService,
   ) {
+    super();
+    this.titlePage = ''
+    this.menuItems = [
+      {
+        side: false,
+        type: 'back',
+        link: '/notes',
+      },
+      {
+        side: false,
+        type: 'edit',
+        onClick: () => {
+          if (this.note) {
+            this.router.navigate(['/notes', this.note.id, 'edit']);
+          }
+        }
+      }
+    ]
   }
   ngOnInit() {
     this.id = null;
@@ -46,6 +64,7 @@ export class NoteDetailsComponent implements OnInit {
       noteDetailsObservable.subscribe(
         note => {
           this.note = note;
+          this.titlePage = `<i class='fa-solid fa-book'></i> Détails de note ${note.subject} pour ${note.group.name} de ${note.assignedTeacher.casId}`
           this.loading = false;
           this.errorMessage = undefined;
         },

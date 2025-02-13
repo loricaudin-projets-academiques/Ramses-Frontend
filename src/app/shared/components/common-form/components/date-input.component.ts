@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 
 @Component({
@@ -39,11 +39,23 @@ import {FormControl, ReactiveFormsModule} from '@angular/forms';
   ],
   standalone: true
 })
-export class DateInputComponent {
+export class DateInputComponent implements OnInit {
   @Input() control!: FormControl;
   @Input() label!: string;
   @Input() id!: string;
-  @Input() type = 'text';
   @Input() required!: boolean;
   @Input() value!: string;
+  ngOnInit() {
+    if (this.id && this.value) {
+      setTimeout(() => {
+        const input = document.getElementById(this.id) as HTMLInputElement;
+        if (input) {
+          input.value = new Date(this.value).toISOString().split('T')[0];
+        }
+
+      },50)
+
+
+    }
+  }
 }

@@ -1,8 +1,6 @@
 import { Routes } from '@angular/router';
-import {NotesComponent} from "./features/notes/components/notes.component";
-import {NoteDetailsComponent} from "./features/notes/components/details/details.component";
-import { NoteEditComponent } from './features/notes/components/note-edit/note-edit.component';
 import {adminGuard} from "./core/guards/admin.guard";
+import {notesGuard} from "./core/guards/notes.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
 import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
 import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
@@ -12,12 +10,15 @@ import { RessourceFormComponent } from './features/ressource/component/ressource
 import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
 import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
 import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
+import {HomePageComponent} from "./home-page/home-page.component";
 
 export const routes: Routes = [
-  { path: 'note/teacher/:id', component: NotesComponent },
-  { path: 'note/:id/details', component: NoteDetailsComponent },
-  { path: 'note/:id/edit', component: NoteEditComponent },
-  { path: 'mesnotes', component: NotesComponent },
+  { path: '', component: HomePageComponent },
+  {
+    path: "notes",
+    loadChildren: ()=> import('./features/notes/notes-routing.module').then((m) => m.NotesRoutingModule),
+    canActivate: [notesGuard],
+  },
   {
     path: "admin",
     loadChildren: () => import('./admin/route/admin-routing.module').then((m) => m.AdminRoutingModule),

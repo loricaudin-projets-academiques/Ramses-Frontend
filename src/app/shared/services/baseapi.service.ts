@@ -12,9 +12,5 @@ export class BaseapiService {
   })
   constructor() { }
 
-  test (data: any) {
-    return this.http.post(`${this.baseUrl}/admin/users/csv`, data, {
-      headers:this.headers
-    })
-  }
+
 }
