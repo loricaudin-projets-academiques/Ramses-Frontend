@@ -6,6 +6,8 @@ import {NgSwitch, NgSwitchCase, NgSwitchDefault} from "@angular/common";
 import {TextInputComponent} from "./text-input.component";
 import {SelectInputComponent} from "./select-input.component";
 import {Option} from "../models/option";
+import { DateInputComponent } from './date-input.component';
+import { FileInputComponent } from './file-input.component';
 
 @Component({
   selector: 'app-dynamic-input',
@@ -49,6 +51,22 @@ import {Option} from "../models/option";
         [options]="options"
         (change)="onChange($event)"
       ></app-select-input>
+      <app-date-input
+        *ngSwitchCase="InputType.Date"
+        [control]="control"
+        [label]="label"
+        [id]="id"
+        [required]="required"
+        [value]="value"
+        (change)="onChange($event)"
+      ></app-date-input>
+      <app-file-input
+        *ngSwitchCase="InputType.File"
+        [label]="label"
+        [id]="id"
+        [required]="required"
+        (fileChanged)="onChangeFile($event)"
+      ></app-file-input>
       <div *ngSwitchDefault>Type d'input non pris ou pas en encore pris en charge : {{ type }}</div>
     </ng-container>
   `,
@@ -60,6 +78,8 @@ import {Option} from "../models/option";
     NgSwitchDefault,
     TextInputComponent,
     TextInputComponent,
+    DateInputComponent,
+    FileInputComponent,
     SelectInputComponent
   ],
   standalone: true
@@ -82,4 +102,7 @@ export class DynamicInputComponent {
     this.inputChanged.emit(target);
   }
 
+  onChangeFile(value: any) {
+    this.inputChanged.emit(value);
+  }
 }

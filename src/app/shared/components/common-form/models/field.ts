@@ -12,3 +12,5 @@ export interface Field {
   control?: FormControl,
   options?: Option[],
 }
+
+export { InputType };

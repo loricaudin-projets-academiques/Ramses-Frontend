@@ -1,148 +1,153 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Absence, AbsenceStatus } from './absence.model';
 import { AbsenceService } from './absence.service';
-import { User } from '../features/users/models/user';
+import { CommonFormComponent } from '../shared/components/common-form/common-form.component';
+import { Field, InputType } from '../shared/components/common-form/models/field';
+import { Role } from '../features/users/models/role'; 
+import { Absence, AbsenceStatus } from './absence.model';
+import { Motif } from '../features/absences/models/Motif';
+import { formatDate } from '@angular/common';
 
 @Component({
-    selector: 'app-absence-form',
-    templateUrl: './absence-form.component.html',
-    styleUrls: ['./absence-form.component.scss']
+  selector: 'app-absence-form',
+  standalone: true,
+  imports: [CommonFormComponent],
+  templateUrl: './absence-form.component.html',
 })
 export class AbsenceFormComponent implements OnInit {
-    absenceForm: FormGroup = new FormGroup({});
-    submitting = false;
-    errorMessage: string | null = null;
-    successMessage: string | null = null;
+  absenceForm: FormGroup = new FormGroup({});
+  submitting = false;
+  errorMessage: string | null = null;
+  successMessage: string | null = null;
 
-    motifOptions: string[] = [
-        'Maladie',
-        'Rendez-vous médical',
-        'Événement familial',
-        'Formation',
-        'Autre'
-    ];
+  // Champs pour le formulaire
+  fields: Field[] = [];
 
-    constructor(
-        private fb: FormBuilder,
-        private absenceService: AbsenceService
-    ) { }
+  constructor(
+    private fb: FormBuilder,
+    private absenceService: AbsenceService
+  ) {}
 
-    ngOnInit(): void {
-        this.initializeForm();
-    }
+  ngOnInit(): void {
+    this.initializeForm();
+    this.initializeFields();
+  }
 
-    private initializeForm(): void {
-        this.absenceForm = this.fb.group({
-            date: [null, [Validators.required]],
-            motif: [null, [Validators.required]],
-            justificatif: [null],
-            enseignantId: [null, [Validators.required, Validators.min(1)]],
-            commentaire: ['', [Validators.maxLength(500)]]
-        });
-    }
+  // Initialisation du formulaire avec Angular FormBuilder
+  initializeForm(): void {
+    this.absenceForm = this.fb.group({
+      userCasId: ['', Validators.required],
+      userRole: [Role.STUDENT, Validators.required],
+    });
+  }
 
-    isFieldInvalid(fieldName: string): boolean {
-        const field = this.absenceForm.get(fieldName);
-        return field ? (field.invalid && (field.dirty || field.touched)) : false;
-    }
+  // Initialisation des champs pour CommonFormComponent
+  initializeFields(): void {
+    // Champ texte id univ
+    this.fields.push({
+      name: 'abs-id',
+      type: InputType.Text,
+      label: 'Identifiant Universitaire de l\'étudiant absent',
+      required: true,
+      default: '',
+      detectChanges: false
+    });
 
-    getErrorMessage(fieldName: string): string {
-        const control = this.absenceForm.get(fieldName);
+    // Champ texte date abs debut
+    this.fields.push({
+        name: 'abs-dateD',
+        type: InputType.Date,
+        label: 'Date du premier jour d\'absence',
+        required: true,
+        default: '',
+        detectChanges: false
+      });
 
-        if (!control || !control.errors) {
-            return '';
-        }
+    // Champ texte date abs fin
+    this.fields.push({
+      name: 'abs-dateF',
+      type: InputType.Date,
+      label: 'Date du dernier jour d\'absence',
+      required: true,
+      default: '',
+      detectChanges: false
+    });
 
-        const errors = control.errors;
+    // Motif abs
+    // Options pour le champ select
+    const motifOptions = Object.values(Motif).map((motif) => ({
+      id: motif,
+      name: motif,
+    }));
 
-        if (errors['required']) {
-            return 'Ce champ est obligatoire';
-        }
-        if (errors['min']) {
-            return 'La valeur doit être supérieure à 0';
-        }
-        if (errors['maxlength']) {
-            return `Le texte ne doit pas dépasser ${errors['maxlength'].requiredLength} caractères`;
-        }
+    this.fields.push({
+      name: 'abs-motif',
+      type: InputType.Select,
+      label: 'Motif de l\'absence',
+      required: true,
+      options: motifOptions,
+      default: Motif.MALADIE,
+      detectChanges: false
+    });
 
-        return 'Ce champ contient une erreur';
-    }
+    // Champ justificatifs
+    this.fields.push({
+      name: 'abs-justif',
+      type: InputType.File,
+      label: 'Justificatif de l\'absence',
+      required: true,
+      default: '',
+      detectChanges: false
+    });
 
-    handleFileInput(event: Event): void {
-        const fileInput = event.target as HTMLInputElement;
-        const file = fileInput.files?.[0];
+    // Options pour le champ select
+    const optionsRole = Object.values(Role).map((role) => ({
+      id: role,
+      name: role,
+    }));
 
-        if (file) {
-            // Vérification de la taille du fichier (5MB max)
-            const maxSize = 5 * 1024 * 1024; // 5MB en octets
-            if (file.size > maxSize) {
-                this.errorMessage = 'Le fichier ne doit pas dépasser 5MB';
-                fileInput.value = '';
-                return;
-            }
+    // Champ select Role
+    this.fields.push({
+        name: 'user-role',
+        type: InputType.Select,
+        label: 'Role',
+        required: true,
+        default: Role.STUDENT,
+        options: optionsRole,
+        detectChanges: false
+      });
+  }
 
-            // Vérification du type de fichier
-            const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
-            if (!allowedTypes.includes(file.type)) {
-                this.errorMessage = 'Format de fichier non supporté. Utilisez JPG, PNG ou PDF';
-                fileInput.value = '';
-                return;
-            }
-
-            this.absenceForm.patchValue({
-                justificatif: file
-            });
-        }
-    }
-
-    async onSubmit(): Promise<void> {
-        if (this.absenceForm.invalid || this.submitting) {
-            return;
-        }
-
+  // Soumission du formulaire
+    onSubmit(formValue: any): void {
         this.submitting = true;
-        this.errorMessage = null;
-        this.successMessage = null;
 
-        try {
-            const formValue = this.absenceForm.value;
+        // Nettoyer les clés du formulaire
+        const cleanedValues = Object.entries(formValue).reduce((acc, [key, value]) => {
+            const newKey = key.replace(/^user-/, ''); 
+            acc[newKey] = value;
+            return acc;
+        }, {} as Record<string, any>);
 
-            const absence: Absence = {
-                id: formValue.id,
-                date: formValue.date,
-                motif: formValue.motif,
-                justificatif: formValue.justificatif,
-                status: AbsenceStatus.EN_ATTENTE,
-                enseignant: { id: formValue.enseignantId } as User
-            };
+        // Construire un objet conforme au type `Absence`
+        const absence: Absence = {
+            id: cleanedValues['id'] || null,
+            date: cleanedValues['date'] || new Date(),
+            motif: cleanedValues['motif'] || '',
+            status: cleanedValues['status'] || AbsenceStatus.EN_ATTENTE,
+            enseignant: cleanedValues['enseignant'] || null
+        };
 
-            const createdAbsence = await this.absenceService.createAbsence(absence).toPromise();
-
-            this.successMessage = 'Demande d\'absence enregistrée avec succès';
-            this.absenceForm.reset();
-            this.absenceForm.markAsPristine();
-            this.absenceForm.markAsUntouched();
-
-        } catch (error: any) {
-            this.errorMessage = error.message || 'Une erreur est survenue lors de l\'enregistrement de l\'absence';
-            console.error('Erreur lors de la création de l\'absence:', error);
-        } finally {
-            this.submitting = false;
-        }
-    }
-
-    resetForm(): void {
-        this.absenceForm.reset();
-        this.errorMessage = null;
-        this.successMessage = null;
-        this.absenceForm.markAsPristine();
-        this.absenceForm.markAsUntouched();
-    }
-
-    // Méthode appelée lors de la fermeture des messages d'alerte
-    dismissAlert(): void {
-        this.errorMessage = null;
-        this.successMessage = null;
+        // Appel au service pour enregistrer l'absence
+        this.absenceService.createAbsence(absence).subscribe({
+            next: () => {
+                this.successMessage = 'Absence ajoutée avec succès.';
+                this.submitting = false;
+            },
+            error: (error) => {
+                this.errorMessage = 'Une erreur est survenue : ' + error.message;
+                this.submitting = false;
+            },
+        });
     }
 }

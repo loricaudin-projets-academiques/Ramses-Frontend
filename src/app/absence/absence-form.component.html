@@ -1,7 +1,9 @@
-<div class="absence-form-container">
+<app-common-form submitValue="Ajouter" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+
+<!--<div class="absence-form-container">
     <h2>Formulaire de Déclaration d'Absence</h2>
     
-    <form [formGroup]="absenceForm" (ngSubmit)="onSubmit()" class="absence-form">
+    <form (ngSubmit)="onSubmit()" class="absence-form">
       <div class="form-group">
         <label for="date">Date de l'absence</label>
         <input 
@@ -34,15 +36,15 @@
         </div>
       </div>
   
-      <div class="form-group">
-        <label for="justificatif">Justificatif (optionnel)</label>
-        <input 
-          type="file" 
-          id="justificatif" 
-          formControlName="justificatif" 
-          class="form-control-file"
-        >
-      </div>
+        <div class="form-group">
+          <label for="justificatif">Justificatif (optionnel)</label>
+          <input 
+            type="file" 
+            id="justificatif" 
+            formControlName="justificatif" 
+            class="form-control-file"
+          >
+        </div>
   
       <div class="form-group">
         <label for="enseignantId">ID de l'enseignant</label>
@@ -76,4 +78,4 @@
       </div>
     </form>
   </div>
-  
+-->
