@@ -16,7 +16,7 @@ import {Role} from "../../../users/models/role";
 })
 export class NotifierComponent implements OnInit {
   notes: Note[] = [];
-  showNotifications = true;
+  showNotifications = false;
 
   constructor(private noteService: NoteService, private userService: UserService, private router: Router) {}
 

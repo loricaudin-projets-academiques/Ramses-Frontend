@@ -5,6 +5,7 @@ import { User } from "../../../features/users/models/user";
 import { TitleCasePipe } from "@angular/common";
 import { Role } from "../../../features/users/models/role";
 import { RouterLink } from "@angular/router";
+import { NotifierComponent } from '../../../features/notes/components/notifier/notifier.component';
 
 @Component({
   selector: 'app-header',
@@ -12,7 +13,8 @@ import { RouterLink } from "@angular/router";
   imports: [
     ReactiveFormsModule,
     TitleCasePipe,
-    RouterLink
+    RouterLink,
+    NotifierComponent
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
@@ -29,5 +31,4 @@ export class HeaderComponent {
   logout(): void {
     this.authService.logout();
   }
-
 }
