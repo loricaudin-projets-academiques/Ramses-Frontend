@@ -21,6 +21,7 @@ import { NotifierComponent } from '../../../features/notes/components/notifier/n
 })
 export class HeaderComponent {
   srcLogo = 'icon/logo.png';
+  menuOpen = false;
 
   @Input() currentUser: User | null = null;
   protected readonly Role = Role;
@@ -30,5 +31,9 @@ export class HeaderComponent {
 
   logout(): void {
     this.authService.logout();
+  }
+
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
   }
 }
