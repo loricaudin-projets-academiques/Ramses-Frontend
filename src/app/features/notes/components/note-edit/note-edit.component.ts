@@ -6,59 +6,95 @@ import {LoadingComponent} from "../../../../shared/components/loading/loading.co
 import {NoteComponent} from "../note/note.component";
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {AuthService} from "../../../../core/services/auth.service";
+import {AbstractComponent} from "../../../../shared/components/common-component/abstract/abstract.component";
+import {FormNoteComponent} from "../form/form-note.component";
+import {User} from "../../../users/models/user";
+import {filter} from "rxjs";
+import {UserService} from "../../../users/services/user.service";
 
 @Component({
   selector: 'app-note-details',
   standalone: true,
   imports: [
-    LoadingComponent,
-    NoteComponent,
-    CommonComponentComponent
+    CommonComponentComponent,
+    FormNoteComponent
   ],
   templateUrl: './note-edit.component.html',
   styleUrl: './note-edit.component.css'
 })
-export class NoteEditComponent implements OnInit {
-  loading: boolean = false;
+export class NoteEditComponent extends AbstractComponent implements OnInit {
   note: Note | undefined;
-  errorMessage: string | null = null;
+  user!: User;
   id: number | null = null;
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private noteService: NoteService,
-    private authService: AuthService,
+    private userService: UserService,
   ) {
+    super();
+    this.menuItems = [
+      {
+        side: false,
+        type: 'back',
+        onClick: () => {
+          if (this.note) {
+            this.router.navigate(['/notes', this.note.id, 'details']);
+          }
+        }
+      },
+      {
+        side: false,
+        type: 'save',
+        onClick: () => {
+          if (this.note) {
+            const btn =document.getElementById('notesubmit')
+            if (btn) {
+              btn.click();
+            }
+          }
+        }
+      },
+    ]
   }
 
+  onUpdateNote(note:Note) {
+    this.router.navigate(['/notes', note.id, 'details']);
+  }
 
   ngOnInit() {
-    this.id = null;
-    this.note = undefined;
-    this.loading = true;
-    this.errorMessage = null;
-    const noteId = this.route.snapshot.paramMap.get('id');
-    if (noteId) {
-      this.id = parseInt(noteId);
-      if (isNaN(this.id)) {
+    this.userService.currentUser$.pipe(
+      filter(user => user !== null)
+    ).subscribe(user => {
+      this.id = null;
+      this.note = undefined;
+      this.loading = true;
+      this.user = user;
 
-        this.id = null;
-        this.errorMessage = 'Mauvais ID';
-        this.loading = false;
-      }
-    }
-    const noteDetailsObservable = this.noteService.getNoteDetails(this.id);
-    if (noteDetailsObservable) {
-      noteDetailsObservable.subscribe(
-        note => {
-          this.note = note;
-          this.loading = false;
-        },
-        error => {
-          console.error('Erreur lors du chargement de la note:', error);
-          this.errorMessage = this.authService.getErrorMessage(error);
+      const noteId = this.route.snapshot.paramMap.get('id');
+      if (noteId) {
+        this.id = parseInt(noteId);
+        if (isNaN(this.id)) {
+          this.id = null;
+          this.errorMessage = 'Mauvais ID';
           this.loading = false;
         }
-      )
-    }
+      }
+      const noteDetailsObservable = this.noteService.getNoteDetails(this.id);
+      if (noteDetailsObservable) {
+        noteDetailsObservable.subscribe({
+          next: (note) => {
+            this.note = note;
+            this.titlePage = `<i class='fa-solid fa-book'></i> Edition de ${note.subject} pour ${note.group.name} de ${note.assignedTeacher.casId}`
+            this.loading = false;
+          },
+          error: (error) => {
+            this.errorMessage = error.error.message;
+            this.loading = false;
+          }
+        });
+      }
+    });
+
   }
 }

@@ -36,8 +36,11 @@ export class NotesComponent extends AbstractComponent implements OnInit {
       side:false,
       type: 'save',
       onClick: () => {
-
-      }
+        const submit = document.getElementById('notesubmit');
+        if (submit) {
+          submit.click();
+        }
+      },
     }
   ]
   constructor(
@@ -85,7 +88,7 @@ export class NotesComponent extends AbstractComponent implements OnInit {
         this.id = parseInt(tmpId);
         if (isNaN(this.id)) {
           this.id = null;
-          this.router.navigate(['/mesnotes']);
+          this.router.navigate(['/notes']);
         }
       }
       this.noteService.getNotesOfTeacher(this.id).subscribe(
