@@ -1,0 +1,43 @@
+<app-background-animation></app-background-animation>
+
+
+<div class="form-container">
+  <h2>Créer une offre</h2>
+  <form [formGroup]="offerForm" (ngSubmit)="onSubmit()">
+    <div class="form-field">
+      <label for="title">Titre</label>
+      <input id="title" formControlName="title" type="text" />
+    </div>
+    <div class="form-field">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description"></textarea>
+    </div>
+    <div class="form-field">
+      <label for="company">Entreprise</label>
+      <input id="company" formControlName="company" type="text" />
+    </div>
+    <div class="form-field">
+      <label for="location">Localisation</label>
+      <input id="location" formControlName="location" type="text" />
+    </div>
+    <div class="form-field">
+      <label for="contractType">Type de contrat</label>
+      <select id="contractType" formControlName="contractType">
+        <option value="" disabled>Choisissez un type</option>
+        <option *ngFor="let ct of contractTypes" [value]="ct">{{ ct }}</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="startDate">Date de début</label>
+      <input id="startDate" formControlName="startDate" type="date" />
+    </div>
+    <div class="form-field">
+      <label for="duration">Durée (en semaines)</label>
+      <input id="duration" formControlName="duration" type="number" min="1" />
+    </div>
+    <button type="submit" [disabled]="loading">Créer l'offre</button>
+  </form>
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+</div>

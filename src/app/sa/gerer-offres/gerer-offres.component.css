@@ -1,0 +1,45 @@
+/* Style commun */
+.banner {
+  background-color: #FFE48A;
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.dashboard-container {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+
+/* Grille pour les boutons (options) */
+.options-grid {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Boutons d'option */
+.option-card {
+  flex: 1;
+  background-color: rgba(255, 228, 138, 0.8);
+  border: none;
+  border-radius: 12px; /* coins arrondis */
+  padding: 2rem;
+  text-align: center;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.option-card:hover {
+  transform: translateY(-5px);
+  background-color: #FFC107; /* une teinte plus soutenue au survol */
+}
+
+/* Si vous utilisez un router-outlet dans ce composant */
+router-outlet {
+  margin-top: 1rem;
+}

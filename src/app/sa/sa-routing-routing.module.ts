@@ -4,22 +4,28 @@ import { StagesDashboardComponent } from '@sa/stages-dashboard/stages-dashboard.
 import { OfferListComponent } from '@sa/offer-list/offer-list.component';
 import { MyOfferComponent } from '@sa/my-offer/my-offer.component';
 import { OfferProfilComponent } from '@sa/offer-profil/offer-profil.component';
+import { GererOffresComponent } from '@sa/gerer-offres/gerer-offres.component';
+import { CreerOffreComponent } from '@sa/creer-offre/creer-offre.component';
+import { GererOffresExistantesComponent } from '@sa/gerer-offres-existantes/gerer-offres-existantes.component';
+import { EditOfferComponent } from '@sa/edit-offer/edit-offer.component';
+
 const routes: Routes = [
   {
     path: '',
     component: StagesDashboardComponent,
     children: [
+      { path: 'liste-offres', component: OfferListComponent },
+      { path: 'mes-candidatures', component: MyOfferComponent },
+      { path: 'mon-profil', component: OfferProfilComponent },
       {
-        path: 'liste-offres',
-        component: OfferListComponent
-      },
-      {
-        path: 'mes-candidatures',
-        component: MyOfferComponent
-      },
-      {
-        path: 'mon-profil',
-        component: OfferProfilComponent
+        path: 'gerer-offres',
+        component: GererOffresComponent,
+        children: [
+          { path: 'creer-offre', component: CreerOffreComponent },
+          { path: 'gerer-offres-existantes', component: GererOffresExistantesComponent },
+          { path: 'edit/:id', component: EditOfferComponent },
+          { path: '', redirectTo: 'creer-offre', pathMatch: 'full' }
+        ]
       }
     ]
   }
