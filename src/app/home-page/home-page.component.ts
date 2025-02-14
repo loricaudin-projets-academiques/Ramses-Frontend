@@ -15,6 +15,8 @@ import {NgIf} from "@angular/common";
 import {RouterLink} from "@angular/router";
 import {NoteAdminService} from "../admin/notes/services/note-admin.service";
 import {AbsenceService} from "../features/absence/service/absence.service";
+import {OffreService} from "@sa/services/offre.service";
+import {OffreModel} from "@sa/models/offre-model";
 
 @Component({
   selector: 'app-home-page',
@@ -31,6 +33,7 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
   currentUser?: User;
   countNotes: number = 0;
   countAbs: number = 0;
+  countSa: number = 0;
   headers: string[] = [
     'Modules'
   ]
@@ -39,6 +42,7 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
     private absenceService: AbsenceService,
     private noteService: NoteService,
     private noteAdminService: NoteAdminService,
+    private offreService: OffreService
   ) {
     super();
     this.titlePage = '<i class="fa-solid fa-house"></i> Acceuil'
@@ -52,6 +56,27 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
       filter(user => user !== null)
     ).subscribe(user => {
         this.currentUser = user;
+        if (user.role == Role.STUDENT) {
+            this.offreService.getOffresByStudent().subscribe({
+              next: offres => {
+                this.countSa = offres.length;
+              },
+              error: (err) => {
+                this.countSa = 0;
+                this.errorMessage = err.error.message;
+              }
+            })
+        } else {
+          this.offreService.getAllOffres().subscribe({
+            next: offres => {
+              this.countSa = offres.length;
+            },
+            error: (err) => {
+              this.countSa = 0;
+              this.errorMessage = err.error.message;
+            }
+          })
+        }
         if (user.role != Role.ADMIN) {
           this.absenceService.getAbsencesByUserId(user.id).subscribe({
             next: (data) => {

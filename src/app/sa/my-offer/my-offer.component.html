@@ -1,0 +1,5 @@
+<h2>Offres où vous avez postulé</h2>
+
+@for (offer of myOffers; track $index) {
+    <app-card-offer [offer]="offer" (click)="showOfferDetails(offer)"></app-card-offer>
+}

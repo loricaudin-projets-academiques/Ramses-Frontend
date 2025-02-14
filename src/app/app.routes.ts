@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import {adminGuard} from "./core/guards/admin.guard";
-import {notesGuard} from "./core/guards/notes.guard";
+import {adminGuard} from "@core/guards/admin.guard";
+import {notesGuard} from "@core/guards/notes.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
 import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
 import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
@@ -14,6 +14,7 @@ import { MaquetteEditFormComponent } from './features/maquette/component/maquett
 import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
 import {HomePageComponent} from "./home-page/home-page.component";
 import { AbsenceEditComponent } from './features/absence/components/absence-edit/absence-edit.component';
+import { PageNotFoundComponent } from '@shared/components/page-not-found/page-not-found.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -88,6 +89,18 @@ export const routes: Routes = [
         component: AbsenceEditComponent,
        }
     ]
+  },
+
+  {
+    path: "stages",
+    loadChildren: () => import('./sa/sa-routing.module').then((m) => m.SaRoutingModule),
+  },
+
+
+  // Add the error 404 route
+  {
+    path: '**',
+    component: PageNotFoundComponent
   },
 
 ];
