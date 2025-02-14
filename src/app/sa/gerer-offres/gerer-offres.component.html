@@ -1,0 +1,18 @@
+<app-background-animation></app-background-animation>
+
+<div class="banner">
+  Gestion des offres
+</div>
+
+<div class="dashboard-container">
+  <div class="options-grid">
+    <button class="option-card" [routerLink]="['creer-offre']">
+      <h3>Créer une offre</h3>
+    </button>
+    <button class="option-card" [routerLink]="['gerer-offres-existantes']">
+      <h3>Gérer les offres existantes</h3>
+    </button>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

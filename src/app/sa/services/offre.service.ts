@@ -26,4 +26,23 @@ export class OffreService extends BaseapiService{
       headers: this.headers
     });
   }
+
+  createOffer(offerData: any): Observable<OffreModel> {
+    return this.http.post<OffreModel>(`${this.offreUrl}`, offerData, { headers: this.headers });
+  }
+
+  deleteOffer(offerId: number): Observable<OffreModel> {
+    return this.http.delete<OffreModel>(`${this.offreUrl}/${offerId}`, { headers: this.headers });
+  }
+
+  updateOffer(offerId: number, offerData: any): Observable<OffreModel> {
+    return this.http.put<OffreModel>(`${this.offreUrl}/${offerId}`, offerData, { headers: this.headers });
+  }
+
+  getOfferById(offerId: number): Observable<OffreModel> {
+    return this.http.get<OffreModel>(`${this.offreUrl}/${offerId}`, { headers: this.headers });
+  }
+  
+  
+
 }
