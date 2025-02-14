@@ -40,9 +40,9 @@ export class OffreService extends BaseapiService{
   }
 
   getOfferById(offerId: number): Observable<OffreModel> {
-    return this.http.get<OffreModel>(`${this.offreUrl}/${offerId}`, { headers: this.headers });
+    return this.http.get<OffreModel>(`${this.offreUrl}/${offerId}/details`, { headers: this.headers });
   }
-  
-  
+
+
 
 }
