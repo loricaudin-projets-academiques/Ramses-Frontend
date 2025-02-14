@@ -1,10 +1,12 @@
 @if (currentUser) {
     <div id="top-header" class="p-3 flex justify-between items-center shadow-md">
-      <!-- Partie gauche : Utilisateur et Déconnexion -->
       <div class="flex items-center gap-1">
         <img src="icon.svg" alt="Logo" class="h-8">
         <p class="text-cyan-700 ml-4">Bonjour {{ currentUser.firstName | titlecase }} {{ currentUser.lastName | titlecase }}
         </p>
+        <div class="relative pl-2">
+          <app-notifier></app-notifier>
+        </div>
       </div>
 
       <div class="flex justify-center items-center gap-3">
@@ -30,19 +32,23 @@
       </div>
     </div>
 
-    <div id="bot-header" class="bg-transparent bg-yellow-50 border border-yellow-200 shadow-md">
+  <div id="bot-header" class="bg-transparent bg-yellow-50 border border-yellow-200 shadow-md">
+    <!-- Icône du menu -->
+    <div class="cursor-pointer p-4" (click)="menuOpen = !menuOpen">
+      <i class="fas fa-bars text-2xl"></i>
+    </div>
 
-      <div id="dropdownHeader" class=" rounded-lg p-4 w-full">
+    @if (menuOpen) {
+      <div id="dropdownHeader" class="rounded-lg p-4 w-full">
         <div class="flex justify-center gap-4">
+          <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+             [routerLink]="['/stages']">
+            Stages/Alternances
+          </a>
           @if (currentUser.role != Role.STUDENT) {
             <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-               [routerLink]="['/mesnotes']">
+               [routerLink]="['/notes']">
               Notes
-            </a>
-          } @else {
-            <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-               [routerLink]="['/']">
-              Aller sur Tomuss
             </a>
           }
           <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
@@ -54,10 +60,21 @@
             Emploi du temps
           </a>
           <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-             [routerLink]="['/redirection']">
-            Exemple
+             [routerLink]="['/planning']">
+            Planning
           </a>
+          <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+             [routerLink]="['/ressource']">
+            Ressources
+          </a>
+          <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+             [routerLink]="['/absences']">
+            Absences
+          </a>
+
         </div>
       </div>
-    </div>
+    }
+  </div>
+
 }

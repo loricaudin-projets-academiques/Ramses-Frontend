@@ -35,6 +35,7 @@ export class RgpdLogListComponent extends AbstractManagementRgpd {
       this.rgpdLogService.fetchAllRgpdLogByUser(data).subscribe(data => {
         this.rgpdLogList = data;
         this.isLoading = false;
+        console.log(data)
       });
     });
   }

@@ -48,9 +48,9 @@ export class NoteComponent {
       }
 
       console.log(this.note?.depositDateTime);
-      
+
     }
-    
+
 
     onSubmit(): void {
       if (this.noteEditFormGroup.valid && this.note) {
@@ -62,7 +62,7 @@ export class NoteComponent {
           description: this.noteEditFormGroup.value.description,
           isDeposited: this.noteEditFormGroup.value.estDepose,
         };
-    
+
         this.noteService.editNoteDetails(this.note.id, updatedNote).subscribe({
           next: (response) => {
             console.log('Informations changées avec succès:', response);
@@ -75,9 +75,9 @@ export class NoteComponent {
         console.error('Formulaire non valide');
       }
 
-      this.router.navigate(["mesnotes"])
+      this.router.navigate(["notes"])
     }
-    
+
 
 
     flipDepositCheck(): void {
@@ -86,7 +86,7 @@ export class NoteComponent {
         this.noteEditFormGroup.patchValue({ estDepose: this.note.isDeposited }); // juste pour etre sûr
       }
     }
-    
-    
-    
+
+
+
 }

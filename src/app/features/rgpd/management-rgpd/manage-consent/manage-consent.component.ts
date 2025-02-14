@@ -86,8 +86,11 @@ export class ManageConsentComponent extends AbstractManagementRgpd {
   openPopConsent(id: number): void {
     if (id === 1) {
       this.popupRgpdService.openPopLawRgpd();
-    } else {
-      this.popupRgpdService.openPopupConsent(id - 1);
+    } else if (id === 2) {
+      this.popupRgpdService.openPopupWarningRgpd();
+    }
+    else {
+      this.popupRgpdService.openPopupConsent(id - 2);
     }
   }
 

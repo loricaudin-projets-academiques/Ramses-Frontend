@@ -1,8 +1,14 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-people-group\'></i> Groupe ' + group?.name">
-  @if (fields.length == 2) {
-    <div style="width: 60%; margin: auto">
-      <app-common-form entityName="group" submitValue="Modifier" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
-    </div>
+<app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-people-group\'></i> Groupe ' + group?.name">
+  @if (group) {
+    <app-form-group-admin
+      (errorMessage)="onChangeSoftErrorMessage($event)"
+      (successMessage)="onChangeSuccessMessage($event)"
+      (changeLoading)="onChangeSoftLoading($event)"
+      (updated)="onUpdateGroup($event)"
+      [group]="group"
+      type="update"
+    />
   }
+
 
 </app-common-component>

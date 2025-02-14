@@ -1,12 +1,15 @@
+<app-ask-verif-consent [message]="messageNotConsent" [displayButton]="true" [nameFirstButton]="nameFirstButton"
+    [nameSecondButton]="nameSecondButton" (emitFirstButton)="openFirstPopUp()"
+    (emitSecondButton)="openSecondPopUp()"></app-ask-verif-consent>
 <div class="containerDeleteData">
     @if(popUpWarningIsDisplayed && operation) {
-        <div class="containerPopUpWarning">
-            <p>{{operation.message}}<br> Êtes-vous sûr de continuer ? </p>
-            <div class="containerButton">
-                <button (click)="askForDelete()">Oui</button>
-                <button (click)="notDisplayPopUpWarning()">Non</button>
-            </div>
+    <div class="containerPopUpWarning">
+        <p>{{operation.message}}<br> Êtes-vous sûr de continuer ? </p>
+        <div class="containerButton">
+            <button (click)="askForDelete()">Oui</button>
+            <button (click)="notDisplayPopUpWarning()">Non</button>
         </div>
+    </div>
     }
     <p class="title">Quelles données voulez-vous supprimer ?</p>
     <div class="containerActionDeleteList">

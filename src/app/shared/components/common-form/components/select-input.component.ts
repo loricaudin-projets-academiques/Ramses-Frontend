@@ -46,7 +46,7 @@ export class SelectInputComponent {
   @Input() control!: FormControl;
   @Input() label!: string;
   @Input() id!: string;
-  @Input() type: string = 'text';
+  @Input() type = 'text';
   @Input() required!: boolean;
   @Input() value!: string;
   @Input() options?: Option[];

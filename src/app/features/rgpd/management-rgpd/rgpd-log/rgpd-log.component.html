@@ -3,7 +3,7 @@
     <img [src]="srcImageDelete" alt="btDelete" class="imgDelete" (click)="onClickCancelLog()">
     }
     <div class="containerTitle"
-        [ngClass]="{'darkYellowBackground': rgpdLog.type === 1, 'clearYellowBackground' : rgpdLog.type === 2, 'greyYellowBackground' : rgpdLog.type != 1 && rgpdLog.type != 2} ">
+        [ngClass]="{'darkYellowBackground': rgpdLog.type === 1, 'clearYellowBackground' : rgpdLog.type === 2, 'greyYellowBackground' : rgpdLog.type === 3, 'veryClearYellowBackground' : rgpdLog.type === 4} ">
         <p>{{ rgpdLog.title }}</p>
     </div>
     <div class="containerInfoLog">

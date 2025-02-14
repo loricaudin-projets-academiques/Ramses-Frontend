@@ -1,0 +1,125 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterModule, Router } from '@angular/router';
+import { PlanificationService } from '../../service/planification.service';
+import { RessourceService } from '../../../ressource/service/ressource.service';
+import { Ressource } from '../../../ressource/models/ressource.model';
+import { Planification } from '../../models/planification.model';
+import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
+import { MaquetteService } from '../../../maquette/service/maquette.service';
+import { finalize } from 'rxjs';
+
+@Component({
+  selector: 'app-planning-grid',
+  standalone: true,
+  imports: [CommonModule, RouterModule, FormsModule, BackgroundAnimationComponent],
+  templateUrl: './planning-grid.component.html',
+  styleUrls: []
+})
+export class PlanningGridComponent implements OnInit {
+  planifications: Planification[] = [];
+  ressources: Ressource[] = [];
+  semaines: number[] = Array.from({ length: 30 }, (_, i) => i + 1); 
+  loading = false;
+  error: string | null = null;
+  selectedSemaine = 1;
+
+  constructor(
+    private planificationService: PlanificationService,
+    private ressourceService: RessourceService,
+    private maquetteService: MaquetteService,
+    private router: Router  
+  ) {}
+
+  ngOnInit(): void {
+    this.loadRessources();
+    this.loadPlanifications(this.selectedSemaine);
+  }
+
+  loadRessources(): void {
+    this.ressourceService.getAll().subscribe({
+      next: (data) => {
+        this.ressources = data;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des ressources';
+        console.error('Erreur:', err);
+      }
+    });
+  }
+
+  loadPlanifications(semaine: number): void {
+    this.loading = true;
+    this.planificationService.getBySemaine(semaine).subscribe({
+      next: (data) => {
+        this.planifications = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des planifications';
+        this.loading = false;
+        console.error('Erreur:', err);
+      }
+    });
+  }
+
+  onSemaineChange(semaine: number): void {
+    this.selectedSemaine = semaine;
+    this.loadPlanifications(semaine);
+  }
+
+  getRessourcePlanification(ressourceId: number): Planification | undefined {
+    return this.planifications.find(p => p.ressourceId === ressourceId);
+  }
+
+  getHeuresTotal(planification: Planification): number {
+    return planification.nbHeuresCM + planification.nbHeuresTD + planification.nbHeuresTP;
+  }
+
+  deletePlanification(ressourceId: number): void {
+    const planification = this.getRessourcePlanification(ressourceId);
+    if (!planification) {
+      alert("Aucune planification trouvée pour cette ressource.");
+      return;
+    }
+
+    if (!confirm("Êtes-vous sûr de vouloir supprimer cette planification ?")) {
+      return;
+    }
+
+    this.error = null;
+    this.loading = true;
+
+    this.planificationService.delete(planification.id)
+      .pipe(finalize(() => this.loading = false))
+      .subscribe({
+        next: () => {
+          this.loadPlanifications(this.selectedSemaine);
+        },
+        error: (err) => {
+          this.error = "Erreur lors de la suppression de la planification";
+          console.error("Erreur:", err);
+        }
+      });
+  }
+
+  onEditRessource(ressource: Ressource): void {
+    // Navigue vers le composant ressource-edit en passant l'id de la ressource dans l'URL
+    this.router.navigate(['/ressource/edit', ressource.id]);
+  }
+
+  deleteRessource(id: number): void {
+    if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
+      this.ressourceService.delete(id).subscribe({
+        next: () => {
+          this.ressources = this.ressources.filter(r => r.id !== id);
+        },
+        error: err => {
+          this.error = 'Erreur lors de la suppression';
+          console.error('Erreur:', err);
+        }
+      });
+    }
+  }
+}

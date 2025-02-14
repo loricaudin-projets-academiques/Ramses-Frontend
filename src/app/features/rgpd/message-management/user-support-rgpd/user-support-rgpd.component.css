@@ -9,6 +9,7 @@
     width: 600px;
     transform: translateX(850px);
     transition: 0.8s transform;
+    zoom: 70%;
 }
 
 p {

@@ -1,6 +1,20 @@
-<app-common-component [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-user-gear\'></i> Rôle ' + secondRole?.name + ' venant de ' + secondRole?.mainRole">
+<app-common-component
+  [successMessage]="successMessage"
+  [softErrorMessage]="softErrorMessage"
+  [softLoading]="softLoading"
+  [loading]="loading"
+  [errorMessage]="errorMessage"
+  [menuItems]="menuItems"
+  [titlePage]="'<i class=\'fa-solid fa-user-gear\'></i> Rôle ' + secondRole?.name + ' venant de ' + secondRole?.mainRole"
+>
   @if (secondRole) {
-    <p style="text-align: center">Rôle principal: {{secondRole.mainRole}}</p>
-    <p style="text-align: center">Nom: {{secondRole.name}}</p>
+    <div class="relative max-w-80 mx-auto bg-white shadow-lg rounded-xl p-6 overflow-hidden wave-bg">
+
+      <div class="text-center relative z-10 pt-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-2">Rôle : {{ secondRole.name }}</h2>
+        <p class="text-gray-700"><span class="font-semibold">Rôle principal :</span> {{ secondRole.mainRole }}</p>
+      </div>
+
+    </div>
   }
 </app-common-component>

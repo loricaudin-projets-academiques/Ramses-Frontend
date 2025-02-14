@@ -1,3 +1,6 @@
+<app-ask-verif-consent [message]="messageNotConsent" [displayButton]="true" [nameFirstButton]="nameFirstButton"
+    [nameSecondButton]="nameSecondButton" (emitFirstButton)="onClickFirstButton()"
+    (emitSecondButton)="onClickSecondButton()"></app-ask-verif-consent>
 @if(rgpdLogList.length <= 0) { <div class="containerAllRgpdLog">
     <div class="containerLoading">
         <p> Vous n'avez aucune opération à annuler</p>

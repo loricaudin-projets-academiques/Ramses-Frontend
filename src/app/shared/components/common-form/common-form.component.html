@@ -2,6 +2,7 @@
   <form [id]="entityName ? entityName + '_form' : '_form'" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4" [formGroup]="form" (ngSubmit)="onSubmit()">
     <ng-container *ngFor="let field of fields">
         <app-dynamic-input
+          *ngIf="!field.hide"
           [control]="getFormControl(field.control)"
           [type]="field.type"
           [label]="field.label"

@@ -42,11 +42,12 @@
       <tr class="bg-white border-b last:border-none hover:bg-yellow-100"
           [ngClass]=
             "{'bg-red-200': isPastDepositDate(note.depositDateTime, note.isDeposited),
-      'bg-orange-200': isEcheanceProche(note.depositDateTime, note.isDeposited),
-      'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited)}"
+      'bg-amber-200': isEcheanceProche(note.depositDateTime, note.isDeposited),
+      'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited) && !isEcheanceProche(note.depositDateTime, note.isDeposited)} "
       >
         <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
-          {{note.subject}}
+          {{note.subject.label}} ({{note.subject.codeApogee}})
+
         </td>
         <td class="px-6 py-4">
           {{note.testDateTime | date }}
@@ -66,7 +67,14 @@
           }
         </td>
         <td class="px-6 py-4">
-          <!--          {{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }}-->
+          @if (note.assignedTeacher) {
+            {{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }} ({{note.assignedTeacher.casId}})
+          }
+        </td>
+        <td class="px-6 py-4">
+          @if (note.group) {
+            {{ note.group.name | titlecase }} ({{ note.group.semester | titlecase }})
+          }
         </td>
         <td class="px-6 py-4">
           <div class="flex justify-center gap-4">
@@ -77,9 +85,13 @@
                 Voir sur Tomuss
               </a>
             }
-            <a class="text-yellow-500 hover:underline"
-               [routerLink]="['/admin/note', note.id, 'show']">
+            <a class="text-blue-500 hover:underline"
+               [routerLink]="['/notes', note.id, 'details']">
               Détails
+            </a>
+            <a class="text-yellow-500 hover:underline"
+               [routerLink]="['/notes', note.id, 'edit']">
+              Modifier
             </a>
           </div>
         </td>

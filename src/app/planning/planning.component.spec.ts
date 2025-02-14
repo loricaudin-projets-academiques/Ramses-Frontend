@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FormGroupAdminComponent } from './form-group.component';
+import { PlanningComponent } from './planning.component';
 
-describe('FormComponent', () => {
-  let component: FormGroupAdminComponent;
-  let fixture: ComponentFixture<FormGroupAdminComponent>;
+describe('PlanningComponent', () => {
+  let component: PlanningComponent;
+  let fixture: ComponentFixture<PlanningComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormGroupAdminComponent]
+      imports: [PlanningComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FormGroupAdminComponent);
+    fixture = TestBed.createComponent(PlanningComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -1,0 +1,76 @@
+/* Style commun */
+.banner {
+    background-color: #FFE48A;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+  
+  /* Conteneur du formulaire */
+  .form-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: rgba(255, 228, 138, 0.8);
+    border: 2px solid #FFC107;
+    border-radius: 12px; /* coins arrondis */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  
+  /* Titre du formulaire */
+  .form-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+  
+  /* Champs du formulaire */
+  .form-field {
+    margin-bottom: 1rem;
+  }
+  
+  .form-field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #FFC107;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  
+  /* Bouton de soumission */
+  button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    background-color: #FFC107;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  button[type="submit"]:hover {
+    background-color: #FFA000;
+  }
+  
+  /* Message d'erreur */
+  .error-message {
+    margin-top: 1rem;
+    color: red;
+    text-align: center;
+  }
+  
