@@ -1,23 +1,25 @@
 <div class="profile-container">
     <h1 class="profile-title">Mon Profil</h1>
-
-    <div class="profile-info">
-        <p><strong>Nom :</strong> Duval</p>
-        <p><strong>Prénom :</strong> Rémi</p>
+    @if (user) {
+      <div class="profile-info">
+        <p><strong>Nom :</strong> {{ user.lastName | uppercase }}</p>
+        <p><strong>Prénom :</strong> {{ user.firstName | titlecase }}</p>
 
         <p><strong>Description :</strong></p>
         @if (!isEditing){
-        <p>{{ user?.profileDescription }}</p>
+          <p>{{ user.profileDescription }}</p>
         } @else if (isEditing) {
-        <textarea class="profile-textarea" [(ngModel)]="newDescription"></textarea>
+          <textarea class="profile-textarea" [(ngModel)]="newDescription"></textarea>
         }
 
         @if (!isEditing) {
-        <button class="edit-button" (click)="toggleEdit()">Modifier</button>
+          <button class="edit-button" (click)="toggleEdit()">Modifier</button>
         } @else if (isEditing) {
-        <button class="save-button" (click)="saveDescription()">Enregistrer</button>
+          <button class="save-button" (click)="saveDescription()">Enregistrer</button>
         }
-    </div>
+      </div>
+    }
+
 </div>
 
 

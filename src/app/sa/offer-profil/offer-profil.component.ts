@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { User } from 'app/features/users/models/user';
 import { UserService } from 'app/features/users/services/user.service';
 import { filter } from 'rxjs';
+import {TitleCasePipe, UpperCasePipe} from "@angular/common";
 
 @Component({
   selector: 'app-offer-profil',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, UpperCasePipe, TitleCasePipe],
   templateUrl: './offer-profil.component.html',
   styleUrl: './offer-profil.component.css',
 })
