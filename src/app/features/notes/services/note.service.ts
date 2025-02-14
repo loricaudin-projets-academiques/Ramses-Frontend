@@ -34,14 +34,16 @@ export class NoteService extends BaseapiService{
   }
 
 
-  getNotesOfTeacher(id: number | null): Observable<Note[]> {
+  getNotesOfTeacher(id: number | null, count = false): Observable<any> {
     if (id) {
       return this.http.get<Note[]>(`${this.noteUrl}/teacher/${id}`, {
-        headers: this.headers
+        headers: this.headers,
+        params: { count }
       })
     } else {
       return this.http.get<Note[]>(`${this.noteUrl}/teacher`, {
-        headers: this.headers
+        headers: this.headers,
+        params: { count }
       })
     }
   }

@@ -28,21 +28,16 @@ export class AbsenceListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
-      this.user = user; 
-      console.log("Usersss : " + user.role)
+      this.user = user;
+      if (this.user.role !== 'ADMIN') {
+        this.loadAbsencesByUser(this.user.id);
+      } else {
+        this.loadAbsences();
+      }
     });
-    
-    if (this.user.role !== 'ADMIN') {
-      
-      this.loadAbsencesByUser(this.user.id);
-    } else {
-    
-      this.loadAbsences();
-    }
   }
 
   onDelete(id: number): void {
@@ -59,11 +54,11 @@ export class AbsenceListComponent implements OnInit {
       });
     }
   }
-  
+
   refreshAbsences(): void {
     this.absenceService.getAllAbsences().subscribe({
       next: (absences) => {
-        this.absences = absences; 
+        this.absences = absences;
       },
       error: (error) => {
         console.error('Erreur lors du rafraîchissement des absences :', error);
@@ -74,7 +69,7 @@ export class AbsenceListComponent implements OnInit {
     this.loading = true;
     this.absenceService.getAbsencesByUserId(userId).subscribe({
       next: (data) => {
-        this.absences = data; 
+        this.absences = data;
         this.loading = false;
       },
       error: (err) => {
@@ -84,8 +79,8 @@ export class AbsenceListComponent implements OnInit {
       }
     });
   }
-  
-  
+
+
 
   loadAbsences(): void {
     this.loading = true;

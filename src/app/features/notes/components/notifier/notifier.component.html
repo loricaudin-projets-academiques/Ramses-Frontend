@@ -6,7 +6,7 @@
   </div>
 
   <!-- Notifications déroulantes -->
-  <div *ngIf="showNotifications" class="absolute mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-md p-4">
+  <div *ngIf="showNotifications" class="z-50 absolute mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-md p-4">
     <h3 class="font-bold mb-2">Notifications</h3>
     <div *ngIf="notes.length > 0; else noNotifications">
       <div *ngFor="let note of notes" [ngClass]="{
