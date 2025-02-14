@@ -4,6 +4,9 @@ import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RessourceService } from '../../service/ressource.service';
 import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
+import { User } from '../../../users/models/user';
+import { UserService } from '../../../users/services/user.service';
+import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
 
 @Component({
   selector: 'app-ressource-edit',
@@ -17,12 +20,15 @@ export class RessourceEditComponent implements OnInit {
   isEditing = false;
   loading = false;
   error: string | null = null;
+  teachers: User[] = []; 
 
   constructor(
     private fb: FormBuilder,
     private ressourceService: RessourceService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private userService: UserService,
+    private userAdminService: UserAdminService,
   ) {
     this.ressourceForm = this.fb.group({
       code: ['', Validators.required],
@@ -31,7 +37,8 @@ export class RessourceEditComponent implements OnInit {
       heuresCM: [0, [Validators.required, Validators.min(0)]],
       heuresTD: [0, [Validators.required, Validators.min(0)]],
       heuresTP: [0, [Validators.required, Validators.min(0)]],
-      maquetteId: [null, Validators.required]
+      maquetteId: [null, Validators.required],
+      teacherId: [null]
     });
   }
 
@@ -41,6 +48,14 @@ export class RessourceEditComponent implements OnInit {
       this.isEditing = true;
       this.loadRessource(+id);
     }
+    this.userService.getUsersByRole('TEACHER').subscribe({
+      next: (data) => {
+        this.teachers = data;
+      },
+      error: (err) => {
+        console.error("Erreur lors du chargement des enseignants", err);
+      }
+    });
   }
 
   loadRessource(id: number): void {
@@ -51,6 +66,11 @@ export class RessourceEditComponent implements OnInit {
       next: (ressource) => {
         if (ressource) {
           this.ressourceForm.patchValue(ressource);
+          if (ressource.affectations && ressource.affectations.length > 0) {
+            this.ressourceForm.patchValue({
+              teacherId: ressource.affectations[0].enseignant?.id || null
+            });
+          }
         }
         this.loading = false;
       },
@@ -67,6 +87,7 @@ export class RessourceEditComponent implements OnInit {
       this.loading = true;
       const ressourceData = this.ressourceForm.value;
       const id = +this.route.snapshot.paramMap.get('idRessource')!;
+      console.log("oiughoi",ressourceData );
 
       this.ressourceService.update(id, ressourceData).subscribe({
         next: () => {

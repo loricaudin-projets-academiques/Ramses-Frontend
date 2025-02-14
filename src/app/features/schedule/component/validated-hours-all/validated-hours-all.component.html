@@ -1,0 +1,15 @@
+<div class="container mx-auto p-4">
+    <h2 class="text-3xl font-bold mb-6">Mes heures validées par ressource</h2>
+    <div *ngIf="validatedData.length > 0; else noData">
+      <div *ngFor="let item of validatedData" class="mb-6 p-4 border rounded-lg shadow">
+        <h3 class="text-xl font-semibold mb-2">{{ item.resource.nom }} ({{ item.resource.code }})</h3>
+        <p class="mb-1">Heures CM validées : {{ item.validatedHours.CM }} h / {{ item.resource.heuresCM }} h</p>
+        <p class="mb-1">Heures TD validées : {{ item.validatedHours.TD }} h / {{ item.resource.heuresTD }} h</p>
+        <p class="mb-1">Heures TP validées : {{ item.validatedHours.TP }} h / {{ item.resource.heuresTP }} h</p>
+      </div>
+    </div>
+    <ng-template #noData>
+      <p>Aucune donnée trouvée.</p>
+    </ng-template>
+  </div>
+  

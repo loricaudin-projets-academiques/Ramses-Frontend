@@ -6,6 +6,10 @@ import { RessourceService } from '../../service/ressource.service';
 import { MaquetteService } from '../../../maquette/service/maquette.service'; 
 import { Maquette } from '../../../maquette/models/maquette.model'; 
 import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
+import { User } from '../../../users/models/user';
+import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
+
+
 @Component({
   selector: 'app-ressource-form',
   standalone: true,
@@ -19,16 +23,18 @@ export class RessourceFormComponent implements OnInit {
   loading = false;
   error: string | null = null;
   maquettes: Maquette[] = [];
+  teachers: User[] = [];
 
   constructor(
     private fb: FormBuilder,
     private ressourceService: RessourceService,
     private router: Router,
     private route: ActivatedRoute,
-    private maquetteService: MaquetteService
+    private maquetteService: MaquetteService,
+    private userAdminService: UserAdminService
   ) {
-    // Vous pouvez, si besoin, récupérer d'autres paramètres de l'URL (par exemple pour le mode édition)
-    // Ici, on initialise simplement le champ maquetteId à null (l'utilisateur devra le choisir)
+ 
+
     this.ressourceForm = this.fb.group({
       code: ['', Validators.required],
       nom: ['', Validators.required],
@@ -37,6 +43,7 @@ export class RessourceFormComponent implements OnInit {
       heuresTD: [0, [Validators.required, Validators.min(0)]],
       heuresTP: [0, [Validators.required, Validators.min(0)]],
       maquetteId: [null, Validators.required]
+      
     });
   }
 
@@ -53,8 +60,9 @@ export class RessourceFormComponent implements OnInit {
       }
     });
 
-    // Si vous avez un mode édition et que l'ID de la ressource est passé dans l'URL, chargez la ressource
-    const ressourceId = this.route.snapshot.paramMap.get('ressourceId');
+    
+
+      const ressourceId = this.route.snapshot.paramMap.get('ressourceId');
     if (ressourceId) {
       this.isEditing = true;
       this.loadRessource(+ressourceId);

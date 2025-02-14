@@ -45,6 +45,10 @@
              [routerLink]="['/stages']">
             Stages/Alternances
           </a>
+          <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+             [routerLink]="['/planning', currentUser.id ]">
+            Planning
+          </a>
           @if (currentUser.role != Role.STUDENT) {
             <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
                [routerLink]="['/notes']">
@@ -59,19 +63,31 @@
              [routerLink]="['/edt']">
             Emploi du temps
           </a>
-          <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-             [routerLink]="['/planning']">
-            Planning
-          </a>
-          <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-             [routerLink]="['/ressource']">
-            Ressources
-          </a>
+          @if (currentUser.role == Role.TEACHER) {
+
+            <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+               [routerLink]="['/schedule/validated/professor', currentUser.id, 'all']">
+              Validate
+            </a>
+          }
+          @else if (currentUser.role == Role.ADMIN) {
+            <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+               [routerLink]="['/planning']">
+              Planning
+            </a>
+            <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+               [routerLink]="['/schedule/validate']">
+              Validate Admin
+            </a>
+            <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+               [routerLink]="['/ressource']">
+              Ressource
+            </a>
+          }
           <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
              [routerLink]="['/absences']">
             Absences
           </a>
-
         </div>
       </div>
     }

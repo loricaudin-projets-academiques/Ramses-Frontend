@@ -1,18 +1,23 @@
 <app-background-animation></app-background-animation>
+
+<div class="mb-4">
+  <label class="block text-sm font-medium text-gray-700">
+    <h1 class="text-2xl font-bold">
+      Sélectionnez une maquette :
+    </h1></label>
+  <select
+    [(ngModel)]="selectedMaquette"
+    (ngModelChange)="onMaquetteChange()"
+    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+    <option value="">-- Choisissez une maquette --</option>
+    <option *ngFor="let maquette of maquettes" [value]="maquette.id">
+      {{ maquette.formation }} - Semestre {{ maquette.semestre }} ({{ maquette.annee }})
+    </option>
+  </select>
+</div>
 <div class="container mx-auto p-4">
   <div class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold">Planning des ressources</h1>
-    <div class="flex items-center space-x-4">
-      <label class="text-sm font-medium text-gray-700">Semaine :</label>
-      <select 
-        [ngModel]="selectedSemaine"
-        (ngModelChange)="onSemaineChange($event)"
-        class="rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-        <option *ngFor="let semaine of semaines" [value]="semaine">
-          Semaine {{ semaine }}
-        </option>
-      </select>
-    </div>
   </div>
 
   <!-- Loading spinner -->
@@ -30,28 +35,17 @@
     <table class="min-w-full divide-y divide-gray-200">
       <thead class="bg-gray-50">
         <tr>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-            Ressource
-          </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-            CM
-          </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-            TD
-          </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-            TP
-          </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-            Total
-          </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-            Professeur
-          </th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-            Actions
-          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ressources</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CM</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">TD</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">TP</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+          @if (user.role == "ADMIN") {
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Professeur(s)</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+          }
         </tr>
+       
       </thead>
       <tbody class="bg-white divide-y divide-gray-200">
         <tr *ngFor="let ressource of ressources">
@@ -71,29 +65,22 @@
           <td class="px-6 py-4 whitespace-nowrap">
             {{ ressource.heuresCM + ressource.heuresTD + ressource.heuresTP }}h
           </td>
-          <td class="px-6 py-4 whitespace-nowrap">
-            <ng-container *ngIf="ressource.affectations?.length; else aucunProf">
-              <ng-container *ngFor="let affectation of ressource.affectations; let last = last">
-                {{ affectation.enseignant?.email }}<span *ngIf="!last">, </span>
+          @if (user.role == "ADMIN") {
+            <td class="px-6 py-4 whitespace-nowrap">
+              <ng-container *ngIf="ressource.teacher; else aucunProf">
+                {{ ressource.teacher.firstName }} {{ ressource.teacher.lastName }}
               </ng-container>
-            </ng-container>
-            <ng-template #aucunProf>
-              Aucun professeur
-            </ng-template>
-          </td>
+              <ng-template #aucunProf>
+                Aucun professeur
+              </ng-template>
+            </td>
+            
+            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+              <button (click)="onEditRessource(ressource)" class="text-blue-600 hover:text-blue-900">Éditer</button>
+              <button (click)="deleteRessource(ressource.id)" class="text-red-600 hover:text-red-900 ml-2">Supprimer</button>
+            </td>
+           }
           
-          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-            <button 
-              (click)="onEditRessource(ressource)"
-              class="text-blue-600 hover:text-blue-900">
-              Éditer
-            </button>
-            <button 
-              (click)="deleteRessource(ressource.id)"
-              class="text-red-600 hover:text-red-900 ml-2">
-              Supprimer
-            </button>
-          </td>
         </tr>
       </tbody>
     </table>

@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Planification } from '../models/planification.model';
 import { BaseapiService } from '../../../shared/services/baseapi.service';
-
+import { Ressource } from '../../ressource/models/ressource.model';
 
 @Injectable({
  providedIn: 'root'
@@ -32,4 +32,6 @@ export class PlanificationService extends BaseapiService {
  delete(id: number): Observable<void> {
    return this.http.delete<void>(`${this.apiUrl}/${id}`);
  }
+
+ 
 }

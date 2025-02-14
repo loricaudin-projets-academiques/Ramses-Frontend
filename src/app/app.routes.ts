@@ -16,6 +16,9 @@ import {HomePageComponent} from "./home-page/home-page.component";
 import { AbsenceEditComponent } from './features/absence/components/absence-edit/absence-edit.component';
 import { PageNotFoundComponent } from '@shared/components/page-not-found/page-not-found.component';
 import { MenuComponent } from './features/edt/pages/menu/menu.component';
+import { ValidatedHoursComponent } from './features/schedule/component/validated-hours/validated-hours.component';
+import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
+import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -56,9 +59,10 @@ export const routes: Routes = [
   },
 
   {
-    path: 'planning',
+    path: 'planning/:teacherId',
     component: PlanningGridComponent
   },
+  { path: 'planning', component: PlanningGridComponent },
   {
     path: 'ressource',
     component: RessourceListComponent
@@ -101,11 +105,23 @@ export const routes: Routes = [
     loadChildren: () => import('./sa/sa-routing.module').then((m) => m.SaRoutingModule),
   },
 
-
+  {
+    path: 'schedule/validated/:teacherId/resource/:resourceId',
+    component: ValidatedHoursComponent
+  },
+  {
+    path: 'schedule/validated/professor/:teacherId/all',
+    component: ValidatedHoursAllComponent
+  },
+  {
+    path: 'schedule/validate',
+    component: AdminValidateSessionsComponent, canActivate: [adminGuard]
+  },
   // Add the error 404 route
   {
     path: '**',
     component: PageNotFoundComponent
   },
+
 
 ];

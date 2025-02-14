@@ -55,4 +55,10 @@ export class UserService extends BaseapiService {
       profileDescription: description,
     });
   }
+
+  getUsersByRole(role: string): Observable<User[]> {
+    
+    return this.http.get<User[]>(`${this.userUrl}/${role}`);
+  }
 }
+
