@@ -1,20 +1,24 @@
-import {inject, Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BaseapiService {
   protected http = inject(HttpClient);
-  protected baseUrl= '/api';
+  protected baseUrl = '/api';
   protected headers = new HttpHeaders({
-    'Access-Control-Allow-Origin': [this.baseUrl, 'https://cas.univ-lyon1.fr', 'http://localhost:4200'],
-  })
-  constructor() { }
+    'Access-Control-Allow-Origin': [
+      this.baseUrl,
+      'https://cas.univ-lyon1.fr',
+      'http://localhost:4200',
+    ],
+  });
+  constructor() {}
 
-  test (data: any) {
+  test(data: any) {
     return this.http.post(`${this.baseUrl}/admin/users/csv`, data, {
-      headers:this.headers
-    })
+      headers: this.headers,
+    });
   }
 }
