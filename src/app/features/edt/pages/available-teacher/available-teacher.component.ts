@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import {User} from "../../../users/models/user";
 
 interface AvailabilitySlot {
   time: string;
@@ -16,10 +17,10 @@ interface AvailabilitySlot {
   styleUrls: ['./available-teacher.component.css'],
   imports: [CommonModule, FormsModule],
 })
-export class AvailableTeacherComponent {
+export class AvailableTeacherComponent implements OnInit{
 
-  currentUser = 'zissure';
-  days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi']; 
+  currentUser?:User;
+  days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
   hours = ['08:00 - 10:00', '10:00 - 12:00', '12:00 - 14:00', '14:00 - 16:00', '16:00 - 18:00'];
   availability: { [key: string]: AvailabilitySlot[] } = {};
 
@@ -66,5 +67,8 @@ export class AvailableTeacherComponent {
     this.selectedSlots.forEach(({ slot }) => (slot.selected = false));
     this.selectedSlots = [];
     this.showPopup = false;
+  }
+  ngOnInit() {
+
   }
 }

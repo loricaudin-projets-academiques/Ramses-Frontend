@@ -7,13 +7,12 @@
   [menuItems]="menuItems"
   [titlePage]="'<i class=\'fa-solid fa-book\'></i> Note ' + note?.subject + ' de ' + note?.assignedTeacher?.casId + ' pour ' +note?.group?.name">
   @if (note) {
-    <div class="relative max-w-80 mx-auto bg-white shadow-lg rounded-xl p-6 overflow-hidden wave-bg">
-
+    <div class="relative max-w-96 mx-auto bg-white shadow-lg rounded-xl p-6 overflow-hidden wave-bg">
       <div class="text-center relative z-10 pt-6">
         <h2 class="text-xl font-bold text-gray-900 mb-2">Note : {{ note.subject.label }} {{note.subject.codeApogee}}</h2>
         <p class="text-gray-700"><span class="font-semibold">Date de test :</span> {{ note.testDateTime | date }}</p>
         <p class="text-gray-700"><span class="font-semibold">Date de dépôt :</span> {{ note.depositDateTime | date }}</p>
-        <p class="text-gray-700"><span class="font-semibold">Lien Tomuss :</span> {{ note.linkTomuss }}</p>
+        <p class="text-gray-700"><span class="font-semibold">Lien Tomuss :</span> <a [href]="note.linkTomuss">{{note.linkTomuss}}</a></p>
         <p class="text-gray-700"><span class="font-semibold">Est déposé ? :</span> {{ note.isDeposited }}</p>
         <p class="text-gray-700"><span class="font-semibold">Description :</span> {{ note.description }}</p>
         <p class="text-gray-700"><span class="font-semibold">Professeur :</span> {{ note.assignedTeacher.casId }}</p>

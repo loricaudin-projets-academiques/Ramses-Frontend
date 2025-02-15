@@ -51,11 +51,11 @@ export class CreerOffreComponent implements OnInit {
     offerData.startDate = new Date(offerData.startDate);
 
     this.offreService.createOffer(offerData).subscribe({
-      next: (offer: any) => {  
+      next: (offer: any) => {
         console.log('Offer created successfully:', offer);
-        this.router.navigate(['/liste-offres']);
+        this.router.navigate(['/stages/liste-offres']);
       },
-      error: (err: any) => {  
+      error: (err: any) => {
         console.error('Error creating offer:', err);
         this.errorMessage = "Erreur lors de la création de l'offre. Veuillez réessayer.";
         this.loading = false;

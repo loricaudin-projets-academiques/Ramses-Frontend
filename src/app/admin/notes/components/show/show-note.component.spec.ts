@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ShowNoteAdminComponent } from './show-note-admin.component';
+import { ShowNoteComponent } from './show-note.component';
 
 describe('ShowComponent', () => {
-  let component: ShowNoteAdminComponent;
-  let fixture: ComponentFixture<ShowNoteAdminComponent>;
+  let component: ShowNoteComponent;
+  let fixture: ComponentFixture<ShowNoteComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ShowNoteAdminComponent]
+      imports: [ShowNoteComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ShowNoteAdminComponent);
+    fixture = TestBed.createComponent(ShowNoteComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

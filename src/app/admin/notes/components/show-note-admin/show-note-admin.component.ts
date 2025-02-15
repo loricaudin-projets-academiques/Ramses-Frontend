@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth.service';
-import { User } from '../../../../features/users/models/user';
-import { MenuItem } from '../../../../shared/models/menu-item';
+import { AuthService } from '@core/services/auth.service';
+import { MenuItem } from '@shared/models/menu-item';
 import { UserAdminService } from '../../../users/services/user-admin.service';
 import { DatePipe } from '@angular/common';
-import { CommonComponentComponent } from '../../../../shared/components/common-component/common-component.component';
+import { CommonComponentComponent } from '@shared/components/common-component/common-component.component';
 import { NoteAdminService } from '../../services/note-admin.service';
 import { Note } from '../../../../features/notes/models/note';
 
@@ -42,7 +41,7 @@ export class ShowNoteAdminComponent implements OnInit {
               this.router.navigate(['/admin/notes']);
             }
           )
-          
+
         }
       }
     },

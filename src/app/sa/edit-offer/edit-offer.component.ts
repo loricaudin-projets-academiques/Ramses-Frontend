@@ -34,7 +34,7 @@ export class EditOfferComponent implements OnInit {
       contractType: ['', Validators.required],
       startDate: ['', Validators.required],
       duration: ['', [Validators.required, Validators.min(1)]],
-      status: ['OPEN'], 
+      status: ['OPEN'],
       tutorId: [null],
       studentId: [null]
     });
@@ -54,7 +54,7 @@ export class EditOfferComponent implements OnInit {
           company: offer.company,
           location: offer.location,
           contractType: offer.contractType,
-          startDate: new Date(offer.startDate).toISOString().substring(0, 10), 
+          startDate: new Date(offer.startDate).toISOString().substring(0, 10),
           duration: offer.duration,
           status: offer.status,
           tutorId: offer.tutorId,
@@ -80,7 +80,7 @@ export class EditOfferComponent implements OnInit {
     this.offreService.updateOffer(this.offerId, offerData).subscribe({
       next: (offer: any) => {
         console.log('Offer updated successfully:', offer);
-        this.router.navigate(['/liste-offres']);
+        this.router.navigate(['/stages/liste-offres']);
       },
       error: (err: any) => {
         console.error('Error updating offer:', err);

@@ -1,20 +1,20 @@
 import {Component, OnInit} from '@angular/core';
-import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
+import {CommonComponentComponent} from "@shared/components/common-component/common-component.component";
 import {Note} from "../../../../features/notes/models/note";
 import {AdminAbstractComponent} from "../../../admin-abstract.component";
 import {DatePipe} from "@angular/common";
 
 @Component({
-  selector: 'app-show-note-admin',
+  selector: 'app-show-note',
   standalone: true,
   imports: [
     CommonComponentComponent,
     DatePipe
   ],
-  templateUrl: './show-note-admin.component.html',
-  styleUrl: './show-note-admin.component.css'
+  templateUrl: './show-note.component.html',
+  styleUrl: './show-note.component.css'
 })
-export class ShowNoteAdminComponent extends AdminAbstractComponent implements OnInit {
+export class ShowNoteComponent extends AdminAbstractComponent implements OnInit {
   id: number | null = null;
   note: Note | null = null;
   constructor(

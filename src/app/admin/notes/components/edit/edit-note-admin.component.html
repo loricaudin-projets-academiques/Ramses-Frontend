@@ -1,4 +1,11 @@
-<app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-book\'></i> Note ' + note?.subject">
+<app-common-component
+  [successMessage]="successMessage"
+  [softLoading]="softLoading"
+  [softErrorMessage]="softErrorMessage"
+  [loading]="loading"
+  [errorMessage]="errorMessage"
+  [menuItems]="menuItems"
+  [titlePage]="'<i class=\'fa-solid fa-book\'></i> Note ' + note?.subject?.label + ' ('+note?.subject?.codeApogee+')'">
   @if (note) {
       <app-form-note-admin
         (errorMessage)="onChangeSoftErrorMessage($event)"
