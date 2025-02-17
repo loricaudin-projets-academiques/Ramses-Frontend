@@ -1,4 +1,4 @@
-# Frontend
+# Frontend RAMSES2
 
 ## Branches
 
@@ -12,40 +12,60 @@
 - Absences/dev : Branche du module d'Absences.
 - RE/dev : Branche du module Ressources Enseignants.
 
+## Sommaire
+
+## Applications conseillées
+
+- **IDE** : JetBrain (Intellij IDEA, WebStorm, ...) avec la licence étudiante.
+- **Git** : Git Fork pour une visualisation graphique.
+
+## Prérequis
+- Git : Installer depuis le navigateur
+- Node version 18 : Installer depuis internet
+- Angular : `npm install -g @angular/cli`
+## Clonage
+
+```
+git clone https://forge.univ-lyon1.fr/ramses2/frontend.git
+```
+
 ## Installation
 
 ```
 npm install
-ng serve
 ```
 
+## Démarrage du projet
 
-## Getting started
+- **Dev**: `ng serve`
+- **Prod**: `ng build`
+- **Test**: `ng test`
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Commandes
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.4.
+- Créer un composant : `ng generate component component-name` ou `ng g c component-name`
+- Créer un service : `ng generate service service-name` ou `ng g s service-name`
+- Créer un model : `ng generate interface model-name` ou `ng g i model-name`
 
-## Development server
+## Conseils pour les prochains qui reprendront le code.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+### 1. Template de page
 
-## Code scaffolding
+#### Pourquoi ?
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Gain de temps
+- Des paramètres utiles
+- Affichage d'un chargement
+- Affichage de messages flash (error/success)
 
-## Build
+#### Comment l'ajouter ?
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Dans votre composant, vous devez:
+- étendre la classe principale par AbstractComponent pour obtenir les variables paramètres
+- dans le html : 
 
-## Running unit tests
+![img.png](image_readme/menuItemCommonComponent.png)
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+#### Exemples
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+![img.png](image_readme/commoncomponent1.png)
