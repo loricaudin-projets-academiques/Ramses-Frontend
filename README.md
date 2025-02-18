@@ -99,7 +99,7 @@ Dans votre composant, vous devez:
 <br>**Link** sera mis dans ***routerLink*** et **onClick** permet de faire des actions supplémentaire ***(onClick override link)***
 
 ![img.png](image_readme/menuItem1.png)
-#### Exemples
+#### Exemples dans la page note et dans la page admin
 ### 2. Générateur de formulaire (pas encore optimal)
 **Voir dans les fichiers de page admin**<br>
 src/app/admin/notes/components/form/form-note-admin.component.ts<br>
