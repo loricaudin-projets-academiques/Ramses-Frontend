@@ -11,6 +11,28 @@
 - Users/dev : Nranche  du module de gestion des utilisateurs.
 - Absences/dev : Branche du module d'Absences.
 - RE/dev : Branche du module Ressources Enseignants.
+## Fichiers de RA2
+- [Suivi des tâches](https://univlyon1fr-my.sharepoint.com/:x:/g/personal/samba-ndojh_ndiaye_365_univ-lyon1_fr/Ed8weQhiR7NGtUJUkjnjxGMB7MNOf1HtiTb2LI-uczBS7Q?rtime=0QfeCjJR3Ug)
+- [Présentation](readmefiles/Diapo%20Oral.pptx)
+- [Rapport](readmefiles/Dossier%20technique%20RAMSES%202%20(BUT3-RA2).pdf)
+### Groupes projet
+- Cyril D. (Chef Global et Mails)
+- Jason G. (Chef Global et SA)
+- Axel R. et Erwan C. (Chefs EDT)
+- Lucas, Mathis et Nahil (Membres EDT et RGPD)
+- Sami A. et Anis O. (Chef RE)
+- Enzo et Touhami (Membres RE)
+- Benjamin D. (Chef Mails)
+- Djibril F. (Membre Mails)
+- Emmanuel A. et Thimothée A. (Chefs Notes)
+- Clément C. et Victor V. (Membres Notes)
+- Evan B. (Chef SA)
+- Lina L. et Khanison (Membres SA)
+
+
+### Lead développeur global
+- Emmanuel ARDOIN
+
 
 ## Sommaire
 1. [Applications conseillées](#applications-conseillées)
