@@ -1,0 +1,278 @@
+.containerUserSupport {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+    z-index: 9999999;
+    gap: 10px;
+    width: 600px;
+    transform: translateX(850px);
+    transition: 0.8s transform;
+    zoom: 70%;
+}
+
+p {
+    font-weight: bold;
+    font-size: 18px;
+    color: black;
+}
+
+.containerInterfaceUserSupport {
+    height: 815px;
+    width: 100%;
+    border-radius: 10px;
+    background-color: white;
+    display: grid;
+    grid-template: 50px 650px 65px 50px / 1fr;
+    overflow: hidden;
+    box-shadow: -5px 0px 15px rgb(0, 0, 0, 0.25);
+}
+
+.displayInterfaceUser {
+    transform: translateX(0);
+}
+
+.notdisplayInterfaceUser {
+    transform: translateX(850px);
+}
+
+.containerTitle {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #FFE48A;
+    box-shadow: 0px -4px 5px rgb(0, 0, 0, 0.25);
+    overflow: visible;
+}
+
+.containerChat {
+    height: 100%;
+    width: 100%;
+}
+
+.containerSendMessage {
+    height: 100%;
+    width: 100%;
+    background-color: #F3F3F3;
+}
+
+.containerOnglet {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template: 1fr / 50% 50%;
+}
+
+.ongletMessage {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s background-color;
+}
+
+.ongletNotif {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    cursor: pointer;
+    gap: 10px;
+    transition: 0.3s background-color;
+}
+
+.pageClicked {
+    background-color: #FFE48A;
+}
+
+.pageNotClicked {
+    background-color: #E6E6E6;
+}
+
+.buttonClicked {
+    transform: translateX(0px);
+}
+
+.buttonNotClicked {
+    transform: translateX(-850px);
+}
+
+.containerButton {
+    display: flex;
+    width: 100%;
+    display: flex;
+    justify-content: right;
+}
+
+.containerButtonDisplaySupport {
+    height: 80px;
+    width: 80px;
+    border-radius: 100%;
+    background-color: #FEE38A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+
+    img {
+        height: 45px;
+        width: 45px;
+    }
+
+    &:hover {
+        animation: 0.3s tilt-shaking ease;
+    }
+}
+
+.animationFloating {
+    animation: floating 2s ease-in-out 3;
+}
+
+.containerInputMessage {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imgSend {
+    height: 32px;
+    animation: 0.3s zoom ease;
+}
+
+.inputText {
+    width: 470px;
+    padding-block: 5px;
+}
+
+@keyframes floating {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+input {
+    color: black;
+    font-size: 18px;
+    padding-left: 15px;
+}
+
+input::placeholder {
+    color: #585858;
+    opacity: 0.8;
+}
+
+input:focus {
+    outline: none;
+    border-color: white;
+}
+
+.containerLoading {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading {
+    height: 150px;
+    width: 250px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgb(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    padding-inline: 10px;
+
+    p {
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+    }
+}
+
+.animationTiltShaking {
+    animation: 0.3s tilt-shaking ease;
+}
+
+@keyframes tilt-shaking {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes zoom {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.6);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.containerNotif {
+    height: auto;
+    width: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    background-color: #D65454;
+    position: absolute;
+    top: 0px;
+    right: 0;
+    padding-block: 3px;
+    padding-inline: 10px;
+
+    p {
+        color: white;
+        margin: 0;
+        font-size: 16px;
+        font-weight: lighter;
+    }
+}

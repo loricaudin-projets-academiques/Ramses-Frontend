@@ -1,0 +1,87 @@
+<div class="containerPopup">
+
+    <div class="containerCenter" [ngClass]="{'title' : true, 'headerColor' : true}">
+        <p>Avertissement : Implications de vos actions sur vos données personnelles</p>
+    </div>
+
+    <div class="containerTextRgpd">
+
+        <div class="containerText">
+            @if(numPagination === 1) {
+            <h2>Avertissement éventuelles sur les conséquence de vos actions</h2>
+            <p>Vous pouvez être amener à effectuer une action qui affectera vos données personnelles. Veuillez lire
+                attentivement les informations suivantes avant de poursuivre.
+            </p>
+
+            <p><Strong> 1. Nature de l’action</Strong> <br>
+                Vous vous pouvez être amener à supprimer votre compte, ou
+                modifier vos données personnelles.</p>
+
+            <p><strong>2. Conséquences de cette action </strong> <br>
+                • Suppression ou perte de données : <br>
+                - En cas de suppression de votre compte, toutes vos données personnelles associées à ce compte, y
+                compris l’emploi du temps, l’historique des notes, messages, préférences et votre journal de
+                rétractation, seront définitivement supprimées de notre système sous 30 jours. <br>
+                - Certaines données nécessaires pour des obligations légales ou contractuelles (par exemple,
+                conservation des relevés de notes) pourront être conservées conformément à notre politique de
+                confidentialité. <br>
+                • Modification de données : <br>
+                -En modifiant vos données personnelles, les anciennes informations seront sauvergadé durant un délais de
+                30 jours. </p>
+            }
+
+            <p><strong>3. Impact sur vos droits</strong> <br>
+                • Droit à l’effacement : <br>
+                - Si vous procédez à la suppression de vos données, celles-ci ne pourront pas être récupérées
+                ultérieurement, sauf si elles sont soumises à des obligations légales de conservation. <br>
+                • Droit de rétractation : <br>
+                - Vous pouvez à tout moment revenir sur cette action avant de confirmer votre décision. Après
+                confirmation, l'action sera irréversible.</p>
+
+            <p><strong>4. Finalités concernées</strong> <br>
+                • Cette action peut affecter vos données utilisées pour les
+                services suivants : <br>
+                - Accès à votre emploi du temps universitaire. <br>
+                - Suivi et mise à jour de vos notes ou résultats d'examen.<br>
+                - Notifications importantes envoyées par l’université. <br>
+                - Historique de vos interactions sur notre plateforme.</p>
+
+            <p><strong>5. Sécurité et confidentialité</strong> <br>
+                • Toutes vos données personnelles sont traitées conformément
+                au Règlement Général sur la Protection des Données (RGPD). <br>
+                • En cas de suppression, vos données résiduelles seront anonymisées ou conservées uniquement pour des
+                obligations légales.</p>
+
+            <p><strong>6. Comment annuler ou demander des informations supplémentaires</strong> <br>
+                • Si vous avez des doutes
+                ou des questions concernant cette action ou ses implications, vous pouvez contacter notre équipe à
+                l’adresse [adresse email de contact ou formulaire en ligne]. <br>
+                • Vous pouvez également consulter notre Politique de Confidentialité pour en savoir plus sur vos droits
+                et
+                sur la gestion de vos données personnelles.</p>
+
+            <div class="containerCheckBox">
+                <label>
+                    <input type="checkbox" (change)="updateConsent()" [checked]="consented" />
+                    J'accepte les conditions
+                </label>
+            </div>
+        </div>
+        <div class="yellowCercleDecoration"></div>
+        <div class="greyCercleDecoration"></div>
+
+        <div class="containerCercle">
+            @for (item of tabPagination; track item) {
+            <div class="cercle" [ngClass]="{'changeBackgroundColor' : item === numPagination}"> </div>
+            }
+        </div>
+    </div>
+
+    <div class="containerCenter" [ngClass]="{'borderButton' : true}">
+        <app-rgpd-button [name]="'Retour'" [color]="false" (click)="onClickBack()"></app-rgpd-button>
+        <div class="containerButton">
+            <app-rgpd-button [name]="'<< Précédent'" [color]="true" (click)="onClickBefore()"></app-rgpd-button>
+            <app-rgpd-button [name]="'Suivant >>'" [color]="true" (click)="onClickNext()"></app-rgpd-button>
+        </div>
+    </div>
+</div>

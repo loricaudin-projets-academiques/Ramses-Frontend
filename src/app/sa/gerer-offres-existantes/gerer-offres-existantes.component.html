@@ -1,0 +1,37 @@
+<app-background-animation></app-background-animation>
+
+<div class="dashboard-container">
+
+  <table class="offers-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Titre</th>
+        <th>Entreprise</th>
+        <th>Localisation</th>
+        <th>Type de contrat</th>
+        <th>Date de début</th>
+        <th>Durée</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let offer of Offers; trackBy: trackByOfferId" class="hover-row">
+        <td>{{ offer.id }}</td>
+        <td>{{ offer.title }}</td>
+        <td>{{ offer.company }}</td>
+        <td>{{ offer.location }}</td>
+        <td>{{ offer.contractType }}</td>
+        <td>{{ offer.startDate | date:'shortDate' }}</td>
+        <td>{{ offer.duration }} semaines</td>
+        <td>
+          <button class="action-btn edit" (click)="editOffer(offer)">Modifier</button>
+          <button class="action-btn delete" (click)="deleteOffer(offer.id)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+  <div *ngIf="loading" class="loading-message">Chargement...</div>
+</div>

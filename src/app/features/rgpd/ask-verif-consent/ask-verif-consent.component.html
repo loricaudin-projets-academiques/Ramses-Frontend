@@ -1,0 +1,15 @@
+@if(popUpIsDisplaying) {
+<div class="containerAll" (click)="onClickOutPopup()">
+    <div class="containerPopUpWarning" (click)="onClickPopup($event)">
+        <div class="containerButton">
+            <p> {{ message }}</p>
+        </div>
+        @if(displayButton) {
+        <div class="containerButton">
+            <button (click)="onClickFirstButton()"> {{ nameFirstButton }}</button>
+            <button (click)="onClickSecondButton()"> {{ nameSecondButton }}</button>
+        </div>
+        }
+    </div>
+</div>
+}

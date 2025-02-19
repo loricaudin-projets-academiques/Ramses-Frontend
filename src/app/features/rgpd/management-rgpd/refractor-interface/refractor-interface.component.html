@@ -1,0 +1,31 @@
+<div class="containerManagementRgpd">
+
+    <div class="containerCenter" [ngClass]="{'title' : true, 'headerColor' : true}">
+        <p>Interface de Rétractation</p>
+    </div>
+
+    <div class="containerTextRgpd">
+        <div class="clearGreyCercleDecoration"></div>
+
+        <div class="containerInterface">
+            <div class="containerParameters">
+                @for(parameter of retractionParameters; track parameter.id) {
+                <div class="containerParameter" (click)="onClickParameter(parameter.id, parameter.route)"
+                    [ngClass]="{'whiteBackground' : !parameter.isClicked, 'yellowBackground' : parameter.isClicked}">
+                    <p> {{parameter.name}}</p>
+                </div>
+                }
+            </div>
+            <div class="separationBar"></div>
+
+            <div class="containerOperation">
+                <router-outlet></router-outlet>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="containerCenter" [ngClass]="{'borderButton' : true}">
+        <app-rgpd-button [name]="'Retour'" [color]="false" (click)="onClickBack()"></app-rgpd-button>
+    </div>
+</div>

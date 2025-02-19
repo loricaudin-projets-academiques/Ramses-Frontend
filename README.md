@@ -1,4 +1,4 @@
-# Frontend
+# Frontend RAMSES2
 
 ## Branches
 
@@ -11,93 +11,160 @@
 - Users/dev : Nranche  du module de gestion des utilisateurs.
 - Absences/dev : Branche du module d'Absences.
 - RE/dev : Branche du module Ressources Enseignants.
+## Fichiers de RA2
+- [Suivi des tâches](https://univlyon1fr-my.sharepoint.com/:x:/g/personal/samba-ndojh_ndiaye_365_univ-lyon1_fr/Ed8weQhiR7NGtUJUkjnjxGMB7MNOf1HtiTb2LI-uczBS7Q?rtime=0QfeCjJR3Ug)
+- [Présentation](readmefiles/Diapo%20Oral.pptx)
+- [Rapport](readmefiles/Dossier%20technique%20RAMSES%202%20(BUT3-RA2).pdf)
+### Groupes projet
+- Cyril D. (Chef Global et Mails)
+- Jason G. (Chef Global et SA)
+- Axel R. et Erwan C. (Chefs EDT)
+- Lucas, Mathis et Nahil (Membres EDT et RGPD)
+- Sami A. et Anis O. (Chef RE)
+- Enzo et Touhami (Membres RE)
+- Benjamin D. (Chef Mails)
+- Djibril F. (Membre Mails)
+- Emmanuel A. et Thimothée A. (Chefs Notes)
+- Clément C. et Victor V. (Membres Notes)
+- Evan B. (Chef SA)
+- Lina L. et Khanison (Membres SA)
 
-## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Lead développeur global
+- Emmanuel ARDOIN
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
-## Add your files
+## Sommaire
+1. [Applications conseillées](#applications-conseillées)
+2. [Prérequis](#prérequis)
+3. [Clonage](#clonage)
+4. [Installation](#installation)
+5. [Démarrage du projet](#démarrage-du-projet)
+6. [Commandes](#commandes)
+7. [Conseils et utilisation du projet](#conseils-et-utilisation-du-projet-pour-les-prochains-qui-reprendront-le-projet)
+   <br>7.1. [Template de page](#1-template-de-pag)
+   <br>7.1. [Formulaire](#2-générateur-de-formulaire-pas-encore-optimal)
+   <br>7.1. [Table](#3-générateur-de-table)
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## Applications conseillées
+<a name="app-cons"></a>
+- **IDE** : JetBrain (Intellij IDEA, WebStorm, ...) avec la licence étudiante (gratuite).
+- **Git** : Git Fork pour une visualisation graphique.
 
+## Prérequis
+<a name="prerequis"></a>
+- Git
+- Node version >= 18
+- Angular : `npm install -g @angular/cli`
+## Clonage
+
+<a name="clonage"></a>
 ```
-cd existing_repo
-git remote add origin https://forge.univ-lyon1.fr/ramses2/backend.git
-git branch -M main
-git push -uf origin main
+git clone https://forge.univ-lyon1.fr/ramses2/frontend.git
 ```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://forge.univ-lyon1.fr/ramses2/backend/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+<a name="installation"></a>
+```
+npm install
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Démarrage du projet
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+<a name="demarrage-du-projet"></a>
+- **Dev**: `ng serve`
+- **Prod**: `ng build`
+- **Test**: `ng test`
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Commandes
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+<a name="commandes"></a>
+- Créer un composant : `ng generate component component-name` ou `ng g c component-name`
+- Créer un service : `ng generate service service-name` ou `ng g s service-name`
+- Créer un model : `ng generate interface model-name` ou `ng g i model-name`
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Conseils et utilisation du projet pour les prochains qui reprendront le projet.
+<a name="conseils"></a>
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+#### Si besoin demandez à Emmanuel Ardoin
 
-## License
-For open source projects, say how it is licensed.
+### 1. Template de page
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+#### Pourquoi ?
+
+- Gain de temps
+- Des paramètres utiles
+- Affichage d'un chargement
+- Affichage de messages flash (error/success)
+
+#### Comment l'ajouter ?
+
+Dans votre composant, vous devez:
+- étendre la classe principale par AbstractComponent pour obtenir les variables paramètres
+- dans le html : 
+
+![img.png](image_readme/menuItemCommonComponent.png)
+
+#### Les paramètres
+
+- **softLoading** : affiche un chargement sans enlever le contenu de la page (lié avec ***onChangeSoftLoading(boolean)***)
+- **loading** : affiche un chargement en enlevant le contenu de la page (lié avec ***onChangeLoading(boolean)***)
+- **successMessage** : affiche un message de réussite sur la page (lié avec ***onChangeSuccessMessage(string | undefined)***)
+- **softErrorMessage** : affiche un message d'erreur sur la page sans enlever le contenu de la page (lié avec ***onChangeSoftErrorMessage(string | undefined)***)
+- **errorMessage** : affiche un message d'erreur sur la page en enlevant le contenu de la page (lié avec ***onChangeErrorMessage(string | undefined)***)
+- **titlePage** : permet de mettre un titre à la page
+- **menuItems** :
+<br>Permet d'ajouter des boutons (***'delete' | 'edit' | 'show' | 'save' | 'home' | 'back' | 'add'***) en choisissant de les mettre soit dans une side bar soit à côté du titre.
+<br>Pour le choix entre name ou type et entre link et onClick():
+<br>**Name** sera afficher dans la sidebar mais pas l'icon. **Icon** dans le titre mais pas dans la sidebar.
+<br>**Link** sera mis dans ***routerLink*** et **onClick** permet de faire des actions supplémentaire ***(onClick override link)***
+
+![img.png](image_readme/menuItem1.png)
+#### Exemples dans la page note et dans la page admin
+### 2. Générateur de formulaire (pas encore optimal)
+**Voir dans les fichiers de page admin**<br>
+src/app/admin/notes/components/form/form-note-admin.component.ts<br>
+src/app/admin/notes/components/form/form-note-admin.component.html
+### 3. Générateur de table
+![img.png](image_readme/table1.png)
+<br>
+```
+<app-template-table [headers]="headers">
+@if(not empty list) {
+  @for... {
+  <tr>
+    <td>colonne1</td>
+    <td>colonne2</td>
+    <td>colonne3</td>
+    <td>colonne4</td>
+    <td>colonne5</td>
+    ...
+    <td> // Actions
+      <div class="flex justify-center gap-4">
+        <a class="text-blue-500 hover:underline"
+           [routerLink]="['/admin/note', note.id, 'show']">
+          Détails
+        </a>
+        <a class="text-yellow-500 hover:underline"
+           [routerLink]="['/admin/note', note.id, 'edit']">
+          Modifier
+        </a>
+        <a class="text-red-500 hover:underline"
+           href="javascript:void(0)"
+           (click)="deleteNote(note.id)">
+          Supprimer
+        </a>
+      </div>
+    </td>
+  </tr>
+  }
+} @else {
+  <tr class="bg-white border-b last:border-none">
+    <td [attr.colspan]="headers.length + 1" class="px-6 py-4 text-center">
+      Aucune entité enregistrée
+    </td>
+  </tr>
+}
+</app-template-table>
+```

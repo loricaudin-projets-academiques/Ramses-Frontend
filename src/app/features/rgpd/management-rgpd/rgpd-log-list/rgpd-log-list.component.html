@@ -1,0 +1,44 @@
+<div class="containerManagementRgpd">
+
+    <div class="containerCenter" [ngClass]="{'title' : true, 'headerColor' : true}">
+        <p>Journal de Rétractation</p>
+    </div>
+
+    <div class="containerTextRgpd">
+
+        <div class="darkYellowCercleDecoration"></div>
+        <div class="clearGreyCercleDecoration"></div>
+
+        @if(isLoading) {
+        <div class="containerCenter">
+            <div class="containerLoading">
+                <p>Chargement ... </p>
+            </div>
+        </div>
+        }@else {
+        @if(rgpdLogList.length > 0 ) {
+        <div class="containerCenterAllRgpdLog">
+            <div class="containerAllRgpdLog">
+                @for(rgpfLog of rgpdLogList; track rgpfLog.id) {
+                <app-rgpd-log [rgpdLog]="rgpfLog"></app-rgpd-log>
+                }
+            </div>
+        </div>
+        } @else {
+        <div class="containerCenter">
+            <div class="containerLoading">
+                <p> Votre journal est vide</p>
+            </div>
+        </div>
+
+        }
+        }
+
+
+
+    </div>
+
+    <div class="containerCenter" [ngClass]="{'borderButton' : true}">
+        <app-rgpd-button [name]="'Retour'" [color]="false" (click)="onClickBack()"></app-rgpd-button>
+    </div>
+</div>

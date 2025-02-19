@@ -1,0 +1,21 @@
+<div class="containerMessage" [ngClass]="{'align-admin-left' : state}">
+
+    <div class="message-logo">
+        @if(state) {
+        <div class="logo">
+            <img [src]="srcPP">
+        </div>
+        <div class="message" [ngClass]="{'background-admin' : true}">
+            <p>{{ message.message}}</p>
+        </div>
+        }@else {
+        <div class="message" [ngClass]="{'background-user' : true}">
+            <p>{{ message.message}}</p>
+        </div>
+        <div class="logo">
+            <img [src]="srcPP">
+        </div>
+        }
+    </div>
+
+</div>

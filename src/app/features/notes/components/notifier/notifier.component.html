@@ -1,0 +1,24 @@
+<div class="relative" #notificationContainer>
+  <!-- Icône de cloche avec badge de notification -->
+  <div class="cursor-pointer relative" (click)="toggleNotifications()">
+    <i class="fas fa-bell text-2xl"></i>
+    <span *ngIf="notes.length > 0" class="absolute top-0 right-0 bg-red-500 text-white text-xs w-3 h-3 rounded-full animate-ping"></span>
+  </div>
+
+  <!-- Notifications déroulantes -->
+  <div *ngIf="showNotifications" class="z-50 absolute mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-md p-4">
+    <h3 class="font-bold mb-2">Notifications</h3>
+    <div *ngIf="notes.length > 0; else noNotifications">
+      <div *ngFor="let note of notes" [ngClass]="{
+        'bg-red-200': isPastDepositDate(note.depositDateTime, note.isDeposited),
+        'bg-orange-200': isEcheanceProche(note.depositDateTime, note.isDeposited),
+        'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited) && !isEcheanceProche(note.depositDateTime, note.isDeposited)
+      }" class="p-2 mb-2 rounded cursor-pointer" (click)="redirectToTable()">
+        <p>{{ note.subject }} - {{ note.depositDateTime | date }}</p>
+      </div>
+    </div>
+    <ng-template #noNotifications>
+      <p class="text-gray-500">Aucune notification</p>
+    </ng-template>
+  </div>
+</div>

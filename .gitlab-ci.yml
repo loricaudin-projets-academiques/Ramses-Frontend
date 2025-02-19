@@ -1,0 +1,13 @@
+stages:
+  - lint
+
+lint_angular:
+  stage: lint
+  image: node:18
+  before_script:
+    - npm ci
+  script:
+    - npx ng lint
+  only:
+    - push
+    - rgpd/dev

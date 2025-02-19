@@ -1,0 +1,77 @@
+<div class="container mx-auto p-4">
+    <div class="max-w-lg mx-auto">
+      <h1 class="text-2xl font-bold mb-6">
+        Planification - Semaine {{ semaine }}
+      </h1>
+  
+      <div *ngIf="ressource" class="mb-6">
+        <p class="text-lg font-semibold">{{ ressource.code }} - {{ ressource.nom }}</p>
+        <p class="text-sm text-gray-600">
+          Volume total : CM: {{ ressource.heuresCM }}h, 
+          TD: {{ ressource.heuresTD }}h, 
+          TP: {{ ressource.heuresTP }}h
+        </p>
+      </div>
+  
+      <form [formGroup]="planificationForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        <div class="grid grid-cols-3 gap-4">
+          <!-- Heures CM -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Heures CM</label>
+            <input 
+              type="number" 
+              formControlName="nbHeuresCM"
+              min="0"
+              [attr.max]="ressource?.heuresCM"
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            >
+          </div>
+  
+          <!-- Heures TD -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Heures TD</label>
+            <input 
+              type="number" 
+              formControlName="nbHeuresTD"
+              min="0"
+              [attr.max]="ressource?.heuresTD"
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            >
+          </div>
+  
+          <!-- Heures TP -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Heures TP</label>
+            <input 
+              type="number" 
+              formControlName="nbHeuresTP"
+              min="0"
+              [attr.max]="ressource?.heuresTP"
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            >
+          </div>
+        </div>
+  
+        <!-- Error message -->
+        <div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+          {{ error }}
+        </div>
+  
+        <!-- Buttons -->
+        <div class="flex justify-end space-x-3 pt-4">
+          <button 
+            type="button" 
+            [routerLink]="['/planning']"
+            class="px-4 py-2 text-gray-700 bg-gray-200 rounded hover:bg-gray-300">
+            Annuler
+          </button>
+          <button 
+            type="submit"
+            [disabled]="!planificationForm.valid || loading"
+            class="px-4 py-2 text-white bg-blue-500 rounded hover:bg-blue-600 disabled:bg-blue-300">
+            {{ loading ? 'Enregistrement...' : 'Enregistrer' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>

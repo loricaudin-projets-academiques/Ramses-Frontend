@@ -1,0 +1,23 @@
+<app-common-component [successMessage]="successMessage" [softErrorMessage]="softErrorMessage" [softLoading]="softLoading" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="'<i class=\'fa-solid fa-people-group\'></i> Groupe ' + group?.name">
+  @if (group) {
+    <div class="relative max-w-96 mx-auto bg-white shadow-lg rounded-xl p-6 overflow-hidden wave-bg">
+      <div class="text-center relative z-10 pt-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-2">Groupe : {{ group.name }}</h2>
+        <p class="text-gray-700"><span class="font-semibold">Semestre :</span> {{ group.semester }}</p>
+        <p class="text-gray-700"><span class="font-semibold">Code Ressource :</span> {{ group.resourceCode }}</p>
+      </div>
+
+      <div class="mt-4 relative z-10">
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Liste des étudiants</h3>
+        <ul class="divide-y divide-gray-300">
+          <li *ngFor="let student of group.students" class="p-2 bg-gray-100 rounded-lg mb-2 shadow">
+            <p class="text-gray-700"><span class="font-semibold">Nom :</span> {{ student.lastName }}</p>
+            <p class="text-gray-700"><span class="font-semibold">Prénom :</span> {{ student.firstName }}</p>
+            <p class="text-gray-700"><span class="font-semibold">Email :</span> {{ student.email }}</p>
+            <p class="text-gray-700"><span class="font-semibold">CAS ID :</span> {{ student.casId }}</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  }
+</app-common-component>
