@@ -25,7 +25,7 @@
 - Benjamin D. (Chef Mails)
 - Djibril F. (Membre Mails)
 - Emmanuel A. et Thimothée A. (Chefs Notes)
-- Emmanuel A. (Chef Users)
+- Emmanuel A. (Chef Users et Admin)
 - Clément C. et Victor V. (Membres Notes)
 - Evan B. (Chef SA)
 - Lina L. et Khanison (Membres SA)
