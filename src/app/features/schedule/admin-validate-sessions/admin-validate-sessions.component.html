@@ -1,0 +1,36 @@
+<div class="container mx-auto p-4">
+    <h2 class="text-2xl font-bold mb-4">Valider les cours d'un professeur</h2>
+  
+    <!-- Sélection du professeur -->
+    <div class="mb-4">
+      <label class="block mb-2 font-medium">Sélectionnez un professeur :</label>
+      <select [(ngModel)]="selectedProfessorId" (change)="onProfessorSelected()"
+              class="p-2 border rounded" name="professor">
+        <option value="" disabled selected>-- Choisissez un professeur --</option>
+        <option *ngFor="let prof of professors" [value]="prof.id">
+          {{ prof.firstName }} {{ prof.lastName }} ({{ prof.email }})
+        </option>
+      </select>
+    </div>
+  
+    <!-- Affichage des sessions en attente -->
+    <div *ngIf="pendingSessions && pendingSessions.length > 0; else noSessions">
+      <h3 class="text-xl font-semibold mb-2">Cours non validés</h3>
+      <div *ngFor="let session of pendingSessions" class="flex items-center mb-2">
+        <input type="checkbox" [value]="session.id" (change)="onToggleSession(session.id, $any($event.target).checked)" class="mr-2">
+
+        <span>{{ session.courseName }} – {{ session.startTime | date:'shortTime' }} à {{ session.endTime | date:'shortTime' }}</span>
+      </div>
+      <button (click)="onValidate()" class="mt-4 px-4 py-2 bg-green-500 text-white rounded">
+        Valider les sessions sélectionnées
+      </button>
+    </div>
+    <ng-template #noSessions>
+      <p>Aucune session en attente pour ce professeur.</p>
+    </ng-template>
+  
+    <div *ngIf="error" class="text-red-600 mt-4">
+      {{ error }}
+    </div>
+  </div>
+  

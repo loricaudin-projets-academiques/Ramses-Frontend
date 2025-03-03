@@ -1,0 +1,63 @@
+.containerMessage {
+    width: 100%;
+    display: flex;
+    justify-content: left;
+}
+
+.message-logo {
+    display: flex;
+    gap: 10px;
+    align-items: end;
+}
+
+.align-user-right {
+    justify-content: right;
+}
+
+.background-user {
+    background-color: #fff6ae;
+}
+
+.background-admin {
+    background-color: #FFF7DC;
+}
+
+.message {
+    max-width: 310px;
+    width: max-content;
+    padding-block: 10px;
+    padding-inline: 15px;
+    border-radius: 5px;
+    box-shadow: 3px 3px 4px rgb(0, 0, 0, 0.25);
+}
+
+.logo {
+    height: 35px;
+    width: 35px;
+    background-color: #FEE38A;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+        height: 18px;
+        width: 18px;
+    }
+}
+
+.setAnimation {
+    animation: 0.3s enterMessage ease;
+}
+
+@keyframes enterMessage {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

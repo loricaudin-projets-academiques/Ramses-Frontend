@@ -1,0 +1,101 @@
+<div class="containerUserSupport" [ngClass]="{'displayInterfaceUser' : buttonIsClicked, 'notdisplayInterfaceUser' : !buttonIsClicked}">
+
+    <div class="containerInterfaceUserSupport">
+        <div class="containerTitle">
+            <p> Support utilisateur </p>
+        </div>
+
+        <div class="containerChat">
+            @if(displayMessageOrNotificationPage) {
+            @if(openMessageFirstTime) {
+            @if(loader) {
+            <div class="containerLoading">
+                <div class="loading">
+                    <p> Chargement ... </p>
+                </div>
+            </div>
+            }@else {
+            @if(messages.length > 0) {
+            <app-message-list [messages]="messages" [userId]="userId"
+                (resetNotifMessage)="resetNotifMessage()"></app-message-list>
+            }@else {
+            <div class="containerLoading">
+                @if(displayError) {
+                <div class="loading" [ngClass]="{'animationTiltShaking' : true}">
+                    <p> Le service support à l'aide aux utilisateurs est indisponible</p>
+                </div>
+                }@else {
+                <div class="loading" [ngClass]="{'animationTiltShaking' : true}">
+                    <p> Le service support à l'aide aux utilisateurs est indisponible</p>
+                </div>
+                }
+            </div>
+            }
+            }
+            }
+            }@else {
+            <app-notification-list [userId]="userId" (resetNbNotif)="resetNbNotification()"></app-notification-list>
+            }
+
+        </div>
+
+        <div class="containerSendMessage">
+            <form class="containerInputMessage" [formGroup]="formGroup">
+                <input class="inputText" type="text" formControlName="messageInput" />
+                <button (click)="onButtonSendClick()">
+                    @if(animationZoom) {
+                    <img [src]="srcImgSend" class="imgSend">
+                    }@else {
+                    <img [src]="srcImgSend" class="imgSend">
+                    }
+                </button>
+            </form>
+        </div>
+
+        <div class="containerOnglet">
+            <div class="ongletMessage" (click)="changePageToMessage()"
+                [ngClass]="{'pageClicked' : displayMessageOrNotificationPage, 'pageNotClicked': !displayMessageOrNotificationPage}">
+                <p>Message</p>
+                <app-nb-notification [nbNotif]="nbMessage"></app-nb-notification>
+            </div>
+            <div class="ongletNotif" (click)="changePageToNotification()"
+                [ngClass]="{'pageClicked' : !displayMessageOrNotificationPage, 'pageNotClicked': displayMessageOrNotificationPage}">
+                <p>Notification</p>
+                <app-nb-notification [nbNotif]="nbNotif"></app-nb-notification>
+            </div>
+        </div>
+    </div>
+
+    <div class="containerButton" [ngClass]="{'buttonClicked' : buttonIsClicked, 'buttonNotClicked' : !buttonIsClicked}">
+        @if(!hasBeenHover) {
+        <div class="containerButtonDisplaySupport" [ngClass]="{'animationFloating' : true}"
+            (mouseenter)="buttonIsHover()" (click)="onClickButton()">
+            @if(buttonIsClicked) {
+            <img [src]="srcImgCross">
+            }@else {
+            <img [src]="srcImgChat">
+            }
+            @if(nbTotalNotif > 0) {
+            <div class="containerNotif">
+                <p>{{nbTotalNotif}}</p>
+            </div>
+            }
+        </div>
+        }@else {
+        <div class="containerButtonDisplaySupport" (click)="onClickButton()">
+            @if(buttonIsClicked) {
+            <img [src]="srcImgCross">
+            }@else {
+            <img [src]="srcImgChat">
+            }
+            @if(nbTotalNotif > 0) {
+            <div class="containerNotif">
+                <p>{{nbTotalNotif}}</p>
+            </div>
+            }
+        </div>
+        }
+    </div>
+
+
+</div>

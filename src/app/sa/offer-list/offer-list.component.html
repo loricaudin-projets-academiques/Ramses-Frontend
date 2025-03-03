@@ -1,0 +1,4 @@
+<h1 class="text-center">Mes offres</h1>
+@for (offer of Offers; track $index) {
+    <app-card-offer [offer]="offer" (click)="showOfferDetails(offer)"></app-card-offer>
+}

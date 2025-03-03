@@ -1,0 +1,3 @@
+@if (nbInputs != 0 && fields.length == nbInputs)  {
+  <app-common-form entityName="user" (inputChanged)="onInputChange($event)" [submitValue]="submitValue" (pushResultToParent)="onSubmit($event)" [fields]="fields"/>
+}

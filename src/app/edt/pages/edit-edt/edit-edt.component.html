@@ -1,0 +1,40 @@
+<div class="calendar-container">
+    <h2>Modification de l'emploi du temps</h2>
+    <full-calendar [options]="calendarOptions"></full-calendar>
+</div>
+
+<div class="popup" *ngIf="isPopupVisible">
+    <div class="popup-content">
+        <h3>Modification d'un cours</h3>
+        <label>
+            Cours :
+            <input type="text" [(ngModel)]="popupData.title" placeholder="Nom du cours" />
+        </label>
+        <label>
+            Type :
+            <select [(ngModel)]="popupData.type">
+                <option value="MOVE">Déplacer le cours</option>
+                <option value="CHANGE">Modifier le cours</option>
+            </select>
+        </label>
+        <label>
+            Horaire :
+            <select [(ngModel)]="popupData.hour">
+                <option *ngFor="let hour of hours" [value]="hour">{{ hour }}</option>
+            </select>
+        </label>
+
+        <!-- Affichage conditionnel de la salle si type == 'CHANGE' -->
+        <label *ngIf="popupData.type === 'CHANGE'">
+            Salle :
+            <select [(ngModel)]="popupData.room">
+                <option *ngFor="let room of rooms" [value]="room">{{ room }}</option>
+            </select>
+        </label>
+
+        <div class="popup-actions">
+            <button (click)="closePopup()">Annuler</button>
+            <button>Enregistrer</button>
+        </div>
+    </div>
+</div>

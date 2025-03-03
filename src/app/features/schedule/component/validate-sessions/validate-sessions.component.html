@@ -1,0 +1,10 @@
+<div>
+    <h3>Valider des sessions pour un professeur</h3>
+    <div *ngFor="let session of pendingSessions">
+      <label>
+        <input type="checkbox" [value]="session.id" (change)="onToggle(session.id, $event.target.checked)" />
+        {{ session.courseName }} - {{ session.startTime | date:'short' }}
+      </label>
+    </div>
+    <button (click)="validateSelected()">Valider sélection</button>
+  </div>

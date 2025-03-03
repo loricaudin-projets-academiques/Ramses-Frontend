@@ -1,0 +1,46 @@
+<app-template-table [headers]="headers">
+  @if (groups.length > 0) {
+    @for (group of groups; track group.id) {
+      <tr class="bg-white border-b last:border-none hover:bg-yellow-100">
+        <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+          {{ group.name }}
+        </td>
+        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+          {{ group.semester }}
+        </td>
+        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+          @if (group.resourceCode) {
+            {{ group.resourceCode }}
+          } @else {
+            -
+          }
+        </td>
+        <td class="px-6 py-4">
+          @if (group.id) {
+            <div class="flex justify-center gap-4">
+              <a class="text-blue-500 hover:underline"
+                 [routerLink]="['/admin/group', group.id, 'show']">
+                Détails
+              </a>
+              <a class="text-yellow-500 hover:underline"
+                 [routerLink]="['/admin/group', group.id, 'edit']">
+                Modifier
+              </a>
+              <a class="text-red-500 hover:underline"
+                 href="javascript:void(0);"
+                 (click)="deleteGroup(group.id)">
+                Supprimer
+              </a>
+            </div>
+          }
+        </td>
+      </tr>
+    }
+  } @else {
+    <tr class="bg-white border-b last:border-none">
+      <td [attr.colspan]="headers.length + 1" class="px-6 py-4 text-center">
+        Aucun groupe enregistré
+      </td>
+    </tr>
+  }
+</app-template-table>

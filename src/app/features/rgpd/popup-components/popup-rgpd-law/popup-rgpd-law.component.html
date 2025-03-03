@@ -1,0 +1,164 @@
+<div class="containerPopup">
+
+    <div class="containerCenter" [ngClass]="{'title' : true, 'headerColor' : true}">
+        <p>Vos droits selon selon le règlement Général sur la Protection des Données (RGPD)</p>
+    </div>
+
+    <div class="containerTextRgpd">
+
+        <div class="containerText">
+            @if(numPagination === 1) {
+            <h2>Règlement Général sur la Protection des Données (RGPD)</h2>
+            <p>Le Règlement Général sur la Protection des Données (RGPD) est une réglementation adoptée par l'Union
+                européenne (UE) en mai 2018 pour protéger les droits fondamentaux des individus en matière de traitement
+                des données personnelles. Ce cadre juridique s'applique à toute organisation, publique ou privée, qui
+                collecte, traite ou stocke des données personnelles d'individus résidant dans l'UE. Le RGPD vise à
+                renforcer la transparence, à accroître la responsabilité des organisations et à offrir aux citoyens un
+                meilleur contrôle sur leurs données personnelles.</p>
+            <p> <strong>Principes fondamentaux du RGPD</strong></p>
+            <p>Le RGPD repose sur plusieurs principes clés qui doivent être respectés par toute organisation traitant
+                des données personnelles :
+                1. Licéité, loyauté et transparence : Les données doivent être collectées et traitées de manière légale,
+                équitable et transparente vis-à-vis des individus. <br>
+                2. Limitation des finalités : Les données personnelles doivent être collectées pour des finalités
+                spécifiques, explicites et légitimes, et ne pas être utilisées pour des objectifs incompatibles. <br>
+                3. Minimisation des données : Seules les données nécessaires à la réalisation des finalités spécifiées
+                doivent être collectées. <br>
+                4. Exactitude : Les données personnelles doivent être exactes, mises à jour et corrigées si nécessaire.
+                <br>
+                5. Limitation de la conservation : Les données doivent être conservées uniquement pendant la durée
+                nécessaire pour atteindre les finalités pour lesquelles elles ont été collectées. <br>
+                6. Sécurité et confidentialité : Les organisations doivent mettre en place des mesures techniques et
+                organisationnelles pour protéger les données contre les accès non autorisés, les pertes ou les
+                destructions.
+            </p>
+            <p> <strong>Droits des individus selon le RGPD</strong></p>
+            <p>Le RGPD accorde aux individus plusieurs droits fondamentaux pour leur permettre de contrôler leurs
+                données :
+                1. Droit d'accès : Les individus ont le droit de savoir si leurs données sont traitées, d'accéder à
+                leurs données et d'obtenir des informations sur la manière dont elles sont utilisées.<br>
+                2. Droit de rectification : Les individus peuvent demander la correction de données inexactes ou
+                incomplètes.<br>
+                3. Droit à l'effacement ("droit à l'oubli") : Ils peuvent demander la suppression de leurs données dans
+                certaines circonstances, comme lorsque les données ne sont plus nécessaires ou lorsque le consentement
+                est retiré.<br>
+                4. Droit à la limitation du traitement : Les individus peuvent demander que leurs données soient
+                uniquement conservées mais non traitées, par exemple en cas de litige sur l'exactitude des données.<br>
+                5. Droit à la portabilité des données : Ils peuvent recevoir leurs données dans un format structuré,
+                couramment utilisé et lisible par machine, et demander leur transfert à une autre organisation.<br>
+                6. Droit d'opposition : Les individus peuvent s'opposer au traitement de leurs données, notamment pour
+                des raisons liées au marketing direct.<br>
+                7. Droit de ne pas faire l'objet de décisions automatisées : Ils peuvent refuser
+                d'être soumis à des décisions basées exclusivement sur un traitement automatisé, comme le profilage, si
+                cela a des effets juridiques ou significatifs sur eux.</p>
+            } @else if (numPagination === 2) {
+            <p><strong>Consentement et transparence</strong></p>
+            <p>Une des pierres angulaires du RGPD est le consentement explicite et éclairé. Les organisations doivent
+                obtenir un consentement clair et univoque avant de collecter ou de traiter des données personnelles,
+                sauf dans des cas spécifiques autorisés par la loi. Le consentement ne peut pas être implicite ; il doit
+                être donné librement, et les utilisateurs doivent avoir la possibilité de le retirer à tout moment. De
+                plus, les politiques de confidentialité doivent être rédigées dans un langage simple et accessible, afin
+                que les individus comprennent clairement comment leurs données sont collectées, utilisées, partagées et
+                protégées.</p>
+            <p><strong>Responsabilité des organisations</strong></p>
+            <p>Le RGPD impose aux organisations une obligation de responsabilité (accountability).
+                Cela signifie qu'elles doivent être capables de démontrer leur conformité à laréglementation. Cela
+                inclut la tenue de registres des activités de traitement, l'évaluation des impacts sur la vie privée
+                (PIA) pour les traitements à haut risque, et la mise en place de mesures de protection comme le
+                chiffrement ou la pseudonymisation des données. En cas de violation des données, l'organisation doit
+                notifier les autorités
+                de protection des données et, dans certains cas, les individus concernés.</p>
+            <p><strong>Sanctions en cas de non-conformité</strong></p>
+            <p>Le non-respect du RGPD peut entraîner des sanctions importantes, y compris des amendes pouvant aller
+                jusqu'à 20 millions d'euros ou 4 % du chiffre d'affaires annuel mondial de l'organisation, selon le
+                montant le plus élevé. Les sanctions visent à garantir que la protection des données soit une priorité
+                pour les organisations. En résumé, le RGPD est un cadre juridique essentiel pour garantir la protection
+                des
+                données personnelles dans l'UE. Il oblige les organisations à agir de manière responsable et à respecter
+                les droits des individus, tout en favorisant une culture de transparence et de respect de la vie privée.
+                En développant votre ERP pour centraliser les données des étudiants de l'université Lyon 1, il est
+                crucial d'intégrer ces principes dès le début de votre projet pour garantir sa conformité au RGPD.</p>
+            } @else if (numPagination === 3) {
+            <h2>Droit de rétractation dans le cadre du RGPD</h2>
+            <p>Le droit de rétractation, dans le contexte du RGPD, est lié à la possibilité pour un individu de retirer
+                son consentement pour le traitement de ses données personnelles à tout moment. Ce droit est
+                particulièrement important lorsque le traitement des données repose sur le consentement explicite de
+                l'utilisateur (par exemple, pourl'utilisation de données à des fins marketing, d'envoi de newsletters ou
+                d'autres traitements non essentiels).</p>
+            <p><strong>Points clés sur le droit de rétractation :</strong></p>
+            <p>1. Consentement éclairé et librement donné : L'utilisateur doit avoir donné son consentement de manière
+                explicite au départ. Ce consentement doit être aussi facile à retirer qu'à donner. <br>
+                2. Retrait sans justification : L'individu n’a pas à fournir de justification pour retirer son
+                consentement. <br>
+                3. Effet immédiat : Une fois le consentement retiré, le traitement des données qui en dépendait doit
+                cesser immédiatement. Les données collectées ne doivent plus être utilisées pour les finalités
+                initialement consenties, sauf si une autre base légale justifie leur conservation. <br>
+                4. Moyens clairs pour le retrait : Les organisations doivent mettre en place des mécanismes simples et
+                accessibles pour permettre aux utilisateurs d'exercer leur droit de rétractation, comme un lien de
+                désabonnement ou un formulaire en
+                ligne. <br>
+                Dans votre ERP pour l'université Lyon 1, cela signifie qu'un étudiant qui consent
+                initialement à ce que ses données soient utilisées à des fins spécifiques (comme des
+                notifications ou des enquêtes) doit pouvoir retirer ce consentement facilement, via une
+                interface claire et conviviale.</p>
+            }@else {
+            <h2>Politiques de confidentialité claires et accessibles</h2>
+            <p>Les politiques de confidentialité jouent un rôle central dans la conformité au RGPD. Elles servent à
+                informer les utilisateurs, de manière transparente et compréhensible, sur la manière dont leurs données
+                personnelles sont collectées, utilisées, partagées, conservées et protégées.
+                Points essentiels à inclure dans une politique de confidentialité : <br>
+                1. Identité du responsable du traitement : Indiquer qui est responsable des données (dans votre cas,
+                l'université ou une entité spécifique au sein de
+                l'université Lyon 1). <br>
+                2. Finalités du traitement : Expliquer pourquoi les données sont collectées (par exemple, pour gérer les
+                emplois du temps, suivre les notes, ou envoyer des
+                informations administratives).<br>
+                3. Bases légales : Préciser sur quelles bases légales repose le traitement
+                des données : consentement, obligation légale, exécution d’un contrat, intérêt légitime, etc. <br>
+                4. Droits des utilisateurs : Mentionner tous les droits des individus : droit d’accès, de rectification,
+                d’effacement, de portabilité, d’opposition, et le droit de retirer leur consentement. <br>
+                5. Durée de conservation des données : Indiquer combien de temps les données seront conservées avant
+                d’être supprimées ou anonymisées. <br>
+                6. Partage des données : Informer les utilisateurs si leurs données sont partagées avec des tiers (par
+                exemple, des partenaires techniques ou des prestataires de services). <br>
+                7. Mesures de sécurité : Décrire les mesures prises pour protéger les données personnelles contre les
+                accès non autorisés, les pertes ou les violations. <br>
+                8. Contact pour réclamations : Fournir un moyen de contact pour toute question ou réclamation, ainsi que
+                les coordonnées de l’autorité de protection des données compétente (en France, la CNIL).</p>
+            <p><strong>Rendre les politiques accessibles :</strong></p>
+            <p>• Les politiques de confidentialité doivent être facilement accessibles à tout moment, par exemple via un
+                lien visible sur l'interface utilisateur de l'ERP (comme dans le pied de page ou la page d'accueil).
+                <br>
+                • Elles doivent être rédigées dans un langage simple, sans jargon technique, pour être compréhensibles
+                par
+                un large public, y compris des étudiants ou des personnes sans expertise juridique.
+            </p>
+
+            <div class="containerCheckBox">
+                <label>
+                    <input type="checkbox" (change)="updateConsent()" [checked]="consented" />
+                    J'accepte les conditions
+                </label>
+            </div>
+            }
+
+        </div>
+
+        <div class="yellowCercleDecoration"></div>
+        <div class="greyCercleDecoration"></div>
+
+        <div class="containerCercle">
+            @for (item of tabPagination; track item) {
+            <div class="cercle" [ngClass]="{'changeBackgroundColor' : item === numPagination}"> </div>
+            }
+        </div>
+    </div>
+
+    <div class="containerCenter" [ngClass]="{'borderButton' : true}">
+        <app-rgpd-button [name]="'Retour'" [color]="false" (click)="onClickBack()"></app-rgpd-button>
+        <div class="containerButton">
+            <app-rgpd-button [name]="'<< Précédent'" [color]="true" (click)="onClickBefore()"></app-rgpd-button>
+            <app-rgpd-button [name]="'Suivant >>'" [color]="true" (click)="onClickNext()"></app-rgpd-button>
+        </div>
+    </div>
+</div>

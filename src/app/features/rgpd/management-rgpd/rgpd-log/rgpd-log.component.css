@@ -1,0 +1,104 @@
+.containerRgpdLog {
+    width: 310px;
+    height: 200px;
+    background-color: white;
+    box-shadow: 4px 4px 15px rgb(0, 0, 0, 0.25);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    p {
+        margin: 0;
+        font-weight: bold;
+    }
+}
+
+.containerTitle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    width: 180px;
+
+    p {
+        font-size: 18px;
+        padding-inline: 10px;
+        padding-block: 12px;
+    }
+}
+
+.darkYellowBackground {
+    background-color: #FFE17D;
+}
+
+.clearYellowBackground {
+    background-color: #FFEDB0;
+}
+
+.greyYellowBackground {
+    background-color: #EAEAEA;
+}
+
+.veryClearYellowBackground {
+    background-color: #FEFCE8;
+}
+
+.containerDescription {
+    p {
+        font-size: 15px;
+    }
+}
+
+.containerDate {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    p {
+        font-size: 14px;
+    }
+
+    img {
+        height: 37px;
+        width: 37px;
+    }
+}
+
+.containerInfoLog {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: baseline;
+}
+
+.imgDelete {
+    position: absolute;
+    height: 50px;
+    width: 50px;
+    top: 0;
+    right: 0;
+    padding: 15px;
+    animation: enter 0.2s ease-in;
+    transition: transform 0.3s;
+
+    &:hover {
+        transform: scale(0.8);
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

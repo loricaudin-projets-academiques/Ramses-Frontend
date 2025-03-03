@@ -1,0 +1,14 @@
+<div class="containerMessageList" #scrollChat>
+    @for(message of messages; track message.id) {
+    @if(message.sender === userId) {
+    <app-sended-message [message]="message" [state]="state"></app-sended-message>
+    }@else {
+    @if(messages.length <=3) { <app-received-message [state]="state" [message]="message"
+        [time]="getTimer(message.order)">
+        </app-received-message>
+        }@else {
+        <app-received-message [message]="message" [state]="state"></app-received-message>
+        }
+        }
+        }
+</div>

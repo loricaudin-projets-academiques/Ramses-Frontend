@@ -1,0 +1,21 @@
+<app-ask-verif-consent [displayButton]="true" [nameFirstButton]="buttonNameFirst" [nameSecondButton]="buttonNameSecond"
+    (emitFirstButton)="onClickFirstButtonPopUp()" (emitSecondButton)="onClickSecondButtonPopUp()"
+    [message]="messageWarning"></app-ask-verif-consent>
+
+
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="containerModifyData">
+    <div class="containerInput">
+        <label>Nom</label>
+        <input type="text" formControlName="lastNameValue" />
+    </div>
+    <div class="containerInput">
+        <label>Prenom</label>
+        <input type="text" formControlName="firstNameValue" />
+    </div>
+    <div class="containerInput">
+        <label>Date de Naissance</label>
+        <input type="date" formControlName="dateValue" />
+    </div>
+
+    <button type="submit">Enregistrer</button>
+</form>
