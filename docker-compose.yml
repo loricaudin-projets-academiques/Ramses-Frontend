@@ -1,0 +1,30 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        ports:
+            - "4200:4200"
+        command: npx ng serve
+        environment:
+            URL: "http://localhost:4200/"
+            API_URL: "http://api:3000"
+        networks:
+            - ramses-network
+        develop:
+            watch:
+                - action: sync
+                  path: ./src
+                  target: /app/src
+                  ignore:
+                      - node_modules/
+                - action: rebuild
+                  path: package.json
+        volumes:
+            - /app/node_modules
+            - .:/app
+
+networks:
+  ramses-network:
+    driver: bridge
+    external: true
