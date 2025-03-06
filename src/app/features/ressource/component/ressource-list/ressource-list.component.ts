@@ -29,11 +29,13 @@ export class RessourceListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const maquetteId = this.route.snapshot.paramMap.get('id');
-    if (maquetteId) {
-      this.loadMaquette(+maquetteId);
-      this.loadRessources(+maquetteId);
-    }
+    // const maquetteId = this.route.snapshot.paramMap.get('id');
+    // console.log(this.route)
+    // if (maquetteId) {
+    //   this.loadMaquette(+maquetteId);
+    //   this.loadRessources(+maquetteId);
+    // }
+    this.loadAllRessources();
   }
 
   loadMaquette(id: number): void {
@@ -43,6 +45,21 @@ export class RessourceListComponent implements OnInit {
       },
       error: (err) => {
         this.error = 'Erreur lors du chargement de la maquette';
+        console.error('Erreur:', err);
+      }
+    });
+  }
+
+  loadAllRessources(): void {
+    this.loading = true;
+    this.ressourceService.getAll().subscribe({
+      next: (data) => {
+        this.ressources = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement des ressources';
+        this.loading = false;
         console.error('Erreur:', err);
       }
     });
