@@ -30,7 +30,7 @@ export class EditEdtComponent implements OnInit {
     ...Array.from({ length: 27 }, (_, i) => `S${(i + 1).toString().padStart(2, '0')}`),
   ];
 
-  hours = ['8h à 10h', '10h à 12h', '14h à 16h', '16h à 18h'];
+  hours = ['8h - 10h', '10h - 12h', '14h - 16h', '16h - 18h'];
 
   events: EventInput[] = [];
   isPopupVisible = false;
@@ -83,7 +83,7 @@ export class EditEdtComponent implements OnInit {
     });
   }
 
-  handleEventClick(info: any) {
+  handleEventClick(info: unknown) {
     this.isPopupVisible = true;
     this.popupData = {
       title: info.event.title,
@@ -113,7 +113,7 @@ export class EditEdtComponent implements OnInit {
   }
 
   assignEventColors(events: EventInput[]): EventInput[] {
-    const colorCache: { [title: string]: string } = {};
+    const colorCache: Record<string, string> = {};
 
     return events.map((event) => {
       if (!colorCache[event.title as string]) {
