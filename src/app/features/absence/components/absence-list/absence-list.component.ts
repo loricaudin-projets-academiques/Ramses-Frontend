@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbsenceService } from '../../service/absence.service';
 import { Absence, AbsenceStatus } from '../../models/absence.model';
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
 import { Role } from '../../../users/models/role';
@@ -12,7 +11,7 @@ import { filter } from 'rxjs';
 @Component({
   selector: 'app-absence-list',
   standalone: true,
-  imports: [CommonModule, BackgroundAnimationComponent, RouterModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './absence-list.component.html',
 })
 export class AbsenceListComponent implements OnInit {
