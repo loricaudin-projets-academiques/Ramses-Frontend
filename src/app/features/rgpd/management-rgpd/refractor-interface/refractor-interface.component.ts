@@ -35,13 +35,12 @@ export class RefractorInterfaceComponent extends AbstractManagementRgpd {
   }
 
 
-  onClickParameter(id: number, route: String): void {
-    this.rgpdRetractionService.toggleParameters(id);
-    if (id === 3) {
+  onClickParameter(route: string): void {
+    if (route === 'consent') {
       this.router.navigateByUrl('rgpd/manage-consent');
     } else {
+      this.rgpdRetractionService.toggleParameters(route);
       this.router.navigate([route], { relativeTo: this.route })
     }
   }
-
 }
