@@ -68,7 +68,7 @@ export class EditEdtComponent implements OnInit {
     headerToolbar: {
       left: 'prev,next today',
       center: 'title',
-      right: 'timeGridWeek,timeGridDay',
+      right: 'timeGridDay,timeGridWeek,dayGridMonth',
     },
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     events: this.events,
