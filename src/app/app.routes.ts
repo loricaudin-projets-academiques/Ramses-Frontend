@@ -19,6 +19,7 @@ import { MenuComponent } from './features/edt/pages/menu/menu.component';
 import { ValidatedHoursComponent } from './features/schedule/component/validated-hours/validated-hours.component';
 import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
 import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';
+import { MainEdtComponent } from './features/edt/pages/main-edt/main-edt.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -53,7 +54,7 @@ export const routes: Routes = [
       },
       {
         path: '',
-        component: MenuComponent,
+        component: MainEdtComponent,
       }
     ],
   },
