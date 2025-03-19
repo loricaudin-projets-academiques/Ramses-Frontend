@@ -40,6 +40,7 @@ export class RoomMonitoringComponent {
 
 
   calendarOptions: CalendarOptions = {
+    locale: "fr",
     initialView: 'timeGridWeek',
     headerToolbar: {
       left: 'prev,next today',

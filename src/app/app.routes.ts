@@ -15,7 +15,6 @@ import { RessourceEditComponent } from './features/ressource/component/ressource
 import {HomePageComponent} from "./home-page/home-page.component";
 import { AbsenceEditComponent } from './features/absence/components/absence-edit/absence-edit.component';
 import { PageNotFoundComponent } from '@shared/components/page-not-found/page-not-found.component';
-import { MenuComponent } from './features/edt/pages/menu/menu.component';
 import { ValidatedHoursComponent } from './features/schedule/component/validated-hours/validated-hours.component';
 import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
 import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';

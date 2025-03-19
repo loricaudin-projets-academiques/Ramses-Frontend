@@ -6,23 +6,27 @@
 <div class="popup" *ngIf="isPopupVisible">
     <div class="popup-content">
         <h3>Modification d'un cours</h3>
-        <label>
+
+        <div>
             Cours :
             <input type="text" [(ngModel)]="popupData.title" placeholder="Nom du cours" />
-        </label>
-        <label>
+        </div>
+
+        <div>
             Type :
             <select [(ngModel)]="popupData.type" (change)="onChange(popupData.type)">
                 <option *ngFor="let modifType of modificationTypes | keyvalue" [value]="modifType.key">{{ modifType.value.label }}</option>
             </select>
-        </label>
-
-        <label *ngIf="popupData.type === 'MOVE'" for="dayInput">
+        </div>
+        
+        <div>
             Jour :
             <input  id="dayInput" type="date" [(ngModel)]="popupData.day" [min]="minDate | date:'yyyy-MM-dd'" [max]="maxDate | date:'yyyy-MM-dd'" (change)="onDayChange()" />
-        </label>
+        </div>
 
-        <label id="room" *ngIf="popupData.type === 'CHANGE' || popupData.type === 'MOVE'"  style="display: none;">
+        <div *ngIf="popupData.type === 'MOVE'" for="dayInput"></div>
+
+        <div id="room" *ngIf="popupData.type === 'CHANGE' || popupData.type === 'MOVE'"  style="display: none;">
             Salle :
             <select [(ngModel)]="popupData.room" (change)="onRoomChange()">
                 @if(popupData.type === 'CHANGE'){
@@ -32,16 +36,15 @@
                     <option *ngFor="let room of roomsChange" [value]="room">{{ room }}</option>
                 }
             </select>
-        </label>
+        </div>
 
-        <label id="hour" *ngIf="popupData.type === 'MOVE'" style="display: none;">
+        <div id="hour" *ngIf="popupData.type === 'MOVE'" style="display: none;">
             Horaire :
             <select [(ngModel)]="popupData.hour">
                 <option *ngFor="let hour of hourChange" [value]="hour.start">{{ hour.start }} - {{ hour.end }}</option>
             </select>
-        </label>
+        </div>
         
-
         <div class="popup-actions">
             <button (click)="closePopup()">Annuler</button>
             <button (click)="addModifInDatabase()">Enregistrer</button>
