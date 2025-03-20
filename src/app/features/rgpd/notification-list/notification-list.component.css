@@ -65,7 +65,7 @@
 }
 
 .backround-title-dark {
-    background-color: #FFECAC;
+    background-color: #FFE985;
 }
 
 .backround-title-clear {
@@ -131,7 +131,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #FEF9C3;
+    background-color: #FFE985;
     transition: 0.3s background-color;
     height: 35px;
     width: 100px;
@@ -191,7 +191,7 @@
     align-items: center;
 
     button {
-        background-color: #FEF9C3;
+        background-color: #FFE985;
         padding-inline: 10px;
         padding-block: 5px;
         max-width: 200px;
