@@ -4,3 +4,10 @@ h1 {
     font-size: 32px;
     margin-top: 1em;
 }
+
+#main-central {
+    width: 80%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 auto 0 auto;
+}
