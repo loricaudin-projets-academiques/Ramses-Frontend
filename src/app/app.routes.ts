@@ -1,8 +1,7 @@
 import { Routes } from '@angular/router';
-import {adminGuard} from "@core/guards/admin.guard";
-import {notesGuard} from "@core/guards/notes.guard";
+import { adminGuard } from "@core/guards/admin.guard";
+import { notesGuard } from "@core/guards/notes.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
-import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
 import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
 import { AbsenceListComponent } from './features/absence/components/absence-list/absence-list.component';
 import { AbsenceFormComponent } from './features/absence/components/absence-form/absence-form.component';
@@ -12,13 +11,14 @@ import { RessourceFormComponent } from './features/ressource/component/ressource
 import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
 import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
 import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
-import {HomePageComponent} from "./home-page/home-page.component";
+import { HomePageComponent } from "./home-page/home-page.component";
 import { AbsenceEditComponent } from './features/absence/components/absence-edit/absence-edit.component';
 import { PageNotFoundComponent } from '@shared/components/page-not-found/page-not-found.component';
 import { ValidatedHoursComponent } from './features/schedule/component/validated-hours/validated-hours.component';
 import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
 import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';
 import { MainEdtComponent } from './features/edt/pages/main-edt/main-edt.component';
+import { EdtComponent } from './features/edt/pages/edt/edt.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -45,7 +45,7 @@ export const routes: Routes = [
       },
       {
         path: 'edit-edt',
-        component: EditEdtComponent,
+        component: EdtComponent,
       },
       {
         path: 'room-monitoring',

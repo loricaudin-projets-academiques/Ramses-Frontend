@@ -1,5 +1,6 @@
 <div class="calendar-container">
-    <h2>Modification de l'emploi du temps</h2>
+    <h2 *ngIf="editable">Modification de l'emploi du temps</h2>
+    <h2 *ngElse>Emploi du temps</h2>
     <full-calendar [options]="calendarOptions"></full-calendar>
 </div>
 

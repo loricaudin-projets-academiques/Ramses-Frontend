@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {CommonComponentComponent} from "../shared/components/common-component/common-component.component";
 import {AbstractComponent} from "../shared/components/common-component/abstract/abstract.component";
-import {EditEdtComponent} from "../features/edt/pages/edit-edt/edit-edt.component";
+import { EdtComponent } from "../features/edt/pages/edt/edt.component";
 import {User} from "../features/users/models/user";
 import {count, filter} from "rxjs";
 import {UserService} from "../features/users/services/user.service";

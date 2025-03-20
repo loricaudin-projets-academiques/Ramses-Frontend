@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
 import { CalendarService } from '../../services/calendar.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -12,13 +12,17 @@ import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 
 @Component({
-  selector: 'app-edit-edt',
+  selector: 'app-edt',
   standalone: true,
   imports: [CommonModule, FormsModule, FullCalendarModule],
-  templateUrl: './edit-edt.component.html',
-  styleUrl: './edit-edt.component.css',
+  templateUrl: './edt.component.html',
+  styleUrl: './edt.component.css',
 })
-export class EditEdtComponent implements OnInit {
+export class EdtComponent implements OnInit {
+
+  @Input()
+  editable!: boolean
+
   rooms: any[] = [];
   currentUser: any;
   minDate: Date = new Date();
@@ -72,8 +76,8 @@ export class EditEdtComponent implements OnInit {
     },
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     events: this.events,
-    editable: true,
-    selectable: true,
+    editable: this.editable ? true : false,
+    selectable: this.editable ? true : false,
     slotMinTime: '07:00:00',
     slotMaxTime: '19:00:00',
     hiddenDays: [0],
