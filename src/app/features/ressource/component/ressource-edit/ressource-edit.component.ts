@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RessourceService } from '../../service/ressource.service';
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { User } from '../../../users/models/user';
 import { UserService } from '../../../users/services/user.service';
 import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
@@ -11,7 +10,7 @@ import { UserAdminService } from '../../../../admin/users/services/user-admin.se
 @Component({
   selector: 'app-ressource-edit',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './ressource-edit.component.html',
   styleUrls: []
 })

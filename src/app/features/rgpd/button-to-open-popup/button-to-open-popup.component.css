@@ -9,7 +9,6 @@ p {
 .containerVosDroits,
 .containerAvertissement,
 .containerConsentement {
-    box-shadow: 5px 5px 15px black;
     border-radius: 5px;
     overflow: hidden;
     display: flex;
@@ -20,47 +19,24 @@ p {
     align-items: center;
 
     &:hover {
-        animation: 0.3s tilt-shaking ease 2;
+        background-color:#FFD61F
     }
 }
 
 .containerVosDroits {
     grid-column: 7/7;
     grid-row: 2/2;
-    background-color: #FFE17D;
+    background-color: #FFE985;
 }
 
 .containerAvertissement {
     grid-column: 7/7;
     grid-row: 3/3;
-    background-color: #FFE9A1;
+    background-color: #FFE985;
 }
 
 .containerConsentement {
     grid-column: 7/7;
     grid-row: 4/4;
-    background-color: #FFF7DC;
-}
-
-
-@keyframes tilt-shaking {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    25% {
-        transform: rotate(5deg);
-    }
-
-    50% {
-        transform: rotate(0deg);
-    }
-
-    75% {
-        transform: rotate(-5deg);
-    }
-
-    100% {
-        transform: rotate(0deg);
-    }
+    background-color: #FFE985;
 }
