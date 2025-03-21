@@ -142,7 +142,7 @@
     box-shadow: 1px 1px 1px rgb(0, 0, 0, 0.25);
 
     &:hover {
-        background-color: #FEF08A;
+        background-color: #FFF8D6;
     }
 }
 
@@ -191,7 +191,6 @@
     align-items: center;
 
     button {
-        background-color: #FFE985;
         padding-inline: 10px;
         padding-block: 5px;
         max-width: 200px;
@@ -202,7 +201,7 @@
         font-weight: bold;
 
         &:hover {
-            background-color: #FEF08A;
+            background-color: #FFF8D6;
         }
     }
 }
