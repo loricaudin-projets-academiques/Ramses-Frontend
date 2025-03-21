@@ -31,9 +31,7 @@ export class EdtComponent implements OnInit, OnChanges {
   roomsChange: any[] = [];
   hourChange: any[] = [];
 
-  calendarOptions: CalendarOptions = {
-    locale: "fr"
-  };
+  calendarOptions: CalendarOptions = {};
 
   constructor(private readonly calendarService: CalendarService, private readonly roomService: RoomService, private readonly userService: UserService) {}
 

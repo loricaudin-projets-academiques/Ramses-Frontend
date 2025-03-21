@@ -11,3 +11,17 @@ h1 {
     grid-template-columns: 1fr 1fr;
     margin: 0 auto 0 auto;
 }
+
+#edt-choice {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#edt-choice a, #edt-choice button {
+    font-size: 24px;
+    text-align: center;
+    background-color: #FFF0AD;
+    width: 40%;
+}

@@ -2,7 +2,12 @@
 
 <section id="main-central">
     <app-edt [editable]="editable"></app-edt>
-    <button (click)="toggleEditable()">Modifier l'emploi du temps</button>
+
+    <div id="edt-choice">
+        <button (click)="toggleEditable()">Modifier l'emploi du temps</button>
+        <button>jdjdoejmoe</button>
+        <a [routerLink]="['/edt/room-monitoring']">Statistiques sur les salles</a>
+    </div>
 </section>
 
 <section>
