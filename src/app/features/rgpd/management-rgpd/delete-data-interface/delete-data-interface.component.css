@@ -92,7 +92,7 @@ p {
 
 .containerPopUpWarning {
     position: absolute;
-    height: auto width: auto;
+    height: auto; width: auto;
     background-color: white;
     box-shadow: 0 4px 10px rgb(0, 0, 0);
     display: flex;
