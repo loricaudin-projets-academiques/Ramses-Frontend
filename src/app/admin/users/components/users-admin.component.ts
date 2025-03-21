@@ -7,6 +7,7 @@ import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.
 import {ParseResult} from "papaparse";
 import {MenuItem} from "../../../shared/models/menu-item";
 import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
+import { ResearchBarComponent } from '@shared/components/research-bar/research-bar.component';
 import {AdminAbstractComponent} from "../../admin-abstract.component";
 import {FormUserAdminComponent} from "./form/form-user-admin.component";
 
@@ -18,7 +19,8 @@ import {FormUserAdminComponent} from "./form/form-user-admin.component";
     TableUsersAdminComponent,
     CsvInputComponent,
     TemplateModalComponent,
-    FormUserAdminComponent
+    FormUserAdminComponent,
+    ResearchBarComponent
   ],
   templateUrl: './users-admin.component.html',
   styleUrl: './users-admin.component.css'
@@ -48,7 +50,7 @@ export class UsersAdminComponent extends AdminAbstractComponent implements OnIni
       },
     ]
   }
-  onCreateUser(user: any) {
+  onCreateUser(user: User) {
     this.users.push(user);
     const modal = document.getElementById("static-modal");
     if (modal) {
