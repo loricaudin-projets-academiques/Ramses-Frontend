@@ -1,8 +1,8 @@
 <h1>Emploi du temps</h1>
 
 <section id="main-central">
-    <app-edt [editable]="false"></app-edt>
-    <button>d</button>
+    <app-edt [editable]="editable"></app-edt>
+    <button (click)="toggleEditable()">Modifier l'emploi du temps</button>
 </section>
 
 <section>

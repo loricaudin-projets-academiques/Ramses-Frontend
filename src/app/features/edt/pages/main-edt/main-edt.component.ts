@@ -11,4 +11,11 @@ import { EdtComponent } from '../edt/edt.component';
 })
 export class MainEdtComponent {
 
+  editable = false;
+
+  toggleEditable() {
+    console.log(this.editable)
+    this.editable = !this.editable;
+  }
+
 }

@@ -21,8 +21,8 @@ import { filter } from 'rxjs';
 export class RoomMonitoringComponent {
 
   selectedRoom: any;
-  selectedMonth: string = '';
-  selectedWeek: string = '';
+  selectedMonth = '';
+  selectedWeek = '';
   currentUser: any;
 
   events: EventInput[] = [];

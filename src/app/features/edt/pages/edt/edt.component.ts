@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
 import { CalendarService } from '../../services/calendar.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -18,7 +18,7 @@ import { filter } from 'rxjs';
   templateUrl: './edt.component.html',
   styleUrl: './edt.component.css',
 })
-export class EdtComponent implements OnInit {
+export class EdtComponent implements OnInit, OnChanges {
 
   @Input()
   editable!: boolean
@@ -31,6 +31,10 @@ export class EdtComponent implements OnInit {
   roomsChange: any[] = [];
   hourChange: any[] = [];
 
+  calendarOptions: CalendarOptions = {
+    locale: "fr"
+  };
+
   constructor(private readonly calendarService: CalendarService, private readonly roomService: RoomService, private readonly userService: UserService) {}
 
   modificationTypes = {
@@ -38,14 +42,6 @@ export class EdtComponent implements OnInit {
     CHANGE: { label: 'Modifier la salle' },
     DELETE: { label: 'Supprimer le cours (en cours)' },
   };
-
-  getRooms(): any[] {
-    this.roomService.getRooms().subscribe((rooms) => {
-      this.rooms = rooms;
-    });
-
-    return this.rooms;
-  }
 
   hours = [
     { start: '08:00', end: '10:00' },
@@ -66,33 +62,47 @@ export class EdtComponent implements OnInit {
     day: new Date(),
   };
 
-  calendarOptions: CalendarOptions = {
-    locale: "fr",
-    initialView: 'timeGridWeek',
-    headerToolbar: {
-      left: 'prev,next today',
-      center: 'title',
-      right: 'timeGridDay,timeGridWeek,dayGridMonth',
-    },
-    plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
-    events: this.events,
-    editable: this.editable ? true : false,
-    selectable: this.editable ? true : false,
-    slotMinTime: '07:00:00',
-    slotMaxTime: '19:00:00',
-    hiddenDays: [0],
-    allDaySlot: false,
-    eventClick: this.handleEventClick.bind(this),
-    eventContent: (eventInfo) => {
-      return {
-        html: `
-          <div class="event-title">${eventInfo.event.title}</div>
-          <div class="event-location">${eventInfo.event.extendedProps['location']}</div>
-          <div class="event-description">${eventInfo.event.extendedProps['description']}</div>
-        `,
-      };
-    },
-  };
+  ngOnChanges() {
+    console.log("eeee ", this.editable)
+
+    this.calendarOptions = {
+      locale: "fr",
+      initialView: 'timeGridWeek',
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'timeGridDay,timeGridWeek,dayGridMonth',
+      },
+      plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
+      events: this.events,
+      editable: this.editable,
+      selectable: this.editable,
+      slotMinTime: '07:00:00',
+      slotMaxTime: '19:00:00',
+      hiddenDays: [0],
+      allDaySlot: false,
+      eventClick: this.handleEventClick.bind(this),
+      eventContent: (eventInfo) => {
+        return {
+          html: `
+            <div class="event-title">${eventInfo.event.title}</div>
+            <div class="event-location">${eventInfo.event.extendedProps['location']}</div>
+            <div class="event-description">${eventInfo.event.extendedProps['description']}</div>
+          `,
+        };
+      },
+    };
+  }
+
+
+  getRooms(): any[] {
+    this.roomService.getRooms().subscribe((rooms) => {
+      this.rooms = rooms;
+    });
+
+    return this.rooms;
+  }
+
 
   onDayChange(){
     this.roomsChange = [];
@@ -117,6 +127,7 @@ export class EdtComponent implements OnInit {
       }
     });
   }
+
 
   onRoomChange() {
     this.best = [];
@@ -173,7 +184,7 @@ export class EdtComponent implements OnInit {
 
     this.calendarService.getCalendarEvents({id: this.currentUser.id, role: this.currentUser.role}).subscribe({
       next: (events) => {
-        const colorCache: { [title: string]: string } = {};
+        const colorCache: Record<string, string> = {};
         this.events = this.assignEventColors(events);
         this.events = this.events
         .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
@@ -227,7 +238,7 @@ export class EdtComponent implements OnInit {
   }
 
   assignEventColors(events: EventInput[]): EventInput[] {
-    const colorCache: { [title: string]: string } = {};
+    const colorCache: Record<string, string> = {};
 
     return events.map((event) => {
       if (!colorCache[event.title as string]) {
