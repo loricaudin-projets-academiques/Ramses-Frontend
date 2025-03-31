@@ -4,8 +4,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AbsenceService } from '../../service/absence.service';
 import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
-import { finalize } from 'rxjs/operators';
 import { Absence } from '../../models/absence.model';
+import { Motif } from '../../models/Motif';
 
 @Component({
   selector: 'app-absence-edit',
@@ -29,11 +29,12 @@ export class AbsenceEditComponent implements OnInit {
     // Définissez ici les contrôles de votre formulaire selon le modèle Absence
     this.absenceForm = this.fb.group({
       userId: [null, Validators.required],
+      userRole: [null, Validators.required],
       dateDebut: [null, Validators.required],
       dateFin: [null, Validators.required],
-      justification: [''],
+      motif: [null, Validators.required],
+      justificatif: [''],
       status: ['PENDING', Validators.required],
-      justificationURL: ['']
     });
   }
 
