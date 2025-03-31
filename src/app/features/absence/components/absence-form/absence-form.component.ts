@@ -151,6 +151,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     const cleanedValues = Object.entries(formValues).reduce((acc, [key, value]) => {
       const newKey = key.replace(/^abs-/, '');
       acc[newKey] = value;
+      console.log(key + " : " + value)
       return acc;
     }, {} as Record<string, any>);
   
@@ -189,6 +190,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
   }   
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+    console.log(event.input.value);
     this.absenceService.onInputChange(event.form, event.input, this.fields);
   }
 }

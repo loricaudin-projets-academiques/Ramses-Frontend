@@ -44,7 +44,7 @@ export class FileInputComponent {
   @Input() label!: string;
   @Input() id!: string;
   @Input() required: boolean = false;
-  @Output() fileChanged = new EventEmitter<File | null>();
+  @Output() fileChanged = new EventEmitter<HTMLInputElement | null>();
 
   fileName: string | null = null;
 
@@ -52,6 +52,7 @@ export class FileInputComponent {
     const input = event.target as HTMLInputElement;
     const file = input?.files?.[0] || null;
     this.fileName = file ? file.name : null;
-    this.fileChanged.emit(file);
+
+    this.fileChanged.emit(input);
   }
 }

@@ -115,7 +115,11 @@ export class AbsenceService extends BaseapiService{
           });
         }
         break;
-  
+      case "abs-justificatif":
+        if (input.files) {
+          console.log("Fichier : " + input.files[0].toString());
+        }
+        break;
       default:
         break;
     }
