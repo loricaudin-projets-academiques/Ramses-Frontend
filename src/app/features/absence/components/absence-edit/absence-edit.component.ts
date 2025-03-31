@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AbsenceService } from '../../service/absence.service';
-import { finalize } from 'rxjs/operators';
 import { Absence } from '../../models/absence.model';
 
 @Component({
@@ -28,11 +27,12 @@ export class AbsenceEditComponent implements OnInit {
     // Définissez ici les contrôles de votre formulaire selon le modèle Absence
     this.absenceForm = this.fb.group({
       userId: [null, Validators.required],
+      userRole: [null, Validators.required],
       dateDebut: [null, Validators.required],
       dateFin: [null, Validators.required],
-      justification: [''],
+      motif: [null, Validators.required],
+      justificatif: [''],
       status: ['PENDING', Validators.required],
-      justificationURL: ['']
     });
   }
 
