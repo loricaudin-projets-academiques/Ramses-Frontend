@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbsenceService } from '../../service/absence.service';
-import { Absence, AbsenceStatus } from '../../models/absence.model';
+import { Absence } from '../../models/absence.model';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
 import { Role } from '../../../users/models/role';
