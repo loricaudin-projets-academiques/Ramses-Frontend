@@ -18,43 +18,43 @@ export class AbsenceListComponent implements OnInit {
   absences: Absence[] = [];
   loading = false;
   error: string | null = null;
-  user !: User;
+  user!: User;
 
   constructor(
     private absenceService: AbsenceService,
     private userService: UserService,
-    public accessService: AccessService,
+    public accessService: AccessService
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.pipe(
-      filter(user => user !== null)
-    ).subscribe(user => {
-      this.user = user;
-      // Admin
-      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
-        if (!hasAccess) {
-          this.loadAbsencesByUser(this.user.id);
-        } else {
-          this.loadAbsences();
-        }
+    this.userService.currentUser$
+      .pipe(filter((user) => user !== null))
+      .subscribe((user) => {
+        this.user = user;
+        // Admin
+        this.accessService
+          .checkPermission(user.id, '')
+          .subscribe((hasAccess) => {
+            if (!hasAccess) {
+              this.loadAbsencesByUser(this.user.id);
+            } else {
+              this.loadAbsences();
+            }
+          });
       });
-    });
   }
-  
-  
 
   onDelete(id: number): void {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
-      console.log("uyguy",this.absenceService.deleteAbsence(id));
+      console.log('uyguy', this.absenceService.deleteAbsence(id));
       this.absenceService.deleteAbsence(id).subscribe({
         next: () => {
-          this.absences = this.absences.filter(r => r.id !== id);
+          this.absences = this.absences.filter((r) => r.id !== id);
         },
         error: (err) => {
           this.error = 'Erreur lors de la suppression';
           console.error('Erreur:', err);
-        }
+        },
       });
     }
   }
@@ -80,7 +80,7 @@ export class AbsenceListComponent implements OnInit {
         this.error = 'Erreur lors du chargement des absences';
         this.loading = false;
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -95,32 +95,34 @@ export class AbsenceListComponent implements OnInit {
         this.error = 'Erreur lors du chargement des ressources';
         this.loading = false;
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
-  onChecked():void{
-    const checkboxs=document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    console.log("couin")
-    let isChecked=false
-    checkboxs.forEach((checkbox)=>{
-      if(checkbox.checked==true){
-        isChecked=true
+  onChecked(): void {
+    const checkboxs = document.querySelectorAll(
+      '[name="selectCheckABS"]'
+    ) as NodeListOf<HTMLInputElement>;
+    console.log('couin');
+    let isChecked = false;
+    checkboxs.forEach((checkbox) => {
+      if (checkbox.checked == true) {
+        isChecked = true;
       }
-    })
-    const buttonValid=document.getElementById("AdminABSSelectionValidButton")
-    const buttonRefuse=document.getElementById("AdminABSSelectionRefuseButton")
-    const buttonDel=document.getElementById("AdminABSSelectionDeleteButton")
-    if(isChecked){
-      buttonValid?.removeAttribute("hidden")
-      buttonRefuse?.removeAttribute("hidden")
-      buttonDel?.removeAttribute("hidden")
-    }
-    else{
-      buttonValid?.setAttribute("hidden","true")
-      buttonRefuse?.setAttribute("hidden","true")
-      buttonDel?.setAttribute("hidden","true")
+    });
+    const buttonValid = document.getElementById('AdminABSSelectionValidButton');
+    const buttonRefuse = document.getElementById(
+      'AdminABSSelectionRefuseButton'
+    );
+    const buttonDel = document.getElementById('AdminABSSelectionDeleteButton');
+    if (isChecked) {
+      buttonValid?.removeAttribute('hidden');
+      buttonRefuse?.removeAttribute('hidden');
+      buttonDel?.removeAttribute('hidden');
+    } else {
+      buttonValid?.setAttribute('hidden', 'true');
+      buttonRefuse?.setAttribute('hidden', 'true');
+      buttonDel?.setAttribute('hidden', 'true');
     }
   }
 }
-

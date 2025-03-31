@@ -1,16 +1,23 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AbsenceService } from '../../service/absence.service';
+import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { Absence } from '../../models/absence.model';
+import { Motif } from '../../models/Motif';
 
 @Component({
   selector: 'app-absence-edit',
   standalone: true,
   imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './absence-edit.component.html',
-  styleUrls: []
+  styleUrls: [],
 })
 export class AbsenceEditComponent implements OnInit {
   absenceForm: FormGroup;
@@ -50,8 +57,12 @@ export class AbsenceEditComponent implements OnInit {
       next: (absence) => {
         if (absence) {
           // Convertir les dates au format YYYY-MM-DD
-          const formattedDateDebut = new Date(absence.dateDebut).toISOString().substring(0, 10);
-          const formattedDateFin = new Date(absence.dateFin).toISOString().substring(0, 10);
+          const formattedDateDebut = new Date(absence.dateDebut)
+            .toISOString()
+            .substring(0, 10);
+          const formattedDateFin = new Date(absence.dateFin)
+            .toISOString()
+            .substring(0, 10);
           this.absenceForm.patchValue({
             ...absence,
             dateDebut: formattedDateDebut,
@@ -61,13 +72,12 @@ export class AbsenceEditComponent implements OnInit {
         this.loading = false;
       },
       error: (err) => {
-        this.error = 'Erreur lors du chargement de l\'absence';
+        this.error = "Erreur lors du chargement de l'absence";
         this.loading = false;
         console.error(err);
-      }
+      },
     });
   }
-  
 
   onSubmit(): void {
     if (this.absenceForm.valid) {
@@ -81,10 +91,10 @@ export class AbsenceEditComponent implements OnInit {
           this.router.navigate(['/absences']);
         },
         error: (err) => {
-          this.error = 'Erreur lors de la mise à jour de l\'absence';
+          this.error = "Erreur lors de la mise à jour de l'absence";
           this.loading = false;
           console.error(err);
-        }
+        },
       });
     }
   }
