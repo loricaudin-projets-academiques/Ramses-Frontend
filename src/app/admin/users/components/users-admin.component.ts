@@ -27,6 +27,7 @@ import {FormUserAdminComponent} from "./form/form-user-admin.component";
 })
 export class UsersAdminComponent extends AdminAbstractComponent implements OnInit{
   users: User[] = [];
+  searchQuery = '';
   menuItempsModalAjouter: MenuItem[] = [
     {
       side: false,
@@ -76,6 +77,9 @@ export class UsersAdminComponent extends AdminAbstractComponent implements OnIni
     })
   }
 
+  onSearchChange(query: string): void {
+    this.searchQuery = query;
+  }
 
   ngOnInit() {
     this.loading = true;

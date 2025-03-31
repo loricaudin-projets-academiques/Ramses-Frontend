@@ -22,6 +22,7 @@ import { NotificationRgpdService } from '../../../../features/rgpd/services/noti
 })
 export class TableUsersAdminComponent {
   @Input() users: User[] = [];
+  @Input() searchQuery = "";
   @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
   @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
@@ -38,6 +39,7 @@ export class TableUsersAdminComponent {
     'Autres',
 
   ]
+  filteredUsers: User[] = [];
 
   constructor(
     private userAdminService: UserAdminService,
@@ -47,7 +49,11 @@ export class TableUsersAdminComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['users']) {
+      this.filteredUsers = [...this.users]
       this.setNbNotifByUser();
+    }
+    if(changes['serchQuery']) {
+      this.filterUser(this.searchQuery)
     }
   }
 
@@ -88,6 +94,14 @@ export class TableUsersAdminComponent {
         });
       })
     })
+  }
+
+  filterUser(criteria: string): void {
+    this.filteredUsers = this.users.filter(user => 
+      user.lastName.toLowerCase().includes(criteria.toLowerCase()) ||
+      user.firstName.toLowerCase().includes(criteria.toLowerCase())||
+      user.email.toLowerCase().includes(criteria.toLowerCase())
+    );
   }
 
   public getNbMessageNotView(userId: number): number {
