@@ -127,7 +127,7 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
         observable.subscribe({
           next: async note => {
             this.errorMessage.emit(undefined)
-            this.successMessage.emit(`Note ${note.subject} (groupe: ${note.group.name} | professeur: ${note.assignedTeacher.casId}) ${this.type == 'create' ? 'crée' : 'modifié'} avec succes.`);
+            this.successMessage.emit(`Note ${note.subject.label} (groupe: ${note.group.name} | professeur: ${note.assignedTeacher.casId}) ${this.type == 'create' ? 'crée' : 'modifié'} avec succes.`);
             this.changeLoading.emit(false);
             this.updated.emit(note)
             await this.resetFields(form);

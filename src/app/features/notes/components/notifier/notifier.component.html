@@ -14,7 +14,7 @@
         'bg-orange-200': isEcheanceProche(note.depositDateTime, note.isDeposited),
         'bg-white': !isPastDepositDate(note.depositDateTime, note.isDeposited) && !isEcheanceProche(note.depositDateTime, note.isDeposited)
       }" class="p-2 mb-2 rounded cursor-pointer" (click)="redirectToTable()">
-        <p>{{ note.subject }} - {{ note.depositDateTime | date }}</p>
+        <p>{{ note.subject.label }} - {{ note.depositDateTime | date }}</p>
       </div>
     </div>
     <ng-template #noNotifications>
