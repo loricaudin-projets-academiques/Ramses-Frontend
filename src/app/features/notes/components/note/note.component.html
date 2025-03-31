@@ -21,7 +21,8 @@
           <div class="mt-4 bg-yellow-100 border-l-4 border-yellow-300 p-3 rounded">
             <p class="text-gray-700">
               <span class="font-medium">Description :</span>
-              <input type="text" class="w-full sm:w-auto flex-grow border border-gray-300 rounded p-2" formControlName="description" id="noteEdit-Description" size="50">
+              <input type="text" class="w-full sm:w-auto flex-grow border border-gray-300 rounded p-2"
+                     formControlName="description" id="noteEdit-Description" size="50">
             </p>
           </div>
         }
@@ -30,7 +31,8 @@
         <div class="mt-4">
           <p class="text-gray-700">
             <span class="font-semibold">Statut de la remise :</span>
-            <input type="checkbox" name="" id="" formControlName="estDepose" [checked]="note.isDeposited" (change)="flipDepositCheck()">
+            <input type="checkbox" name="" id="" formControlName="estDepose" [checked]="note.isDeposited"
+                   (change)="flipDepositCheck()">
             @if (!note.isDeposited) {
               <span class="text-red-500 font-bold">Non déposé</span>
             } @else {
@@ -42,14 +44,16 @@
 
         <div class="mt-6 flex items-center gap-4">
           @if (note.linkTomuss) {
-            <a [href]="note.linkTomuss" class="text-yellow-600 hover:text-yellow-800 underline" target="_blank">Voir sur Tomuss</a>
+            <a [href]="note.linkTomuss" class="text-yellow-600 hover:text-yellow-800 underline" target="_blank">Voir sur
+              Tomuss</a>
           }
         </div>
       </div>
 
-        <button id="submit-note" type="submit" class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200">
-          Modifier
-        </button>
+      <button id="submit-note" type="submit"
+              class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200">
+        Modifier
+      </button>
 
     </div>
   </form>
@@ -64,7 +68,7 @@
 @if (note && !editing) {
   <div class="max-w-3xl mx-auto bg-yellow-50 border border-yellow-200 shadow-md rounded-lg overflow-hidden p-6 m-6">
     <a [routerLink]="['/note', note.id, 'edit']">
-      <span >Modifier <i class="fas fa-edit"></i></span>
+      <span>Modifier <i class="fas fa-edit"></i></span>
     </a>
     <h2 class="text-2xl font-semibold text-gray-800">
       Note pour le sujet : <span class="text-yellow-600">{{ note.subject.label }}</span>
@@ -100,7 +104,8 @@
       <div class="mt-4">
         <p class="text-gray-700">
           <span class="font-semibold">Professeur assigné :</span>
-          <span class="text-gray-800">{{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }}</span>
+          <span
+            class="text-gray-800">{{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }}</span>
         </p>
       </div>
 
