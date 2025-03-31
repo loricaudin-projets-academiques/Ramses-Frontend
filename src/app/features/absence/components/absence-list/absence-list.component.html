@@ -1,18 +1,17 @@
-<app-background-animation></app-background-animation>
 <div class="container mx-auto p-4">
   <!-- En-tête -->
   <div class="flex flex-col md:flex-row justify-between items-center mb-6">
     <div>
       <h1 class="text-2xl font-bold">Absences</h1>
     </div>
-    @if (user.role == "ADMIN") {
+    <!--@if (user.role == "ADMIN") {-->
     <button 
       [routerLink]="['/absences/new']" 
       class="mt-4 md:mt-0 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
       aria-label="Créer une nouvelle Absence">
       Nouvelle Absence
     </button>
-  }
+  <!--}-->
   </div>
 
   <!-- Spinner de chargement -->

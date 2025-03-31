@@ -5,15 +5,12 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { RessourceService } from '../../service/ressource.service';
 import { MaquetteService } from '../../../maquette/service/maquette.service'; 
 import { Maquette } from '../../../maquette/models/maquette.model'; 
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { User } from '../../../users/models/user';
 import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
-
-
 @Component({
   selector: 'app-ressource-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './ressource-form.component.html',
   styleUrls: []
 })

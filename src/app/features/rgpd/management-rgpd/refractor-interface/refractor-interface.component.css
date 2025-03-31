@@ -48,8 +48,7 @@
     cursor: pointer;
 
     &:hover {
-        animation: 0.3s tilt-shaking;
-        background-color: #FFECAC;
+        background-color: #FFF8D6;
     }
 
     p {

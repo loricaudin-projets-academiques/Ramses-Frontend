@@ -6,15 +6,7 @@ import { inject, Injectable } from '@angular/core';
 })
 export class BaseapiService {
   protected http = inject(HttpClient);
-  protected baseUrl = '/api';
-  protected headers = new HttpHeaders({
-    'Access-Control-Allow-Origin': [
-      this.baseUrl,
-      'https://cas.univ-lyon1.fr',
-      'http://localhost:4200',
-    ],
-  });
+  protected baseUrl = (window as any).env?.API_URL || 'http://localhost:3000';
+  protected headers = new HttpHeaders({});
   constructor() {}
-
-
 }

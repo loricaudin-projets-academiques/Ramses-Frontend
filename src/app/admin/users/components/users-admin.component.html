@@ -7,6 +7,9 @@
   [softErrorMessage]="softErrorMessage"
   titlePage="<i class='fa-solid fa-user'></i> Gestion Utilisateurs">
     <div class="flex justify-center gap-5">
+      <app-research-bar>
+
+      </app-research-bar>
       <app-csv-reader
         (onInputChange)="onInputCsv($event)"
         label="Importer des utilisateurs (csv)">
