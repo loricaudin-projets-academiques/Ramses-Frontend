@@ -10,16 +10,23 @@
     <p>{{ ticket?.author }}</p>
     <p>{{ ticket?.description }}</p>
     @if (!showDetails) {
-    <button (click)="toggleShowDetails()" class="text-blue-500 hover:underline">
+    <button (click)="toggleShowDetails()" class="text-blue-500 hover:underline flex justify-center w-full">
       Voir plus
     </button>
     } @else {
-    <p>{{ ticket?.lesson_after | json }}</p>
-    <p>{{ ticket?.lesson_before | json }}</p>
-    <button class="bg-green-300 p-3 rounded">Valider</button>
-    <button class="bg-red-300 p-3 rounded">Refuser</button>
-    <br/>
-    <button (click)="toggleShowDetails()" class="text-blue-500 hover:underline">
+    <div class="flex justify-between items-center my-3">
+      <app-lesson-infos [lesson]="ticket?.lesson_before" />
+      @if (ticket?.lesson_after) {
+      <p class="text-xl">⮕</p>
+      <app-lesson-infos [lesson]="ticket?.lesson_after" />
+      }
+    </div>
+    <div class="flex gap-3 justify-end">
+      <button class="bg-green-300 p-3 rounded">Valider</button>
+      <button class="bg-red-300 p-3 rounded">Refuser</button>
+    </div>
+    <br />
+    <button (click)="toggleShowDetails()" class="text-blue-500 hover:underline flex justify-center w-full">
       Voir moins
     </button>
     }

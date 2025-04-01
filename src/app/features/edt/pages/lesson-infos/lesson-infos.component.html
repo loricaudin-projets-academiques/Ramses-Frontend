@@ -1,0 +1,12 @@
+<div class="rounded border p-1 w-full">
+    <p>{{ lesson?.name }}</p>
+    <p>{{ lesson?.group?.name }}</p>
+    <p>{{ lesson?.teacher }}</p>
+    <p>{{ lesson?.classroom }}</p>
+    <p>{{ lesson?.hour_start | date }}</p>
+    <div class="flex gap-1 items-center">
+        <p>{{ lesson?.hour_start | date : "H:mm" }}</p>
+        <p class="text-xl">⮕</p>
+        <p>{{ lesson?.hour_end | date : "H:mm" }}</p>
+    </div>
+</div>
