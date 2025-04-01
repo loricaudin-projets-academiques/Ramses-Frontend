@@ -14,7 +14,5 @@ export class BaseapiService {
       'http://localhost:4200',
     ],
   });
-  constructor() {}
-
-
+  constructor() {} 
 }

@@ -1,0 +1,27 @@
+<div class="border rounded w-full flex flex-col">
+  @switch (ticket?.type) { @case (tickettype.CHANGE) {
+  <p class="bg-yellow-300 p-3">Changement</p>
+  } @case (tickettype.DELETE) {
+  <p class="bg-red-300 p-3">Suppression</p>
+  } @default{
+  <p class="bg-blue-300 p-3">Déplacement</p>
+  } }
+  <div class="p-3 bg-white">
+    <p>{{ ticket?.author }}</p>
+    <p>{{ ticket?.description }}</p>
+    @if (!showDetails) {
+    <button (click)="toggleShowDetails()" class="text-blue-500 hover:underline">
+      Voir plus
+    </button>
+    } @else {
+    <p>{{ ticket?.lesson_after | json }}</p>
+    <p>{{ ticket?.lesson_before | json }}</p>
+    <button class="bg-green-300 p-3 rounded">Valider</button>
+    <button class="bg-red-300 p-3 rounded">Refuser</button>
+    <br/>
+    <button (click)="toggleShowDetails()" class="text-blue-500 hover:underline">
+      Voir moins
+    </button>
+    }
+  </div>
+</div>

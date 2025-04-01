@@ -11,11 +11,14 @@ import { RoomService } from '../../services/room.service';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 import { min } from 'date-fns';
+import { TicketEdtComponent } from '../ticket-edt/ticket-edt.component';
+import { Ticket, TicketType } from '../../models/ticket';
+import { Semester } from 'app/features/groups/models/semester';
 
 @Component({
   selector: 'app-edit-edt',
   standalone: true,
-  imports: [CommonModule, FormsModule, FullCalendarModule],
+  imports: [CommonModule, FormsModule, FullCalendarModule, TicketEdtComponent],
   templateUrl: './edit-edt.component.html',
   styleUrl: './edit-edt.component.css',
 })
@@ -28,7 +31,53 @@ export class EditEdtComponent implements OnInit {
   roomsChange: any[] = [];
   hourChange: any[] = [];
 
-  constructor(private readonly calendarService: CalendarService, private readonly roomService: RoomService, private readonly userService: UserService) {}
+  list_tickets: Ticket[] = [
+    {
+      type: TicketType.DELETE,
+      lesson_before: {
+        hour_start: new Date('September 22, 2018 13:00:00'),
+        hour_end: new Date('September 22, 2018 15:00:00'),
+        group: {
+          name: 'RA1',
+          semester: Semester.PRINTEMPS,
+        },
+        name: 'Management',
+      },
+      author: 'Astrid',
+      description: 'Je souhaite annuler le cours de management (chiantos)',
+    },
+    {
+      type: TicketType.CHANGE,
+      lesson_before: {
+        hour_start: new Date('September 22, 2018 13:00:00'),
+        hour_end: new Date('September 22, 2018 15:00:00'),
+        group: {
+          name: 'RA1',
+          semester: Semester.PRINTEMPS,
+        },
+        name: 'Management',
+        classroom: 'S10',
+      },
+      lesson_after: {
+        hour_start: new Date('September 22, 2018 13:00:00'),
+        hour_end: new Date('September 22, 2018 15:00:00'),
+        group: {
+          name: 'RA1',
+          semester: Semester.PRINTEMPS,
+        },
+        name: 'Management',
+        classroom: 'S11',
+      },
+      author: 'Astrid',
+      description: 'Je souhaite annuler le cours de management (chiantos)',
+    },
+  ];
+
+  constructor(
+    private readonly calendarService: CalendarService,
+    private readonly roomService: RoomService,
+    private readonly userService: UserService
+  ) {}
 
   modificationTypes = {
     MOVE: { label: 'Déplacer le cours' },
@@ -68,7 +117,7 @@ export class EditEdtComponent implements OnInit {
     headerToolbar: {
       left: 'prev,next today',
       center: 'title',
-      right: 'timeGridWeek,timeGridDay',
+      right: 'timeGridWeek,timeGridDay, timeGridMonth',
     },
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     events: this.events,
@@ -90,7 +139,7 @@ export class EditEdtComponent implements OnInit {
     },
   };
 
-  onDayChange(){
+  onDayChange() {
     this.roomsChange = [];
     this.hourChange = [];
     this.best = [];
@@ -104,36 +153,44 @@ export class EditEdtComponent implements OnInit {
       hourElement.style.display = 'block';
     }
 
-    this.calendarService.getBestRoomAndHour(this.popupData.day.toString()).subscribe({
-      next: (data) => {
-        this.best = data;
-        data.forEach((element: { room: any; freeTimeSlots: any; }) => {
-          this.roomsChange.push(element.room);
-        });
-      }
-    });
+    this.calendarService
+      .getBestRoomAndHour(this.popupData.day.toString())
+      .subscribe({
+        next: (data) => {
+          this.best = data;
+          data.forEach((element: { room: any; freeTimeSlots: any }) => {
+            this.roomsChange.push(element.room);
+          });
+        },
+      });
   }
 
   onRoomChange() {
     this.best = [];
-  
-    this.calendarService.getBestRoomAndHour(this.popupData.day.toString().replace('T', ' ').replace('Z', ''))
+
+    this.calendarService
+      .getBestRoomAndHour(
+        this.popupData.day.toString().replace('T', ' ').replace('Z', '')
+      )
       .subscribe({
         next: (data) => {
           this.best = data;
-  
+
           this.roomsChange = [];
-          data.forEach((element: { room: any; freeTimeSlots: any; }) => {
+          data.forEach((element: { room: any; freeTimeSlots: any }) => {
             this.roomsChange.push(element.room);
           });
-  
+
           const room = this.popupData.room;
-  
+
           this.hourChange = this.best
-            .filter(element => element.room === room)
-            .flatMap(element => element.freeTimeSlots)
-            .map(slot => {
-              if (slot.start.substring(11, 16) === "08:00" && slot.end.substring(11, 16) === "18:00") {
+            .filter((element) => element.room === room)
+            .flatMap((element) => element.freeTimeSlots)
+            .map((slot) => {
+              if (
+                slot.start.substring(11, 16) === '08:00' &&
+                slot.end.substring(11, 16) === '18:00'
+              ) {
                 return { start: 0, end: 0 };
               } else {
                 return {
@@ -142,17 +199,20 @@ export class EditEdtComponent implements OnInit {
                 };
               }
             });
-  
-          if (this.hourChange.length > 0 && this.hourChange[0].start === 0 && this.hourChange[0].end === 0) {
+
+          if (
+            this.hourChange.length > 0 &&
+            this.hourChange[0].start === 0 &&
+            this.hourChange[0].end === 0
+          ) {
             this.hourChange = this.hours;
           }
         },
         error: (err) => {
-          console.error("❌ Erreur lors de la récupération des données :", err);
-        }
+          console.error('❌ Erreur lors de la récupération des données :', err);
+        },
       });
   }
-  
 
   ngOnInit() {
     this.getRooms();
@@ -161,33 +221,38 @@ export class EditEdtComponent implements OnInit {
     this.maxDate = new Date(this.minDate);
     this.maxDate.setMonth(this.maxDate.getMonth() + 1);
 
-    this.userService.currentUser$.pipe(
-      filter(user => user !== null)
-    ).subscribe(user => {
-      this.currentUser = user;
-    });
+    this.userService.currentUser$
+      .pipe(filter((user) => user !== null))
+      .subscribe((user) => {
+        this.currentUser = user;
+      });
 
-    this.calendarService.getCalendarEvents({id: this.currentUser.id, role: this.currentUser.role}).subscribe({
-      next: (events) => {
-        const colorCache: { [title: string]: string } = {};
-        this.events = this.assignEventColors(events);
-        this.events = this.events
-        .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
-        .map((event) => (
-          {
-            title: event['courseName'],
-            start: event['startTime'],
-            end: event['endTime'],
-            extendedProps: {
-              location: event['room'].name,
-              description: event['teacher'].firstName + ' ' + event['teacher'].lastName,
-            },
-          }
-        ));
-        this.calendarOptions.events = [...this.events];
-      },
-      error: (err) => console.error('Erreur lors de la récupération des événements:', err),
-    });
+    this.calendarService
+      .getCalendarEvents({
+        id: this.currentUser.id,
+        role: this.currentUser.role,
+      })
+      .subscribe({
+        next: (events) => {
+          const colorCache: { [title: string]: string } = {};
+          this.events = this.assignEventColors(events);
+          this.events = this.events
+            .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
+            .map((event) => ({
+              title: event['courseName'],
+              start: event['startTime'],
+              end: event['endTime'],
+              extendedProps: {
+                location: event['room'].name,
+                description:
+                  event['teacher'].firstName + ' ' + event['teacher'].lastName,
+              },
+            }));
+          this.calendarOptions.events = [...this.events];
+        },
+        error: (err) =>
+          console.error('Erreur lors de la récupération des événements:', err),
+      });
   }
 
   handleEventClick(info: any) {
@@ -198,7 +263,9 @@ export class EditEdtComponent implements OnInit {
       type: 'MOVE',
       hour: info.event.start ? info.event.start.toTimeString().slice(0, 5) : '',
       room: info.event.extendedProps?.location || '',
-      day: info.event.start ? info.event.start.toISOString().split(' ')[0] : new Date().toISOString().split(' ')[0],
+      day: info.event.start
+        ? info.event.start.toISOString().split(' ')[0]
+        : new Date().toISOString().split(' ')[0],
     };
   }
 
@@ -240,23 +307,34 @@ export class EditEdtComponent implements OnInit {
 
   addModifInDatabase() {
     let info = {};
-    if(this.popupData.type === 'CHANGE') {
+    if (this.popupData.type === 'CHANGE') {
       const eventStartTime = new Date(this.popupData.day);
       const eventEndTime = new Date(eventStartTime);
       eventStartTime.setHours(eventEndTime.getHours() - 1);
       eventEndTime.setHours(eventEndTime.getHours() + 1);
 
-      const event = this.events.find(e => {
+      const event = this.events.find((e) => {
         const eventTime = new Date(e.start as string);
-        return e.title === this.popupData.title && eventTime >= eventStartTime && eventTime <= eventEndTime;
+        return (
+          e.title === this.popupData.title &&
+          eventTime >= eventStartTime &&
+          eventTime <= eventEndTime
+        );
       });
 
       if (event) {
-        info = { userId: this.currentUser.id, scheduleName: event.title, start: event.start, end: event.end, roomName: this.popupData.room, type: 'CHANGE' };
+        info = {
+          userId: this.currentUser.id,
+          scheduleName: event.title,
+          start: event.start,
+          end: event.end,
+          roomName: this.popupData.room,
+          type: 'CHANGE',
+        };
       } else {
         console.error('Événement non trouvé pour la mise à jour.');
       }
-    } else if(this.popupData.type === 'MOVE') {
+    } else if (this.popupData.type === 'MOVE') {
       let eventStartTime = new Date(this.popupData.day);
       let eventEndTime = new Date(eventStartTime);
 
@@ -266,29 +344,39 @@ export class EditEdtComponent implements OnInit {
       eventStartTime = new Date(eventStartTime.toISOString());
       eventEndTime = new Date(eventEndTime.toISOString());
 
-      const event = this.events.find(e => {
+      const event = this.events.find((e) => {
         return e.title === this.popupData.title;
       });
       if (event) {
-        info = { userId: this.currentUser.id, scheduleName: event.title, start: event.start, end: event.end, roomName: this.popupData.room, type: 'MOVE' };
+        info = {
+          userId: this.currentUser.id,
+          scheduleName: event.title,
+          start: event.start,
+          end: event.end,
+          roomName: this.popupData.room,
+          type: 'MOVE',
+        };
       } else {
         console.error('Événement non trouvé pour la mise à jour.');
       }
     }
-    
+
     this.calendarService.createRequest(info).subscribe({
       next: () => {
         this.closePopup();
         console.log('Requête de modification envoyée avec succès.');
       },
       error: (err) => {
-        console.error('Erreur lors de l\'envoi de la requête de modification:', err);
+        console.error(
+          "Erreur lors de l'envoi de la requête de modification:",
+          err
+        );
       },
     });
   }
 
   onChange(event: any) {
-    if(event === "CHANGE"){
+    if (event === 'CHANGE') {
       const roomElement = document.getElementById('room');
       if (roomElement) {
         roomElement.style.display = 'block';

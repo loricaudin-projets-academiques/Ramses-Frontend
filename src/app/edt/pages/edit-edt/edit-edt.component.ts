@@ -69,7 +69,6 @@ export class EditEdtComponent implements OnInit {
   };
 
   constructor(private calendarService: CalendarService) {}
-
   ngOnInit() {
     const icsUrl =
       'https://adelb.univ-lyon1.fr/jsp/custom/modules/plannings/anonymous_cal.jsp?resources=6168&projectId=0&calType=ical&firstDate=2024-08-19&lastDate=2025-08-01';
