@@ -1,0 +1,44 @@
+import { User } from "app/features/users/models/user";
+import { Offer } from "./offer-model";
+
+export interface Company {
+  id: string;
+  name: string;
+  naf_code: string;
+  address: string;
+  blacklisted: boolean;
+  validated: boolean;
+  created_date: Date;
+  updated_date: Date;
+  job_offers: Offer[];
+  contact_employes: ContactEmployee[];
+  company_comment: CompanyComment[];
+}
+
+export interface ContactEmployee {
+  contact_id: string;
+  name: string;
+  email?: string;
+  phone?: string;
+  archived: boolean;
+  status?: StatusCompany;
+  company_id: string;
+  company: Company;
+}
+
+// remplacer par le type de travail de l'employé
+export enum StatusCompany {
+  ACTIVE,
+  INACTIVE
+}
+
+export interface CompanyComment {
+  id: string;
+  author_id: number;
+  company_id: string;
+  company: Company;
+  author: User;
+  content: string;
+  created_at: Date;
+  updated_at: Date;
+}
