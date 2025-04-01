@@ -173,14 +173,14 @@ export class CompanyPageComponent implements OnInit {
       if (companyId) {
         this.company = getCompanyById(companyId);
         if (!this.company) {
-          this.router.navigate(['/company-list']);
+          this.router.navigate(['/stages/company-list']);
         }
       }
     });
   }
 
   goBack(): void {
-    this.router.navigate(['/company-list']);
+    this.router.navigate(['/stages/company-list']);
   }
 
   getStatusText(): string {
