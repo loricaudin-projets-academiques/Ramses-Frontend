@@ -100,7 +100,8 @@ export class TableUsersAdminComponent {
     this.filteredUsers = this.users.filter(user => 
       user.lastName.toLowerCase().includes(criteria.toLowerCase()) ||
       user.firstName.toLowerCase().includes(criteria.toLowerCase())||
-      user.email.toLowerCase().includes(criteria.toLowerCase())
+      user.email.toLowerCase().includes(criteria.toLowerCase())||
+      user.casId.toLowerCase().includes(criteria.toLowerCase())
     );
   }
 
