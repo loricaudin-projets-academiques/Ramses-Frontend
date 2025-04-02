@@ -66,8 +66,8 @@ export class TableGroupsAdminComponent {
   filterGroup(criteria: string): void {
     this.filteredGroups = this.groups.filter(group => 
       group.name.toLowerCase().includes(criteria.toLowerCase()) ||
-      group.semester.toLowerCase().includes(criteria.toLowerCase())
-        // group.resourceCode?.toString() === criteria
+      group.semester.toLowerCase().includes(criteria.toLowerCase()) ||
+      group.resourceCode?.toString().includes(criteria.toLowerCase())
       )
   }
 
