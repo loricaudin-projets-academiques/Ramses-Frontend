@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EdtComponent } from '../edt/edt.component';
+import { ResourceListsComponent } from '../resource-lists/resource-lists.component';
 
 @Component({
   selector: 'app-main-edt',
   standalone: true,
-  imports: [RouterLink, EdtComponent],
+  imports: [RouterLink, EdtComponent, ResourceListsComponent],
   templateUrl: './main-edt.component.html',
   styleUrl: './main-edt.component.css'
 })
