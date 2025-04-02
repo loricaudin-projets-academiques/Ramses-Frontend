@@ -21,5 +21,6 @@ export class ResearchBarComponent {
   onSearch(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.searchChange.emit(input.value);
+    console.log("value",input.value)
   }
 }

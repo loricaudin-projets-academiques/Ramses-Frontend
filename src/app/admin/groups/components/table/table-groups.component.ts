@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output, SimpleChanges} from '@angular/core';
 import {Group} from "../../../../features/groups/models/group";
 import {RouterLink} from "@angular/router";
 import {GroupAdminService} from "../../services/group-admin.service";
@@ -16,6 +16,7 @@ import {TemplateTableComponent} from "../../../../shared/components/template-tab
 })
 export class TableGroupsAdminComponent {
   @Input() groups: Group[] = []
+  @Input() searchQuery = "";
   @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
@@ -24,9 +25,18 @@ export class TableGroupsAdminComponent {
     'Semestre',
     'Code ressource (EDT)'
   ]
+  filteredGroups: Group[] = [];
   constructor(
     private groupService: GroupAdminService,
   ) {
+  }
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['groups']) {
+      this.filteredGroups = [...this.groups]
+    }
+    if(changes['searchQuery']) {
+      this.filterGroup(this.searchQuery)
+    }
   }
   deleteGroup(id: number) {
     if (confirm('Êtes-vous sûr de vouloir supprimer le groupe ?')) {
@@ -53,4 +63,12 @@ export class TableGroupsAdminComponent {
       });
     }
   }
+  filterGroup(criteria: string): void {
+    this.filteredGroups = this.groups.filter(group => 
+      group.name.toLowerCase().includes(criteria.toLowerCase()) ||
+      group.semester.toLowerCase().includes(criteria.toLowerCase())
+        // group.resourceCode?.toString() === criteria
+      )
+  }
+
 }
