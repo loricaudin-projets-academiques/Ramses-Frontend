@@ -52,7 +52,7 @@ export class TableUsersAdminComponent {
       this.filteredUsers = [...this.users]
       this.setNbNotifByUser();
     }
-    if(changes['serchQuery']) {
+    if(changes['searchQuery']) {
       this.filterUser(this.searchQuery)
     }
   }
