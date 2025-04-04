@@ -1,8 +1,8 @@
 import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
-import {NotesComponent} from "./components/notes.component";
-import {NoteDetailsComponent} from "./components/details/details.component";
-import {NoteEditComponent} from "./components/note-edit/note-edit.component";
+import { NotesComponent } from './components/notes.component';
+import { NoteDetailsComponent } from './components/details/details.component';
+import { NoteEditComponent } from './components/note-edit/note-edit.component';
 
 const routes: Routes = [
   { path: '', component: NotesComponent },
@@ -14,4 +14,5 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class NotesRoutingModule { }
+export class NotesRoutingModule {
+}
