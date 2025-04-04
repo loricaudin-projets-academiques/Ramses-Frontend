@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {BaseapiService} from "../../../shared/services/baseapi.service";
 import { User } from 'app/features/users/models/user';
+import { Role } from 'app/features/users/models/role';
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +16,6 @@ export class TeacherService extends BaseapiService {
   }
 
   getAllTeachers(): Observable<User[]> {
-    return this.http.get<User[]>(`${this.baseUrl}/`);
+    return this.http.get<User[]>(`${this.baseUrl}/TEACHER`);
   }
 }

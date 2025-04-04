@@ -23,12 +23,16 @@ export class ResourceListsComponent implements OnInit {
 	getTeachers(): void {
 		this.teacherService.getAllTeachers().subscribe({
 			next: (teachers) => {
-				console.table(teachers)
+				console.log(teachers)
 				this.allTeachers = teachers;
 			},
 			error: (err) => {
 				console.error("Error while fetching teachers : ", err);
 			}
 		});
+	}
+
+	displayTeachers(): User[] {
+		return this.allTeachers;
 	}
 }
