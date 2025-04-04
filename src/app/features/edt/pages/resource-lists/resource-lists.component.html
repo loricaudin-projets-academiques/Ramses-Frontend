@@ -1,9 +1,5 @@
-<section>
-    <div>
-        <p>a</p>
-        @for (teacher of displayTeachers(); track teacher.id) {
-            <p>a</p>
-            <p>{{ teacher.firstName }}</p>
-        }
-    </div>
+<section class>
+    @for (teacher of displayTeachers(); track teacher.id) {
+        <p>{{ teacher.firstName }} {{ teacher.lastName }}</p>
+    }
 </section>
