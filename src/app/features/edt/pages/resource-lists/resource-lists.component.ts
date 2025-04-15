@@ -15,6 +15,7 @@ export class ResourceListsComponent implements OnInit {
 	constructor(private teacherService: TeacherService) {}
 
 	allTeachers: User[] = [];
+	allTeacherCodes: number[] = [];
 
 	ngOnInit(): void {
 		this.getTeachers();
@@ -34,5 +35,19 @@ export class ResourceListsComponent implements OnInit {
 
 	displayTeachers(): User[] {
 		return this.allTeachers;
+	}
+
+	toggleTeacherSelection(code: number): void {
+		const index = this.allTeacherCodes.indexOf(code);
+
+		if (index === -1) {
+			this.allTeacherCodes.push(code);
+		} else {
+			this.allTeacherCodes.splice(index, 1);
+		}
+	}
+
+	getTeacherSchedules(): void {
+		this.teacherService.get
 	}
 }

@@ -18,4 +18,8 @@ export class TeacherService extends BaseapiService {
   getAllTeachers(): Observable<User[]> {
     return this.http.get<User[]>(`${this.baseUrl}/TEACHER`);
   }
+
+  getAllTeacherSchedules() {
+    return this.http.get<User[]>(`${this.baseUrl}/TEACHER`);
+  }
 }
