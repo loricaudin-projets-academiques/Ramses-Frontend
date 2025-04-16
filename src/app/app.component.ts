@@ -35,10 +35,14 @@ export class AppComponent implements OnInit {
     this.loading = true;
     this.authService.checkTicket().subscribe({
       next: (loggedInUser) => {
-        console.log("Pas d'erreur !");
         this.userService.setCurrentUser(loggedInUser);
         const url = new URL(window.location.href);
         url.searchParams.delete('ticket');
+
+        if(window.location.href.includes("access-denied")) {
+          this.router.navigateByUrl("/");
+        }
+        
         this.location.replaceState(url.pathname + url.search);
         this.loading = false;
       },
@@ -47,7 +51,7 @@ export class AppComponent implements OnInit {
         this.userService.setCurrentUser(null);
         const url = new URL(window.location.href);
         url.searchParams.delete('ticket');
-        //this.router.navigateByUrl("access-denied");
+        this.router.navigateByUrl("access-denied");
         this.loading = false;
       }
     });
