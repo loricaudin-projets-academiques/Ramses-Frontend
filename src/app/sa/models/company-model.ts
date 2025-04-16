@@ -1,8 +1,9 @@
 import { User } from "app/features/users/models/user";
 import { Offer } from "./offer-model";
+import { Job } from "./job-model";
 
 export interface Company {
-  id: string;
+  id_company: string;
   name: string;
   naf_code: string;
   address: string;
@@ -11,6 +12,7 @@ export interface Company {
   created_date: Date;
   updated_date: Date;
   job_offers: Offer[];
+  jobs: Job[];
   contact_employes: ContactEmployee[];
   company_comment: CompanyComment[];
 }
