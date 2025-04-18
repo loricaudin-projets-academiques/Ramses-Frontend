@@ -6,7 +6,7 @@ import {BaseapiService} from "../../../shared/services/baseapi.service";
 @Injectable({
   providedIn: 'root',
 })
-export class CalendarService extends  BaseapiService{
+export class CalendarService extends BaseapiService {
 
   constructor() {
     super();

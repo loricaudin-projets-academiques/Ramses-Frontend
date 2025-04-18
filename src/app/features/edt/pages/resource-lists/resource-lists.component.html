@@ -1,7 +1,9 @@
 <section class="border-red-600 border-2 overflow-y-scroll h-1/2">
     @for (teacher of displayTeachers(); track teacher.id) {
 
-        <button (click)=[toggleTeacherSelection(teacher.resourceCode)]>{{ teacher.firstName }} {{ teacher.lastName }} {{teacher.resourceCode}}</button>
+        <button >{{ teacher.firstName }} {{ teacher.lastName }} {{teacher.resourceCode}}  {{ "e" }}</button>
 
     }
+
+    <p>{{ getTeacherSchedules() }}</p>
 </section>

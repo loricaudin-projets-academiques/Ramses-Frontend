@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { TeacherService } from '../../services/teacher.service';
 import { User } from 'app/features/users/models/user';
 import { CommonModule } from '@angular/common';
+import { Subscription } from 'rxjs';
+import { forkJoin } from 'rxjs';
 
 @Component({
 	selector: 'app-resource-lists',
@@ -10,15 +12,22 @@ import { CommonModule } from '@angular/common';
 	templateUrl: './resource-lists.component.html',
 	styleUrl: './resource-lists.component.css'
 })
-export class ResourceListsComponent implements OnInit {
+export class ResourceListsComponent implements OnInit, OnDestroy {
 
 	constructor(private teacherService: TeacherService) {}
 
 	allTeachers: User[] = [];
-	allTeacherCodes: number[] = [];
+	allTeacherCodes: (number | undefined)[] = [];
+	subscriptions: Subscription[] = [];
 
 	ngOnInit(): void {
 		this.getTeachers();
+	}
+
+	ngOnDestroy(): void {
+		for(const subscription of this.subscriptions) {
+			subscription.unsubscribe();
+		}
 	}
 
 	getTeachers(): void {
@@ -37,7 +46,7 @@ export class ResourceListsComponent implements OnInit {
 		return this.allTeachers;
 	}
 
-	toggleTeacherSelection(code: number): void {
+	toggleTeacherSelection(code: number | undefined): void {
 		const index = this.allTeacherCodes.indexOf(code);
 
 		if (index === -1) {
@@ -47,7 +56,15 @@ export class ResourceListsComponent implements OnInit {
 		}
 	}
 
-	getTeacherSchedules(): void {
-		this.teacherService.get
+	getTeacherSchedules() {
+		const teacherSchedules = this.teacherService.getAllTeacherSchedules(this.allTeachers);
+
+		let e = "A ";
+		forkJoin(teacherSchedules).subscribe(schedules => {
+			const a = schedules.flat(Infinity);
+			e += a.toString()
+		})
+
+		return e
 	}
 }
