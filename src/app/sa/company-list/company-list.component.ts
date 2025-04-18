@@ -11,7 +11,9 @@ import { CompanyService } from '@sa/services/company.service';
     <div class="container mx-auto px-4 py-8">
       <div class="flex flex-row justify-between">
         <h1 class="text-3xl font-bold mb-6">Entreprises</h1>
-        <button class="flex flex-row h-fit px-3 py-1 border rounded-full bg-white">Exporter les contacts</button>
+        <button class="flex flex-row h-fit px-3 py-1 border rounded-full bg-white" 
+          (click)="exportContacts()"
+        >Exporter les contacts</button>
       </div>
       <div class="mb-6">
         <input
@@ -132,5 +134,22 @@ export class CompanyListComponent implements OnInit {
         company.naf_code.toLowerCase().includes(searchTerm) ||
         company.address.toLowerCase().includes(searchTerm)
     );
+  }
+
+  exportContacts(): void {
+    this.companyService.exportAllCompanyContacts().subscribe({
+      next: (response) => {
+        const blob = new Blob([response], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'contacts.csv';
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: (error) => {
+        console.error('Error exporting contacts:', error);
+      }
+    });
   }
 }

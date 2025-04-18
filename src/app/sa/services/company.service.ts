@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Company, ContactEmployee, StatusCompany } from '../models/company-model';
 import { BaseapiService } from '../../shared/services/baseapi.service';
@@ -84,4 +83,25 @@ export class CompanyService extends BaseapiService {
     console.error('An error occurred:', error);
     throw error;
   }
+
+  exportCompanyContacts(companyId: string): Observable<Blob> {
+    return this.http.get(
+      `${this.apiUrl}/${companyId}/contacts/export`,
+      {
+        headers: this.headers,
+        responseType: 'blob'
+      }
+    );
+  }
+
+  exportAllCompanyContacts(): Observable<Blob> {
+    return this.http.get(
+      `${this.apiUrl}/contacts/export`,
+      {
+        headers: this.headers,
+        responseType: 'blob'
+      }
+    );
+  }
+  
 }

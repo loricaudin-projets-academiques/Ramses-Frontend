@@ -104,6 +104,12 @@ import { CompanyService } from '@sa/services/company.service';
           >
             Ajouter un contact
           </button>
+          <button
+            class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+            (click)="exportContacts()"
+          >
+            Exporter les contacts
+          </button>
         </div>
 
         <div class="overflow-x-auto">
@@ -334,6 +340,22 @@ export class CompanyPageComponent implements OnInit {
         return 'Annulée';
       default:
         return 'Inconnue';
+    }
+  }
+
+  exportContacts(): void {
+    if (this.company) {
+      this.companyService
+        .exportCompanyContacts(this.company.id_company)
+        .subscribe((response) => {
+          const blob = new Blob([response], { type: 'text/csv' });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `contacts.csv`;
+          a.click();
+          window.URL.revokeObjectURL(url);
+        });
     }
   }
 }
