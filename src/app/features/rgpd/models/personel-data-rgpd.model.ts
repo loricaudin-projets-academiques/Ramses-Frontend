@@ -1,9 +1,9 @@
 export interface PersonalDataRgpdModel {
-    userId: number,
-    casId?: String,
-    firstName?: String,
-    lastName?: String,
+    userId: string,
+    casId?: string,
+    firstName?: string,
+    lastName?: string,
     dateBorn?: Date,
-    email?: String,
-    role?: String
+    email?: string,
+    role?: string
 }

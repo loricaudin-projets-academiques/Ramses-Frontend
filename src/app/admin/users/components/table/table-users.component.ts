@@ -27,7 +27,7 @@ export class TableUsersAdminComponent {
   @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
 
-  nbNotifByUser: { id: number, nb: number }[] = [];
+  nbNotifByUser: { id: string, nb: number }[] = [];
   headers: string[] = [
     'CasId',
     'Nom',
@@ -57,7 +57,7 @@ export class TableUsersAdminComponent {
     }
   }
 
-  deleteUser(id: number) {
+  deleteUser(id: string) {
     if (confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
       this.errorMessage.emit(undefined);
       this.changeLoading.emit(true);
@@ -105,7 +105,7 @@ export class TableUsersAdminComponent {
     );
   }
 
-  public getNbMessageNotView(userId: number): number {
+  public getNbMessageNotView(userId: string): number {
     const nb = this.nbNotifByUser.find((notif) => notif.id === userId)?.nb;
     if (nb) {
       return nb;

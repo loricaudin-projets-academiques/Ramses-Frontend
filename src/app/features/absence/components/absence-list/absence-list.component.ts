@@ -64,7 +64,7 @@ export class AbsenceListComponent implements OnInit {
       },
     });
   }
-  loadAbsencesByUser(userId: number): void {
+  loadAbsencesByUser(userId: string): void {
     this.loading = true;
     this.absenceService.getAbsencesByUserId(userId).subscribe({
       next: (data) => {
