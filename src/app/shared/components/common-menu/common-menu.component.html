@@ -1,5 +1,5 @@
 @if (menuItems.length > 0) {
-  <!-- @for (menuItem of menuItems; track $index) {
+  @for (menuItem of menuItems; track $index) {
     @if (!menuItem.side) {
       @if (menuItem.onClick) {
         <button id="delete" *ngIf="menuItem.type && menuItem.type == 'delete'"
@@ -90,7 +90,7 @@
         </button>
       }
     }
-  } -->
+  }
 
   <div *ngIf="hasSide" id="drawer-navigation" class="flex" tabindex="-1" aria-labelledby="drawer-navigation-label">
     <div class="py-4 overflow-y-auto">
