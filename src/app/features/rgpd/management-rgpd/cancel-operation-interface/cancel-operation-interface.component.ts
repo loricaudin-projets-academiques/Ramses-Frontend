@@ -20,11 +20,11 @@ export class CancelOperationInterfaceComponent {
 
   rgpdLogList: RgpdLogModel[] = [];
   subsription !: Subscription;
-  userId !: number;
+  userId !: string;
 
-  messageNotConsent: String = "Voulez-vous vraiment annuler cette opération ?";
-  nameFirstButton: String = "Oui";
-  nameSecondButton: String = "Non";
+  messageNotConsent = "Voulez-vous vraiment annuler cette opération ?";
+  nameFirstButton = "Oui";
+  nameSecondButton = "Non";
 
   constructor(private rgpdLogService: RgpdLogService,
     private personelDataService: PersonelDataService,
@@ -39,7 +39,7 @@ export class CancelOperationInterfaceComponent {
     this.userIdRgpdService.getUserId();
     this.subsription = this.userIdRgpdService.getUserId().subscribe((data) => {
       this.userId = data;
-      if (data >= 0) {
+      if (data) {
         this.rgpdLogService.fetchRgpdLogToCancelOperationn(data).subscribe(data => {
           this.rgpdLogList = data;
         });

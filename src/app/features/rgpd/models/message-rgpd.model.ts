@@ -2,7 +2,7 @@ export interface MessageRgpdModel {
     id: number,
     order: number,
     message: string,
-    sender: number,
+    sender: string,
     receiver: number,
     createdAt: Date
 }

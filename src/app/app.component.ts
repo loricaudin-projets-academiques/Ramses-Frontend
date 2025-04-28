@@ -9,12 +9,10 @@ import {User} from "./features/users/models/user";
 import {AsyncPipe, Location} from "@angular/common";
 import { Observable} from "rxjs";
 import {LoadingComponent} from "@shared/components/loading/loading.component";
-import {BackgroundAnimationComponent} from "@shared/background-animation/background-animation.component";
-
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, FormsModule, HeaderComponent, FooterComponent, AsyncPipe, LoadingComponent, BackgroundAnimationComponent],
+  imports: [RouterOutlet, FormsModule, HeaderComponent, FooterComponent, AsyncPipe, LoadingComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   providers: []

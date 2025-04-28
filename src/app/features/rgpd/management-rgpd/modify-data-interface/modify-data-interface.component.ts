@@ -22,7 +22,7 @@ export class ModifyDataInterfaceComponent {
   formGroup!: FormGroup;
   personalData: PersonalDataRgpdModel | undefined = undefined;
   subscription !: Subscription;
-  userId !: number;
+  userId !: string;
 
 
   typeOfPopUp: boolean = true;
@@ -53,7 +53,7 @@ export class ModifyDataInterfaceComponent {
     this.userIdRgpdService.setUserId();
     this.subscription = this.userIdRgpdService.getUserId().subscribe((data) => {
       this.userId = data;
-      if (data >= 0) {
+      if (data) {
         this.personelDataService.fetchUserById(data).subscribe(data => {
           this.personalData = data;
           this.loadInput();

@@ -29,7 +29,7 @@ export class PersonalDataComponent {
   ngOnInit(): void {
     this.userIdRgpdService.setUserId();
     this.subsrciptionIdUser = this.userIdRgpdService.getUserId().subscribe((data) => {
-      if (data >= 0) {
+      if (data) {
         this.personelDataService.resetPersonalData();
         this.personelDataService.fetchUserById(data).subscribe(data => {
           this.subscriptionData = this.personelDataService.getPersonalData().subscribe((data => {
