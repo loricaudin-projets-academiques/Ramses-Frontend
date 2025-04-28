@@ -41,8 +41,8 @@ export class UserService extends BaseapiService {
       });
   }
 
-  getOrCreateUser(user: any): Observable<User> {
-    return this.http.post<User>(`${this.userUrl}/getorcreate`, user, {
+  getConnectedUser(user: any): Observable<User> {
+    return this.http.post<User>(`${this.userUrl}/get-connected-user`, user, {
       headers: this.headers,
     });
   }
