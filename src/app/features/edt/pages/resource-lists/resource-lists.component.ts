@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges } from '@angular/core';
 import { TeacherService } from '../../services/teacher.service';
 import { User } from 'app/features/users/models/user';
 import { CommonModule } from '@angular/common';
@@ -19,6 +19,7 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 	allTeachers: User[] = [];
 	allTeacherCodes: (number | undefined)[] = [];
 	subscriptions: Subscription[] = [];
+	allSchedules = "";
 
 	ngOnInit(): void {
 		this.getTeachers();
@@ -30,20 +31,26 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		}
 	}
 
+	displayTeachers(): User[] {
+		return this.allTeachers;
+	}
+
+	displaySchedules() {
+		return this.allSchedules;
+	}
+
 	getTeachers(): void {
 		this.teacherService.getAllTeachers().subscribe({
 			next: (teachers) => {
+				console.log('a')
 				console.log(teachers)
 				this.allTeachers = teachers;
+				this.getTeacherSchedules();
 			},
 			error: (err) => {
 				console.error("Error while fetching teachers : ", err);
 			}
 		});
-	}
-
-	displayTeachers(): User[] {
-		return this.allTeachers;
 	}
 
 	toggleTeacherSelection(code: number | undefined): void {
@@ -56,15 +63,23 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	getTeacherSchedules() {
+	getTeacherSchedules(): void {
+		this.allSchedules = "";
+
 		const teacherSchedules = this.teacherService.getAllTeacherSchedules(this.allTeachers);
 
-		let e = "A ";
-		forkJoin(teacherSchedules).subscribe(schedules => {
-			const a = schedules.flat(Infinity);
-			e += a.toString()
-		})
-
-		return e
+		for(const schedule of teacherSchedules) {
+			schedule.subscribe({
+				next: (schedules) => {
+					for(const schedule of schedules) {
+						console.log(schedule)
+						this.allSchedules += schedule;
+					}
+				},
+				error: (err) => {
+					console.error("Error while fetching all teacher schedules : ", err);
+				}
+			})
+		}
 	}
 }

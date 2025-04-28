@@ -61,8 +61,6 @@ export class EdtComponent implements OnInit, OnChanges {
   };
 
   ngOnChanges() {
-    console.log("eeee ", this.editable)
-
     this.calendarOptions = {
       locale: "fr",
       initialView: 'timeGridWeek',
