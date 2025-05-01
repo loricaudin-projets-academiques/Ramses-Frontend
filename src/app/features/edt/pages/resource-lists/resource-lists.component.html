@@ -1,11 +1,52 @@
-<section class="border-red-600 border-2 overflow-y-scroll h-1/2">
-    @for (teacher of displayTeachers(); track teacher.id) {
+<section class="flex gap-4 ml-6">
+    <section class="list">
+        <h1>Enseignants</h1>
+        @for (teacher of displayTeachers(); track teacher.id) {
+            <div class="list-element">
+                <input
+                    type="checkbox"
+                    className="mr-2"
+                    [name]="teacher.resourceCode"
+                    (click)="toggleSelection(teacher.resourceCode)"
+                />
+                <label [for]="teacher.resourceCode">
+                    {{ teacher.lastName.toUpperCase() }} {{ teacher.firstName.toUpperCase() }}
+                </label>
+            </div>
+        }
+    </section>
+    
+    <section class="list">
+        <h1>Groupes</h1>
+        @for (group of displayGroups(); track group.id) {
+            <div class="list-element">
+                <input
+                    type="checkbox"
+                    className="mr-2"
+                    [name]="group.resourceCode"
+                    (click)="toggleSelection(group.resourceCode)"
+                />
+                <label [for]="group.resourceCode">
+                    {{ group.name }}
+                </label>
+            </div>
+        }
+    </section>
 
-        <button >{{ teacher.firstName }} {{ teacher.lastName }} {{teacher.resourceCode}}  {{ "e" }}</button>
-
-    }
-
-    <p>a</p>
-    <p>{{ displaySchedules() }} {{ displaySchedules() == "" }}</p>
-    <p>b</p>
+    <section class="list">
+        <h1>Salles</h1>
+        @for (room of displayRooms(); track room.id) {
+            <div class="list-element">
+                <input
+                    type="checkbox"
+                    className="mr-2"
+                    [name]="room.resourceId"
+                    (click)="toggleSelection(room.resourceId)"
+                />
+                <label [for]="room.resourceId">
+                    {{ room.name }}
+                </label>
+            </div>
+        }
+    </section>
 </section>

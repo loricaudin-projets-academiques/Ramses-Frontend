@@ -1,9 +1,12 @@
-import { Component, OnInit, OnDestroy, OnChanges } from '@angular/core';
+import { Component, OnInit, OnDestroy, EventEmitter, Output } from '@angular/core';
 import { TeacherService } from '../../services/teacher.service';
 import { User } from 'app/features/users/models/user';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
-import { forkJoin } from 'rxjs';
+import { CalendarOptions } from '@fullcalendar/core/index.js';
+import { GroupService } from 'app/features/groups/services/group.service';
+import { Group } from 'app/features/groups/models/group';
+import { RoomService } from 'app/services/room.service';
 
 @Component({
 	selector: 'app-resource-lists',
@@ -14,15 +17,29 @@ import { forkJoin } from 'rxjs';
 })
 export class ResourceListsComponent implements OnInit, OnDestroy {
 
-	constructor(private teacherService: TeacherService) {}
+	constructor(
+		private teacherService: TeacherService,
+		private groupService: GroupService,
+		private roomService: RoomService) {}
+
+	subscriptions: Subscription[] = [];
 
 	allTeachers: User[] = [];
-	allTeacherCodes: (number | undefined)[] = [];
-	subscriptions: Subscription[] = [];
+	allGroups: Group[] = [];
+	allRooms: any[] = [];
+	
 	allSchedules = "";
+	calendarOptions: CalendarOptions = {};
+
+	resourceCodes: (number | undefined)[] = [];
+
+	@Output()
+	codesToSearchFor = new EventEmitter<(number | undefined)[]>();
 
 	ngOnInit(): void {
 		this.getTeachers();
+		this.getGroups();
+		this.getRooms();
 	}
 
 	ngOnDestroy(): void {
@@ -35,17 +52,18 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		return this.allTeachers;
 	}
 
-	displaySchedules() {
-		return this.allSchedules;
+	displayGroups(): Group[] {
+		return this.allGroups;
+	}
+
+	displayRooms(): any[] {
+		return this.allRooms;
 	}
 
 	getTeachers(): void {
 		this.teacherService.getAllTeachers().subscribe({
 			next: (teachers) => {
-				console.log('a')
-				console.log(teachers)
 				this.allTeachers = teachers;
-				this.getTeacherSchedules();
 			},
 			error: (err) => {
 				console.error("Error while fetching teachers : ", err);
@@ -53,13 +71,36 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	toggleTeacherSelection(code: number | undefined): void {
-		const index = this.allTeacherCodes.indexOf(code);
+	getGroups(): void {
+		this.groupService.getAllGroups().subscribe({
+			next: (groups) => {
+				this.allGroups = groups;
+			},
+			error: (err) => {
+				console.error("Error while fetching groups : ", err);
+			}
+		})
+	}
+
+	getRooms(): void {
+		this.roomService.getRooms().subscribe({
+			next: (rooms) => {
+				this.allRooms = rooms;
+			},
+
+			error: (err) => {
+				console.error("Error while fetching rooms : ", err);
+			}
+		})
+	}
+
+	toggleSelection(code: number | undefined): void {
+		const index = this.resourceCodes.indexOf(code);
 
 		if (index === -1) {
-			this.allTeacherCodes.push(code);
+			this.resourceCodes.push(code);
 		} else {
-			this.allTeacherCodes.splice(index, 1);
+			this.resourceCodes.splice(index, 1);
 		}
 	}
 

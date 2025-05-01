@@ -9,7 +9,7 @@ h1 {
     width: 80%;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    margin: 0 auto 0 auto;
+    margin: 1.5em auto 0 auto;
 }
 
 #edt-choice {
