@@ -7,6 +7,7 @@ import { CalendarOptions } from '@fullcalendar/core/index.js';
 import { GroupService } from 'app/features/groups/services/group.service';
 import { Group } from 'app/features/groups/models/group';
 import { RoomService } from 'app/services/room.service';
+import { DynamicScheduleService } from 'app/services/dynamic-schedule/dynamic-schedule.service';
 
 @Component({
 	selector: 'app-resource-lists',
@@ -20,7 +21,8 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 	constructor(
 		private teacherService: TeacherService,
 		private groupService: GroupService,
-		private roomService: RoomService) {}
+		private roomService: RoomService,
+		private dynamicScheduleService: DynamicScheduleService) {}
 
 	subscriptions: Subscription[] = [];
 
@@ -87,7 +89,6 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 			next: (rooms) => {
 				this.allRooms = rooms;
 			},
-
 			error: (err) => {
 				console.error("Error while fetching rooms : ", err);
 			}
@@ -104,23 +105,19 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	getTeacherSchedules(): void {
-		this.allSchedules = "";
-
-		const teacherSchedules = this.teacherService.getAllTeacherSchedules(this.allTeachers);
-
-		for(const schedule of teacherSchedules) {
-			schedule.subscribe({
-				next: (schedules) => {
-					for(const schedule of schedules) {
-						console.log(schedule)
-						this.allSchedules += schedule;
-					}
-				},
-				error: (err) => {
-					console.error("Error while fetching all teacher schedules : ", err);
+	getSchedules(needToExport: boolean) {
+		this.dynamicScheduleService.getSchedules(this.resourceCodes.toString()).subscribe({
+			next: (schedules) => {
+				if(needToExport) {
+					return schedules;
+				} else {
+					this.allSchedules = schedules;
+					return;
 				}
-			})
-		}
+			},
+			error: (err) => {
+				console.error("Error while fetching schedules : ", err);
+			}
+		});
 	}
 }
