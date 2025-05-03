@@ -7,7 +7,7 @@
                     type="checkbox"
                     className="mr-2"
                     [name]="teacher.resourceCode"
-                    (click)="toggleSelection(teacher.resourceCode)"
+                    (click)="updateSelection(teacher.resourceCode)"
                 />
                 <label [for]="teacher.resourceCode">
                     {{ teacher.lastName.toUpperCase() }} {{ teacher.firstName.toUpperCase() }}
@@ -24,7 +24,7 @@
                     type="checkbox"
                     className="mr-2"
                     [name]="group.resourceCode"
-                    (click)="toggleSelection(group.resourceCode)"
+                    (click)="updateSelection(group.resourceCode)"
                 />
                 <label [for]="group.resourceCode">
                     {{ group.name }}
@@ -41,7 +41,7 @@
                     type="checkbox"
                     className="mr-2"
                     [name]="room.resourceId"
-                    (click)="toggleSelection(room.resourceId)"
+                    (click)="updateSelection(room.resourceId)"
                 />
                 <label [for]="room.resourceId">
                     {{ room.name }}
@@ -51,4 +51,4 @@
     </section>
 </section>
 
-<button (click)="getSchedules()">Exporter</button>
+<button (click)="getSchedules(true)">Exporter</button>

@@ -180,7 +180,6 @@ export class EdtComponent implements OnInit, OnChanges {
 
     this.calendarService.getCalendarEvents({id: this.currentUser.id, role: this.currentUser.role}).subscribe({
       next: (events) => {
-        const colorCache: Record<string, string> = {};
         this.events = this.assignEventColors(events);
         this.events = this.events
         .filter((event) => event['teacher'] !== null) // Filter out events without a teacher

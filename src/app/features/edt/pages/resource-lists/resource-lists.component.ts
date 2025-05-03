@@ -95,7 +95,7 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		})
 	}
 
-	toggleSelection(code: number | undefined): void {
+	updateSelection(code: number | undefined): void {
 		const index = this.resourceCodes.indexOf(code);
 
 		if (index === -1) {
@@ -105,19 +105,33 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	getSchedules(needToExport: boolean) {
+	getSchedules(needToExport: boolean): void {
 		this.dynamicScheduleService.getSchedules(this.resourceCodes.toString()).subscribe({
 			next: (schedules) => {
-				if(needToExport) {
-					return schedules;
-				} else {
-					this.allSchedules = schedules;
-					return;
-				}
+				console.log(schedules)
+				this.allSchedules = schedules;
+				if(needToExport) this.exportSchedules();
 			},
 			error: (err) => {
 				console.error("Error while fetching schedules : ", err);
 			}
 		});
+	}
+
+	async exportSchedules() {
+		const schedules = this.allSchedules;
+		console.log(this.allSchedules)
+
+		const scheduleAsBlob = new Blob([schedules]);
+		const schedUrl = URL.createObjectURL(scheduleAsBlob);
+
+		console.log(scheduleAsBlob)
+		const a = document.createElement("a");
+		a.download = "RAMSEScal.ics";
+		a.href = schedUrl;
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
+		URL.revokeObjectURL(schedUrl);
 	}
 }
