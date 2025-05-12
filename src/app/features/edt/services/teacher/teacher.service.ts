@@ -1,10 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import {BaseapiService} from "../../../shared/services/baseapi.service";
 import { User } from 'app/features/users/models/user';
-import { Role } from 'app/features/users/models/role';
-import { CalendarService } from './calendar.service';
+import { BaseapiService } from '@shared/services/baseapi.service';
+import { CalendarService } from '../calendar/calendar.service';
 
 @Injectable({
   providedIn: 'root',

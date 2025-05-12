@@ -1,15 +1,16 @@
-import { Component, Input, OnInit, OnChanges } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, ViewChild } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import { CalendarService } from '../../services/calendar.service';
+import { CalendarService } from '../../services/calendar/calendar.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { FullCalendarModule } from '@fullcalendar/angular';
-import { RoomService } from '../../services/room.service';
+import { FullCalendarComponent, FullCalendarModule } from '@fullcalendar/angular';
+import { RoomService } from '../../services/room/room.service';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
+import { CurrentScheduleService } from '../../services/current-schedule/current-schedule.service';
 
 @Component({
   selector: 'app-edt',
@@ -19,6 +20,25 @@ import { filter } from 'rxjs';
   styleUrl: './edt.component.css',
 })
 export class EdtComponent implements OnInit, OnChanges {
+
+  constructor(
+    private readonly calendarService: CalendarService,
+    private readonly roomService: RoomService,
+    private readonly userService: UserService,
+    private readonly currentScheduleService: CurrentScheduleService)
+  {
+    this.currentScheduleService.getSchedule().subscribe({
+      next: (schedules) => {
+        const schedule = calendarService.parseICS(schedules)
+        this.updateCalendarOptions(schedule)
+      },
+      error: (err) => {
+        console.error("Error while getting schedule with subject : ", err)
+      }
+    });
+  }
+
+  @ViewChild('calendar') calendarComponent!: FullCalendarComponent;
 
   @Input()
   editable!: boolean
@@ -32,8 +52,6 @@ export class EdtComponent implements OnInit, OnChanges {
   hourChange: any[] = [];
 
   calendarOptions: CalendarOptions = {};
-
-  constructor(private readonly calendarService: CalendarService, private readonly roomService: RoomService, private readonly userService: UserService) {}
 
   modificationTypes = {
     MOVE: { label: 'Déplacer le cours' },
@@ -88,6 +106,29 @@ export class EdtComponent implements OnInit, OnChanges {
         };
       },
     };
+  }
+
+
+  reloadCalendar(events: any[]) {
+    console.log(this.calendarOptions)
+
+    const calendarApi = this.calendarComponent.getApi();
+
+    // Retirer tous les événements existants
+    calendarApi.removeAllEvents();
+  
+    // Ajouter la nouvelle source d'événements
+    calendarApi.addEventSource(events);
+  
+    // Re-rendre les événements pour s'assurer qu'ils sont bien affichés
+    calendarApi.render();
+
+    const newOptions = this.calendarOptions;
+    newOptions.events = events;
+    this.calendarOptions = newOptions;
+
+    console.log(this.calendarOptions)
+    
   }
 
 
@@ -180,24 +221,46 @@ export class EdtComponent implements OnInit, OnChanges {
 
     this.calendarService.getCalendarEvents({id: this.currentUser.id, role: this.currentUser.role}).subscribe({
       next: (events) => {
-        this.events = this.assignEventColors(events);
-        this.events = this.events
-        .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
-        .map((event) => (
-          {
-            title: event['courseName'],
-            start: event['startTime'],
-            end: event['endTime'],
-            extendedProps: {
-              location: event['room'].name,
-              description: event['teacher'].firstName + ' ' + event['teacher'].lastName,
-            },
-          }
-        ));
-        this.calendarOptions.events = [...this.events];
+        this.updateCalendarOptions(events);
       },
       error: (err) => console.error('Erreur lors de la récupération des événements:', err),
     });
+  }
+
+  updateCalendarOptions(events: any[]) {
+    if(events.length === 0) return;
+
+    console.log("need to update to this", events)
+
+    // events = this.assignEventColors(events);
+
+    for(const event of events) {
+      // console.log(event.description.split('\n'))
+      if(event.description !== null && event.description !== undefined) {
+        const fullName = (event.description.split('\n')[3]);
+        event.teacher = fullName;
+      } else {
+        event.teacher = "."
+      }
+      
+    }
+    
+    events = events
+    // .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
+    .map((event) => (
+      {
+        title: event['courseName'],
+        start: event['startTime'],
+        // end: event['endTime'],
+        // extendedProps: {
+        //   location: event['room'] === undefined || event['room'] === null ? "Salle à déterminer" : event['room'].name,
+        //   description: event['teacher'],
+        // },
+      }
+    ));
+
+    this.events = events;
+    this.reloadCalendar(events);
   }
 
   handleEventClick(info: any) {

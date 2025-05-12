@@ -32,6 +32,7 @@
     "date-fns": "^4.1.0",
     "erp-temp": "file:",
     "flowbite": "^2.5.2",
+    "ical": "^0.8.0",
     "ical.js": "^2.1.0",
     "papaparse": "^5.5.2",
     "rxjs": "~7.8.0",

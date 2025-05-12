@@ -1,13 +1,14 @@
 import { Component, OnInit, OnDestroy, EventEmitter, Output } from '@angular/core';
-import { TeacherService } from '../../services/teacher.service';
 import { User } from 'app/features/users/models/user';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { CalendarOptions } from '@fullcalendar/core/index.js';
 import { GroupService } from 'app/features/groups/services/group.service';
 import { Group } from 'app/features/groups/models/group';
-import { RoomService } from 'app/services/room.service';
-import { DynamicScheduleService } from 'app/services/dynamic-schedule/dynamic-schedule.service';
+import { RoomService } from 'app/features/edt/services/room/room.service';
+import { DynamicScheduleService } from 'app/features/edt/services/dynamic-schedule/dynamic-schedule.service';
+import { TeacherService } from '../../services/teacher/teacher.service';
+import { CurrentScheduleService } from '../../services/current-schedule/current-schedule.service';
 
 @Component({
 	selector: 'app-resource-lists',
@@ -22,7 +23,8 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		private teacherService: TeacherService,
 		private groupService: GroupService,
 		private roomService: RoomService,
-		private dynamicScheduleService: DynamicScheduleService) {}
+		private dynamicScheduleService: DynamicScheduleService,
+		private currentScheduleService: CurrentScheduleService) {}
 
 	subscriptions: Subscription[] = [];
 
@@ -103,29 +105,32 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		} else {
 			this.resourceCodes.splice(index, 1);
 		}
+
+		this.getSchedules();
 	}
 
-	getSchedules(needToExport: boolean): void {
-		this.dynamicScheduleService.getSchedules(this.resourceCodes.toString()).subscribe({
-			next: (schedules) => {
-				console.log(schedules)
-				this.allSchedules = schedules;
-				if(needToExport) this.exportSchedules();
-			},
-			error: (err) => {
-				console.error("Error while fetching schedules : ", err);
-			}
-		});
+	getSchedules(needToExport = false): void {
+		if(this.resourceCodes.length > 0) {
+			this.dynamicScheduleService.getSchedules(this.resourceCodes.toString()).subscribe({
+				next: (schedules) => {
+					this.allSchedules = schedules;
+
+					if(needToExport) this.exportSchedules();
+					else this.currentScheduleService.updateSchedule(schedules);
+				},
+				error: (err) => {
+					console.error("Error while fetching schedules : ", err);
+				}
+			});
+		}
 	}
 
 	async exportSchedules() {
 		const schedules = this.allSchedules;
-		console.log(this.allSchedules)
 
 		const scheduleAsBlob = new Blob([schedules]);
 		const schedUrl = URL.createObjectURL(scheduleAsBlob);
 
-		console.log(scheduleAsBlob)
 		const a = document.createElement("a");
 		a.download = "RAMSEScal.ics";
 		a.href = schedUrl;

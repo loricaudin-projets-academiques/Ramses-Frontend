@@ -1,7 +1,7 @@
 <div class="calendar-container">
     <h2 *ngIf="editable">Modification de l'emploi du temps</h2>
     <h2 *ngElse>Emploi du temps</h2>
-    <full-calendar [options]="calendarOptions"></full-calendar>
+    <full-calendar #calendar [options]="calendarOptions" />
 </div>
 
 <div class="popup" *ngIf="isPopupVisible">

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import { RoomService } from '../../services/room.service';
+import { RoomService } from '../../services/room/room.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
