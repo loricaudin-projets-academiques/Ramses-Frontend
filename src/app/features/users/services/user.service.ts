@@ -48,7 +48,7 @@ export class UserService extends BaseapiService {
   }
 
   updateUserProfileDescription(
-    id: number,
+    id: string,
     description: string
   ): Observable<User> {
     return this.http.put<User>(`${this.userUrl}/${id}`, {

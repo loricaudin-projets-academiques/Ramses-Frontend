@@ -52,7 +52,7 @@ export class NotificationRgpdService extends BaseapiService {
     return this.messageDelete;
   }
 
-  public fetchAllNotificationsForUser(userId: number): Observable<NotificationRgpdModel[]> {
+  public fetchAllNotificationsForUser(userId: string): Observable<NotificationRgpdModel[]> {
     if (this.notificationList.length <= 0) {
       return this.http.get<any[]>(`${this.baseUrl}/${this.urlNotification}/${this.urlGetNotificationsUser}/${userId}`, {
         headers: this.headers
@@ -77,7 +77,7 @@ export class NotificationRgpdService extends BaseapiService {
     }
   }
 
-  public fetchAllNotificationsForAdmin(userId: number): Observable<NotificationRgpdModel[]> {
+  public fetchAllNotificationsForAdmin(userId: string): Observable<NotificationRgpdModel[]> {
     if (this.notificationList.length <= 0) {
       return this.http.get<any[]>(`${this.baseUrl}/${this.urlNotification}/${this.urlGetNotificationsAdmin}/${userId}`, {
         headers: this.headers
@@ -101,7 +101,7 @@ export class NotificationRgpdService extends BaseapiService {
     }
   }
 
-  public fetchNbNotificationsNotViewByUser(userId: number): Observable<number> {
+  public fetchNbNotificationsNotViewByUser(userId: string): Observable<number> {
     return this.http.get<any>(`${this.baseUrl}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewUser}/${userId}`, {
       headers: this.headers
     }).pipe(
@@ -110,7 +110,7 @@ export class NotificationRgpdService extends BaseapiService {
     );
   }
 
-  public fetchNbNotificationsNotViewByAdmin(userId: number): Observable<number> {
+  public fetchNbNotificationsNotViewByAdmin(userId: string): Observable<number> {
     return this.http.get<any>(`${this.baseUrl}/${this.urlNotification}/${this.urlGetNbNotificationsNotViewAdmin}/${userId}`, {
       headers: this.headers
     }).pipe(
@@ -119,7 +119,7 @@ export class NotificationRgpdService extends BaseapiService {
     );
   }
 
-  public fetchSendNotificationByUser(userId: number, typeData: number): Observable<NotificationRgpdModel | null> {
+  public fetchSendNotificationByUser(userId: string, typeData: number): Observable<NotificationRgpdModel | null> {
     const url = `${this.baseUrl}/${this.urlNotification}/${this.urlSendNotificationUser}/${userId}/${typeData}`;
     return this.http.post<any>(url, {}, {
       headers: this.headers
@@ -139,7 +139,7 @@ export class NotificationRgpdService extends BaseapiService {
     )
   }
 
-  public fetchSendNotificationByAdmin(userId: number, idNotif: number, state: number): Observable<NotificationRgpdModel | null> {
+  public fetchSendNotificationByAdmin(userId: string, idNotif: number, state: number): Observable<NotificationRgpdModel | null> {
     const url = `${this.baseUrl}/${this.urlNotification}/${this.urlSendNotificationAdmin}/${userId}/${idNotif}/${state}`;
     return this.http.post<any>(url, {}, {
       headers: this.headers
@@ -163,7 +163,7 @@ export class NotificationRgpdService extends BaseapiService {
     this.notificationList = [];
   }
 
-  public fetchResetAllNotifNotViewByUser(userId: number): Observable<any> {
+  public fetchResetAllNotifNotViewByUser(userId: string): Observable<any> {
     const url = `${this.baseUrl}/${this.urlNotification}/${this.urlResetNotifNotViewUser}/${userId}`;
     return this.http.post<any>(url, {}, {
       headers: this.headers
@@ -174,7 +174,7 @@ export class NotificationRgpdService extends BaseapiService {
     )
   }
 
-  public fetchResetAllNotifNotViewByAdmin(userId: number): Observable<any> {
+  public fetchResetAllNotifNotViewByAdmin(userId: string): Observable<any> {
     const url = `${this.baseUrl}/${this.urlNotification}/${this.urlResetNotifNotViewAdmin}/${userId}`;
     return this.http.post<any>(url, {}, {
       headers: this.headers

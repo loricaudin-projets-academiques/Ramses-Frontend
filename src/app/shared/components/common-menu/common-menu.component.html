@@ -2,44 +2,44 @@
   @for (menuItem of menuItems; track $index) {
     @if (!menuItem.side) {
       @if (menuItem.onClick) {
-        <button *ngIf="menuItem.type && menuItem.type == 'delete'"
+        <button id="delete" *ngIf="menuItem.type && menuItem.type == 'delete'"
                 class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
                 type="button"
                 (click)="menuItem.onClick()">
           <i class="fa-solid fa-trash" aria-hidden="true"></i>
         </button>
-        <button *ngIf="menuItem.type && menuItem.type == 'show'"
+        <button id="show" *ngIf="menuItem.type && menuItem.type == 'show'"
                 class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
                 type="button"
                 (click)="menuItem.onClick()">
           <i class="fa-solid fa-eye"></i>
         </button>
-        <button *ngIf="menuItem.type && menuItem.type == 'edit'"
+        <button id="edit" *ngIf="menuItem.type && menuItem.type == 'edit'"
                 class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
                 type="button"
                 (click)="menuItem.onClick()">
           <i class="fa-solid fa-pen"></i>
         </button>
-        <button *ngIf="menuItem.type && menuItem.type == 'back'"
+        <button id="back" *ngIf="menuItem.type && menuItem.type == 'back'"
                 class="text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none dark:focus:ring-gray-300"
                 type="button"
                 (click)="menuItem.onClick()">
           <i class="fa-solid fa-arrow-left-long"></i>
 
         </button>
-        <button *ngIf="menuItem.type && menuItem.type == 'save'"
+        <button id="save" *ngIf="menuItem.type && menuItem.type == 'save'"
                 class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-green-500 dark:hover:bg-green-600 focus:outline-none dark:focus:ring-green-300"
                 type="button"
                 (click)="menuItem.onClick()">
         <i class="fa-solid fa-floppy-disk"></i>
         </button>
-        <button *ngIf="menuItem.type && menuItem.type == 'home'"
+        <button id="home" *ngIf="menuItem.type && menuItem.type == 'home'"
                   class="text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none dark:focus:ring-gray-300"
                   type="button"
                   (click)="menuItem.onClick()">
             <i class="fa-solid fa-home"></i>
         </button>
-        <button *ngIf="menuItem.type && menuItem.type == 'add'"
+        <button id="add" *ngIf="menuItem.type && menuItem.type == 'add'"
                 class="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none dark:focus:ring-blue-300"
                 type="button"
                 (click)="menuItem.onClick()">
@@ -64,7 +64,7 @@
                 [routerLink]="menuItem.link">
           <i class="fa-solid fa-pen"></i>
         </button>
-        <button *ngIf="menuItem.type && menuItem.type == 'back'"
+        <button id="back_2" *ngIf="menuItem.type && menuItem.type == 'back'"
                 class="text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none dark:focus:ring-gray-300"
                 type="button"
                 [routerLink]="menuItem.link">
@@ -76,7 +76,7 @@
                 [routerLink]="menuItem.link">
           <i class="fa-solid fa-floppy-disk"></i>
         </button>
-        <button *ngIf="menuItem.type && menuItem.type == 'home'"
+        <button id="home_2" *ngIf="menuItem.type && menuItem.type == 'home'"
                 class="text-white bg-gray-500 hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none dark:focus:ring-gray-300"
                 type="button"
                 [routerLink]="menuItem.link">

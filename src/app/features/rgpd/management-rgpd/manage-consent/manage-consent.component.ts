@@ -19,10 +19,10 @@ import { Subscription } from 'rxjs';
 export class ManageConsentComponent extends AbstractManagementRgpd {
 
   consentList: ConsentModel[] = []
-  userId !: number;
+  userId !: string;
   subsription !: Subscription;
 
-  private isColorToggled: boolean = false;
+  private isColorToggled = false;
   constructor(
     override router: Router,
     override route: ActivatedRoute,
@@ -37,7 +37,7 @@ export class ManageConsentComponent extends AbstractManagementRgpd {
     this.userIdRgpdService.setUserId();
     this.subsription = this.userIdRgpdService.getUserId().subscribe((data) => {
       this.userId = data;
-      if (data >= 0) {
+      if (data) {
         this.consentService.fetchAllConsentByUser(data).subscribe((data) => {
           this.isLoading = false;
           this.consentList = data;

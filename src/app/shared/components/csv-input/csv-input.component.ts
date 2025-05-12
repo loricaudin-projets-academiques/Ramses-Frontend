@@ -5,10 +5,10 @@ import {ParseResult} from "papaparse";
 @Component({
   selector: 'app-csv-reader',
   template: `
-    <label class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline cursor-pointer inline-block">
-      {{ label }}
-      <input type="file" (change)="onFileSelected($event)" accept=".csv" class="hidden" />
-    </label>
+<label for="csvFileInput" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline cursor-pointer inline-block">
+  {{ label }}
+</label>
+<input id="csvFileInput" type="file" (change)="onFileSelected($event)" accept=".csv" class="hidden" />
   `,
   standalone: true
 })

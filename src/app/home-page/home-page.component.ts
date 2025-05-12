@@ -45,7 +45,7 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
     private offreService: OffreService
   ) {
     super();
-    this.titlePage = '<i class="fa-solid fa-house"></i> Acceuil'
+    this.titlePage = '<i class="fa-solid fa-house"></i> Accueil'
   }
 
   ngOnInit() {
