@@ -46,6 +46,12 @@ export class NoteAdminService extends BaseapiService {
     })
   }
 
+  getNotesByGroupId(id:number):Observable<any> {
+    return this.http.get<Note[]>(`${this.adminUrl}/notes/group/${id}`, {
+      headers: this.headers
+    })
+  }
+
   getNoteById(id: number | null){
     if (id) {
       return this.http.get<Note>(`${this.adminUrl}/note/${id}`, {
