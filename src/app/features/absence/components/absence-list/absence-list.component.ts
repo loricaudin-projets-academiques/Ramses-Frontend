@@ -38,6 +38,8 @@ export class AbsenceListComponent implements OnInit {
       }
     });
   }
+  
+  
 
   onDelete(id: number): void {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
@@ -79,8 +81,6 @@ export class AbsenceListComponent implements OnInit {
     });
   }
 
-
-
   loadAbsences(): void {
     this.loading = true;
     this.absenceService.getAllAbsences().subscribe({
@@ -95,4 +95,29 @@ export class AbsenceListComponent implements OnInit {
       }
     });
   }
+
+  onChecked():void{
+    const checkboxs=document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
+    console.log("couin")
+    let isChecked=false
+    checkboxs.forEach((checkbox)=>{
+      if(checkbox.checked==true){
+        isChecked=true
+      }
+    })
+    const buttonValid=document.getElementById("AdminABSSelectionValidButton")
+    const buttonRefuse=document.getElementById("AdminABSSelectionRefuseButton")
+    const buttonDel=document.getElementById("AdminABSSelectionDeleteButton")
+    if(isChecked){
+      buttonValid?.removeAttribute("hidden")
+      buttonRefuse?.removeAttribute("hidden")
+      buttonDel?.removeAttribute("hidden")
+    }
+    else{
+      buttonValid?.setAttribute("hidden","true")
+      buttonRefuse?.setAttribute("hidden","true")
+      buttonDel?.setAttribute("hidden","true")
+    }
+  }
 }
+

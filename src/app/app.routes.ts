@@ -20,6 +20,8 @@ import { ValidatedHoursComponent } from './features/schedule/component/validated
 import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
 import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';
 import { MainEdtComponent } from './features/edt/pages/main-edt/main-edt.component';
+import { PageAccessDeniedComponent } from '@shared/components/page-access-denied/page-access-denied.component';
+import { PageInternalServerErrorComponent } from '@shared/components/page-internal-server-error/page-internal-server-error.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -117,6 +119,14 @@ export const routes: Routes = [
   {
     path: 'schedule/validate',
     component: AdminValidateSessionsComponent, canActivate: [adminGuard]
+  },
+  {
+    path: 'access-denied',
+    component: PageAccessDeniedComponent
+  },
+  {
+    path: 'internal-server-error',
+    component: PageInternalServerErrorComponent
   },
   // Add the error 404 route
   {

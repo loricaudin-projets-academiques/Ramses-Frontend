@@ -92,12 +92,8 @@ export class AuthService extends BaseapiService {
       return this.validateTicket(`${this.casUrl}/serviceValidate`, ticket, currentUrl.toString()).pipe(
         switchMap(data => {
           const { user, attributes } = data;
-          return this.userService.getOrCreateUser({
-            casId: user,
-            lastName: attributes.name,
-            firstName: attributes.firstname,
-            email: attributes.email,
-            role: attributes.affiliation,
+          return this.userService.getConnectedUser({
+            casId: user
           });
         })
       );
