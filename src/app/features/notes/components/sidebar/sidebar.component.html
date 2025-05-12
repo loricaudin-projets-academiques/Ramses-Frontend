@@ -1,0 +1,25 @@
+<nav class="w-64 min-h-full bg-white border-r border-gray-200 p-4 shadow-md">
+  <ul class="space-y-2">
+    <li>
+      <a
+        routerLink="/notes"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+      </a>
+    </li>
+    <li>
+      <a
+        routerLink="/notes/studyReport"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-file-alt mr-2"></i>
+        Générer un rapport
+      </a>
+    </li>
+  </ul>
+</nav>

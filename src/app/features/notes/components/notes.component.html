@@ -1,27 +1,33 @@
 <app-common-component [successMessage]="successMessage" [softLoading]="softLoading"
                       [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage"
                       [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
-  <div class="flex justify-center gap-5">
-    <app-template-modal
-      labelButton="Ajouter une note"
-      title="<i class='fa-solid fa-book'></i> Ajouter une note"
-      [menuItems]="menuItempsModalAjouter"
-      [btnHide]="true">
-      @if (user) {
-        <app-form-note
-          (errorMessage)="onChangeSoftErrorMessage($event)"
-          (successMessage)="onChangeSuccessMessage($event)"
-          (changeLoading)="onChangeSoftLoading($event)"
-          (updated)="onCreateNote($event)"
-          [user]="user"
-          type="create"
-        />
-      }
+  <div class="flex min-h-screen">
+    <app-sidebar></app-sidebar>
+    <div class="flex-1 p-6 bg-gray-50">
+      <div class="flex justify-center gap-5">
+        <app-template-modal
+          labelButton="Ajouter une note"
+          title="<i class='fa-solid fa-book'></i> Ajouter une note"
+          [menuItems]="menuItempsModalAjouter"
+          [btnHide]="true">
+          @if (user) {
+            <app-form-note
+              (errorMessage)="onChangeSoftErrorMessage($event)"
+              (successMessage)="onChangeSuccessMessage($event)"
+              (changeLoading)="onChangeSoftLoading($event)"
+              (updated)="onCreateNote($event)"
+              [user]="user"
+              type="create"
+            />
+          }
 
-    </app-template-modal>
-  </div>
-  <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
-    <app-table-note (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)"
-                    (changeLoading)="onChangeSoftLoading($event)" [notes]="notes" />
+        </app-template-modal>
+      </div>
+
+
+      <router-outlet></router-outlet>
+
+    </div>
   </div>
 </app-common-component>
+

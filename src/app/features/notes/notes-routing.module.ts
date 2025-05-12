@@ -3,11 +3,19 @@ import { NgModule } from '@angular/core';
 import { NotesComponent } from './components/notes.component';
 import { NoteDetailsComponent } from './components/details/details.component';
 import { NoteEditComponent } from './components/note-edit/note-edit.component';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { GenerateStudyReportComponent } from './components/generate-study-report/generate-study-report.component';
 
 const routes: Routes = [
-  { path: '', component: NotesComponent },
-  { path: ':id/details', component: NoteDetailsComponent },
-  { path: ':id/edit', component: NoteEditComponent },
+  { path: '',
+    component: NotesComponent,
+    children: [
+      { path: '', component: DashboardComponent },
+      { path: ':id/details', component: NoteDetailsComponent },
+      { path: ':id/edit', component: NoteEditComponent },
+      { path: 'studyReport', component: GenerateStudyReportComponent },
+    ]
+  },
 ];
 
 @NgModule({

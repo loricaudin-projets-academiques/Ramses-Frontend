@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Note } from '../models/note';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { NoteService } from '../services/note.service';
 import { CommonComponentComponent } from '@shared/components/common-component/common-component.component';
 import { TableNoteComponent } from './table/table-note.component';
@@ -11,6 +11,7 @@ import { MenuItem } from '@shared/models/menu-item';
 import { filter } from 'rxjs';
 import { UserService } from '../../users/services/user.service';
 import { User } from '../../users/models/user';
+import { SidebarComponent } from './sidebar/sidebar.component';
 
 @Component({
   selector: 'app-notes',
@@ -20,6 +21,8 @@ import { User } from '../../users/models/user';
     TableNoteComponent,
     TemplateModalComponent,
     FormNoteComponent,
+    SidebarComponent,
+    RouterOutlet,
   ],
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.css',
