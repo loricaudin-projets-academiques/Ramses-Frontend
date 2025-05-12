@@ -103,5 +103,10 @@ export class CompanyService extends BaseapiService {
       }
     );
   }
+
+  getCompanySkibidi(): Observable<string> {
+    return this.http.get<string>(`${this.apiUrl}/skibidi/`, { headers: this.headers });
+  }
+
   
 }

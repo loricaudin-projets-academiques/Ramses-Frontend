@@ -14,6 +14,9 @@ import { CompanyService } from '@sa/services/company.service';
         <button class="flex flex-row h-fit px-3 py-1 border rounded-full bg-white" 
           (click)="exportContacts()"
         >Exporter les contacts</button>
+        <button class="flex flex-row h-fit px-3 py-1 border rounded-full bg-white" 
+          (click)="test()"
+        >Test</button>
       </div>
       <div class="mb-6">
         <input
@@ -149,6 +152,17 @@ export class CompanyListComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error exporting contacts:', error);
+      }
+    });
+  }
+
+  test(): void {
+    this.companyService.getCompanySkibidi().subscribe({
+      next: (response) => {
+        console.log('Test response:', response);
+      },
+      error: (error) => {
+        console.error('Error during test:', error);
       }
     });
   }
