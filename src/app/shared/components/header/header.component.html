@@ -11,7 +11,7 @@
 
       <div class="flex justify-center items-center gap-3">
         <div class="containerHeader">
-          <p> Votre espace [{{ currentUser.role | titlecase }}] </p>
+          <p> Votre espace {{ currentUser.role | titlecase }} </p>
           <p> <span>RA</span>MSES <span>2</span></p>
           <img [src]="srcLogo" alt="logo" class="img-logo">
         </div>
@@ -41,12 +41,10 @@
              [routerLink]="['/planning', currentUser.id ]">
             Planning
           </a>
-          @if (currentUser.role != Role.STUDENT) {
             <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
                [routerLink]="['/notes']">
               Notes
             </a>
-          }
           <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
              [routerLink]="['/rgpd']">
             RGPD
