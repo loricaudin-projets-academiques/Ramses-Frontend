@@ -1,4 +1,6 @@
-<app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
+<app-common-component [successMessage]="successMessage" [softLoading]="softLoading"
+                      [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage"
+                      [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
   <div class="flex justify-center gap-5">
     <app-template-modal
       labelButton="Ajouter une note"
@@ -19,6 +21,7 @@
     </app-template-modal>
   </div>
   <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
-    <app-table-note (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" (changeLoading)="onChangeSoftLoading($event)" [notes]="notes"/>
+    <app-table-note (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)"
+                    (changeLoading)="onChangeSoftLoading($event)" [notes]="notes" />
   </div>
 </app-common-component>

@@ -38,7 +38,7 @@ export class TableNoteAdminComponent extends AbstractTableNoteComponent {
           })
           if (index > -1) {
             this.notes.splice(index, 1);
-            this.successMessage.emit(`Note ${note.subject} de ${note?.assignedTeacher?.casId} pour ${note?.group?.name} supprimé`);
+            this.successMessage.emit(`Note ${note.subject.label} de ${note?.assignedTeacher?.casId} pour ${note?.group?.name} supprimé`);
           } else {
             this.errorMessage.emit('Note introuvable dans le tableau')
           }

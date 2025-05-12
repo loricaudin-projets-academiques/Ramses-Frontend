@@ -1,4 +1,6 @@
-<app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
+<app-common-component [successMessage]="successMessage" [softLoading]="softLoading"
+                      [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage"
+                      [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
   @if (user && note) {
     <app-form-note
       (errorMessage)="onChangeSoftErrorMessage($event)"
@@ -10,5 +12,5 @@
       type="update"
     />
   }
-<!--  <app-note [note]="note" [editing]="true" [details]="true" />-->
+  <!--  <app-note [note]="note" [editing]="true" [details]="true" />-->
 </app-common-component>

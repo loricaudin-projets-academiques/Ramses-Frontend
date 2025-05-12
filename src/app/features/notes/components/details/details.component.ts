@@ -64,7 +64,7 @@ export class NoteDetailsComponent extends AbstractComponent implements OnInit {
       noteDetailsObservable.subscribe(
         note => {
           this.note = note;
-          this.titlePage = `<i class='fa-solid fa-book'></i> Détails de note ${note.subject} pour ${note.group.name} de ${note.assignedTeacher.casId}`
+          this.titlePage = `<i class='fa-solid fa-book'></i> Détails de note ${note.subject.label} pour ${note.group.name} de ${note.assignedTeacher.casId}`
           this.loading = false;
           this.errorMessage = undefined;
         },

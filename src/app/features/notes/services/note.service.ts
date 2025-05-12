@@ -1,19 +1,17 @@
 import { Injectable } from '@angular/core';
-import {BaseapiService} from "../../../shared/services/baseapi.service";
-import {EMPTY, Observable} from "rxjs";
-import {Note} from "../models/note";
-import { CreateNote } from '../models/createNote';
-import {FormGroup} from "@angular/forms";
-import {Field} from "../../../shared/components/common-form/models/field";
-import {Option} from "../../../shared/components/common-form/models/option";
-import {Role} from "../../users/models/role";
-import {OptionsService} from "../../../shared/services/options.service";
-import {GroupService} from "../../groups/services/group.service";
+import { BaseapiService } from '@shared/services/baseapi.service';
+import { EMPTY, Observable } from 'rxjs';
+import { Note } from '../models/note';
+import { FormGroup } from '@angular/forms';
+import { Field } from '@shared/components/common-form/models/field';
+import { Option } from '@shared/components/common-form/models/option';
+import { OptionsService } from '@shared/services/options.service';
+import { GroupService } from '../../groups/services/group.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class NoteService extends BaseapiService{
+export class NoteService extends BaseapiService {
 
   constructor(
     private optionsService: OptionsService,
@@ -21,8 +19,10 @@ export class NoteService extends BaseapiService{
   ) {
     super();
   }
-  private noteUrl = this.baseUrl + "/notes";
-  editNoteDetails(id: number, updatedNote: Partial<Note>): Observable<Note>  {
+
+  private noteUrl = this.baseUrl + '/notes';
+
+  editNoteDetails(id: number, updatedNote: Partial<Note>): Observable<Note> {
     if (!id) {
       throw new Error('Invalid Note ID');
     }
@@ -38,20 +38,21 @@ export class NoteService extends BaseapiService{
     if (id) {
       return this.http.get<Note[]>(`${this.noteUrl}/teacher/${id}`, {
         headers: this.headers,
-        params: { count }
-      })
+        params: { count },
+      });
     } else {
       return this.http.get<Note[]>(`${this.noteUrl}/teacher`, {
         headers: this.headers,
-        params: { count }
-      })
+        params: { count },
+      });
     }
   }
+
   getNoteDetails(id: number | null): Observable<Note> {
     if (id) {
       return this.http.get<Note>(`${this.noteUrl}/${id}/details`, {
-        headers: this.headers
-      })
+        headers: this.headers,
+      });
     } else {
       return EMPTY;
     }
@@ -59,7 +60,7 @@ export class NoteService extends BaseapiService{
 
   createNote(note: any): Observable<Note>  {
     return this.http.post<Note>(this.noteUrl, note, {
-      headers: this.headers
+      headers: this.headers,
     });
 
   }
@@ -74,7 +75,7 @@ export class NoteService extends BaseapiService{
     for (const field of fields) {
       const input = document.getElementById(field.name) as HTMLInputElement;
       if (input) {
-        input.value = field.default
+        input.value = field.default;
         input.defaultValue = field.default;
         form.value[field.name] = field.default;
       }
@@ -82,17 +83,18 @@ export class NoteService extends BaseapiService{
 
     return {
       groupOptions: optionsGroup,
-    }
+    };
   }
+
   onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[], optionsSubject: Option[]) {
     switch (input.id) {
-      case "note-groupId":
+      case 'note-groupId':
         this.groupService.getGroupById(parseInt(input.value)).subscribe({
           next: group => {
             const resourceIds = group.resourceModules?.map((resource) => resource.id);
-            fields[1].options = optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id) );
-          }
-        })
+            fields[1].options = optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id));
+          },
+        });
 
         break;
       default:
