@@ -14,6 +14,7 @@
         Nouvelle Absence
       </button>
       <button
+        (click)="onValidSelection()"
         class="mt-4 md:mt-0 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded"
         aria-label="Valider les justificatifs des absences selectionées"
         id="AdminABSSelectionValidButton" hidden>
@@ -26,6 +27,7 @@
         Refuser justificatif
       </button>
       <button
+        (click)="onDeleteSelection()"
         class="mt-4 md:mt-0 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded"
         aria-label="Supprimer les absences selectionées"
         id="AdminABSSelectionDeleteButton" hidden>
