@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AbsenceService } from '../../service/absence.service';
 import { Absence } from '../../models/absence.model';
+import { Motif } from '../../models/Motif';
 
 @Component({
   selector: 'app-absence-edit',
