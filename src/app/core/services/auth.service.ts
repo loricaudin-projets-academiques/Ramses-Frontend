@@ -93,11 +93,7 @@ export class AuthService extends BaseapiService {
         switchMap(data => {
           const { user, attributes } = data;
           return this.userService.getConnectedUser({
-            casId: user,
-            lastName: attributes.name,
-            firstName: attributes.firstname,
-            email: attributes.email,
-            role: attributes.affiliation,
+            casId: user
           });
         })
       );
