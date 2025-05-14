@@ -48,17 +48,17 @@ export class AppComponent implements OnInit {
       },
       error: (error: Error) => {
         console.log("Erreur rencontrée : " + error.message);
-        if (error.message.includes("500")) {
+        if (error.message.includes("403")) {
           this.userService.setCurrentUser(null);
           const url = new URL(window.location.href);
           url.searchParams.delete('ticket');
-          this.router.navigateByUrl("internal-server-error");
+          this.router.navigateByUrl("access-denied");
           this.loading = false;
         } else {
           this.userService.setCurrentUser(null);
           const url = new URL(window.location.href);
           url.searchParams.delete('ticket');
-          this.router.navigateByUrl("access-denied");
+          this.router.navigateByUrl("internal-server-error");
           this.loading = false;
         }
         
