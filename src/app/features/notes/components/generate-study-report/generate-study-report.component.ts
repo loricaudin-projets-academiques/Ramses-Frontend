@@ -1,47 +1,132 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonComponentComponent } from '@shared/components/common-component/common-component.component';
+import { Component } from '@angular/core';
 import { AbstractComponent } from '@shared/components/common-component/abstract/abstract.component';
-import { Note } from '../../models/note';
-import { User } from '../../../users/models/user';
 import { NoteService } from '../../services/note.service';
-import { UserService } from '../../../users/services/user.service';
-import { filter } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { saveAs } from 'file-saver';
+import * as xlsx from 'xlsx';
+import { StudentData } from '../../models/studentData';
 
 @Component({
   selector: 'app-generate-study-report',
   standalone: true,
-  imports: [
-    CommonComponentComponent,
-  ],
+  imports: [],
   templateUrl: './generate-study-report.component.html',
   styleUrl: './generate-study-report.component.css',
 })
-export class GenerateStudyReportComponent extends AbstractComponent implements OnInit {
-  user!: User;
-  note: Note | undefined;
-  id: number | null  = null;
+export class GenerateStudyReportComponent extends AbstractComponent {
+  selectedFile?: File;
+  selectedFileName = '';
+  override errorMessage = '';
+  isGenerating = false;
+  isButtonDisabled = true;
+  parsedExcelData: StudentData[] = [];
+
+  readonly authorizedMimeTypes = [
+    'application/vnd.ms-excel',
+    'application/msexcel',
+    'application/x-msexcel',
+    'application/x-ms-excel',
+    'application/x-excel',
+    'application/x-dos_ms_excel',
+    'application/xls',
+    'application/x-xls',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  ];
 
   constructor(
-    private noteService: NoteService,
-    private userService: UserService,
+    private http: HttpClient,
+    private noteService: NoteService
   ) {
     super();
   }
 
-  ngOnInit() {
-    console.log('generate-study-report');
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (!input.files?.length) {
+      this.errorMessage = 'Aucun fichier sélectionné.';
+      this.isButtonDisabled = true;
+      return;
+    }
 
-    this.getCurrentUser();
+    const file = input.files[0];
+    this.selectedFile = file;
+    this.selectedFileName = file.name;
+
+    if (!this.authorizedMimeTypes.includes(file.type)) {
+      this.errorMessage = 'Veuillez sélectionner un fichier Excel valide.';
+      this.isButtonDisabled = true;
+    } else {
+      this.errorMessage = '';
+      this.isButtonDisabled = false;
+      this.readExcel(file);
+    }
   }
 
-  getCurrentUser() {
-    this.userService.currentUser$.pipe(
-      filter(user => user !== null),
-    ).subscribe(user => {
-      this.id = null;
-      this.note = undefined;
-      this.loading = true;
-      this.user = user;
-    })
+  readExcel(file: File): void {
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+      const arrayBuffer = e.target?.result;
+      if (!arrayBuffer) return;
+
+      try {
+        const workbook = xlsx.read(arrayBuffer, { type: 'array' });
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const jsonData: StudentData[] = xlsx.utils.sheet_to_json(sheet);
+        console.log('Excel data:', jsonData);
+        this.parsedExcelData = jsonData;
+      } catch (err) {
+        this.errorMessage = `Erreur lors de la lecture du fichier Excel : ${err}`;
+      }
+    };
+
+    reader.onerror = () => {
+      this.errorMessage = 'Erreur de lecture du fichier.';
+    };
+
+    reader.readAsArrayBuffer(file);
   }
+
+  resetForm(): void {
+    this.selectedFile = undefined;
+    this.selectedFileName = '';
+    this.parsedExcelData = [];
+    this.isGenerating = false;
+    this.isButtonDisabled = true;
+
+    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+    if (input) input.value = '';
+  }
+
+  generateReport(): void {
+    if (!this.parsedExcelData.length) {
+      this.errorMessage = 'Les données Excel sont vides ou non valides.';
+      return;
+    }
+
+    this.isGenerating = true;
+    this.errorMessage = '';
+
+    this.noteService.generateStudyReport(this.parsedExcelData).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'rapports-etudiants.zip';
+        document.body.appendChild(a);
+        a.click();
+
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+        this.resetForm();
+      },
+      error: (err) => {
+        console.error(err);
+        this.errorMessage = 'Erreur lors de la génération des rapports.';
+        this.isGenerating = false;
+      },
+    });
+  }
+
 }

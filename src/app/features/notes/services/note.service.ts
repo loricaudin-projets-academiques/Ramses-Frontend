@@ -7,6 +7,7 @@ import { Field } from '@shared/components/common-form/models/field';
 import { Option } from '@shared/components/common-form/models/option';
 import { OptionsService } from '@shared/services/options.service';
 import { GroupService } from '../../groups/services/group.service';
+import { StudentData } from '../models/studentData';
 
 @Injectable({
   providedIn: 'root',
@@ -101,5 +102,11 @@ export class NoteService extends BaseapiService {
         break;
     }
   }
+
+    generateStudyReport(formData: StudentData[]): Observable<Blob> {
+      return this.http.post(`${this.noteUrl}/studyReport/generate`, formData, {
+        responseType: 'blob',
+      });
+    }
 
 }
