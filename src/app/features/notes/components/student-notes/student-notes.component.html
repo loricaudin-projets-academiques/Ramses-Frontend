@@ -1,0 +1,61 @@
+<!-- src/app/features/notes/components/student-notes/student-notes.component.html -->
+<app-common-component
+  [successMessage]="successMessage"
+  [softLoading]="softLoading"
+  [softErrorMessage]="softErrorMessage"
+  [loading]="loading"
+  [errorMessage]="errorMessage"
+  [titlePage]="titlePage || ''">
+
+  <div class="mt-6">
+    @if (notes.length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (note of notes; track note.id) {
+          <div class="bg-white shadow-md rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
+            <div class="p-5 border-b border-gray-200 bg-blue-50">
+              <h3 class="text-lg font-bold text-gray-900">{{ note.subject.label }}</h3>
+              <p class="text-sm text-gray-600">{{ note.subject.codeApogee }}</p>
+            </div>
+            <div class="p-5">
+              <div class="mb-3">
+                <p class="text-sm text-gray-600 mb-1"><i class="fa-solid fa-calendar-days mr-2"></i>Date du test:</p>
+                <p class="font-medium text-gray-800">{{ note.testDateTime | date:'dd/MM/yyyy' }}</p>
+              </div>
+              <div class="mb-3">
+                <p class="text-sm text-gray-600 mb-1"><i class="fa-solid fa-calendar-check mr-2"></i>Date de dépôt:</p>
+                <p class="font-medium text-gray-800">{{ note.depositDateTime | date:'dd/MM/yyyy' }}</p>
+              </div>
+              <div class="mb-3">
+                <p class="text-sm text-gray-600 mb-1"><i class="fa-solid fa-user-tie mr-2"></i>Professeur:</p>
+                <p class="font-medium text-gray-800">{{note.assignedTeacher.lastName}}</p>
+              </div>
+              <div class="mb-3">
+                <p class="text-sm text-gray-600 mb-1"><i class="fa-solid fa-graduation-cap mr-2"></i>Description:</p>
+                <p class="font-medium text-gray-800">{{ note.description || 'Non fourni' }}</p>
+              </div>
+              <div class="mb-3">
+                <p class="text-sm text-gray-600 mb-1"><i class="fa-solid fa-check-circle mr-2"></i>Statut:</p>
+                <p class="font-medium">
+                  <span [class.text-green-600]="note.isDeposited" [class.text-orange-500]="!note.isDeposited">
+                    {{ note.isDeposited ? 'Notes déposées' : 'Notes non déposées' }}
+                  </span>
+                </p>
+              </div>
+
+              @if (note.linkTomuss) {
+                <a [href]="note.linkTomuss" target="_blank"
+                   class="mt-4 block w-full text-center py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded transition-colors duration-300">
+                  <i class="fa-solid fa-external-link-alt mr-2"></i>Voir mes notes sur Tomuss
+                </a>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="py-10 text-center">
+        <p class="text-lg text-gray-600">Aucune note disponible pour le moment.</p>
+      </div>
+    }
+  </div>
+</app-common-component>

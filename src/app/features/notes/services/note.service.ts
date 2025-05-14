@@ -86,6 +86,20 @@ export class NoteService extends BaseapiService {
     };
   }
 
+  getStudentNotes (count = false): Observable<Note[]> {
+    return this.http.get<Note[]>(`${this.noteUrl}/student`, {
+      headers: this.headers,
+      params: { count: count.toString() },
+    });
+  }
+
+  getNotesOfGroup(groupId: number, count = false): Observable<Note[]> {
+    return this.http.get<Note[]>(`${this.noteUrl}/group/${groupId}`, {
+      headers: this.headers,
+      params: { count: count.toString() },
+    });
+  }
+
   onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[], optionsSubject: Option[]) {
     switch (input.id) {
       case 'note-groupId':

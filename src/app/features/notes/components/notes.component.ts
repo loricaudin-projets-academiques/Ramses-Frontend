@@ -12,6 +12,8 @@ import { filter } from 'rxjs';
 import { UserService } from '../../users/services/user.service';
 import { User } from '../../users/models/user';
 import { SidebarComponent } from './sidebar/sidebar.component';
+import { StudentNotesComponent } from './student-notes/student-notes.component';
+import {CommonModule, DatePipe} from '@angular/common';
 
 @Component({
   selector: 'app-notes',
@@ -23,6 +25,9 @@ import { SidebarComponent } from './sidebar/sidebar.component';
     FormNoteComponent,
     SidebarComponent,
     RouterOutlet,
+    StudentNotesComponent,
+    CommonModule,
+    DatePipe,
   ],
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.css',
@@ -31,6 +36,7 @@ export class NotesComponent extends AbstractComponent implements OnInit {
   id: number | null = null;
   notes: Note[] = [];
   user?: User;
+  isStudent = false;
   menuItempsModalAjouter: MenuItem[] = [
     {
       side: false,
@@ -57,18 +63,8 @@ export class NotesComponent extends AbstractComponent implements OnInit {
         type: 'home',
         link: '/',
       },
-      {
-        side: false,
-        type: 'add',
-        onClick: () => {
-          const btnModal = document.getElementById('btn-static-modal');
-          if (btnModal) {
-            btnModal.click();
-          }
-        },
-      },
     ];
-    this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';
+    this.titlePage = '<i class=\'fa-solid fa-book\'></i> Notes';
   }
 
   onCreateNote(note: Note) {
@@ -83,31 +79,84 @@ export class NotesComponent extends AbstractComponent implements OnInit {
     this.userService.currentUser$.pipe(
       filter(user => user !== null),
     ).subscribe(user => {
-      const tmpId = this.route.snapshot.paramMap.get('id');
       this.loading = true;
       this.errorMessage = undefined;
       this.user = user;
-      if (tmpId) {
-        this.id = parseInt(tmpId);
-        if (isNaN(this.id)) {
-          this.id = null;
-          this.router.navigate(['/notes']);
+
+      // Vérifier si l'utilisateur est un étudiant
+      this.isStudent = user.role === "STUDENT";
+
+      if (this.isStudent) {
+        // Pour les étudiants, pas besoin de bouton d'ajout
+        this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';
+        this.noteService.getStudentNotes().subscribe({
+          next: (notes) => {
+            this.notes = notes;
+            this.loading = false;
+          },
+          error: (error) => {
+            this.notes = [];
+            this.loading = false;
+            this.errorMessage = error.error.message;
+          }
+        });
+      } else {
+        // Pour les enseignants, ajouter le bouton d'ajout
+        this.menuItems.push({
+          side: false,
+          type: 'add',
+          onClick: () => {
+            const btnModal = document.getElementById('btn-static-modal');
+            if (btnModal) {
+              btnModal.click();
+            }
+          },
+        });
+
+        this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';
+        const tmpId = this.route.snapshot.paramMap.get('id');
+        if (tmpId) {
+          this.id = parseInt(tmpId);
+          if (isNaN(this.id)) {
+            this.id = null;
+            this.router.navigate(['/notes']);
+          }
         }
+
+        this.noteService.getNotesOfTeacher(this.id).subscribe({
+          next: (notes) => {
+            this.notes = notes;
+            this.loading = false;
+          },
+          error: (error) => {
+            this.notes = [];
+            this.loading = false;
+            this.errorMessage = error.error.message;
+          }
+        });
       }
-      this.noteService.getNotesOfTeacher(this.id).subscribe(
-        notes => {
-          this.notes = notes;
-          this.loading = false;
-          this.errorMessage = undefined;
-        },
-        error => {
-          this.notes = [];
-          this.loading = false;
-          this.errorMessage = error.error.message;
-        },
-      );
+    });
+  }
+
+  // Ajouter cette méthode dans notes.component.ts
+  getGroupedNotes() {
+    // Créer un map pour regrouper les notes par sujet
+    const moduleMap = new Map();
+
+    this.notes.forEach(note => {
+      if (!moduleMap.has(note.subject.id)) {
+        moduleMap.set(note.subject.id, {
+          id: note.subject.id,
+          name: note.subject.label,
+          codeApogee: note.subject.codeApogee,
+          notes: []
+        });
+      }
+
+      moduleMap.get(note.subject.id).notes.push(note);
     });
 
-
+    // Convertir le map en tableau pour l'affichage
+    return Array.from(moduleMap.values());
   }
 }

@@ -13,7 +13,7 @@ export const notesGuard: CanActivateFn = (route, state) => {
     take(3),
     filter(user => user !== null && user !== undefined),
     map(user => {
-      if (user && user.role !== Role.STUDENT) {
+      if (user) {
         return true;
       } else {
         return router.createUrlTree(['/']);
