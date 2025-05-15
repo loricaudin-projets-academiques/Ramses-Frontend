@@ -2,7 +2,7 @@
     <div id="top-header" class="p-3 flex justify-between items-center shadow-md">
       <div class="flex items-center gap-1">
         <img src="icon.svg" alt="Logo" class="h-8">
-        <p class="text-cyan-700 ml-4">Bonjour {{ currentUser.firstName | titlecase }} {{ currentUser.lastName | titlecase }}
+        <p class="text-black-700 ml-4">Bonjour {{ currentUser.firstName | titlecase }} {{ currentUser.lastName | titlecase }}
         </p>
         <div class="relative pl-2">
           <app-notifier></app-notifier>
@@ -11,8 +11,10 @@
 
       <div class="flex justify-center items-center gap-3">
         <div class="containerHeader">
-          <p> Votre espace [{{ currentUser.role | titlecase }}] </p>
-          <p> <span>RA</span>MSES <span>2</span></p>
+            <p> 
+              Votre espace 
+              @if (currentUser.role.length > 0) { [{{ currentUser.role[0] | titlecase }}] }
+            </p>
           <img [src]="srcLogo" alt="logo" class="img-logo">
         </div>
       </div>
