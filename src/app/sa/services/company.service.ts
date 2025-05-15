@@ -1,6 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Company, ContactEmployee, StatusCompany } from '../models/company-model';
+import {
+  Company,
+  ContactEmployee,
+  StatusCompany,
+} from '../models/company-model';
 import { BaseapiService } from '../../shared/services/baseapi.service';
 
 export interface CreateCompanyDto {
@@ -20,13 +24,15 @@ export interface DeleteContactsDto {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CompanyService extends BaseapiService {
   private readonly apiUrl = `${this.baseUrl}/companies`;
 
   createCompany(companyData: CreateCompanyDto): Observable<Company> {
-    return this.http.post<Company>(this.apiUrl, companyData, { headers: this.headers });
+    return this.http.post<Company>(this.apiUrl, companyData, {
+      headers: this.headers,
+    });
   }
 
   getAllCompanies(): Observable<Company[]> {
@@ -34,23 +40,42 @@ export class CompanyService extends BaseapiService {
   }
 
   getCompanyById(id: string): Observable<Company> {
-    return this.http.get<Company>(`${this.apiUrl}/${id}`, { headers: this.headers });
+    return this.http.get<Company>(`${this.apiUrl}/${id}`, {
+      headers: this.headers,
+    });
   }
 
-  createCompanyContacts(companyId: string, contactsData: CreateContactsDto): Observable<ContactEmployee[]> {
+  createCompanyContact(
+    companyId: string,
+    contactsData: CreateContactsDto
+  ): Observable<ContactEmployee[]> {
     return this.http.post<ContactEmployee[]>(
-      `${this.apiUrl}/${companyId}/contacts`,
+      `${this.apiUrl}/${companyId}/contact`,
       contactsData,
       { headers: this.headers }
     );
   }
 
-  deleteCompanyContacts(companyId: string, deleteContactsDto: DeleteContactsDto): Observable<{ count: number }> {
+  updateCompanyContacts(
+    companyId: string,
+    contactId: string,
+    contactsData: CreateContactsDto
+  ): Observable<ContactEmployee[]> {
+    return this.http.put<ContactEmployee[]>(
+      `${this.apiUrl}/${companyId}/contact/${contactId}`,
+      contactsData,
+      { headers: this.headers }
+    );
+  }
+
+  deleteCompanyContacts(
+    companyId: string,
+    contactId: string,
+  ): Observable<{ count: number }> {
     return this.http.delete<{ count: number }>(
-      `${this.apiUrl}/${companyId}/contacts`,
-      { 
+      `${this.apiUrl}/${companyId}/contact/${contactId}`,
+      {
         headers: this.headers,
-        body: deleteContactsDto
       }
     );
   }
@@ -62,7 +87,10 @@ export class CompanyService extends BaseapiService {
     );
   }
 
-  setContactEmployeeStatus(contactId: string, status: StatusCompany): Observable<boolean> {
+  setContactEmployeeStatus(
+    contactId: string,
+    status: StatusCompany
+  ): Observable<boolean> {
     return this.http.post<boolean>(
       `${this.apiUrl}/contact-employes/status`,
       { id: contactId, status },
@@ -70,7 +98,10 @@ export class CompanyService extends BaseapiService {
     );
   }
 
-  setCompanyBlacklisted(companyId: string, blacklisted: boolean): Observable<boolean> {
+  setCompanyBlacklisted(
+    companyId: string,
+    blacklisted: boolean
+  ): Observable<boolean> {
     return this.http.post<boolean>(
       `${this.apiUrl}/blacklist`,
       { id: companyId, blacklisted },
@@ -85,28 +116,22 @@ export class CompanyService extends BaseapiService {
   }
 
   exportCompanyContacts(companyId: string): Observable<Blob> {
-    return this.http.get(
-      `${this.apiUrl}/${companyId}/contacts/export`,
-      {
-        headers: this.headers,
-        responseType: 'blob'
-      }
-    );
+    return this.http.get(`${this.apiUrl}/${companyId}/contacts/export`, {
+      headers: this.headers,
+      responseType: 'blob',
+    });
   }
 
   exportAllCompanyContacts(): Observable<Blob> {
-    return this.http.get(
-      `${this.apiUrl}/contacts/export`,
-      {
-        headers: this.headers,
-        responseType: 'blob'
-      }
-    );
+    return this.http.get(`${this.apiUrl}/contacts/export`, {
+      headers: this.headers,
+      responseType: 'blob',
+    });
   }
 
   getCompanySkibidi(): Observable<string> {
-    return this.http.get<string>(`${this.apiUrl}/skibidi/`, { headers: this.headers });
+    return this.http.get<string>(`${this.apiUrl}/skibidi/`, {
+      headers: this.headers,
+    });
   }
-
-  
 }

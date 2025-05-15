@@ -26,12 +26,16 @@ export interface ContactEmployee {
   status?: StatusCompany;
   company_id: string;
   company: Company;
+
+  tutored?: Job;
 }
 
 // remplacer par le type de travail de l'employé
 export enum StatusCompany {
-  ACTIVE,
-  INACTIVE
+  RH = 'RH',
+  DIRECTOR = 'DIRECTOR',
+  CTO = 'CTO',
+  EMPLOYEE = 'EMPLOYEE'
 }
 
 export interface CompanyComment {
