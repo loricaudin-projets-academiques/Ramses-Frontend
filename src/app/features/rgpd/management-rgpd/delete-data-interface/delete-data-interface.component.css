@@ -29,8 +29,7 @@
     transition: 0.3s background-color;
 
     &:hover {
-        background-color: #FFEEB5;
-        animation: 0.4s tilt-shaking;
+        background-color: #FFF8D6;
     }
 }
 
@@ -93,7 +92,7 @@ p {
 
 .containerPopUpWarning {
     position: absolute;
-    height: auto width: auto;
+    height: auto; width: auto;
     background-color: white;
     box-shadow: 0 4px 10px rgb(0, 0, 0);
     display: flex;
@@ -124,7 +123,7 @@ p {
     align-items: center;
 
     button {
-        background-color: #FEF9C3;
+        background-color: #FFE985;
         padding-inline: 10px;
         padding-block: 5px;
         max-width: 200px;

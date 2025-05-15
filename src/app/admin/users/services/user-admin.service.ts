@@ -26,7 +26,7 @@ export class UserAdminService extends BaseapiService {
       headers: this.headers
     })
   }
-  getUserById(id: number | null): Observable<User> {
+  getUserById(id: string | null): Observable<User> {
     if (id) {
       return this.http.get<User>(`${this.adminUrl}/user/${id}`, {
         headers: this.headers
@@ -41,11 +41,11 @@ export class UserAdminService extends BaseapiService {
       headers: this.headers
     })
   }
-  deleteUserById(id: number): Observable<User> {
+  deleteUserById(id: string): Observable<User> {
     return this.http.delete<User>(`${this.adminUrl}/user/${id}`, {})
   }
 
-  updateUserById(id:number, user: any): Observable<User> {
+  updateUserById(id:string, user: any): Observable<User> {
     return this.http.put<User>(`${this.adminUrl}/user/${id}`, user, {
       headers: this.headers
     });

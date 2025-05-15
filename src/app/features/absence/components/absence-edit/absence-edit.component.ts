@@ -3,14 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AbsenceService } from '../../service/absence.service';
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { finalize } from 'rxjs/operators';
 import { Absence } from '../../models/absence.model';
 
 @Component({
   selector: 'app-absence-edit',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './absence-edit.component.html',
   styleUrls: []
 })

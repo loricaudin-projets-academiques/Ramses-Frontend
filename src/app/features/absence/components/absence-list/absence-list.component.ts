@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbsenceService } from '../../service/absence.service';
 import { Absence, AbsenceStatus } from '../../models/absence.model';
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
 import { Role } from '../../../users/models/role';
@@ -12,7 +11,7 @@ import { filter } from 'rxjs';
 @Component({
   selector: 'app-absence-list',
   standalone: true,
-  imports: [CommonModule, BackgroundAnimationComponent, RouterModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './absence-list.component.html',
 })
 export class AbsenceListComponent implements OnInit {
@@ -39,6 +38,8 @@ export class AbsenceListComponent implements OnInit {
       }
     });
   }
+  
+  
 
   onDelete(id: number): void {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
@@ -65,7 +66,7 @@ export class AbsenceListComponent implements OnInit {
       },
     });
   }
-  loadAbsencesByUser(userId: number): void {
+  loadAbsencesByUser(userId: string): void {
     this.loading = true;
     this.absenceService.getAbsencesByUserId(userId).subscribe({
       next: (data) => {
@@ -79,8 +80,6 @@ export class AbsenceListComponent implements OnInit {
       }
     });
   }
-
-
 
   loadAbsences(): void {
     this.loading = true;
@@ -96,4 +95,29 @@ export class AbsenceListComponent implements OnInit {
       }
     });
   }
+
+  onChecked():void{
+    const checkboxs=document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
+    console.log("couin")
+    let isChecked=false
+    checkboxs.forEach((checkbox)=>{
+      if(checkbox.checked==true){
+        isChecked=true
+      }
+    })
+    const buttonValid=document.getElementById("AdminABSSelectionValidButton")
+    const buttonRefuse=document.getElementById("AdminABSSelectionRefuseButton")
+    const buttonDel=document.getElementById("AdminABSSelectionDeleteButton")
+    if(isChecked){
+      buttonValid?.removeAttribute("hidden")
+      buttonRefuse?.removeAttribute("hidden")
+      buttonDel?.removeAttribute("hidden")
+    }
+    else{
+      buttonValid?.setAttribute("hidden","true")
+      buttonRefuse?.setAttribute("hidden","true")
+      buttonDel?.setAttribute("hidden","true")
+    }
+  }
 }
+

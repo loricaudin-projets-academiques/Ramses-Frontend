@@ -15,7 +15,7 @@ import { PopupRgpdService } from '../services/popup-rgpd/popup-rgpd.service';
 export class NotificationListComponent {
 
   @Input()
-  userId !: number;
+  userId !: string;
 
   @Input()
   type: boolean = false;
