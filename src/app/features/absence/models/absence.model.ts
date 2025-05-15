@@ -1,7 +1,7 @@
 import { User } from "../../users/models/user";
 
 export interface Absence {
-  id?: number;
+  id: number;
   dateDebut: Date;
   dateFin: Date;
   justification: string;

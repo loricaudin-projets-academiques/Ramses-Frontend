@@ -1,12 +1,18 @@
-<div class="popupAbsence">
+<div class="popupBackground"></div>
+<div class="popupAbsence" data-modal-backdrop="static">
   <h2 mat-dialog-title>Suppression d'absence - Vérification</h2>
 
   <mat-dialog-content>
     <h3>Ces absences ont déjà été validées ou refusées. Êtes-vous sûr de vouloir les supprimer ?</h3>
+    <ul>
+      <li *ngFor="let absence of absences">
+        <p>{{absence.user?.firstName}} {{absence.user?.lastName}} - Du {{absence.dateDebut | date:"dd / MM / YYYY"}} au {{absence.dateFin | date:"dd / MM / YYYY"}} - {{absence.status}}</p>
+      </li>
+    </ul>
   </mat-dialog-content>
 
   <mat-dialog-actions>
-    <button mat-button mat-dialog-close>No</button>
-    <button mat-button mat-dialog-close cdkFocusInitial>Ok</button>
+    <button mat-button [mat-dialog-close]="false" id="no">Annuler</button>
+    <button mat-button [mat-dialog-close]="true" id="yes" cdkFocusInitial>Supprimer</button>
   </mat-dialog-actions>
 </div>

@@ -45,18 +45,16 @@ export class AbsenceListComponent implements OnInit {
 
 
   onDelete(id: number): void {
-    if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
-      console.log("uyguy", this.absenceService.deleteAbsence(id));
-      this.absenceService.deleteAbsence(id).subscribe({
-        next: () => {
-          this.absences = this.absences.filter(r => r.id !== id);
-        },
-        error: (err) => {
-          this.error = 'Erreur lors de la suppression';
-          console.error('Erreur:', err);
-        }
-      });
-    }
+    console.log("uyguy", this.absenceService.deleteAbsence(id));
+    this.absenceService.deleteAbsence(id).subscribe({
+      next: () => {
+        this.absences = this.absences.filter(r => r.id !== id);
+      },
+      error: (err) => {
+        this.error = 'Erreur lors de la suppression';
+        console.error('Erreur:', err);
+      }
+    });
   }
 
   refreshAbsences(): void {
@@ -125,7 +123,6 @@ export class AbsenceListComponent implements OnInit {
 
   onValidSelection() {
     const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    console.log("")
     let isChecked = false
     let checked = new Array<Absence>()
     let iteration = 0
@@ -156,39 +153,49 @@ export class AbsenceListComponent implements OnInit {
     const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
     console.log("")
     let isChecked = false
-    let checked = new Array<Absence>()
+    let popupactivation=false
+    const checked = new Array<Absence>()
     let iteration = 0
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
         isChecked = true
-        if (this.absences[iteration].status === "UNJUSTIFIED") {
-          //window.confirm("j'aime l'oignon")
-          this.openDialog("0ms", "0ms")
+        if (this.absences[iteration].status === "UNJUSTIFIED" || this.absences[iteration].status === "JUSTIFIED") {
+          popupactivation=true
         }
         checked.push(this.absences[iteration])
       }
       iteration += 1
     })
-    if (checked) {
-      checked.forEach((absence) => {
-        console.log(absence.id)
-        const retour = this.absenceService.deleteAbsence(absence.id!);
-        if (!retour) {
-          window.alert("erreur lors de la suppression")
-        }
-      })
+    if (isChecked) {
+      if(popupactivation){
+        const list=checked.filter(absence => absence.status=="UNJUSTIFIED" || absence.status=="JUSTIFIED")
+        console.log(list)
+        this.openDialog(list,checked)
+      }
+      else{this.deleteMultiple(checked)}
     }
     //this.refreshAbsences()
-    console.log(checked)
   }
-  openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
+  openDialog(absencelist:Absence[],absencestodelete:Absence[]): void {
     const dialogRef = this.dialog.open(DialogMultiSuppressionAbsenceComponent,
-      {
+    {
+      data:{absences:absencelist}
+    });
+    console.log("banane")
+    dialogRef.afterClosed().subscribe(result =>{
+      console.log(result)
+      if(result === true){
+        this.deleteMultiple(absencestodelete)
+      }
+    }) 
+    console.log("banane")
+  }
 
-        // enterAnimationDuration,
-        // exitAnimationDuration,
-      });
-    console.log(dialogRef)
+  deleteMultiple(absencelist:Absence[]){
+    absencelist.forEach((absence) => {
+      console.log(absence.id)
+      this.onDelete(absence.id);
+    })
   }
 }
 
