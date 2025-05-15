@@ -1,13 +1,11 @@
 import { Component, Input } from '@angular/core';
-import { Lesson } from '../../models/lesson';
 import { Ticket, TicketType } from '../../models/ticket';
-import { JsonPipe } from '@angular/common';
-import { LessonInfosComponent } from "../lesson-infos/lesson-infos.component";
+import { LessonInfosComponent } from '../lesson-infos/lesson-infos.component';
 
 @Component({
   selector: 'app-ticket-edt',
   standalone: true,
-  imports: [JsonPipe, LessonInfosComponent],
+  imports: [LessonInfosComponent],
   templateUrl: './ticket-edt.component.html',
   styleUrl: './ticket-edt.component.css',
 })
@@ -17,6 +15,6 @@ export class TicketEdtComponent {
   public showDetails = false;
 
   toggleShowDetails() {
-    this.showDetails = !this.showDetails
+    this.showDetails = !this.showDetails;
   }
 }

@@ -7,18 +7,21 @@
   <p class="bg-blue-300 p-3">Déplacement</p>
   } }
   <div class="p-3 bg-white">
-    <p>{{ ticket?.author }}</p>
-    <p>{{ ticket?.description }}</p>
+    <!-- <p>{{ ticket?.author }}</p>
+    <p>{{ ticket?.description }}</p> -->
     @if (!showDetails) {
-    <button (click)="toggleShowDetails()" class="text-blue-500 hover:underline flex justify-center w-full">
+    <button
+      (click)="toggleShowDetails()"
+      class="text-blue-500 hover:underline flex justify-center w-full"
+    >
       Voir plus
     </button>
     } @else {
-    <div class="flex justify-between items-center my-3">
-      <app-lesson-infos [lesson]="ticket?.lesson_before" />
-      @if (ticket?.lesson_after) {
+    <div class="flex justify-center gap-3 items-center my-3">
+      <app-lesson-infos [lesson]="ticket?.old_lesson" />
+      @if (ticket?.new_lesson) {
       <p class="text-xl">⮕</p>
-      <app-lesson-infos [lesson]="ticket?.lesson_after" />
+      <app-lesson-infos [lesson]="ticket?.new_lesson" />
       }
     </div>
     <div class="flex gap-3 justify-end">
@@ -26,7 +29,10 @@
       <button class="bg-red-300 p-3 rounded">Refuser</button>
     </div>
     <br />
-    <button (click)="toggleShowDetails()" class="text-blue-500 hover:underline flex justify-center w-full">
+    <button
+      (click)="toggleShowDetails()"
+      class="text-blue-500 hover:underline flex justify-center w-full"
+    >
       Voir moins
     </button>
     }

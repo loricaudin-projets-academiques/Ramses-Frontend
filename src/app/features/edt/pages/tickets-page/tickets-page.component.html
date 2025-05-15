@@ -1,1 +1,13 @@
-<p>tickets-page works!</p>
+<div class="flex w-full mt-3">
+  <div class="w-1/2 flex flex-col items-center">
+    <h2>Tickets actuels</h2>
+    <div class="w-full flex flex-col gap-2 p-3">
+      @for (ticket of tickets; track $index) {
+      <app-ticket-edt [ticket]="ticket" />
+      }
+    </div>
+  </div>
+  <div class="w-1/2 flex items-center flex-col">
+    <h2>Tickets traités</h2>
+  </div>
+</div>

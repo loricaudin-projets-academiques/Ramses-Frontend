@@ -10,15 +10,11 @@ import { FullCalendarModule } from '@fullcalendar/angular';
 import { RoomService } from '../../services/room.service';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
-import { min } from 'date-fns';
-import { TicketEdtComponent } from '../ticket-edt/ticket-edt.component';
-import { Ticket, TicketType } from '../../models/ticket';
-import { Semester } from 'app/features/groups/models/semester';
 
 @Component({
   selector: 'app-edit-edt',
   standalone: true,
-  imports: [CommonModule, FormsModule, FullCalendarModule, TicketEdtComponent],
+  imports: [CommonModule, FormsModule, FullCalendarModule],
   templateUrl: './edit-edt.component.html',
   styleUrl: './edit-edt.component.css',
 })
@@ -30,48 +26,6 @@ export class EditEdtComponent implements OnInit {
 
   roomsChange: any[] = [];
   hourChange: any[] = [];
-
-  list_tickets: Ticket[] = [
-    {
-      type: TicketType.DELETE,
-      lesson_before: {
-        hour_start: new Date('September 22, 2018 13:00:00'),
-        hour_end: new Date('September 22, 2018 15:00:00'),
-        group: {
-          name: 'RA1',
-          semester: Semester.PRINTEMPS,
-        },
-        name: 'Management',
-      },
-      author: 'Astrid',
-      description: 'Je souhaite annuler le cours de management (chiantos)',
-    },
-    {
-      type: TicketType.CHANGE,
-      lesson_before: {
-        hour_start: new Date('September 22, 2018 13:00:00'),
-        hour_end: new Date('September 22, 2018 15:00:00'),
-        group: {
-          name: 'RA1',
-          semester: Semester.PRINTEMPS,
-        },
-        name: 'Management',
-        classroom: 'S10',
-      },
-      lesson_after: {
-        hour_start: new Date('September 22, 2018 13:00:00'),
-        hour_end: new Date('September 22, 2018 15:00:00'),
-        group: {
-          name: 'RA1',
-          semester: Semester.PRINTEMPS,
-        },
-        name: 'Management',
-        classroom: 'S11',
-      },
-      author: 'Astrid',
-      description: 'Je souhaite annuler le cours de management (chiantos)',
-    },
-  ];
 
   constructor(
     private readonly calendarService: CalendarService,
