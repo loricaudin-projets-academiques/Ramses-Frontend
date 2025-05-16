@@ -10,7 +10,6 @@ import { FullCalendarModule } from '@fullcalendar/angular';
 import { RoomService } from '../../services/room.service';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
-import { min } from 'date-fns';
 
 @Component({
   selector: 'app-edit-edt',
