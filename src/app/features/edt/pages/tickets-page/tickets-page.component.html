@@ -1,13 +1,34 @@
 <div class="flex w-full mt-3">
   <div class="w-1/2 flex flex-col items-center">
-    <h2>Tickets actuels</h2>
+    <h2>Tickets en attente</h2>
     <div class="w-full flex flex-col gap-2 p-3">
-      @for (ticket of tickets; track $index) {
-      <app-ticket-edt [ticket]="ticket" />
+      @for (ticket of pendingTickets; track $index) {
+      <app-ticket-edt
+        [ticket]="ticket"
+        (changeTicketStatus)="changeTicketStatus($event)"
+      />
       }
     </div>
   </div>
   <div class="w-1/2 flex items-center flex-col">
     <h2>Tickets traités</h2>
+    <select
+      [(ngModel)]="treatedTicketsToShow"
+      class="px-3 py-2 self-start ml-3 rounded"
+    >
+      <option value="all">Tous</option>
+      <option value="validated">Validés</option>
+      <option value="refused">Refusés</option>
+    </select>
+    <div class="w-full flex flex-col gap-2 p-3">
+      @switch (treatedTicketsToShow) { @case ('all') { @for (ticket of
+      treatedTickets; track $index) {
+      <app-ticket-edt [ticket]="ticket" [treated]="true" />
+      }} @case ('validated') { @for (ticket of validatedTickets; track $index) {
+      <app-ticket-edt [ticket]="ticket" [treated]="true" />
+      } } @case ('refused') { @for (ticket of refusedTickets; track $index) {
+      <app-ticket-edt [ticket]="ticket" [treated]="true" />
+      } }}
+    </div>
   </div>
 </div>

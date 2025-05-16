@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BaseapiService } from '@shared/services/baseapi.service';
 import { Observable } from 'rxjs';
-import { Ticket } from '../models/ticket';
+import { Ticket, TicketStatus } from '../models/ticket';
 
 @Injectable({
   providedIn: 'root',
@@ -16,5 +16,14 @@ export class TicketsService extends BaseapiService {
     return this.http.get<Ticket[]>(`${this.baseUrl}`, {
       headers: this.headers,
     });
+  }
+
+  changeTicketStatus(ticketId: number, status: TicketStatus): Observable<null> {
+    return this.http.put<null>(
+      `${this.baseUrl}?ticket_id=${ticketId}&status=${status}`,
+      {
+        headers: this.headers,
+      }
+    );
   }
 }

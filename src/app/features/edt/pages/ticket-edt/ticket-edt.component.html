@@ -1,14 +1,32 @@
 <div class="border rounded w-full flex flex-col">
   @switch (ticket?.type) { @case (tickettype.CHANGE) {
-  <p class="bg-yellow-300 p-3">Changement</p>
+  <div class="bg-yellow-300 p-3 flex justify-between">
+    <p>Changement</p>
+    <p>{{ ticket?.created_date | date : "d/MM/yyyy" }}</p>
+  </div>
   } @case (tickettype.DELETE) {
-  <p class="bg-red-300 p-3">Suppression</p>
+  <div class="bg-red-300 p-3 flex justify-between">
+    <p>Suppression</p>
+    <p>{{ ticket?.created_date | date : "d/MM/yyyy" }}</p>
+  </div>
   } @default{
-  <p class="bg-blue-300 p-3">Déplacement</p>
+  <div class="bg-blue-300 p-3 flex justify-between">
+    <p>Déplacement</p>
+    <p>{{ ticket?.created_date | date : "d/MM/yyyy" }}</p>
+  </div>
   } }
   <div class="p-3 bg-white">
-    <!-- <p>{{ ticket?.author }}</p>
-    <p>{{ ticket?.description }}</p> -->
+    @if (treated) {
+    <p>
+      @if (ticket?.status === ticketstatus.validated) {Validé} @else {Refusé}
+      par {{ ticket?.user?.firstName | titlecase }}
+    </p>
+    }
+    <p>
+      {{ ticket?.user?.firstName | titlecase }}
+      {{ ticket?.user?.lastName | titlecase }}
+    </p>
+    <p>{{ ticket?.description }}</p>
     @if (!showDetails) {
     <button
       (click)="toggleShowDetails()"
@@ -24,11 +42,15 @@
       <app-lesson-infos [lesson]="ticket?.new_lesson" />
       }
     </div>
+    @if (!treated) {
     <div class="flex gap-3 justify-end">
-      <button class="bg-green-300 p-3 rounded">Valider</button>
-      <button class="bg-red-300 p-3 rounded">Refuser</button>
+      <button class="bg-green-300 p-3 rounded" (click)="validate()">
+        Valider
+      </button>
+      <button class="bg-red-300 p-3 rounded" (click)="refuse()">Refuser</button>
     </div>
     <br />
+    }
     <button
       (click)="toggleShowDetails()"
       class="text-blue-500 hover:underline flex justify-center w-full"
