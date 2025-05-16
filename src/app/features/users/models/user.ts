@@ -3,7 +3,7 @@ import { SecondRole } from '../../second-role/models/second-role';
 import { Role } from './role';
 
 export interface User {
-  id: number;
+  id: string;
   casId: string;
   lastName: string;
   firstName: string;

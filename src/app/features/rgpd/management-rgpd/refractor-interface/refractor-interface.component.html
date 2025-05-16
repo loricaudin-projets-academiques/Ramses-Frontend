@@ -10,7 +10,7 @@
         <div class="containerInterface">
             <div class="containerParameters">
                 @for(parameter of retractionParameters; track parameter.id) {
-                <div class="containerParameter" (click)="onClickParameter(parameter.id, parameter.route)"
+                <div class="containerParameter" (click)="onClickParameter(parameter.route)"
                     [ngClass]="{'whiteBackground' : !parameter.isClicked, 'yellowBackground' : parameter.isClicked}">
                     <p> {{parameter.name}}</p>
                 </div>

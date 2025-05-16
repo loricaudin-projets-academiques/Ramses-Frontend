@@ -135,7 +135,7 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
         const newKey = key.replace(/^user-/, '');
         acc[newKey] = value;
         return acc;
-      }, {} as Record<string, any>);
+      }, {} as Record<any, any>);
       let observable ;
       if (this.type == 'create') {
         observable = this.userAdminService.createUser(cleanedValues)

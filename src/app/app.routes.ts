@@ -10,15 +10,21 @@ import { PlanningGridComponent } from './features/planification/component/planni
 import { RessourceListComponent } from './features/ressource/component/ressource-list/ressource-list.component';
 import { RessourceFormComponent } from './features/ressource/component/ressource-form/ressource-form.component';
 import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
-import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
 import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
 import {HomePageComponent} from "./home-page/home-page.component";
 import { AbsenceEditComponent } from './features/absence/components/absence-edit/absence-edit.component';
 import { PageNotFoundComponent } from '@shared/components/page-not-found/page-not-found.component';
-import { MenuComponent } from './features/edt/pages/menu/menu.component';
 import { ValidatedHoursComponent } from './features/schedule/component/validated-hours/validated-hours.component';
 import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
 import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';
+import { MainEdtComponent } from './features/edt/pages/main-edt/main-edt.component';
+import { MaquetteShowRessourcesComponent } from './features/maquette/component/maquette-show-ressources/maquette-show-ressources.component';
+import { YearsComponent } from './features/year/years/years.component';
+import { FormYearComponent } from './features/year/form-year/form-year.component';
+import { SemestersComponent } from './features/semester/semesters/semesters.component';
+import { FormSemesterComponent } from './features/semester/form-semester/form-semester.component';
+import { PageAccessDeniedComponent } from '@shared/components/page-access-denied/page-access-denied.component';
+import { PageInternalServerErrorComponent } from '@shared/components/page-internal-server-error/page-internal-server-error.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -53,7 +59,7 @@ export const routes: Routes = [
       },
       {
         path: '',
-        component: MenuComponent,
+        component: MainEdtComponent,
       }
     ],
   },
@@ -68,7 +74,11 @@ export const routes: Routes = [
     component: RessourceListComponent
   },
   {
-    path: 'ressources/maquettes/:maquetteId/ressources/new',
+    path: 'ressources/maquettes/:maquetteId/new',
+    component: RessourceFormComponent
+  },
+  {
+    path: 'ressources/maquettes/new',
     component: RessourceFormComponent
   },
   {
@@ -76,12 +86,40 @@ export const routes: Routes = [
     component: MaquetteFormComponent
   },
   {
-    path: 'ressource/edit/:idRessource',
+    path: 'ressources/edit/:idRessource',
     component: RessourceEditComponent
   },
   {
+    path: 'maquettes/:maquetteId/ressources',
+    component: MaquetteShowRessourcesComponent
+  },
+  {
     path: 'maquettes/edit/:maquetteId',
-    component: MaquetteEditFormComponent
+    component: MaquetteFormComponent
+  },
+  {
+    path: 'years',
+    component: YearsComponent,
+  },
+  {
+    path: 'years/new',
+    component: FormYearComponent,
+  },
+  {
+    path: 'years/edit/:id',
+    component: FormYearComponent,
+  },
+  {
+    path: 'semesters',
+    component: SemestersComponent
+  },
+  {
+    path: 'semesters/new',
+    component: FormSemesterComponent
+  },
+  {
+    path: 'semesters/edit/:id',
+    component: FormSemesterComponent
   },
   {
     path: 'absences',
@@ -116,6 +154,14 @@ export const routes: Routes = [
   {
     path: 'schedule/validate',
     component: AdminValidateSessionsComponent, canActivate: [adminGuard]
+  },
+  {
+    path: 'access-denied',
+    component: PageAccessDeniedComponent
+  },
+  {
+    path: 'internal-server-error',
+    component: PageInternalServerErrorComponent
   },
   // Add the error 404 route
   {

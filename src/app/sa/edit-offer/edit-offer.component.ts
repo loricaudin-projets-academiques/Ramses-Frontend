@@ -3,12 +3,10 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
 import { OffreService } from '@sa/services/offre.service';
-import { BackgroundAnimationComponent } from '@shared/background-animation/background-animation.component';
-
 @Component({
   selector: 'app-edit-offer',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './edit-offer.component.html',
   styleUrls: ['./edit-offer.component.css']
 })

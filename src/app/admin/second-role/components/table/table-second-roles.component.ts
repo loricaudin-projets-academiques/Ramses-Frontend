@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output, SimpleChanges} from '@angular/core';
 import {SecondRole} from "../../../../features/second-role/models/second-role";
 import {SecondRoleAdminService} from "../../services/second-role-admin.service";
 import {TemplateTableComponent} from "../../../../shared/components/template-table/template-table.component";
@@ -16,6 +16,7 @@ import {RouterLink} from "@angular/router";
 })
 export class TableSecondRolesComponent {
   @Input() secondRoles: SecondRole[] = []
+  @Input() searchQuery = "";
   @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
@@ -23,10 +24,19 @@ export class TableSecondRolesComponent {
     'Rôle principal',
     'Nom',
   ]
+  filteredRoles: SecondRole[] = []
   constructor(
     private secondRoleAdminService: SecondRoleAdminService,
   ) {
   }
+    ngOnChanges(changes: SimpleChanges): void {
+      if (changes['groups']) {
+        this.filteredRoles = [...this.secondRoles]
+      }
+      if(changes['searchQuery']) {
+        this.filterRole(this.searchQuery)
+      }
+    }
   deleteSecondRole(id: number) {
     if (confirm('Êtes-vous sûr de vouloir supprimer ce rôle ?')) {
       this.errorMessage.emit(undefined);
@@ -50,5 +60,10 @@ export class TableSecondRolesComponent {
         }
       });
     }
+  }
+  filterRole(criteria: string): void {
+    this.filteredRoles = this.secondRoles.filter(role => 
+      role.name.toLowerCase().includes(criteria.toLowerCase())
+      )
   }
 }

@@ -8,7 +8,6 @@ import { Role } from '../../../users/models/role';
 import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { Motif } from '../../models/Motif';
 import { Statut } from '../../models/Statut';
-import { BackgroundAnimationComponent } from "../../../../shared/background-animation/background-animation.component";
 import { UserService } from '../../../users/services/user.service';
 import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
 import {Option} from "../../../../shared/components/common-form/models/option";
@@ -20,7 +19,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-absence-form',
   standalone: true,
-  imports: [CommonModule, CommonFormComponent, BackgroundAnimationComponent],
+  imports: [CommonModule, CommonFormComponent],
   templateUrl: './absence-form.component.html',
   styleUrl: './absence-form.component.css',
 })
