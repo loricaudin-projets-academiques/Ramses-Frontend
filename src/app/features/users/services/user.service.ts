@@ -14,7 +14,7 @@ export class UserService extends BaseapiService {
     super();
   }
   private userUrl = this.baseUrl + '/user';
-  getCurrentUser() {
+  getCurrentUser(): User | null {
     return this.currentUserSubject.value;
   }
 
