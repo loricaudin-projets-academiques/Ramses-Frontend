@@ -7,6 +7,9 @@
   [softErrorMessage]="softErrorMessage"
   titlePage="<i class='fa-solid fa-user'></i> Gestion Utilisateurs">
     <div class="flex justify-center gap-5">
+      <app-research-bar
+        (searchChange)="onSearchChange($event)"
+      ></app-research-bar>
       <app-csv-reader
         (onInputChange)="onInputCsv($event)"
         label="Importer des utilisateurs (csv)">
@@ -26,6 +29,12 @@
       </app-template-modal>
     </div>
   <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
-    <app-table-users-admin (successMessage)="onChangeSuccessMessage($event)" (errorMessage)="onChangeSoftErrorMessage($event)" (changeLoading)="onChangeSoftLoading($event)" [users]="users" />
+    <app-table-users-admin 
+      [searchQuery]="searchQuery"
+      (successMessage)="onChangeSuccessMessage($event)" 
+      (errorMessage)="onChangeSoftErrorMessage($event)" 
+      (changeLoading)="onChangeSoftLoading($event)" 
+      [users]="users" 
+    ></app-table-users-admin>
   </div>
 </app-common-component>

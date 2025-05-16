@@ -6,7 +6,6 @@ import { PlanificationService } from '../../service/planification.service';
 import { RessourceService } from '../../../ressource/service/ressource.service';
 import { Ressource } from '../../../ressource/models/ressource.model';
 import { Planification } from '../../models/planification.model';
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { MaquetteService } from '../../../maquette/service/maquette.service';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -24,7 +23,7 @@ import { filter } from 'rxjs';
 @Component({
   selector: 'app-planning-grid',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './planning-grid.component.html',
   styleUrls: []
 })

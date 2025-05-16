@@ -1,6 +1,6 @@
 export interface UpdateConsentModel {
     consentId: number;
     purposeId: number;
-    userId: number;
+    userId: string;
     consented: boolean;
 }

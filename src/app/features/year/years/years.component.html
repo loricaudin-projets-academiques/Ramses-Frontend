@@ -1,0 +1,80 @@
+<div class="container mx-auto p-4">
+    <div class="flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Années :</h1>
+      <button 
+        [routerLink]="['/years/new']" 
+        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
+        aria-label="Créer une nouvelle année">
+        <i class="fas fa-plus"></i>
+        Ajouter une année
+      </button>
+    </div>
+  
+    <!-- Spinner de chargement -->
+    <div *ngIf="loading" class="flex justify-center py-4">
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" aria-label="Chargement"></div>
+    </div>
+  
+    <!-- Message d'erreur -->
+    <div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+      {{ error }}
+    </div>
+  
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg m-8">
+      <table class="w-full text-sm text-left rtl:text-right text-gray-500 text-center">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+          <tr>
+            <th scope="col" class="px-6 py-3">
+              <button (click)="sortBy('id')" class="text-gray-500">N° <i class="fa fa-sort"></i></button>
+            </th>
+            <th scope="col" class="px-6 py-3">
+              <button (click)="sortBy('startYear')" class="text-gray-500">Année de début <i class="fa fa-sort"></i></button>
+            </th>
+            <th scope="col" class="px-6 py-3">
+              <button (click)="sortBy('endYear')" class="text-gray-500">Année de fin <i class="fa fa-sort"></i></button>
+            </th>
+            <th scope="col" class="px-6 py-3">
+              <span class="sr-only">Editer</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let year of paginatedData" class="bg-white border-b border-gray-200 hover:bg-gray-100">
+            <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+              {{ year.id }}
+            </th>
+            <td class="px-6 py-4">
+              {{ year.startYear | date:'yyyy' }}
+            </td>
+            <td class="px-6 py-4">
+              {{ year.endYear | date:'yyyy' }}
+            </td>
+            <td class="px-6 py-4 text-right">
+              <button (click)="deleteYear(year.id)" class="font-medium text-red-600 hover:underline mr-3">Supprimer</button>
+              <button [routerLink]="['/years/edit', year.id]" class="font-medium text-blue-600 hover:underline">Editer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="flex flex-row w-full justify-center text-gray-500 gap-5 py-2 items-center">
+        <button 
+          (click)="prevPage()" 
+          [disabled]="currentPage === 1"
+          class="px-3 py-1 bg-gray-200 rounded-md transition duration-300 
+                 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 
+                 disabled:opacity-50 disabled:cursor-not-allowed">
+          &lt;
+        </button>
+        <span>{{ getPaginationText() }}</span>
+        <button 
+          (click)="nextPage()" 
+          [disabled]="currentPage * pageSize >= years.length"
+          class="px-3 py-1 bg-gray-200 rounded-md transition duration-300 
+                 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 
+                 disabled:opacity-50 disabled:cursor-not-allowed">
+          &gt;
+        </button>
+      </div>        
+    </div>
+  </div>
+  

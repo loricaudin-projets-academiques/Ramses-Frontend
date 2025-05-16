@@ -7,6 +7,7 @@ import { RgpdLogListComponent } from './management-rgpd/rgpd-log-list/rgpd-log-l
 import { DeleteDataInterfaceComponent } from './management-rgpd/delete-data-interface/delete-data-interface.component';
 import { ModifyDataInterfaceComponent } from './management-rgpd/modify-data-interface/modify-data-interface.component';
 import { CancelOperationInterfaceComponent } from './management-rgpd/cancel-operation-interface/cancel-operation-interface.component';
+import { ModifyPasswordInterfaceComponent } from './management-rgpd/modify-password-interface/modify-password-interface.component';
 
 const routes: Routes = [
   {
@@ -28,6 +29,10 @@ const routes: Routes = [
           {
             path: 'modify-data',
             component: ModifyDataInterfaceComponent
+          },
+          {
+            path: 'modify-password',
+            component: ModifyPasswordInterfaceComponent
           },
           {
             path: 'cancel-operation',

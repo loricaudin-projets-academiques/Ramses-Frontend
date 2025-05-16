@@ -7,6 +7,7 @@ import {AdminAbstractComponent} from "../../admin-abstract.component";
 import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
 import {MenuItem} from "../../../shared/models/menu-item";
 import {FormSecondRoleAdminComponent} from "./form/form-second-role-admin.component";
+import { ResearchBarComponent } from "@shared/components/research-bar/research-bar.component";
 
 @Component({
   selector: 'app-second-role-admin',
@@ -16,12 +17,14 @@ import {FormSecondRoleAdminComponent} from "./form/form-second-role-admin.compon
     TableSecondRolesComponent,
     TemplateModalComponent,
     FormSecondRoleAdminComponent,
+    ResearchBarComponent
   ],
   templateUrl: './second-role.component.html',
   styleUrl: './second-role.component.css'
 })
 export class SecondRoleAdminComponent extends AdminAbstractComponent implements OnInit {
   secondRoles: SecondRole[] = [];
+  searchQuery = '';
   menuItempsModalAjouter: MenuItem[] = [
     {
       side: false,
@@ -45,12 +48,16 @@ export class SecondRoleAdminComponent extends AdminAbstractComponent implements 
       },
     ]
   }
-  onCreateSecondRole (secondRole: any) {
+  onCreateSecondRole (secondRole: SecondRole) {
     this.secondRoles.push(secondRole);
     const modal = document.getElementById("static-modal");
     if (modal) {
       modal.classList.add("hidden");
     }
+  }
+  onSearchChange(query: string): void {
+    this.searchQuery = query;
+    console.log("q",query)
   }
   ngOnInit() {
     this.loading = true;
