@@ -4,6 +4,10 @@
     <div>
       <h1 class="text-2xl font-bold">Absences</h1>
     </div>
+    <div>
+      <p>Nombre d'absences : {{ absences.length }} </p>
+      <p>Nombre d'absences injustifiés: {{ nbAbsencesInjustifies }} </p>
+    </div>
     <!--@if (user.role == "ADMIN") {-->
     <button 
       [routerLink]="['/absences/new']" 
@@ -51,51 +55,15 @@
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               Lien justificatif
             </th>
-            @if (user.role == "ADMIN") {
+            <!-- @if (user.role == "ADMIN") { -->
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               Actions
             </th>
-          }
+          <!-- } -->
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
-          <tr *ngFor="let absence of absences">
-            @if (user.role == "ADMIN"){
-              <td><input type="checkbox" name="selectCheckABS" (click)="onChecked()" class="text-align-center"></td>
-            }
-              <td class="px-6 py-4 whitespace-nowrap">
-              {{ absence.user?.firstName }} {{ absence.user?.lastName }}
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              {{ absence.dateDebut | date: 'dd/MM/yyyy' }}
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              {{ absence.dateFin | date: 'dd/MM/yyyy' }}
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              {{ absence.justification }}
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              {{ absence.status }}
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              {{ absence.justificationURL }}
-            </td>
-            @if (user.role == "ADMIN") {
-            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-              <button 
-                [routerLink]="['/absences/edit', absence.id]"
-                class="text-blue-600 hover:text-blue-900">
-                Éditer
-              </button>
-              <button 
-                class="text-red-600 hover:text-red-900 ml-2"
-                (click)="onDelete(absence.id!)">
-                Supprimer
-              </button>
-            </td>
-          }
-          </tr>
+            <app-absence *ngFor="let absence of absences" [absence]="absence" [user]="user" (delete)="onDelete($event)" (check)="onChecked()"></app-absence>
         </tbody>
       </table>
     </div>
