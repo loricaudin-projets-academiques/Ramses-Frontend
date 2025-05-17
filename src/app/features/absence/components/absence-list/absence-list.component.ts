@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbsenceService } from '../../service/absence.service';
 import { Absence, AbsenceStatus } from '../../models/absence.model';
@@ -7,6 +7,8 @@ import { User } from '../../../users/models/user';
 import { Role } from '../../../users/models/role';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
 
 @Component({
@@ -24,8 +26,9 @@ export class AbsenceListComponent implements OnInit {
   nbAbsencesInjustifies: number = 0;
   constructor(
     private absenceService: AbsenceService,
-    private userService : UserService
-  ) {}
+    private userService: UserService,
+    private dialog: MatDialog
+  ) { }
 
   ngOnInit(): void {
     this.userService.currentUser$.pipe(
@@ -39,22 +42,20 @@ export class AbsenceListComponent implements OnInit {
       }
     });
   }
-  
-  
+
+
 
   onDelete(id: number): void {
-    if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
-      console.log("uyguy",this.absenceService.deleteAbsence(id));
-      this.absenceService.deleteAbsence(id).subscribe({
-        next: () => {
-          this.absences = this.absences.filter(r => r.id !== id);
-        },
-        error: (err) => {
-          this.error = 'Erreur lors de la suppression';
-          console.error('Erreur:', err);
-        }
-      });
-    }
+    console.log("uyguy", this.absenceService.deleteAbsence(id));
+    this.absenceService.deleteAbsence(id).subscribe({
+      next: () => {
+        this.absences = this.absences.filter(r => r.id !== id);
+      },
+      error: (err) => {
+        this.error = 'Erreur lors de la suppression';
+        console.error('Erreur:', err);
+      }
+    });
   }
 
   refreshAbsences(): void {
@@ -103,28 +104,105 @@ export class AbsenceListComponent implements OnInit {
     });
   }
 
-  onChecked():void{
-    const checkboxs=document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
+  onChecked(): void {
+    const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
     console.log("couin")
-    let isChecked=false
-    checkboxs.forEach((checkbox)=>{
-      if(checkbox.checked==true){
-        isChecked=true
+    let isChecked = false
+    checkboxs.forEach((checkbox) => {
+      if (checkbox.checked == true) {
+        isChecked = true
       }
     })
-    const buttonValid=document.getElementById("AdminABSSelectionValidButton")
-    const buttonRefuse=document.getElementById("AdminABSSelectionRefuseButton")
-    const buttonDel=document.getElementById("AdminABSSelectionDeleteButton")
-    if(isChecked){
+    const buttonValid = document.getElementById("AdminABSSelectionValidButton")
+    const buttonRefuse = document.getElementById("AdminABSSelectionRefuseButton")
+    const buttonDel = document.getElementById("AdminABSSelectionDeleteButton")
+    if (isChecked) {
       buttonValid?.removeAttribute("hidden")
       buttonRefuse?.removeAttribute("hidden")
       buttonDel?.removeAttribute("hidden")
     }
-    else{
-      buttonValid?.setAttribute("hidden","true")
-      buttonRefuse?.setAttribute("hidden","true")
-      buttonDel?.setAttribute("hidden","true")
+    else {
+      buttonValid?.setAttribute("hidden", "true")
+      buttonRefuse?.setAttribute("hidden", "true")
+      buttonDel?.setAttribute("hidden", "true")
     }
+  }
+
+  onValidSelection() {
+    const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
+    let isChecked = false
+    let checked = new Array<Absence>()
+    let iteration = 0
+    checkboxs.forEach((checkbox) => {
+      if (checkbox.checked == true) {
+        isChecked = true
+        /*if(this.absences[iteration].status==="UNJUSTIFIED"){
+          window.confirm("j'aime l'oignon")
+        }*/
+        checked.push(this.absences[iteration])
+      }
+      iteration += 1
+    })
+    if (checked) {
+      checked.forEach((absence) => {
+        console.log(absence.id)
+        let retour = this.absenceService.approveAbsence(absence.id!);
+        if (!retour) {
+          window.alert("erreur lors de la validation")
+        }
+      })
+    }
+    this.refreshAbsences()
+    console.log(checked)
+  }
+
+  onDeleteSelection() {
+    const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
+    console.log("")
+    let isChecked = false
+    let popupactivation=false
+    const checked = new Array<Absence>()
+    let iteration = 0
+    checkboxs.forEach((checkbox) => {
+      if (checkbox.checked == true) {
+        isChecked = true
+        if (this.absences[iteration].status === "UNJUSTIFIED" || this.absences[iteration].status === "JUSTIFIED") {
+          popupactivation=true
+        }
+        checked.push(this.absences[iteration])
+      }
+      iteration += 1
+    })
+    if (isChecked) {
+      if(popupactivation){
+        const list=checked.filter(absence => absence.status=="UNJUSTIFIED" || absence.status=="JUSTIFIED")
+        console.log(list)
+        this.openDialog(list,checked)
+      }
+      else{this.deleteMultiple(checked)}
+    }
+    //this.refreshAbsences()
+  }
+  openDialog(absencelist:Absence[],absencestodelete:Absence[]): void {
+    const dialogRef = this.dialog.open(DialogMultiSuppressionAbsenceComponent,
+    {
+      data:{absences:absencelist}
+    });
+    console.log("banane")
+    dialogRef.afterClosed().subscribe(result =>{
+      console.log(result)
+      if(result === true){
+        this.deleteMultiple(absencestodelete)
+      }
+    }) 
+    console.log("banane")
+  }
+
+  deleteMultiple(absencelist:Absence[]){
+    absencelist.forEach((absence) => {
+      console.log(absence.id)
+      this.onDelete(absence.id);
+    })
   }
 }
 
