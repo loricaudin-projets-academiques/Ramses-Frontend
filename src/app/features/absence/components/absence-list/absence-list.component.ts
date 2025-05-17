@@ -9,11 +9,12 @@ import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
+import { AbsenceComponent } from '../absence/absence.component';
 
 @Component({
   selector: 'app-absence-list',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, AbsenceComponent],
   templateUrl: './absence-list.component.html',
 })
 export class AbsenceListComponent implements OnInit {
@@ -22,7 +23,7 @@ export class AbsenceListComponent implements OnInit {
   error: string | null = null;
   user !: User;
   protected readonly Role = Role;
-
+  nbAbsencesInjustifies: number = 0;
   constructor(
     private absenceService: AbsenceService,
     private userService: UserService,
@@ -72,6 +73,12 @@ export class AbsenceListComponent implements OnInit {
     this.absenceService.getAbsencesByUserId(userId).subscribe({
       next: (data) => {
         this.absences = data;
+
+        this.absences.forEach(absence => {
+          if(absence.status === AbsenceStatus.EN_ATTENTE || absence.status === AbsenceStatus.REJETEE) {
+            this.nbAbsencesInjustifies += 1;
+          }
+        });
         this.loading = false;
       },
       error: (err) => {
