@@ -1,16 +1,16 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AbsenceService } from '../../service/absence.service';
 import { CommonFormComponent } from '../../../../shared/components/common-form/common-form.component';
-import { InputType } from '../../../../shared/components/common-form/models/field';
+import { Field, InputType } from '../../../../shared/components/common-form/models/field';
 import { Role } from '../../../users/models/role'; 
 import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { Motif } from '../../models/Motif';
 import { Statut } from '../../models/Statut';
 import { UserService } from '../../../users/services/user.service';
 import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
-import { Option } from "../../../../shared/components/common-form/models/option";
+import {Option} from "../../../../shared/components/common-form/models/option";
 import { OptionsService } from '../../../../shared/services/options.service';
 import { filter } from 'rxjs';
 import { Router } from '@angular/router';
@@ -59,15 +59,6 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
         id: role,
         name: role,
       }));
-      this.fields.push({
-        name: "abs-role",
-        type: InputType.Select,
-        label: "Role",
-        required: true,
-        default: Role.TEACHER,
-        detectChanges: true,
-        options: optionsRole,
-      });
       // Champ texte date abs debut
       this.fields.push({
         name: 'abs-dateD',
@@ -112,7 +103,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
       label: 'Justificatif de l\'absence',
       required: false,
       default: '',
-      detectChanges: false
+      detectChanges: true
     });
 
     // Options pour le champ select
@@ -163,7 +154,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     
     // Construire un objet conforme au modèle `Absence`
     const absence: Absence = {
-      userId: Number(cleanedValues['id']),
+      userId: cleanedValues['id'],
       dateDebut: new Date(cleanedValues['dateD']),
       dateFin: new Date(cleanedValues['dateF']),  
       justification: cleanedValues['motif'] || null,
@@ -188,6 +179,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
   }   
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+    console.log()
     this.absenceService.onInputChange(event.form, event.input, this.fields);
   }
 }

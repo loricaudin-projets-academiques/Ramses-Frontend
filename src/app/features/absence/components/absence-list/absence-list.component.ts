@@ -1,17 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbsenceService } from '../../service/absence.service';
-import { Absence } from '../../models/absence.model';
+import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
 import { Role } from '../../../users/models/role';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
+import { AbsenceComponent } from '../absence/absence.component';
 
 @Component({
   selector: 'app-absence-list',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, AbsenceComponent],
   templateUrl: './absence-list.component.html',
 })
 export class AbsenceListComponent implements OnInit {
@@ -20,7 +21,7 @@ export class AbsenceListComponent implements OnInit {
   error: string | null = null;
   user !: User;
   protected readonly Role = Role;
-
+  nbAbsencesInjustifies: number = 0;
   constructor(
     private absenceService: AbsenceService,
     private userService : UserService
@@ -71,6 +72,12 @@ export class AbsenceListComponent implements OnInit {
     this.absenceService.getAbsencesByUserId(userId).subscribe({
       next: (data) => {
         this.absences = data;
+
+        this.absences.forEach(absence => {
+          if(absence.status === AbsenceStatus.EN_ATTENTE || absence.status === AbsenceStatus.REJETEE) {
+            this.nbAbsencesInjustifies += 1;
+          }
+        });
         this.loading = false;
       },
       error: (err) => {
