@@ -42,10 +42,34 @@ export class AbsenceListComponent implements OnInit {
     });
   }
 
+  onValid(id: number): void {
+    console.log(this.absenceService.approveAbsence(id));
+    this.absenceService.approveAbsence(id).subscribe({
+      next: () => {
+        this.absences = this.absences.filter(r => r.id !== id);
+      },
+      error: (err) => {
+        this.error = 'Erreur lors de la valdidation';
+        console.error('Erreur:', err);
+      }
+    });
+  }
 
+  onRefus(id: number): void {
+    console.log(this.absenceService.rejectAbsence(id));
+    this.absenceService.rejectAbsence(id).subscribe({
+      next: () => {
+        this.absences = this.absences.filter(r => r.id !== id);
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du refus';
+        console.error('Erreur:', err);
+      }
+    });
+  }
 
   onDelete(id: number): void {
-    console.log("uyguy", this.absenceService.deleteAbsence(id));
+    console.log(this.absenceService.deleteAbsence(id));
     this.absenceService.deleteAbsence(id).subscribe({
       next: () => {
         this.absences = this.absences.filter(r => r.id !== id);
@@ -123,30 +147,58 @@ export class AbsenceListComponent implements OnInit {
 
   onValidSelection() {
     const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
+    console.log("")
     let isChecked = false
-    let checked = new Array<Absence>()
+    let popupactivation=false
+    const checked = new Array<Absence>()
     let iteration = 0
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
         isChecked = true
-        /*if(this.absences[iteration].status==="UNJUSTIFIED"){
-          window.confirm("j'aime l'oignon")
-        }*/
+        if (this.absences[iteration].status === "UNJUSTIFIED") {
+          popupactivation=true
+        }
         checked.push(this.absences[iteration])
       }
       iteration += 1
     })
-    if (checked) {
-      checked.forEach((absence) => {
-        console.log(absence.id)
-        let retour = this.absenceService.approveAbsence(absence.id!);
-        if (!retour) {
-          window.alert("erreur lors de la validation")
-        }
-      })
+    if (isChecked) {
+      if(popupactivation){
+        const list=checked.filter(absence => absence.status=="UNJUSTIFIED")
+        console.log(list)
+        this.openDialog(list,checked)
+      }
+      else{this.validMultiple(checked)}
     }
-    this.refreshAbsences()
-    console.log(checked)
+    //this.refreshAbsences()
+  }
+
+  onRefusSelection() {
+    const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
+    console.log("")
+    let isChecked = false
+    let popupactivation=false
+    const checked = new Array<Absence>()
+    let iteration = 0
+    checkboxs.forEach((checkbox) => {
+      if (checkbox.checked == true) {
+        isChecked = true
+        if (this.absences[iteration].status === "JUSTIFIED") {
+          popupactivation=true
+        }
+        checked.push(this.absences[iteration])
+      }
+      iteration += 1
+    })
+    if (isChecked) {
+      if(popupactivation){
+        const list=checked.filter(absence => absence.status=="JUSTIFIED")
+        console.log(list)
+        this.openDialog(list,checked)
+      }
+      else{this.refusMultiple(checked)}
+    }
+    //this.refreshAbsences()
   }
 
   onDeleteSelection() {
@@ -176,6 +228,7 @@ export class AbsenceListComponent implements OnInit {
     }
     //this.refreshAbsences()
   }
+
   openDialog(absencelist:Absence[],absencestodelete:Absence[]): void {
     const dialogRef = this.dialog.open(DialogMultiSuppressionAbsenceComponent,
     {
@@ -195,6 +248,20 @@ export class AbsenceListComponent implements OnInit {
     absencelist.forEach((absence) => {
       console.log(absence.id)
       this.onDelete(absence.id);
+    })
+  }
+
+  validMultiple(absencelist:Absence[]){
+    absencelist.forEach((absence) => {
+      console.log(absence.id)
+      this.onValid(absence.id);
+    })
+  }
+
+  refusMultiple(absencelist:Absence[]){
+    absencelist.forEach((absence) => {
+      console.log(absence.id)
+      this.onRefus(absence.id);
     })
   }
 }
