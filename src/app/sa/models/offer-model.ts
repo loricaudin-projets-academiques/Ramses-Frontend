@@ -2,19 +2,19 @@ import { User } from "app/features/users/models/user";
 import { Company } from "./company-model";
 
 export enum OfferStatus {
-  OPEN,
-  FILLED,
-  CLOSED,
-  CANCELLED
+  OPEN = 'OPEN',
+  FILLED = 'FILLED',
+  CLOSED = 'CLOSED',
+  CANCELLED = 'CANCELLED'
 }
 
 export enum OfferContractType {
-  INTERNSHIP,
-  APPRENTICESHIP
+  INTERNSHIP = 'INTERNSHIP',
+  APPRENTICESHIP = 'APPRENTICESHIP'
 }
 
-export interface Offer {
-  id: string;
+export interface Offre {
+  id: number;
   title: string;
   description: string;
   location: string;
@@ -27,6 +27,6 @@ export interface Offer {
   student?: User;
   studentId?: string;
   createdAt: Date;
-  company_id?: string;
-  company?: Company;
+  company_id: string;
+  company: Company;
 }

@@ -16,7 +16,6 @@ import {RouterLink} from "@angular/router";
 import {NoteAdminService} from "../admin/notes/services/note-admin.service";
 import {AbsenceService} from "../features/absence/service/absence.service";
 import {OffreService} from "@sa/services/offre.service";
-import {OffreModel} from "@sa/models/offre-model";
 
 @Component({
   selector: 'app-home-page',

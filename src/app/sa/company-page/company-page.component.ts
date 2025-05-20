@@ -1,7 +1,13 @@
 import { Component, contentChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import {
   Company,
   ContactEmployee,
@@ -12,6 +18,7 @@ import { CompanyService } from '@sa/services/company.service';
 import { CompanyCommentService } from '@sa/services/company-comment.service';
 import { OffreService } from '@sa/services/offre.service';
 import { UserService } from 'app/features/users/services/user.service';
+import { Offre } from '@sa/models/offer-model';
 
 @Component({
   selector: 'app-company-page',
@@ -102,20 +109,30 @@ import { UserService } from 'app/features/users/services/user.service';
           <button
             (click)="toggleValidated()"
             class="px-4 py-2 rounded font-medium"
-            [ngClass]="company.validated 
-              ? 'bg-yellow-500 hover:bg-yellow-600 text-white' 
-              : 'bg-green-500 hover:bg-green-600 text-white'"
+            [ngClass]="
+              company.validated
+                ? 'bg-yellow-500 hover:bg-yellow-600 text-white'
+                : 'bg-green-500 hover:bg-green-600 text-white'
+            "
           >
-            {{ company.validated ? 'Retirer la validation' : 'Valider lentreprise' }}
+            {{
+              company.validated
+                ? 'Retirer la validation'
+                : 'Valider lentreprise'
+            }}
           </button>
           <button
             (click)="toggleBlacklisted()"
             class="px-4 py-2 rounded font-medium"
-            [ngClass]="company.blacklisted 
-              ? 'bg-green-500 hover:bg-green-600 text-white' 
-              : 'bg-red-500 hover:bg-red-600 text-white'"
+            [ngClass]="
+              company.blacklisted
+                ? 'bg-green-500 hover:bg-green-600 text-white'
+                : 'bg-red-500 hover:bg-red-600 text-white'
+            "
           >
-            {{ company.blacklisted ? 'Retirer de la liste noire' : 'Blacklister' }}
+            {{
+              company.blacklisted ? 'Retirer de la liste noire' : 'Blacklister'
+            }}
           </button>
         </div>
       </div>
@@ -183,19 +200,19 @@ import { UserService } from 'app/features/users/services/user.service';
                   </span>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                  <button 
+                  <button
                     class="text-blue-600 hover:text-blue-800 mr-3"
                     (click)="openContactModal(contact)"
                   >
                     Modifier
                   </button>
-                  <button 
+                  <button
                     class="text-red-600 hover:text-red-800"
                     (click)="toggleArchive(contact)"
                   >
                     {{ contact.archived ? 'Restaurer' : 'Archiver' }}
                   </button>
-                  <button 
+                  <button
                     class="text-red-600 hover:text-red-800 ml-3"
                     (click)="deleteContact(contact)"
                   >
@@ -233,20 +250,42 @@ import { UserService } from 'app/features/users/services/user.service';
             <div class="flex justify-between items-start mb-2">
               <h3 class="font-semibold text-lg">{{ offer.title }}</h3>
               <div class="flex space-x-2">
-                <button 
+                <button
                   class="text-blue-600 hover:text-blue-800"
                   (click)="openOfferModal(offer)"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    class="w-5 h-5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                    />
                   </svg>
                 </button>
-                <button 
+                <button
                   class="text-red-600 hover:text-red-800"
                   (click)="deleteOffer(offer)"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    class="w-5 h-5"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                    />
                   </svg>
                 </button>
               </div>
@@ -305,20 +344,42 @@ import { UserService } from 'app/features/users/services/user.service';
                 <span class="text-sm text-gray-500">
                   {{ comment.created_at | date }}
                 </span>
-                <button 
+                <button
                   class="text-blue-600 hover:text-blue-800"
                   (click)="openCommentModal(comment)"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-4 h-4">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    class="w-4 h-4"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                    />
                   </svg>
                 </button>
-                <button 
+                <button
                   class="text-red-600 hover:text-red-800"
                   (click)="deleteComment(comment)"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-4 h-4">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    class="w-4 h-4"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                    />
                   </svg>
                 </button>
               </div>
@@ -346,19 +407,40 @@ import { UserService } from 'app/features/users/services/user.service';
     </div>
 
     <!-- Contact Modal -->
-    <div *ngIf="showContactModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div
+      *ngIf="showContactModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+    >
       <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-lg">
         <div class="flex justify-between items-center mb-4">
-          <h3 class="text-xl font-bold">{{ editingContact ? 'Modifier le contact' : 'Ajouter un contact' }}</h3>
-          <button (click)="closeContactModal()" class="text-gray-500 hover:text-gray-700">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <h3 class="text-xl font-bold">
+            {{ editingContact ? 'Modifier le contact' : 'Ajouter un contact' }}
+          </h3>
+          <button
+            (click)="closeContactModal()"
+            class="text-gray-500 hover:text-gray-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         </div>
         <form [formGroup]="contactForm" (ngSubmit)="saveContact()">
           <div class="mb-4">
-            <label for="name" class="block text-gray-700 font-medium mb-2">Nom</label>
+            <label for="name" class="block text-gray-700 font-medium mb-2"
+              >Nom</label
+            >
             <input
               type="text"
               id="name"
@@ -366,12 +448,20 @@ import { UserService } from 'app/features/users/services/user.service';
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="Nom complet"
             />
-            <div *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched" class="text-red-500 mt-1">
+            <div
+              *ngIf="
+                contactForm.get('name')?.invalid &&
+                contactForm.get('name')?.touched
+              "
+              class="text-red-500 mt-1"
+            >
               Le nom est requis
             </div>
           </div>
           <div class="mb-4">
-            <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+            <label for="email" class="block text-gray-700 font-medium mb-2"
+              >Email</label
+            >
             <input
               type="email"
               id="email"
@@ -379,12 +469,20 @@ import { UserService } from 'app/features/users/services/user.service';
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="Email"
             />
-            <div *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="text-red-500 mt-1">
+            <div
+              *ngIf="
+                contactForm.get('email')?.invalid &&
+                contactForm.get('email')?.touched
+              "
+              class="text-red-500 mt-1"
+            >
               Email invalide
             </div>
           </div>
           <div class="mb-4">
-            <label for="phone" class="block text-gray-700 font-medium mb-2">Téléphone</label>
+            <label for="phone" class="block text-gray-700 font-medium mb-2"
+              >Téléphone</label
+            >
             <input
               type="tel"
               id="phone"
@@ -394,7 +492,9 @@ import { UserService } from 'app/features/users/services/user.service';
             />
           </div>
           <div class="mb-4">
-            <label for="status" class="block text-gray-700 font-medium mb-2">Statut</label>
+            <label for="status" class="block text-gray-700 font-medium mb-2"
+              >Statut</label
+            >
             <select
               id="status"
               formControlName="status"
@@ -427,19 +527,44 @@ import { UserService } from 'app/features/users/services/user.service';
     </div>
 
     <!-- Comment Modal -->
-    <div *ngIf="showCommentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div
+      *ngIf="showCommentModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+    >
       <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-lg">
         <div class="flex justify-between items-center mb-4">
-          <h3 class="text-xl font-bold">{{ editingComment ? 'Modifier le commentaire' : 'Ajouter un commentaire' }}</h3>
-          <button (click)="closeCommentModal()" class="text-gray-500 hover:text-gray-700">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <h3 class="text-xl font-bold">
+            {{
+              editingComment
+                ? 'Modifier le commentaire'
+                : 'Ajouter un commentaire'
+            }}
+          </h3>
+          <button
+            (click)="closeCommentModal()"
+            class="text-gray-500 hover:text-gray-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         </div>
         <form [formGroup]="commentForm" (ngSubmit)="saveComment()">
           <div class="mb-4">
-            <label for="content" class="block text-gray-700 font-medium mb-2">Commentaire</label>
+            <label for="content" class="block text-gray-700 font-medium mb-2"
+              >Commentaire</label
+            >
             <textarea
               id="content"
               formControlName="content"
@@ -447,7 +572,13 @@ import { UserService } from 'app/features/users/services/user.service';
               rows="5"
               placeholder="Votre commentaire"
             ></textarea>
-            <div *ngIf="commentForm.get('content')?.invalid && commentForm.get('content')?.touched" class="text-red-500 mt-1">
+            <div
+              *ngIf="
+                commentForm.get('content')?.invalid &&
+                commentForm.get('content')?.touched
+              "
+              class="text-red-500 mt-1"
+            >
               Le commentaire est requis
             </div>
           </div>
@@ -472,19 +603,38 @@ import { UserService } from 'app/features/users/services/user.service';
     </div>
 
     <!-- Offer Modal -->
-    <div *ngIf="showOfferModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div
+      *ngIf="showOfferModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+    >
       <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-lg">
         <div class="flex justify-between items-center mb-4">
-          <h3 class="text-xl font-bold">{{ editingOffer ? 'Modifier l\'offre' : 'Ajouter une offre' }}</h3>
-          <button (click)="closeOfferModal()" class="text-gray-500 hover:text-gray-700">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <h3 class="text-xl font-bold">Ajouter une offre</h3>
+          <button
+            (click)="closeOfferModal()"
+            class="text-gray-500 hover:text-gray-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         </div>
         <form [formGroup]="offerForm" (ngSubmit)="saveOffer()">
           <div class="mb-4">
-            <label for="title" class="block text-gray-700 font-medium mb-2">Titre</label>
+            <label for="title" class="block text-gray-700 font-medium mb-2"
+              >Titre</label
+            >
             <input
               type="text"
               id="title"
@@ -492,12 +642,22 @@ import { UserService } from 'app/features/users/services/user.service';
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="Titre de l'offre"
             />
-            <div *ngIf="offerForm.get('title')?.invalid && offerForm.get('title')?.touched" class="text-red-500 mt-1">
+            <div
+              *ngIf="
+                offerForm.get('title')?.invalid &&
+                offerForm.get('title')?.touched
+              "
+              class="text-red-500 mt-1"
+            >
               Le titre est requis
             </div>
           </div>
           <div class="mb-4">
-            <label for="description" class="block text-gray-700 font-medium mb-2">Description</label>
+            <label
+              for="description"
+              class="block text-gray-700 font-medium mb-2"
+              >Description</label
+            >
             <textarea
               id="description"
               formControlName="description"
@@ -505,12 +665,20 @@ import { UserService } from 'app/features/users/services/user.service';
               rows="3"
               placeholder="Description de l'offre"
             ></textarea>
-            <div *ngIf="offerForm.get('description')?.invalid && offerForm.get('description')?.touched" class="text-red-500 mt-1">
+            <div
+              *ngIf="
+                offerForm.get('description')?.invalid &&
+                offerForm.get('description')?.touched
+              "
+              class="text-red-500 mt-1"
+            >
               La description est requise
             </div>
           </div>
           <div class="mb-4">
-            <label for="location" class="block text-gray-700 font-medium mb-2">Lieu</label>
+            <label for="location" class="block text-gray-700 font-medium mb-2"
+              >Lieu</label
+            >
             <input
               type="text"
               id="location"
@@ -518,13 +686,23 @@ import { UserService } from 'app/features/users/services/user.service';
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="Lieu"
             />
-            <div *ngIf="offerForm.get('location')?.invalid && offerForm.get('location')?.touched" class="text-red-500 mt-1">
+            <div
+              *ngIf="
+                offerForm.get('location')?.invalid &&
+                offerForm.get('location')?.touched
+              "
+              class="text-red-500 mt-1"
+            >
               Le lieu est requis
             </div>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div class="mb-4">
-              <label for="contractType" class="block text-gray-700 font-medium mb-2">Type de contrat</label>
+              <label
+                for="contractType"
+                class="block text-gray-700 font-medium mb-2"
+                >Type de contrat</label
+              >
               <select
                 id="contractType"
                 formControlName="contractType"
@@ -535,7 +713,9 @@ import { UserService } from 'app/features/users/services/user.service';
               </select>
             </div>
             <div class="mb-4">
-              <label for="status" class="block text-gray-700 font-medium mb-2">Statut</label>
+              <label for="status" class="block text-gray-700 font-medium mb-2"
+                >Statut</label
+              >
               <select
                 id="status"
                 formControlName="status"
@@ -549,19 +729,29 @@ import { UserService } from 'app/features/users/services/user.service';
             </div>
           </div>
           <div class="mb-4">
-            <label for="startDate" class="block text-gray-700 font-medium mb-2">Date de début</label>
+            <label for="startDate" class="block text-gray-700 font-medium mb-2"
+              >Date de début</label
+            >
             <input
               type="date"
               id="startDate"
               formControlName="startDate"
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-            <div *ngIf="offerForm.get('startDate')?.invalid && offerForm.get('startDate')?.touched" class="text-red-500 mt-1">
+            <div
+              *ngIf="
+                offerForm.get('startDate')?.invalid &&
+                offerForm.get('startDate')?.touched
+              "
+              class="text-red-500 mt-1"
+            >
               La date de début est requise
             </div>
           </div>
           <div class="mb-4">
-            <label for="duration" class="block text-gray-700 font-medium mb-2">Durée (semaines)</label>
+            <label for="duration" class="block text-gray-700 font-medium mb-2"
+              >Durée (semaines)</label
+            >
             <input
               type="number"
               id="duration"
@@ -569,7 +759,13 @@ import { UserService } from 'app/features/users/services/user.service';
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               min="1"
             />
-            <div *ngIf="offerForm.get('duration')?.invalid && offerForm.get('duration')?.touched" class="text-red-500 mt-1">
+            <div
+              *ngIf="
+                offerForm.get('duration')?.invalid &&
+                offerForm.get('duration')?.touched
+              "
+              class="text-red-500 mt-1"
+            >
               La durée est requise
             </div>
           </div>
@@ -608,7 +804,7 @@ export class CompanyPageComponent implements OnInit {
 
   // Offer modal state
   showOfferModal = false;
-  editingOffer: any = null;
+  editingOffer: Offre | null = null;
   offerForm: FormGroup;
 
   // Comment modal state
@@ -621,26 +817,26 @@ export class CompanyPageComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private companyService: CompanyService,
-    private userService : UserService,
+    private userService: UserService,
     private commentService: CompanyCommentService,
-    private offreService: OffreService,
+    private offreService: OffreService
   ) {
     // initialize forms
     this.contactForm = this.fb.group({
-      name:     ['', Validators.required],
-      email:    ['', [Validators.required, Validators.email]],
-      phone:    [''],
-      status:   [StatusCompany.RH, Validators.required],
+      name: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      phone: [''],
+      status: [StatusCompany.RH, Validators.required],
     });
 
     this.offerForm = this.fb.group({
-      title:        ['', Validators.required],
-      description:  ['', Validators.required],
-      location:     ['', Validators.required],
+      title: ['', Validators.required],
+      description: ['', Validators.required],
+      location: ['', Validators.required],
       contractType: [OfferContractType.INTERNSHIP, Validators.required],
-      status:       [OfferStatus.OPEN, Validators.required],
-      startDate:    ['', Validators.required],
-      duration:     [1, [Validators.required, Validators.min(1)]],
+      status: [OfferStatus.OPEN, Validators.required],
+      startDate: ['', Validators.required],
+      duration: [1, [Validators.required, Validators.min(1)]],
     });
 
     this.commentForm = this.fb.group({
@@ -650,10 +846,10 @@ export class CompanyPageComponent implements OnInit {
 
   ngOnInit(): void {
     // load company on route change
-    this.route.params.subscribe(params => {
+    this.route.params.subscribe((params) => {
       const companyId = params['id'];
       if (companyId) {
-        this.companyService.getCompanyById(companyId).subscribe(company => {
+        this.companyService.getCompanyById(companyId).subscribe((company) => {
           this.company = company;
         });
       }
@@ -669,14 +865,26 @@ export class CompanyPageComponent implements OnInit {
   // ——————————————
   toggleValidated(): void {
     const newVal = !this.company.validated;
-    // this.companyService.toggleValidated(this.company.id_company, newVal)
-    //   .subscribe(updated => this.company.validated = updated.validated);
+    this.companyService.setCompanyValidated(this.company.id_company, newVal)
+      .subscribe(updated => {
+        this.company.validated = updated;
+      });
   }
 
   toggleBlacklisted(): void {
     const newVal = !this.company.blacklisted;
-    // this.companyService.toggleBlacklisted(this.company.id_company, newVal)
-    //   .subscribe(updated => this.company.blacklisted = updated.blacklisted);
+    this.companyService.setCompanyBlacklisted(this.company.id_company, newVal)
+      .subscribe({
+        next: (result) => {
+          if (result) {
+            this.company.blacklisted = newVal;
+            console.log(`Company blacklist status changed to: ${newVal}`);
+          }
+        },
+        error: (err) => {
+          console.error('Error toggling blacklist status:', err);
+        }
+      });
   }
 
   // ——————————————
@@ -685,7 +893,7 @@ export class CompanyPageComponent implements OnInit {
   openContactModal(contact?: ContactEmployee): void {
     this.editingContact = contact ? { ...contact } : null;
     this.contactForm.reset({
-      name:  contact?.name  ?? '',
+      name: contact?.name ?? '',
       email: contact?.email ?? '',
       phone: contact?.phone ?? '',
       status: contact?.status ?? StatusCompany.RH,
@@ -702,14 +910,22 @@ export class CompanyPageComponent implements OnInit {
     const payload = this.contactForm.value;
     if (this.editingContact) {
       const updated = { ...this.editingContact, ...payload };
-      this.companyService.updateCompanyContacts(this.company.id_company,this.editingContact.contact_id, updated)
+      this.companyService
+        .updateCompanyContacts(
+          this.company.id_company,
+          this.editingContact.contact_id,
+          updated
+        )
         .subscribe((contact: any) => {
-          const i = this.company.contact_employes.findIndex(c => c.contact_id === contact.contact_id);
+          const i = this.company.contact_employes.findIndex(
+            (c) => c.contact_id === contact.contact_id
+          );
           if (i > -1) this.company.contact_employes[i] = contact;
           this.closeContactModal();
         });
     } else {
-      this.companyService.createCompanyContact(this.company.id_company, payload)
+      this.companyService
+        .createCompanyContact(this.company.id_company, payload)
         .subscribe((contact: any) => {
           this.company.contact_employes.push(contact);
           this.closeContactModal();
@@ -723,10 +939,12 @@ export class CompanyPageComponent implements OnInit {
   }
 
   deleteContact(contact: ContactEmployee): void {
-    this.companyService.deleteCompanyContacts(this.company.id_company, contact.contact_id)
+    this.companyService
+      .deleteCompanyContacts(this.company.id_company, contact.contact_id)
       .subscribe(() => {
-        this.company.contact_employes =
-          this.company.contact_employes.filter(c => c.contact_id !== contact.contact_id);
+        this.company.contact_employes = this.company.contact_employes.filter(
+          (c) => c.contact_id !== contact.contact_id
+        );
       });
   }
 
@@ -736,15 +954,15 @@ export class CompanyPageComponent implements OnInit {
   openOfferModal(offer?: any): void {
     this.editingOffer = offer ? { ...offer } : null;
     this.offerForm.reset({
-      title:        offer?.title       ?? '',
-      description:  offer?.description ?? '',
-      location:     offer?.location    ?? '',
+      title: offer?.title ?? '',
+      description: offer?.description ?? '',
+      location: offer?.location ?? '',
       contractType: offer?.contractType ?? OfferContractType.INTERNSHIP,
-      status:       offer?.status      ?? OfferStatus.OPEN,
-      startDate:    offer?.startDate
-                      ? this.formatDateForInput(offer.startDate)
-                      : '',
-      duration:     offer?.duration    ?? 1,
+      status: offer?.status ?? OfferStatus.OPEN,
+      startDate: offer?.startDate
+        ? this.formatDateForInput(offer.startDate)
+        : '',
+      duration: offer?.duration ?? 1,
     });
     this.showOfferModal = true;
   }
@@ -755,30 +973,55 @@ export class CompanyPageComponent implements OnInit {
   }
 
   saveOffer(): void {
-    const payload = this.offerForm.value;
+    const formValues = this.offerForm.value;
+
+    const payload = {
+      ...formValues,
+      startDate: formValues.startDate
+        ? new Date(formValues.startDate + 'T00:00:00Z').toISOString()
+        : null,
+      company_id: this.company.id_company,
+    };
+
     if (this.editingOffer) {
       const updated = { ...this.editingOffer, ...payload };
-      // this.offreService.updateOffer(this.company.id_company, updated)
-      //   .subscribe(offer => {
-      //     const i = this.company.job_offers.findIndex(o => o.id === offer.id);
-      //     if (i > -1) this.company.job_offers[i] = offer;
-      //     this.closeOfferModal();
-      //   });
+      this.offreService
+        .updateOffer(this.editingOffer.id, updated)
+        .subscribe((offer) => {
+          const i = this.company.job_offers.findIndex((o) => o.id === offer.id);
+          if (i > -1) {
+            // Convert the returned offer to the correct type
+            const typedOffer = {
+              ...offer,
+              title: String(offer.title),
+              description: String(offer.description),
+              location: String(offer.location),
+            } as unknown as any;
+            this.company.job_offers[i] = typedOffer;
+          }
+          this.closeOfferModal();
+        });
     } else {
-      // this.offreService.addOffer(this.company.id_company, payload)
-      //   .subscribe(offer => {
-      //     this.company.job_offers.push(offer);
-      //     this.closeOfferModal();
-      //   });
+      this.offreService.createOffer(payload).subscribe((offer) => {
+        // Convert the returned offer to the correct type
+        const typedOffer = {
+          ...offer,
+          title: String(offer.title),
+          description: String(offer.description),
+          location: String(offer.location),
+        } as unknown as any;
+        this.company.job_offers.push(typedOffer);
+        this.closeOfferModal();
+      });
     }
   }
 
   deleteOffer(offer: any): void {
-    // this.offreService.deleteOffer(this.company.id_company, offer.id)
-    //   .subscribe(() => {
-    //     this.company.job_offers =
-    //       this.company.job_offers.filter(o => o.id !== offer.id);
-    //   });
+    this.offreService.deleteOffer(offer.id)
+      .subscribe(() => {
+        this.company.job_offers =
+          this.company.job_offers.filter(o => o.id !== offer.id);
+      });
   }
 
   // ——————————————
@@ -798,29 +1041,33 @@ export class CompanyPageComponent implements OnInit {
   saveComment(): void {
     const { content } = this.commentForm.value;
     if (this.editingComment) {
-      this.commentService.updateComment(this.editingComment.id, content)
-      .subscribe(updated => {
-        const i = this.company.company_comment.findIndex(c => c.id === updated.id);
-        if (i > -1) this.company.company_comment[i] = updated;
-        this.closeCommentModal();
-      });
+      this.commentService
+        .updateComment(this.editingComment.id, content)
+        .subscribe((updated) => {
+          const i = this.company.company_comment.findIndex(
+            (c) => c.id === updated.id
+          );
+          if (i > -1) this.company.company_comment[i] = updated;
+          this.closeCommentModal();
+        });
     } else {
-      this.commentService.addComment(this.company.id_company, content)
+      this.commentService
+        .addComment(this.company.id_company, content)
         .subscribe({
           next: (comment) => {
             this.company.company_comment.push(comment);
             this.closeCommentModal();
-          }
+          },
         });
     }
   }
 
   deleteComment(comment: any): void {
-    this.commentService.deleteComment(comment.id)
-      .subscribe(() => {
-        this.company.company_comment =
-          this.company.company_comment.filter(c => c.id !== comment.id);
-      });
+    this.commentService.deleteComment(comment.id).subscribe(() => {
+      this.company.company_comment = this.company.company_comment.filter(
+        (c) => c.id !== comment.id
+      );
+    });
   }
 
   // ——————————————
@@ -831,32 +1078,40 @@ export class CompanyPageComponent implements OnInit {
   }
 
   getStatusText(): string {
-    if (this.company.blacklisted)      return 'Liste noire';
-    else if (this.company.validated)   return 'Validé';
-    else                                return 'En attente de validation';
+    if (this.company.blacklisted) return 'Liste noire';
+    else if (this.company.validated) return 'Validé';
+    else return 'En attente de validation';
   }
 
   getStatusClass(contact: ContactEmployee): string {
-    if (contact.archived)              return 'text-gray-500';
-    else if (contact.status === StatusCompany.EMPLOYEE)     return 'text-green-600';
-    else                                return 'text-yellow-600';
+    if (contact.archived) return 'text-gray-500';
+    else if (contact.status === StatusCompany.EMPLOYEE) return 'text-green-600';
+    else return 'text-yellow-600';
   }
 
   getContractTypeText(type: string | OfferContractType): string {
     switch (type) {
-      case OfferContractType.INTERNSHIP: return 'Stage';
-      case OfferContractType.APPRENTICESHIP: return 'Apprentissage';
-      default: return 'Inconnu';
+      case OfferContractType.INTERNSHIP:
+        return 'Stage';
+      case OfferContractType.APPRENTICESHIP:
+        return 'Apprentissage';
+      default:
+        return 'Inconnu';
     }
   }
 
   getOfferStatusText(status: string | OfferStatus): string {
     switch (status) {
-      case OfferStatus.OPEN:      return 'Ouverte';
-      case OfferStatus.FILLED:    return 'Pourvue';
-      case OfferStatus.CLOSED:    return 'Fermée';
-      case OfferStatus.CANCELLED: return 'Annulée';
-      default: return 'Inconnue';
+      case OfferStatus.OPEN:
+        return 'Ouverte';
+      case OfferStatus.FILLED:
+        return 'Pourvue';
+      case OfferStatus.CLOSED:
+        return 'Fermée';
+      case OfferStatus.CANCELLED:
+        return 'Annulée';
+      default:
+        return 'Inconnue';
     }
   }
 

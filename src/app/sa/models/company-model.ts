@@ -1,5 +1,5 @@
 import { User } from "app/features/users/models/user";
-import { Offer } from "./offer-model";
+import { Offre } from "./offer-model";
 import { Job } from "./job-model";
 
 export interface Company {
@@ -11,7 +11,7 @@ export interface Company {
   validated: boolean;
   created_date: Date;
   updated_date: Date;
-  job_offers: Offer[];
+  job_offers: Offre[];
   jobs: Job[];
   contact_employes: ContactEmployee[];
   company_comment: CompanyComment[];

@@ -98,6 +98,17 @@ export class CompanyService extends BaseapiService {
     );
   }
 
+  setCompanyValidated(
+    companyId: string,
+    validated: boolean
+  ): Observable<boolean> {
+    return this.http.post<boolean>(
+      `${this.apiUrl}/validate`,
+      { id: companyId, validated },
+      { headers: this.headers }
+    );
+  }
+
   setCompanyBlacklisted(
     companyId: string,
     blacklisted: boolean
@@ -129,9 +140,36 @@ export class CompanyService extends BaseapiService {
     });
   }
 
-  getCompanySkibidi(): Observable<string> {
-    return this.http.get<string>(`${this.apiUrl}/skibidi/`, {
-      headers: this.headers,
-    });
-  }
+   getCompanySkibidi(): Observable<string> {
+    const emailData = {
+      to: ['th.biabiany@protonmail.com'],
+      subject: "Message important",
+      text: `
+      Bonjour Mehdi,
+
+ 
+Skibid toi
+ 
+
+Bien cordialement,
+
+Adrien Peytavie
+
+Université Claude Bernard Lyon 1
+
+IUT Lyon1 – Site de la Doua
+
+Co-Responsable du BUT3 Parcours RA (Réalisation d’Applications)
+
+Co-Responsable de la Licence Pro DEVOPS
+      `
+    };
+
+
+    return this.http.post<string>(
+      `${this.apiUrl}/send`,
+      emailData,
+      { headers: this.headers }
+    );
+}
 }
