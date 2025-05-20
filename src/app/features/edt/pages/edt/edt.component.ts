@@ -109,16 +109,11 @@ export class EdtComponent implements OnInit, OnChanges {
   }
 
 
-  reloadCalendar(events: any[]) {
+  reloadCalendar(events: EventInput[]) {
     const calendarApi = this.calendarComponent.getApi();
 
-    // Retirer tous les événements existants
     calendarApi.removeAllEvents();
-  
-    // Ajouter la nouvelle source d'événements
     calendarApi.addEventSource(events);
-  
-    // Re-rendre les événements pour s'assurer qu'ils sont bien affichés
     calendarApi.render();
 
     const newOptions = this.calendarOptions;
@@ -222,17 +217,17 @@ export class EdtComponent implements OnInit, OnChanges {
     });
   }
 
-  updateCalendarOptions(events: any[]) {
+  updateCalendarOptions(events: EventInput[]) {
     if(events.length === 0) return;
 
     // events = this.assignEventColors(events);
 
     for(const event of events) {
-      if(event.description !== null && event.description !== undefined) {
-        const fullName = (event.description.split('\n')[3]);
-        event.teacher = fullName;
+      if(event['description'] !== null && event['description'] !== undefined) {
+        const fullName = (event['description'].split('\n')[3]);
+        event['teacher'] = fullName;
       } else {
-        event.teacher = "."
+        event['teacher'] = "."
       }
       
     }
