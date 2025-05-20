@@ -1,14 +1,10 @@
-<h1>Emploi du temps</h1>
+<div class="flex flex-col items-center w-96 mx-auto">
+    <h1>Emploi du temps</h1>
+    <a href="https://adelb.univ-lyon1.fr/direct/" class="italic text-blue-600">Lien vers ADE officiel</a>
+</div>
 
 <section id="main-central">
     <app-edt [editable]="editable" />
-
-    <!-- <div id="edt-choice">
-        <button (click)="toggleEditable()">Modifier l'emploi du temps</button>
-        <button>jdjdoejmoe</button>
-        <a [routerLink]="['/edt/room-monitoring']">Statistiques sur les salles</a>
-    </div> -->
-
     <app-resource-lists />
 </section>
 
