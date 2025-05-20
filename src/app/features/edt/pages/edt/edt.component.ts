@@ -110,8 +110,6 @@ export class EdtComponent implements OnInit, OnChanges {
 
 
   reloadCalendar(events: any[]) {
-    console.log(this.calendarOptions)
-
     const calendarApi = this.calendarComponent.getApi();
 
     // Retirer tous les événements existants
@@ -227,12 +225,9 @@ export class EdtComponent implements OnInit, OnChanges {
   updateCalendarOptions(events: any[]) {
     if(events.length === 0) return;
 
-    console.log("need to update to this", events)
-
     // events = this.assignEventColors(events);
 
     for(const event of events) {
-      // console.log(event.description.split('\n'))
       if(event.description !== null && event.description !== undefined) {
         const fullName = (event.description.split('\n')[3]);
         event.teacher = fullName;
@@ -241,13 +236,6 @@ export class EdtComponent implements OnInit, OnChanges {
       }
       
     }
-
-    console.log(")))))))))))))))")
-    for(const event of events) {
-      console.log(event)
-      console.log(event['courseName'])
-    }
-    console.log("^^^^^^^^^^^^^^^^^^^^")
     
     this.events = events
     // .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
@@ -264,7 +252,6 @@ export class EdtComponent implements OnInit, OnChanges {
       }
     ));
 
-    console.log(this.events, events)
     this.reloadCalendar(this.events);
   }
 
