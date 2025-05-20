@@ -1,6 +1,6 @@
 @if (currentUser) {
-    <div id="top-header" class="p-3 flex justify-between items-center shadow-md">
-      <div class="flex items-center gap-1">
+    <div id="top-header" class="p-3 flex flex-col justify-between items-center shadow-md md:flex-row">
+      <div class="flex items-center gap-1 justify-center md:justify-start">
         <img src="icon.svg" alt="Logo" class="h-8">
         <p class="text-cyan-700 ml-4">Bonjour {{ currentUser.firstName | titlecase }} {{ currentUser.lastName | titlecase }}
         </p>
@@ -17,7 +17,7 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-4 justify-center md:justify-end">
         @if (currentUser.role == Role.ADMIN) {
           <button class="text-black hover:text-gray-700" [routerLink]="['/admin']">
             <i class="fas fa-gear fa-lg hover:animate-spin"></i>
