@@ -125,10 +125,7 @@ export class EdtComponent implements OnInit, OnChanges {
 
     const newOptions = this.calendarOptions;
     newOptions.events = events;
-    this.calendarOptions = newOptions;
-
-    console.log(this.calendarOptions)
-    
+    this.calendarOptions = newOptions;    
   }
 
 
@@ -244,23 +241,31 @@ export class EdtComponent implements OnInit, OnChanges {
       }
       
     }
+
+    console.log(")))))))))))))))")
+    for(const event of events) {
+      console.log(event)
+      console.log(event['courseName'])
+    }
+    console.log("^^^^^^^^^^^^^^^^^^^^")
     
-    events = events
+    this.events = events
     // .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
     .map((event) => (
       {
-        title: event['courseName'],
-        start: event['startTime'],
-        // end: event['endTime'],
-        // extendedProps: {
-        //   location: event['room'] === undefined || event['room'] === null ? "Salle à déterminer" : event['room'].name,
-        //   description: event['teacher'],
-        // },
+        title: event['courseName'] === undefined ? event['title'] : event['courseName'],
+        start: event['startTime'] === undefined ? event['start'] : event['startTime'],
+        end: event['endTime'] === undefined ? event['end'] : event['endTime'],
+        extendedProps: {
+          location: event['room'] === undefined ? event['location'] : 
+                    event['room']['name'] === undefined ? event['location'] : event['room']['name'],
+          description: event['teacher']
+        }
       }
     ));
 
-    this.events = events;
-    this.reloadCalendar(events);
+    console.log(this.events, events)
+    this.reloadCalendar(this.events);
   }
 
   handleEventClick(info: any) {
