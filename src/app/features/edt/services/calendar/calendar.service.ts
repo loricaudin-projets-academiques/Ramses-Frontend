@@ -13,7 +13,7 @@ export class CalendarService extends BaseapiService {
   }
 
   // Appeler le backend pour récupérer les événements
-  getCalendarEvents(user: {id: number; role: string}): Observable<any[]> {
+  getCalendarEvents(user: {id: string; role: string}): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/calendar/events`, { params: { 'id': user.id, 'role': user.role }, headers: this.headers });
   }
 
