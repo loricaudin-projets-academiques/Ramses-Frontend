@@ -43,6 +43,12 @@ export class EdtComponent implements OnInit, OnChanges {
   @Input()
   editable!: boolean
 
+  @Input()
+  isDay!: boolean
+
+  @Input()
+  height!: number
+
   rooms: any[] = [];
   currentUser: any;
   minDate: Date = new Date();
@@ -81,11 +87,12 @@ export class EdtComponent implements OnInit, OnChanges {
   ngOnChanges() {
     this.calendarOptions = {
       locale: "fr",
-      initialView: 'timeGridWeek',
+      height: this.height,
+      initialView: this.isDay ? 'timeGridDay' : 'timeGridWeek',
       headerToolbar: {
         left: 'prev,next today',
         center: 'title',
-        right: 'timeGridDay,timeGridWeek,dayGridMonth',
+        right: this.isDay ? '' : 'timeGridDay,timeGridWeek,dayGridMonth',
       },
       plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
       events: this.events,
