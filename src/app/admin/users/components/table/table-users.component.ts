@@ -22,11 +22,12 @@ import { NotificationRgpdService } from '../../../../features/rgpd/services/noti
 })
 export class TableUsersAdminComponent {
   @Input() users: User[] = [];
+  @Input() searchQuery = "";
   @Output() changeLoading: EventEmitter<boolean> = new EventEmitter();
   @Output() errorMessage: EventEmitter<string | undefined> = new EventEmitter();
   @Output() successMessage: EventEmitter<string | undefined> = new EventEmitter();
 
-  nbNotifByUser: { id: number, nb: number }[] = [];
+  nbNotifByUser: { id: string, nb: number }[] = [];
   headers: string[] = [
     'CasId',
     'Nom',
@@ -38,6 +39,7 @@ export class TableUsersAdminComponent {
     'Autres',
 
   ]
+  filteredUsers: User[] = [];
 
   constructor(
     private userAdminService: UserAdminService,
@@ -47,11 +49,15 @@ export class TableUsersAdminComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['users']) {
+      this.filteredUsers = [...this.users]
       this.setNbNotifByUser();
+    }
+    if(changes['searchQuery']) {
+      this.filterUser(this.searchQuery)
     }
   }
 
-  deleteUser(id: number) {
+  deleteUser(id: string) {
     if (confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur ?')) {
       this.errorMessage.emit(undefined);
       this.changeLoading.emit(true);
@@ -90,7 +96,16 @@ export class TableUsersAdminComponent {
     })
   }
 
-  public getNbMessageNotView(userId: number): number {
+  filterUser(criteria: string): void {
+    this.filteredUsers = this.users.filter(user => 
+      user.lastName.toLowerCase().includes(criteria.toLowerCase()) ||
+      user.firstName.toLowerCase().includes(criteria.toLowerCase())||
+      user.email.toLowerCase().includes(criteria.toLowerCase())||
+      user.casId.toLowerCase().includes(criteria.toLowerCase())
+    );
+  }
+
+  public getNbMessageNotView(userId: string): number {
     const nb = this.nbNotifByUser.find((notif) => notif.id === userId)?.nb;
     if (nb) {
       return nb;

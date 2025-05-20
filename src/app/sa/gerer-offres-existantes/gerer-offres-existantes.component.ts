@@ -2,13 +2,12 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
-import { BackgroundAnimationComponent } from '@shared/background-animation/background-animation.component';
 import { OffreService } from '@sa/services/offre.service';
 
 @Component({
   selector: 'app-gerer-offres-existantes',
   standalone: true,
-  imports: [CommonModule, BackgroundAnimationComponent, RouterLink],
+  imports: [CommonModule, RouterLink],
   templateUrl: './gerer-offres-existantes.component.html',
   styleUrls: ['./gerer-offres-existantes.component.css']
 })

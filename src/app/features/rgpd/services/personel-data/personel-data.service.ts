@@ -9,7 +9,7 @@ import {BaseapiService} from "../../../../shared/services/baseapi.service";
 export class PersonelDataService extends BaseapiService {
 
   private personalDataSubject: BehaviorSubject<PersonalDataRgpdModel> = new BehaviorSubject<PersonalDataRgpdModel>({
-    userId: 0
+    userId: ""
   });
   private personalData$: Observable<PersonalDataRgpdModel> = this.personalDataSubject.asObservable();
 
@@ -20,7 +20,7 @@ export class PersonelDataService extends BaseapiService {
   }
 
 
-  public fetchUserById(userId: number): Observable<PersonalDataRgpdModel> {
+  public fetchUserById(userId: string): Observable<PersonalDataRgpdModel> {
     if (this.personalDataSubject.value.firstName == undefined) {
       return this.http.get<any>(`${this.baseUrl}/user/${userId}/show`, {
         headers: this.headers
@@ -40,7 +40,7 @@ export class PersonelDataService extends BaseapiService {
         }),
         catchError((error) => {
           this.personalDataSubject.next({
-            userId: 404,
+            userId: "",
             casId: "unFound",
             firstName: 'nameLess',
             lastName: 'nameLess',
@@ -57,7 +57,7 @@ export class PersonelDataService extends BaseapiService {
     }
   }
 
-  public fetchUpdateDataPerso(userId: number): Observable<any> {
+  public fetchUpdateDataPerso(userId: string): Observable<any> {
     const dataPersoChanged: PersonalDataRgpdModel = this.getChangedDataPerso(userId);
     if (dataPersoChanged.firstName || dataPersoChanged.lastName || dataPersoChanged.email || dataPersoChanged.dateBorn) {
       return this.http.put<any>(`${this.baseUrl}/old-personal-data/save-old-data`, dataPersoChanged, {
@@ -88,7 +88,7 @@ export class PersonelDataService extends BaseapiService {
     );
   }
 
-  public getChangedDataPerso(userId: number): PersonalDataRgpdModel {
+  public getChangedDataPerso(userId: string): PersonalDataRgpdModel {
     const dataPersoChanged: PersonalDataRgpdModel = {
       userId: userId
     }
@@ -109,15 +109,15 @@ export class PersonelDataService extends BaseapiService {
     return dataPersoChanged;
   }
 
-  public changeFirstName(newFirstName: String): void {
+  public changeFirstName(newFirstName: string): void {
     this.newPersonalData.firstName = newFirstName;
   }
 
-  public changeLastName(newLastName: String): void {
+  public changeLastName(newLastName: string): void {
     this.newPersonalData.lastName = newLastName;
   }
 
-  public changeEmail(email: String): void {
+  public changeEmail(email: string): void {
     this.newPersonalData.email = email;
   }
 
@@ -131,7 +131,7 @@ export class PersonelDataService extends BaseapiService {
 
   public resetPersonalData(): void {
     this.personalDataSubject.next({
-      userId: 0
+      userId: ""
     })
   }
 }

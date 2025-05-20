@@ -20,7 +20,7 @@ export class DeleteDataInterfaceComponent {
 
   popUpWarningIsDisplayed: boolean = false;
   messageDelete: TypeOperationModel[] = [];
-  userId !: number;
+  userId !: string;
   operation !: TypeOperationModel | undefined;
   subscription !: Subscription;
   messageNotConsent: String = "Vous n'avez pas accepté certains termes du reglement";

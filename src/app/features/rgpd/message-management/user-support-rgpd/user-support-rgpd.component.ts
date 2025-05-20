@@ -20,26 +20,26 @@ import { NotificationListComponent } from '../../notification-list/notification-
 export class UserSupportRgpdComponent {
 
   messages: MessageRgpdModel[] = [];
-  srcImgChat: String = "icon/chat.png";
-  srcImgCross: String = "icon/cross.png";
-  srcImgSend: String = "icon/send.png";
-  stateButton: boolean = false;
+  srcImgChat = "icon/chat.png";
+  srcImgCross = "icon/cross.png";
+  srcImgSend = "icon/send.png";
+  stateButton = false;
   subscription !: Subscription;
-  userId !: number;
-  loader: boolean = true;
+  userId !: string;
+  loader = true;
   formGroup!: FormGroup;
-  messageValue: string = '';
-  displayError: boolean = false;
-  hasBeenHover: boolean = false;
-  buttonIsClicked: boolean = false;
-  openMessageFirstTime: boolean = false;
-  animationZoom: boolean = false;
+  messageValue = '';
+  displayError = false;
+  hasBeenHover = false;
+  buttonIsClicked = false;
+  openMessageFirstTime = false;
+  animationZoom = false;
 
-  nbTotalNotif: number = 0;
-  nbMessage: number = 0;
-  nbNotif: number = 0;
+  nbTotalNotif = 0;
+  nbMessage = 0;
+  nbNotif = 0;
 
-  displayMessageOrNotificationPage: boolean = true;
+  displayMessageOrNotificationPage = true;
 
   @ViewChild(MessageListComponent) childMessageList!: MessageListComponent;
 
@@ -54,7 +54,7 @@ export class UserSupportRgpdComponent {
     this.userIdRgpdService.setUserId();
     this.subscription = this.userIdRgpdService.getUserId().subscribe((data) => {
       this.userId = data;
-      if (data >= 0) {
+      if (data) {
         this.messageRgpdService.resetMessageList();
         this.messageRgpdService.fetchAllMessagesForNormalUser(data).subscribe((dataMessage) => {
           this.loader = false;

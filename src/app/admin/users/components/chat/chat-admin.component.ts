@@ -30,8 +30,8 @@ export class ChatAdminComponent {
   srcImgSend: String = "icon/send.png";
   loader: boolean = true;
   subscription !: Subscription;
-  adminId !: number;
-  userId !: number;
+  adminId !: string;
+  userId !: string;
   animationZoom: boolean = false;
   user: User | null = null;
   headers: string[] = [
@@ -63,7 +63,7 @@ export class ChatAdminComponent {
     this.userIdRgpdService.setUserId();
     const tmpId = this.route.snapshot.paramMap.get('id');
     if (tmpId) {
-      this.userId = parseInt(tmpId);
+      this.userId = tmpId;
       this.setUser();
     }
 

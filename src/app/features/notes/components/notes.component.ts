@@ -28,7 +28,7 @@ import {User} from "../../users/models/user";
   styleUrl: './notes.component.css'
 })
 export class NotesComponent extends AbstractComponent implements OnInit {
-  id: number | null = null;
+  id: string | null = null;
   notes: Note[] = [];
   user?: User;
   menuItempsModalAjouter: MenuItem[] = [
@@ -85,8 +85,8 @@ export class NotesComponent extends AbstractComponent implements OnInit {
       this.errorMessage = undefined;
       this.user = user;
       if (tmpId) {
-        this.id = parseInt(tmpId);
-        if (isNaN(this.id)) {
+        this.id =tmpId;
+        if (!this.id || this.id === "") {
           this.id = null;
           this.router.navigate(['/notes']);
         }
