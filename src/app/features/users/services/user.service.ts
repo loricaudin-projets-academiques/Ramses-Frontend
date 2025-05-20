@@ -14,7 +14,7 @@ export class UserService extends BaseapiService {
     super();
   }
   private userUrl = this.baseUrl + '/user';
-  getCurrentUser() {
+  getCurrentUser(): User | null {
     return this.currentUserSubject.value;
   }
 
@@ -41,9 +41,9 @@ export class UserService extends BaseapiService {
       });
   }
 
-  getOrCreateUser(user: any): Observable<User> {
-    return this.http.post<User>(`${this.userUrl}/getorcreate`, user, {
-      headers: this.headers,
+  getConnectedUser(user: {casId: string}): Observable<User> {
+    return this.http.post<User>(`${this.userUrl}/get-connected-user`, user, {
+      headers: this.headers
     });
   }
 

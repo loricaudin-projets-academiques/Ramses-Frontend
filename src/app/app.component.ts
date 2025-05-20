@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterOutlet} from '@angular/router';
+import { Router, RouterOutlet} from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {AuthService} from "@core/services/auth.service";
 import {UserService} from "./features/users/services/user.service";
@@ -23,19 +23,44 @@ export class AppComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private userService: UserService,
-    private location: Location
+    private location: Location,
+    private router: Router
   ) {
     this.currentUser$ = this.userService.currentUser$;
   }
 
   ngOnInit(): void {
     this.loading = true;
-    this.authService.checkTicket().subscribe(loggedInUser => {
-      this.userService.setCurrentUser(loggedInUser);
-      const url = new URL(window.location.href);
-      url.searchParams.delete('ticket');
-      this.location.replaceState(url.pathname + url.search);
-      this.loading = false;
+    this.authService.checkTicket().subscribe({
+      next: (loggedInUser) => {
+        this.userService.setCurrentUser(loggedInUser);
+        const url = new URL(window.location.href);
+        url.searchParams.delete('ticket');
+
+        if(window.location.href.includes("access-denied") || window.location.href.includes("internal-server-error")) {
+          this.router.navigateByUrl("/");
+        }
+        
+        this.location.replaceState(url.pathname + url.search);
+        this.loading = false;
+      },
+      error: (error: Error) => {
+        console.log("Erreur rencontrée : " + error.message);
+        if (error.message.includes("403")) {
+          this.userService.setCurrentUser(null);
+          const url = new URL(window.location.href);
+          url.searchParams.delete('ticket');
+          this.router.navigateByUrl("access-denied");
+          this.loading = false;
+        } else {
+          this.userService.setCurrentUser(null);
+          const url = new URL(window.location.href);
+          url.searchParams.delete('ticket');
+          this.router.navigateByUrl("internal-server-error");
+          this.loading = false;
+        }
+        
+      }
     });
   }
 }
