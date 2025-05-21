@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { adminGuard } from "@core/guards/admin.guard";
 import { notesGuard } from "@core/guards/notes.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
-import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
 import { AbsenceListComponent } from './features/absence/components/absence-list/absence-list.component';
 import { AbsenceFormComponent } from './features/absence/components/absence-form/absence-form.component';
 import { PlanningGridComponent } from './features/planification/component/planning-grid/planning-grid.component';
@@ -21,6 +20,7 @@ import { MainEdtComponent } from './features/edt/pages/main-edt/main-edt.compone
 import { EdtComponent } from './features/edt/pages/edt/edt.component';
 import { PageAccessDeniedComponent } from '@shared/components/page-access-denied/page-access-denied.component';
 import { PageInternalServerErrorComponent } from '@shared/components/page-internal-server-error/page-internal-server-error.component';
+import { RoomStatisticsComponent } from './features/edt/pages/room-statistics/room-statistics.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -50,8 +50,8 @@ export const routes: Routes = [
         component: EdtComponent,
       },
       {
-        path: 'room-monitoring',
-        component: RoomMonitoringComponent,
+        path: 'room-statistics',
+        component: RoomStatisticsComponent,
       },
       {
         path: '',
