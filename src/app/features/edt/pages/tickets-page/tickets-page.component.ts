@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Ticket, TicketStatus } from '../../models/ticket';
+import { Ticket, TicketStatus, TicketType } from '../../models/ticket';
 import { TicketEdtComponent } from '../ticket-edt/ticket-edt.component';
 import { TicketsService } from '../../services/tickets.service';
 import { FormsModule } from '@angular/forms';
@@ -13,10 +13,10 @@ import { FormsModule } from '@angular/forms';
 })
 export class TicketsPageComponent implements OnInit {
   pendingTickets: Ticket[] = [];
-  validatedTickets: Ticket[] = [];
-  refusedTickets: Ticket[] = [];
   treatedTickets: Ticket[] = [];
   treatedTicketsToShow = 'all';
+  pendingTicketsToShow = 'all';
+  sortPendingTickets = 'new';
 
   constructor(private readonly ticketsService: TicketsService) {}
 
@@ -34,15 +34,50 @@ export class TicketsPageComponent implements OnInit {
       this.pendingTickets = tickets.filter(
         (ticket) => ticket.status === TicketStatus.pending
       );
-      this.validatedTickets = tickets.filter(
-        (ticket) => ticket.status === TicketStatus.validated
-      );
-      this.refusedTickets = tickets.filter(
-        (ticket) => ticket.status === TicketStatus.refused
-      );
       this.treatedTickets = tickets.filter(
         (ticket) => ticket.status !== TicketStatus.pending
       );
+    });
+  }
+
+  getFilteredPendingTickets() {
+    const filteredTickets = this.pendingTickets.filter((ticket) => {
+      switch (this.pendingTicketsToShow) {
+        case 'change':
+          return ticket.type === TicketType.CHANGE;
+        case 'move':
+          return ticket.type === TicketType.MOVE;
+        case 'delete':
+          return ticket.type === TicketType.DELETE;
+        default:
+          return true;
+      }
+    });
+    if (this.sortPendingTickets === 'new') {
+      return filteredTickets.sort(
+        (a, b) =>
+          new Date(b.updated_date as Date).getTime() -
+          new Date(a.updated_date as Date).getTime()
+      );
+    } else {
+      return filteredTickets.sort(
+        (a, b) =>
+          new Date(a.updated_date as Date).getTime() -
+          new Date(b.updated_date as Date).getTime()
+      );
+    }
+  }
+
+  getFilteredTreatedTickets() {
+    return this.treatedTickets.filter((ticket) => {
+      switch (this.treatedTicketsToShow) {
+        case 'validated':
+          return ticket.status === TicketStatus.validated;
+        case 'refused':
+          return ticket.status === TicketStatus.refused;
+        default:
+          return true;
+      }
     });
   }
 
@@ -67,18 +102,6 @@ export class TicketsPageComponent implements OnInit {
       this.pendingTickets[targettedTicketIndex],
       ...this.treatedTickets,
     ];
-    if (status === TicketStatus.validated) {
-      console.log('okay');
-      this.validatedTickets = [
-        this.pendingTickets[targettedTicketIndex],
-        ...this.validatedTickets,
-      ];
-    } else {
-      this.refusedTickets = [
-        this.pendingTickets[targettedTicketIndex],
-        ...this.refusedTickets,
-      ];
-    }
     this.pendingTickets = this.pendingTickets.filter(
       (ticket) => ticket.id !== +ticketId
     );
