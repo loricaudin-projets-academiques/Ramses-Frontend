@@ -1,22 +1,17 @@
 import {Component, OnInit} from '@angular/core';
 import {CommonComponentComponent} from "../shared/components/common-component/common-component.component";
 import {AbstractComponent} from "../shared/components/common-component/abstract/abstract.component";
-import { EdtComponent } from "../features/edt/pages/edt/edt.component";
 import {User} from "../features/users/models/user";
-import {count, filter} from "rxjs";
+import {filter} from "rxjs";
 import {UserService} from "../features/users/services/user.service";
 import {Role} from "../features/users/models/role";
-import {TableNoteAdminComponent} from "../admin/notes/components/table/table-notes-admin.component";
-import {Note} from "../features/notes/models/note";
 import {NoteService} from "../features/notes/services/note.service";
-import {TableNoteComponent} from "../features/notes/components/table/table-note.component";
 import {TemplateTableComponent} from "../shared/components/template-table/template-table.component";
-import {NgIf} from "@angular/common";
 import {RouterLink} from "@angular/router";
 import {NoteAdminService} from "../admin/notes/services/note-admin.service";
 import {AbsenceService} from "../features/absence/service/absence.service";
 import {OffreService} from "@sa/services/offre.service";
-import {OffreModel} from "@sa/models/offre-model";
+import { EdtComponent } from '../features/edt/pages/edt/edt.component';
 
 @Component({
   selector: 'app-home-page',
@@ -24,6 +19,7 @@ import {OffreModel} from "@sa/models/offre-model";
   imports: [
     CommonComponentComponent,
     TemplateTableComponent,
+    EdtComponent,
     RouterLink
   ],
   templateUrl: './home-page.component.html',
@@ -31,9 +27,9 @@ import {OffreModel} from "@sa/models/offre-model";
 })
 export class HomePageComponent extends AbstractComponent implements OnInit {
   currentUser?: User;
-  countNotes: number = 0;
-  countAbs: number = 0;
-  countSa: number = 0;
+  countNotes = 0;
+  countAbs = 0;
+  countSa = 0;
   headers: string[] = [
     'Modules'
   ]

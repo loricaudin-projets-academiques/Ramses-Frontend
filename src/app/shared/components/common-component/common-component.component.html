@@ -19,16 +19,8 @@
           {{ successMessage }}
         </div>
       }
+      <ng-content></ng-content>
     </div>
-
-    <section class="flex p-3 gap-12 justify-center">
-      <div class="w-96 h-[740px]">
-        <app-edt [editable]="editable" [isDay]="true" [height]="678"></app-edt>
-      </div>
-      <div>
-        <ng-content></ng-content>
-      </div>
-    </section>
   }
 } @else {
   <app-loading />
