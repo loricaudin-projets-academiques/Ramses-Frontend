@@ -3,6 +3,10 @@ import { Ticket, TicketStatus, TicketType } from '../../models/ticket';
 import { TicketEdtComponent } from '../ticket-edt/ticket-edt.component';
 import { TicketsService } from '../../services/tickets.service';
 import { FormsModule } from '@angular/forms';
+import { GroupAdminService } from 'app/admin/groups/services/group-admin.service';
+import { Group } from 'app/features/groups/models/group';
+import { UserService } from 'app/features/users/services/user.service';
+import { Role } from 'app/features/users/models/role';
 
 @Component({
   selector: 'app-tickets-page',
@@ -12,32 +16,48 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './tickets-page.component.css',
 })
 export class TicketsPageComponent implements OnInit {
+  groups: Group[] = [];
   pendingTickets: Ticket[] = [];
   treatedTickets: Ticket[] = [];
   treatedTicketsToShow = 'all';
   pendingTicketsToShow = 'all';
   sortPendingTickets = 'new';
+  targettedGroupId: string | undefined = undefined;
+  userRole = Role;
 
-  constructor(private readonly ticketsService: TicketsService) {}
+  constructor(
+    private readonly ticketsService: TicketsService,
+    private readonly groupService: GroupAdminService,
+    public readonly userService: UserService
+  ) {}
 
   ngOnInit() {
+    this.getGroups();
     this.getTickets();
   }
 
+  getGroups() {
+    this.groupService
+      .getAllGroups()
+      .subscribe((groups) => (this.groups = groups));
+  }
+
   getTickets() {
-    this.ticketsService.getTickets().subscribe((tickets) => {
-      tickets.sort(
-        (a, b) =>
-          new Date(b.updated_date as Date).getTime() -
-          new Date(a.updated_date as Date).getTime()
-      );
-      this.pendingTickets = tickets.filter(
-        (ticket) => ticket.status === TicketStatus.pending
-      );
-      this.treatedTickets = tickets.filter(
-        (ticket) => ticket.status !== TicketStatus.pending
-      );
-    });
+    this.ticketsService
+      .getTickets(this.targettedGroupId)
+      .subscribe((tickets) => {
+        tickets.sort(
+          (a, b) =>
+            new Date(b.updated_date as Date).getTime() -
+            new Date(a.updated_date as Date).getTime()
+        );
+        this.pendingTickets = tickets.filter(
+          (ticket) => ticket.status === TicketStatus.pending
+        );
+        this.treatedTickets = tickets.filter(
+          (ticket) => ticket.status !== TicketStatus.pending
+        );
+      });
   }
 
   getFilteredPendingTickets() {
@@ -56,14 +76,14 @@ export class TicketsPageComponent implements OnInit {
     if (this.sortPendingTickets === 'new') {
       return filteredTickets.sort(
         (a, b) =>
-          new Date(b.updated_date as Date).getTime() -
-          new Date(a.updated_date as Date).getTime()
+          new Date(b.created_date as Date).getTime() -
+          new Date(a.created_date as Date).getTime()
       );
     } else {
       return filteredTickets.sort(
         (a, b) =>
-          new Date(a.updated_date as Date).getTime() -
-          new Date(b.updated_date as Date).getTime()
+          new Date(a.created_date as Date).getTime() -
+          new Date(b.created_date as Date).getTime()
       );
     }
   }
@@ -88,16 +108,13 @@ export class TicketsPageComponent implements OnInit {
     ticketId: number;
     status: TicketStatus;
   }) {
-    console.log(ticketId);
-    console.log(status);
-    console.log(this.pendingTickets);
     const targettedTicketIndex = this.pendingTickets.findIndex((ticket) => {
-      console.log(ticket.id === +ticketId);
       return ticket.id === +ticketId;
     });
     if (targettedTicketIndex < 0) {
       return;
     }
+    this.pendingTickets[targettedTicketIndex].status = status;
     this.treatedTickets = [
       this.pendingTickets[targettedTicketIndex],
       ...this.treatedTickets,
@@ -105,5 +122,9 @@ export class TicketsPageComponent implements OnInit {
     this.pendingTickets = this.pendingTickets.filter(
       (ticket) => ticket.id !== +ticketId
     );
+  }
+
+  onGroupChange() {
+    this.getTickets();
   }
 }

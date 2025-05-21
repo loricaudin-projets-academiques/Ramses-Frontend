@@ -1,3 +1,19 @@
+<h1 class="text-center mt-2 text-2xl bold">Tickets</h1>
+@if (userService.getCurrentUser()?.role === userRole.ADMIN) {
+<div class="flex justify-center">
+  <select
+    [(ngModel)]="targettedGroupId"
+    (change)="onGroupChange()"
+    class="px-3 py-2 mb-2 rounded"
+  >
+    <option [value]="undefined">Tous les groupes</option>
+    @for (group of groups; track $index) {
+    <option [value]="group.id">{{ group.name }}</option>
+    }
+  </select>
+</div>
+<hr />
+}
 <div class="flex w-full mt-3">
   <div class="w-1/2 flex flex-col items-center">
     <h2>Tickets en attente</h2>

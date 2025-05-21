@@ -17,7 +17,13 @@
   } }
   <div class="p-3 bg-white">
     @if (treated) {
-    <p>
+    <p
+      [class]="
+        ticket?.status === ticketstatus.validated
+          ? 'text-green-600' + ' italic'
+          : 'text-red-500' + ' italic'
+      "
+    >
       @if (ticket?.status === ticketstatus.validated) {Validé} @else {Refusé}
       par {{ ticket?.user?.firstName | titlecase }}
     </p>
