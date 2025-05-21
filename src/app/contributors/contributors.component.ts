@@ -10,7 +10,7 @@ import { Component } from '@angular/core';
 
 })
 export class ContributorsComponent {
-  public contributors = [
+  public contributors_RA1 = [
     {
         nom:"ALBERT",
         prenom:"Corentin",
@@ -130,6 +130,128 @@ export class ContributorsComponent {
         prenom:"Larry",
         role:"électricien",
         photo_url:"https://i1.sndcdn.com/artworks-QuEMDPKgu5OtxNgg-2lKFwA-t1080x1080.jpg"
+    }
+  ]
+  public contributors_RA2 = [
+    {
+        nom:"OTMANI",
+        prenom:"Anis",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"RAIMONDO",
+        prenom:"Axel",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"DOUADY",
+        prenom:"Benjamin",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"CARVALHO",
+        prenom:"Clément",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"DIOCHON",
+        prenom:"Cyril",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"FALL",
+        prenom:"Djibril",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"ARDOIN",
+        prenom:"Emmanuel",
+        role:"Développeur",
+        photo_url:""
+    },    
+    {
+        nom:"LAGNEAU",
+        prenom:"Enzo",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"CORBIN",
+        prenom:"Erwan",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"BERTIN",
+        prenom:"Evan",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"GUGLIELMETTO",
+        prenom:"Jason",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"KHEERESANTIKUL",
+        prenom:"Khanison",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"LADDADA",
+        prenom:"Lina",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"LAIGUILLON",
+        prenom:"Lucas",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"VALOUR",
+        prenom:"Mathis",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"RAHMANI",
+        prenom:"Nahil",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"ALLAIS",
+        prenom:"Sami",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"TAIL",
+        prenom:"Thimothée",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"BOUGHRARA",
+        prenom:"Touhami",
+        role:"Développeur",
+        photo_url:""
+    },
+    {
+        nom:"VAUTRIN",
+        prenom:"Victor",
+        role:"Développeur",
+        photo_url:""
     }
   ]
 }
