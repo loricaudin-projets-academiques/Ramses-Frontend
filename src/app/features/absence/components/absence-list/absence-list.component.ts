@@ -159,7 +159,6 @@ export class AbsenceListComponent implements OnInit {
 
   onValidSelection() {
     const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    console.log("")
     let isChecked = false
     let popupactivation=false
     const checked = new Array<Absence>()
