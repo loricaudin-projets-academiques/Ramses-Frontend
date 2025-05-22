@@ -203,6 +203,7 @@ export class EditEdtComponent implements OnInit {
               },
             }));
           this.calendarOptions.events = [...this.events];
+          console.log(this.events);
         },
         error: (err) =>
           console.error('Erreur lors de la récupération des événements:', err),

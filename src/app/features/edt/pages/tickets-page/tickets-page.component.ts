@@ -7,6 +7,7 @@ import { GroupAdminService } from 'app/admin/groups/services/group-admin.service
 import { Group } from 'app/features/groups/models/group';
 import { UserService } from 'app/features/users/services/user.service';
 import { Role } from 'app/features/users/models/role';
+import { User } from 'app/features/users/models/user';
 
 @Component({
   selector: 'app-tickets-page',
@@ -17,12 +18,14 @@ import { Role } from 'app/features/users/models/role';
 })
 export class TicketsPageComponent implements OnInit {
   groups: Group[] = [];
+  teachers: User[] = [];
   pendingTickets: Ticket[] = [];
   treatedTickets: Ticket[] = [];
   treatedTicketsToShow = 'all';
   pendingTicketsToShow = 'all';
   sortPendingTickets = 'new';
   targettedGroupId: string | undefined = undefined;
+  targettedTeacherId: string | undefined = undefined;
   userRole = Role;
 
   constructor(
@@ -33,6 +36,7 @@ export class TicketsPageComponent implements OnInit {
 
   ngOnInit() {
     this.getGroups();
+    this.getTeachers();
     this.getTickets();
   }
 
@@ -42,9 +46,17 @@ export class TicketsPageComponent implements OnInit {
       .subscribe((groups) => (this.groups = groups));
   }
 
+  getTeachers() {
+    this.userService.getUsersByRole('TEACHER').subscribe((teachers: User[]) => {
+      this.teachers = teachers.sort((a, b) =>
+        a.lastName.localeCompare(b.lastName)
+      );
+    });
+  }
+
   getTickets() {
     this.ticketsService
-      .getTickets(this.targettedGroupId)
+      .getTickets(this.targettedGroupId, this.targettedTeacherId)
       .subscribe((tickets) => {
         tickets.sort(
           (a, b) =>
@@ -124,7 +136,7 @@ export class TicketsPageComponent implements OnInit {
     );
   }
 
-  onGroupChange() {
+  onGroupOrTeacherChange() {
     this.getTickets();
   }
 }

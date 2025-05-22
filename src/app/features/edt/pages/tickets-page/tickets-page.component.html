@@ -1,14 +1,26 @@
 <h1 class="text-center mt-2 text-2xl bold">Tickets</h1>
 @if (userService.getCurrentUser()?.role === userRole.ADMIN) {
-<div class="flex justify-center">
+<div class="flex justify-center gap-2">
   <select
     [(ngModel)]="targettedGroupId"
-    (change)="onGroupChange()"
+    (change)="onGroupOrTeacherChange()"
     class="px-3 py-2 mb-2 rounded"
   >
     <option [value]="undefined">Tous les groupes</option>
     @for (group of groups; track $index) {
     <option [value]="group.id">{{ group.name }}</option>
+    }
+  </select>
+  <select
+    [(ngModel)]="targettedTeacherId"
+    (change)="onGroupOrTeacherChange()"
+    class="px-3 py-2 mb-2 rounded"
+  >
+    <option [value]="undefined">Tous les enseignants</option>
+    @for (teacher of teachers; track $index) {
+    <option [value]="teacher.id">
+      {{ teacher.lastName }} {{ teacher.firstName }}
+    </option>
     }
   </select>
 </div>

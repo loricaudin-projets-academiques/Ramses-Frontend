@@ -12,17 +12,15 @@ export class TicketsService extends BaseapiService {
     this.baseUrl = this.baseUrl + '/ticket';
   }
 
-  getTickets(groupId?: string): Observable<Ticket[]> {
-    if (groupId && groupId !== 'undefined') {
-      console.log({ test: groupId });
-      return this.http.get<Ticket[]>(`${this.baseUrl}/${groupId}`, {
-        headers: this.headers,
-      });
-    } else {
-      return this.http.get<Ticket[]>(`${this.baseUrl}`, {
-        headers: this.headers,
-      });
-    }
+  getTickets(groupId?: string, teacherId?: string): Observable<Ticket[]> {
+    const params: any = {};
+    if (groupId && groupId !== 'undefined') params.groupId = groupId;
+    if (teacherId && teacherId !== 'undefined') params.teacherId = teacherId;
+
+    return this.http.get<Ticket[]>(`${this.baseUrl}`, {
+      headers: this.headers,
+      params,
+    });
   }
 
   changeTicketStatus(ticketId: number, status: TicketStatus): Observable<null> {
