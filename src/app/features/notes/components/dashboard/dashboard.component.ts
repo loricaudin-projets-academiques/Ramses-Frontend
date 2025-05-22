@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Note } from '../../models/note';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NoteService } from '../../services/note.service';
 import { TableNoteComponent } from '../table/table-note.component';
 import { AbstractComponent } from '@shared/components/common-component/abstract/abstract.component';
@@ -8,12 +8,16 @@ import { MenuItem } from '@shared/models/menu-item';
 import { filter } from 'rxjs';
 import { UserService } from '../../../users/services/user.service';
 import { User } from '../../../users/models/user';
+import { CommonModule, DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
   imports: [
     TableNoteComponent,
+    CommonModule,
+    DatePipe,
+    RouterLink,
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
@@ -98,7 +102,27 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
         },
       );
     });
+  }
 
+  // Group notes by module for display
+  getGroupedNotes() {
+    // Create a map to group notes by subject
+    const moduleMap = new Map();
 
+    this.notes.forEach(note => {
+      if (!moduleMap.has(note.subject.id)) {
+        moduleMap.set(note.subject.id, {
+          id: note.subject.id,
+          name: note.subject.label,
+          codeApogee: note.subject.codeApogee,
+          notes: []
+        });
+      }
+
+      moduleMap.get(note.subject.id).notes.push(note);
+    });
+
+    // Convert the map to an array for display
+    return Array.from(moduleMap.values());
   }
 }

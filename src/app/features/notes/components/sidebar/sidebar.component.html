@@ -1,5 +1,6 @@
 <nav class="w-64 min-h-full bg-white border-r border-gray-200 p-4 shadow-md">
   <ul class="space-y-2">
+    <!-- Dashboard - visible to all roles -->
     <li>
       <a
         routerLink="/notes"
@@ -11,7 +12,9 @@
         Dashboard
       </a>
     </li>
-    <li>
+
+    <!-- Add Note - visible to teachers, staff, and admin -->
+    <li *ngIf="isTeacher || isStaff || isAdmin">
       <a
         routerLink="/notes/add"
         routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
@@ -21,7 +24,9 @@
         Ajouter une note
       </a>
     </li>
-    <li>
+
+    <!-- Tracking - visible to teachers, staff, and admin -->
+    <li *ngIf="isTeacher || isStaff || isAdmin">
       <a
         routerLink="/notes/tracking"
         routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
@@ -31,7 +36,9 @@
         Suivi des rendus
       </a>
     </li>
-    <li>
+
+    <!-- Generate Report - visible to staff and admin only -->
+    <li *ngIf="isStaff || isAdmin">
       <a
         routerLink="/notes/studyReport"
         routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"

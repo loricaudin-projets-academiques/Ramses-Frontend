@@ -1,5 +1,66 @@
-<div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
-  <app-table-note (successMessage)="onChangeSuccessMessage($event)"
-                  (errorMessage)="onChangeSoftErrorMessage($event)"
-                  (changeLoading)="onChangeSoftLoading($event)" [notes]="notes" />
+<div class="mt-6">
+  @if (notes.length > 0) {
+    <!-- Regroupement par module -->
+    @for (module of getGroupedNotes(); track module.id) {
+      <div class="mb-8">
+        <h2 class="text-xl font-bold mb-4 text-blue-700 border-b-2 border-blue-300 pb-2">
+          {{ module.name }} <span class="text-sm font-normal text-gray-500">({{ module.codeApogee }})</span>
+        </h2>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full bg-white border border-gray-200 rounded-lg overflow-hidden">
+            <thead class="bg-blue-50">
+            <tr>
+              <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Description</th>
+              <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Date du test</th>
+              <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Date de dépôt</th>
+              <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Professeur</th>
+              <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Groupe</th>
+              <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Statut</th>
+              <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+              @for (note of module.notes; track note.id) {
+                <tr class="border-t border-gray-200 hover:bg-gray-50">
+                  <td class="py-3 px-4 text-sm text-gray-800">{{ note.description || 'Non fourni' }}</td>
+                  <td class="py-3 px-4 text-sm text-gray-800">{{ note.testDateTime | date:'dd/MM/yyyy' }}</td>
+                  <td class="py-3 px-4 text-sm text-gray-800">{{ note.depositDateTime | date:'dd/MM/yyyy' }}</td>
+                  <td class="py-3 px-4 text-sm text-gray-800">{{ note.assignedTeacher.lastName }} {{note.assignedTeacher.firstName}}</td>
+                  <td class="py-3 px-4 text-sm text-gray-800">{{ note.group.name }}</td>
+                  <td class="py-3 px-4 text-sm">
+                    <span [class.text-green-600]="note.isDeposited" [class.text-orange-500]="!note.isDeposited">
+                      {{ note.isDeposited ? 'Notes déposées' : 'Notes non déposées' }}
+                    </span>
+                  </td>
+                  <td class="py-3 px-4 text-sm">
+                    <div class="flex space-x-2">
+                      @if (note.linkTomuss) {
+                        <a [href]="note.linkTomuss" target="_blank"
+                           class="inline-flex items-center px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded transition-colors duration-300">
+                          <i class="fa-solid fa-external-link-alt mr-1"></i>Tomuss
+                        </a>
+                      }
+                      <a [routerLink]="['/notes', note.id, 'details']"
+                         class="inline-flex items-center px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white text-xs font-medium rounded transition-colors duration-300">
+                        <i class="fa-solid fa-info-circle mr-1"></i>Détails
+                      </a>
+                      <a [routerLink]="['/notes', note.id, 'edit']"
+                         class="inline-flex items-center px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-medium rounded transition-colors duration-300">
+                        <i class="fa-solid fa-edit mr-1"></i>Modifier
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  } @else {
+    <div class="py-10 text-center">
+      <p class="text-lg text-gray-600">Aucune note disponible pour le moment.</p>
+    </div>
+  }
 </div>
