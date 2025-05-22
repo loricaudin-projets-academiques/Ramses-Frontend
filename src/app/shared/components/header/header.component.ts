@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { ReactiveFormsModule } from "@angular/forms";
 import { AuthService } from "../../../core/services/auth.service";
 import { User } from "../../../features/users/models/user";
-import { TitleCasePipe } from "@angular/common";
+import { NgIf, TitleCasePipe } from "@angular/common";
 import { Role } from "../../../features/users/models/role";
 import { RouterLink } from "@angular/router";
 import { NotifierComponent } from '../../../features/notes/components/notifier/notifier.component';
@@ -14,7 +14,8 @@ import { NotifierComponent } from '../../../features/notes/components/notifier/n
     ReactiveFormsModule,
     TitleCasePipe,
     RouterLink,
-    NotifierComponent
+    NotifierComponent,
+    NgIf
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'

@@ -18,14 +18,14 @@ import { AskVerifConsentComponent } from '../../ask-verif-consent/ask-verif-cons
 })
 export class DeleteDataInterfaceComponent {
 
-  popUpWarningIsDisplayed: boolean = false;
+  popUpWarningIsDisplayed = false;
   messageDelete: TypeOperationModel[] = [];
   userId !: string;
   operation !: TypeOperationModel | undefined;
   subscription !: Subscription;
-  messageNotConsent: String = "Vous n'avez pas accepté certains termes du reglement";
-  nameFirstButton: String = "Checker le règlement général";
-  nameSecondButton: String = "Checker les avertissements";
+  messageNotConsent = "Vous n'avez pas accepté certains termes du reglement";
+  nameFirstButton = "Checker le règlement général";
+  nameSecondButton = "Checker les avertissements";
 
   @ViewChild(AskVerifConsentComponent) verifConsent !: AskVerifConsentComponent;
 
