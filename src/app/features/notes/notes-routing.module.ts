@@ -6,6 +6,7 @@ import { NoteEditComponent } from './components/note-edit/note-edit.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { GenerateStudyReportComponent } from './components/generate-study-report/generate-study-report.component';
 import { NoteAddComponent } from './components/note-add/note-add.component';
+import { NoteTrackingComponent } from './components/note-tracking/note-tracking.component';
 
 const routes: Routes = [
   { path: '',
@@ -13,6 +14,7 @@ const routes: Routes = [
     children: [
       { path: '', component: DashboardComponent },
       { path: 'add', component: NoteAddComponent },
+      { path: 'tracking', component: NoteTrackingComponent },
       { path: ':id/details', component: NoteDetailsComponent },
       { path: ':id/edit', component: NoteEditComponent },
       { path: 'studyReport', component: GenerateStudyReportComponent },
