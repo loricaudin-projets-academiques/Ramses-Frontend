@@ -22,6 +22,8 @@ import { PageAccessDeniedComponent } from '@shared/components/page-access-denied
 import { PageInternalServerErrorComponent } from '@shared/components/page-internal-server-error/page-internal-server-error.component';
 import { RoomStatisticsComponent } from './features/edt/pages/room-statistics/room-statistics.component';
 import { ContributorsComponent } from './contributors/contributors.component';
+import { AdminAvailabilityComponent } from './features/edt/pages/admin-availability/admin-availability.component';
+import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -51,8 +53,12 @@ export const routes: Routes = [
         component: EdtComponent,
       },
       {
-        path: 'room-statistics',
-        component: RoomStatisticsComponent,
+        path: 'room-monitoring',
+        component: RoomMonitoringComponent,
+      },
+      {
+        path: 'admin-availability',
+        component: AdminAvailabilityComponent,
       },
       {
         path: '',
