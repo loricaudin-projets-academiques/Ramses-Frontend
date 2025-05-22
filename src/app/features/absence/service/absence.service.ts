@@ -82,7 +82,7 @@ export class AbsenceService extends BaseapiService{
 
   // Refuser une absence
   rejectAbsence(id: number): Observable<Absence> {
-    return this.http.patch<Absence>(`${this.apiUrl}/${id}/status`, { status:"UNJUSTIFIED" });
+    return this.http.put<Absence>(`${this.apiUrl}/${id}/status`, { status:"UNJUSTIFIED" });
   }
 
   // Annuler une absence

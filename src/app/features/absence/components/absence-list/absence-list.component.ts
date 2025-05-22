@@ -10,6 +10,8 @@ import { filter } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
+import { DialogMultiRejetAbsenceComponent } from '../dialog-multi-rejet-absence/dialog-multi-rejet-absence.component';
+import { DialogMultiValidationAbsenceComponent } from '../dialog-multi-validation-absence/dialog-multi-validation-absence.component';
 
 @Component({
   selector: 'app-absence-list',
@@ -35,11 +37,11 @@ export class AbsenceListComponent implements OnInit {
       filter(user => user !== null)
     ).subscribe(user => {
       this.user = user;
-      if (this.user.role !== 'ADMIN') {
+      /*if (this.user.role !== 'ADMIN') {
         this.loadAbsencesByUser(this.user.id);
-      } else {
+      } else {*/
         this.loadAbsences();
-      }
+      //}
     });
   }
 
@@ -48,6 +50,7 @@ export class AbsenceListComponent implements OnInit {
     this.absenceService.approveAbsence(id).subscribe({
       next: () => {
         this.absences = this.absences.filter(r => r.id !== id);
+        this.refreshAbsences()
       },
       error: (err) => {
         this.error = 'Erreur lors de la valdidation';
@@ -61,6 +64,7 @@ export class AbsenceListComponent implements OnInit {
     this.absenceService.rejectAbsence(id).subscribe({
       next: () => {
         this.absences = this.absences.filter(r => r.id !== id);
+        this.refreshAbsences()
       },
       error: (err) => {
         this.error = 'Erreur lors du refus';
@@ -80,6 +84,7 @@ export class AbsenceListComponent implements OnInit {
         console.error('Erreur:', err);
       }
     });
+    this.refreshAbsences()
   }
 
   refreshAbsences(): void {
@@ -173,7 +178,7 @@ export class AbsenceListComponent implements OnInit {
       if(popupactivation){
         const list=checked.filter(absence => absence.status=="UNJUSTIFIED")
         console.log(list)
-        this.openDialog(list,checked)
+        this.openValidDialog(list,checked)
       }
       else{this.validMultiple(checked)}
     }
@@ -201,7 +206,7 @@ export class AbsenceListComponent implements OnInit {
       if(popupactivation){
         const list=checked.filter(absence => absence.status=="JUSTIFIED")
         console.log(list)
-        this.openDialog(list,checked)
+        this.openRejetDialog(list,checked)
       }
       else{this.refusMultiple(checked)}
     }
@@ -229,14 +234,44 @@ export class AbsenceListComponent implements OnInit {
       if(popupactivation){
         const list=checked.filter(absence => absence.status=="UNJUSTIFIED" || absence.status=="JUSTIFIED")
         console.log(list)
-        this.openDialog(list,checked)
+        this.openDeleteDialog(list,checked)
       }
       else{this.deleteMultiple(checked)}
     }
     //this.refreshAbsences()
   }
 
-  openDialog(absencelist:Absence[],absencestodelete:Absence[]): void {
+  openValidDialog(absencelist:Absence[],absencestovalid:Absence[]): void {
+    const dialogRef = this.dialog.open(DialogMultiValidationAbsenceComponent,
+    {
+      data:{absences:absencelist}
+    });
+    console.log("banane")
+    dialogRef.afterClosed().subscribe(result =>{
+      console.log(result)
+      if(result === true){
+        this.validMultiple(absencestovalid)
+      }
+    }) 
+    console.log("banane")
+  }
+
+  openRejetDialog(absencelist:Absence[],absencestorejet:Absence[]): void {
+    const dialogRef = this.dialog.open(DialogMultiRejetAbsenceComponent,
+    {
+      data:{absences:absencelist}
+    });
+    console.log("banane")
+    dialogRef.afterClosed().subscribe(result =>{
+      console.log(result)
+      if(result === true){
+        this.refusMultiple(absencestorejet)
+      }
+    }) 
+    console.log("banane")
+  }
+
+  openDeleteDialog(absencelist:Absence[],absencestodelete:Absence[]): void {
     const dialogRef = this.dialog.open(DialogMultiSuppressionAbsenceComponent,
     {
       data:{absences:absencelist}
