@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, output } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
 import { CalendarService } from '../../../services/calendar.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -7,6 +7,7 @@ import interactionPlugin from '@fullcalendar/interaction';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FullCalendarModule } from '@fullcalendar/angular';
+
 
 @Component({
   selector: 'app-edit-edt',
@@ -92,8 +93,11 @@ export class EditEdtComponent implements OnInit {
     };
   }
 
+  @Output()
+  closepopupEmitter = new EventEmitter<boolean>()
+
   closePopup() {
-    this.isPopupVisible = false;
+    this.closepopupEmitter.emit(false);
     this.popupData = {
       title: '',
       type: '' as keyof typeof this.modificationTypes,

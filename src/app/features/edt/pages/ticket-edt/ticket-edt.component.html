@@ -17,7 +17,7 @@
     <div class="flex justify-between items-center my-3">
       <app-lesson-infos [lesson]="ticket?.lesson_before" />
       @if (ticket?.lesson_after) {
-      <p class="text-xl">⮕</p>
+      <p class="text-xl">➔</p>
       <app-lesson-infos [lesson]="ticket?.lesson_after" />
       }
     </div>
