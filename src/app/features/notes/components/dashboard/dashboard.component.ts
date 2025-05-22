@@ -74,6 +74,8 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
     }
   }
 
+  isStudent = false;
+
   ngOnInit(): void {
     this.userService.currentUser$.pipe(
       filter(user => user !== null),
@@ -82,25 +84,46 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
       this.loading = true;
       this.errorMessage = undefined;
       this.user = user;
-      if (tmpId) {
-        this.id = parseInt(tmpId);
-        if (isNaN(this.id)) {
-          this.id = null;
-          this.router.navigate(['/notes']);
+
+      // Check if the user is a student
+      this.isStudent = user.role === "STUDENT";
+
+      if (this.isStudent) {
+        // For students, fetch their notes
+        this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';
+        this.noteService.getStudentNotes().subscribe({
+          next: (notes) => {
+            this.notes = notes;
+            this.loading = false;
+          },
+          error: (error) => {
+            this.notes = [];
+            this.loading = false;
+            this.errorMessage = error.error.message;
+          }
+        });
+      } else {
+        // For teachers, fetch their notes
+        if (tmpId) {
+          this.id = parseInt(tmpId);
+          if (isNaN(this.id)) {
+            this.id = null;
+            this.router.navigate(['/notes']);
+          }
         }
+        this.noteService.getNotesOfTeacher(this.id).subscribe({
+          next: (notes) => {
+            this.notes = notes;
+            this.loading = false;
+            this.errorMessage = undefined;
+          },
+          error: (error) => {
+            this.notes = [];
+            this.loading = false;
+            this.errorMessage = error.error.message;
+          }
+        });
       }
-      this.noteService.getNotesOfTeacher(this.id).subscribe(
-        notes => {
-          this.notes = notes;
-          this.loading = false;
-          this.errorMessage = undefined;
-        },
-        error => {
-          this.notes = [];
-          this.loading = false;
-          this.errorMessage = error.error.message;
-        },
-      );
     });
   }
 

@@ -2,38 +2,93 @@
                       [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage"
                       [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
   <div class="container mx-auto">
-    <!-- Filter buttons -->
-    <div class="mb-6 flex justify-center space-x-4">
-      <button
-        (click)="setFilter('all')"
-        class="px-4 py-2 rounded-lg transition-colors duration-200"
-        [class.bg-blue-600]="filterStatus === 'all'"
-        [class.text-white]="filterStatus === 'all'"
-        [class.bg-gray-200]="filterStatus !== 'all'"
-        [class.text-gray-700]="filterStatus !== 'all'"
-      >
-        Tous
-      </button>
-      <button
-        (click)="setFilter('pending')"
-        class="px-4 py-2 rounded-lg transition-colors duration-200"
-        [class.bg-orange-500]="filterStatus === 'pending'"
-        [class.text-white]="filterStatus === 'pending'"
-        [class.bg-gray-200]="filterStatus !== 'pending'"
-        [class.text-gray-700]="filterStatus !== 'pending'"
-      >
-        À rendre
-      </button>
-      <button
-        (click)="setFilter('deposited')"
-        class="px-4 py-2 rounded-lg transition-colors duration-200"
-        [class.bg-green-600]="filterStatus === 'deposited'"
-        [class.text-white]="filterStatus === 'deposited'"
-        [class.bg-gray-200]="filterStatus !== 'deposited'"
-        [class.text-gray-700]="filterStatus !== 'deposited'"
-      >
-        Rendus
-      </button>
+    <!-- Summary section for students -->
+    @if (isStudent && notes.length > 0) {
+      <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+        <h2 class="text-lg font-semibold text-gray-800 mb-3 text-center">Résumé de vos notes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Returned notes -->
+          <div class="bg-green-50 border border-green-200 rounded-lg p-3 text-center">
+            <div class="text-3xl font-bold text-green-600 mb-1">{{ getStats().deposited }}</div>
+            <div class="text-sm text-gray-600">Notes rendues</div>
+          </div>
+
+          <!-- Pending notes -->
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center">
+            <div class="text-3xl font-bold text-blue-600 mb-1">{{ getStats().upcoming }}</div>
+            <div class="text-sm text-gray-600">Notes à venir</div>
+          </div>
+
+          <!-- Late notes -->
+          <div class="bg-red-50 border border-red-200 rounded-lg p-3 text-center">
+            <div class="text-3xl font-bold text-red-600 mb-1">{{ getStats().overdue }}</div>
+            <div class="text-sm text-gray-600">Notes en retard</div>
+          </div>
+        </div>
+
+        <div class="mt-4 text-sm text-gray-600 text-center">
+          <p>Les professeurs ont <span class="font-semibold">2 semaines</span> après la date du contrôle pour rendre les notes.</p>
+          <p>Cette page vous permet de suivre les délais de rendu pour chaque note.</p>
+        </div>
+      </div>
+    }
+
+    <!-- Filter controls -->
+    <div class="mb-6">
+      <!-- Status filter buttons -->
+      <div class="flex justify-center space-x-4 mb-4">
+        <button
+          (click)="setFilter('all')"
+          class="px-4 py-2 rounded-lg transition-colors duration-200"
+          [class.bg-blue-600]="filterStatus === 'all'"
+          [class.text-white]="filterStatus === 'all'"
+          [class.bg-gray-200]="filterStatus !== 'all'"
+          [class.text-gray-700]="filterStatus !== 'all'"
+        >
+          Tous
+        </button>
+        <button
+          (click)="setFilter('pending')"
+          class="px-4 py-2 rounded-lg transition-colors duration-200"
+          [class.bg-orange-500]="filterStatus === 'pending'"
+          [class.text-white]="filterStatus === 'pending'"
+          [class.bg-gray-200]="filterStatus !== 'pending'"
+          [class.text-gray-700]="filterStatus !== 'pending'"
+        >
+          À rendre
+        </button>
+        <button
+          (click)="setFilter('deposited')"
+          class="px-4 py-2 rounded-lg transition-colors duration-200"
+          [class.bg-green-600]="filterStatus === 'deposited'"
+          [class.text-white]="filterStatus === 'deposited'"
+          [class.bg-gray-200]="filterStatus !== 'deposited'"
+          [class.text-gray-700]="filterStatus !== 'deposited'"
+        >
+          Rendus
+        </button>
+      </div>
+
+      <!-- Module filter dropdown -->
+      <div class="flex justify-center">
+        <div class="w-64">
+          <label for="module-filter" class="block text-sm font-medium text-gray-700 mb-1 text-center">
+            Filtrer par module
+          </label>
+          <select
+            id="module-filter"
+            class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+            (change)="onModuleFilterChange($event)"
+
+          >
+            @for (module of modules; track module.id) {
+              <option [value]="module.id" [selected]="filterModule === module.id">
+                {{ module.name }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
     </div>
 
     <!-- Timeline view -->
@@ -85,12 +140,28 @@
                   } @else if (isDueToday(note)) {
                     <i class="fa-solid fa-exclamation-circle mr-1"></i> À rendre aujourd'hui
                   } @else if (isOverdue(note)) {
-                    <i class="fa-solid fa-exclamation-triangle mr-1"></i> En retard
+                    <i class="fa-solid fa-exclamation-triangle mr-1"></i> En retard de {{ getDaysLate(note) }} jour(s)
                   } @else {
-                    <i class="fa-solid fa-clock mr-1"></i> À rendre
+                    <i class="fa-solid fa-clock mr-1"></i> À rendre dans {{ getRemainingDays(note) }} jour(s)
                   }
                 </span>
               </div>
+
+              <!-- Remaining time indicator for students -->
+              @if (isStudent && !note.isDeposited) {
+                <div class="mb-3">
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="h-2.5 rounded-full"
+                         [style.width.%]="getProgressBarWidth(note)"
+                         [class.bg-green-600]="getRemainingDays(note) > 7"
+                         [class.bg-yellow-400]="getRemainingDays(note) <= 7 && getRemainingDays(note) > 2"
+                         [class.bg-orange-500]="getRemainingDays(note) <= 2 && getRemainingDays(note) > 0"
+                         [class.bg-red-600]="getRemainingDays(note) <= 0">
+                    </div>
+                  </div>
+                  <p class="text-xs text-gray-600 mt-1 text-center">{{ getRemainingTimeText(note) }}</p>
+                </div>
+              }
 
               <!-- Note details -->
               <div class="text-sm text-gray-600 mb-2">

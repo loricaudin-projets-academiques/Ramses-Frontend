@@ -69,6 +69,7 @@ export class NotesComponent extends AbstractComponent implements OnInit {
         this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';
         this.noteService.getStudentNotes().subscribe({
           next: (notes) => {
+            console.log(notes);
             this.notes = notes;
             this.loading = false;
           },

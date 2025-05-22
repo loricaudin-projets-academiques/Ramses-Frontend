@@ -15,7 +15,9 @@
               <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Date du test</th>
               <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Date de dépôt</th>
               <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Professeur</th>
-              <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Groupe</th>
+              @if (!isStudent) {
+                <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Groupe</th>
+              }
               <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Statut</th>
               <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Actions</th>
             </tr>
@@ -27,7 +29,9 @@
                   <td class="py-3 px-4 text-sm text-gray-800">{{ note.testDateTime | date:'dd/MM/yyyy' }}</td>
                   <td class="py-3 px-4 text-sm text-gray-800">{{ note.depositDateTime | date:'dd/MM/yyyy' }}</td>
                   <td class="py-3 px-4 text-sm text-gray-800">{{ note.assignedTeacher.lastName }} {{note.assignedTeacher.firstName}}</td>
-                  <td class="py-3 px-4 text-sm text-gray-800">{{ note.group.name }}</td>
+                  @if (!isStudent) {
+                    <td class="py-3 px-4 text-sm text-gray-800">{{ note.group.name }}</td>
+                  }
                   <td class="py-3 px-4 text-sm">
                     <span [class.text-green-600]="note.isDeposited" [class.text-orange-500]="!note.isDeposited">
                       {{ note.isDeposited ? 'Notes déposées' : 'Notes non déposées' }}
@@ -40,15 +44,19 @@
                            class="inline-flex items-center px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded transition-colors duration-300">
                           <i class="fa-solid fa-external-link-alt mr-1"></i>Tomuss
                         </a>
+                      } @else if (isStudent) {
+                        <span class="text-gray-400 text-xs">Lien non disponible</span>
                       }
-                      <a [routerLink]="['/notes', note.id, 'details']"
-                         class="inline-flex items-center px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white text-xs font-medium rounded transition-colors duration-300">
-                        <i class="fa-solid fa-info-circle mr-1"></i>Détails
-                      </a>
-                      <a [routerLink]="['/notes', note.id, 'edit']"
-                         class="inline-flex items-center px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-medium rounded transition-colors duration-300">
-                        <i class="fa-solid fa-edit mr-1"></i>Modifier
-                      </a>
+                      @if (!isStudent) {
+                        <a [routerLink]="['/notes', note.id, 'details']"
+                           class="inline-flex items-center px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white text-xs font-medium rounded transition-colors duration-300">
+                          <i class="fa-solid fa-info-circle mr-1"></i>Détails
+                        </a>
+                        <a [routerLink]="['/notes', note.id, 'edit']"
+                           class="inline-flex items-center px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-medium rounded transition-colors duration-300">
+                          <i class="fa-solid fa-edit mr-1"></i>Modifier
+                        </a>
+                      }
                     </div>
                   </td>
                 </tr>

@@ -25,8 +25,8 @@
       </a>
     </li>
 
-    <!-- Tracking - visible to teachers, staff, and admin -->
-    <li *ngIf="isTeacher || isStaff || isAdmin">
+    <!-- Tracking - visible to all users -->
+    <li>
       <a
         routerLink="/notes/tracking"
         routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
