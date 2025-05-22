@@ -107,8 +107,14 @@ export class NoteService extends BaseapiService {
         this.groupService.getGroupById(parseInt(input.value)).subscribe({
           next: group => {
             const resourceIds = group.resourceModules?.map((resource) => resource.id);
-            fields[1].options = optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id));
-          },
+            const filteredOptions = optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id));
+            fields[1].options = filteredOptions;
+
+            // Force Angular change detection by creating a new array reference
+            if (fields[1].options) {
+              fields[1].options = [...fields[1].options];
+            }
+            },
         });
 
         break;

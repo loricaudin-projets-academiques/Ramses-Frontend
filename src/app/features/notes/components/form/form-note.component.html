@@ -1,4 +1,141 @@
 @if (nbInputs != 0 && fields.length == nbInputs) {
-  <app-common-form entityName="note" (inputChanged)="onInputChange($event)" [submitValue]="submitValue"
-                   (pushResultToParent)="onSubmit($event)" [fields]="fields" />
+  <form [formGroup]="form" (ngSubmit)="onSubmit(form)" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+    <!-- Group selection -->
+    <div class="mb-6">
+      <label for="note-groupId" class="block text-gray-700 text-sm font-bold mb-2">
+        Groupe étudiant <span class="text-red-500">*</span>
+      </label>
+      <select
+        id="note-groupId"
+        name="note-groupId"
+        formControlName="note-groupId"
+        (change)="onInputChange({form: form, input: $event.target})"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        [class.border-red-500]="form.get('note-groupId')?.invalid && form.get('note-groupId')?.touched"
+      >
+        <option value="" disabled selected hidden>Sélectionnez un groupe</option>
+        @for (option of optionsGroup; track option.id) {
+          <option [value]="option.id">{{ option.name }}</option>
+        }
+      </select>
+      @if (form.get('note-groupId')?.invalid && form.get('note-groupId')?.touched) {
+        <p class="text-red-500 text-xs italic mt-1">Veuillez sélectionner un groupe</p>
+      }
+    </div>
+
+    <!-- Subject selection -->
+    <div class="mb-6">
+      <label for="note-subjectId" class="block text-gray-700 text-sm font-bold mb-2">
+        Sujet <span class="text-red-500">*</span>
+      </label>
+      <select
+        id="note-subjectId"
+        name="note-subjectId"
+        formControlName="note-subjectId"
+        (change)="onInputChange({form: form, input: $event.target})"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        [class.border-red-500]="form.get('note-subjectId')?.invalid && form.get('note-subjectId')?.touched"
+      >
+        <option value="" disabled selected hidden>Sélectionnez un sujet</option>
+        @for (option of subjectOptions; track option.id) {
+          <option [value]="option.id">{{ option.name }}</option>
+        }
+      </select>
+      @if (form.get('note-subjectId')?.invalid && form.get('note-subjectId')?.touched) {
+        <p class="text-red-500 text-xs italic mt-1">Veuillez sélectionner un sujet</p>
+      }
+    </div>
+
+    <!-- Description -->
+    <div class="mb-6">
+      <label for="note-description" class="block text-gray-700 text-sm font-bold mb-2">
+        Description
+      </label>
+      <textarea
+        id="note-description"
+        name="note-description"
+        formControlName="note-description"
+        (input)="onInputChange({form: form, input: $event.target})"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <!-- Test date -->
+    <div class="mb-6">
+      <label for="note-testDateTime" class="block text-gray-700 text-sm font-bold mb-2">
+        Date du test (DS/Contrôle) <span class="text-red-500">*</span>
+      </label>
+      <input
+        type="date"
+        id="note-testDateTime"
+        name="note-testDateTime"
+        formControlName="note-testDateTime"
+        (change)="onInputChange({form: form, input: $event.target})"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        [class.border-red-500]="form.get('note-testDateTime')?.invalid && form.get('note-testDateTime')?.touched"
+      >
+      @if (form.get('note-testDateTime')?.invalid && form.get('note-testDateTime')?.touched) {
+        <p class="text-red-500 text-xs italic mt-1">Veuillez sélectionner une date de test</p>
+      }
+    </div>
+
+    <!-- Deposit date -->
+    <div class="mb-6">
+      <label for="note-depositDateTime" class="block text-gray-700 text-sm font-bold mb-2">
+        Date de dépôt des notes <span class="text-red-500">*</span>
+      </label>
+      <input
+        type="date"
+        id="note-depositDateTime"
+        name="note-depositDateTime"
+        formControlName="note-depositDateTime"
+        (change)="onInputChange({form: form, input: $event.target})"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        [class.border-red-500]="form.get('note-depositDateTime')?.invalid && form.get('note-depositDateTime')?.touched || depositDateError"
+      >
+      @if (form.get('note-testDateTime')?.value && form.get('note-depositDateTime')?.value === form.get('note-testDateTime')?.value) {
+        <p class="text-blue-500 text-xs italic mt-1">La date de dépôt est par défaut à 2 semaines après la date du test</p>
+      }
+      @if (depositDateError) {
+        <p class="text-red-500 text-xs italic mt-1">La date de dépôt ne peut pas être antérieure à la date du contrôle</p>
+      }
+      @if (form.get('note-depositDateTime')?.invalid && form.get('note-depositDateTime')?.touched && !depositDateError) {
+        <p class="text-red-500 text-xs italic mt-1">Veuillez sélectionner une date de dépôt</p>
+      }
+    </div>
+
+    <!-- Is deposited checkbox -->
+    <div class="mb-6">
+      <div class="flex items-center">
+        <input
+          type="checkbox"
+          id="note-isDeposited"
+          name="note-isDeposited"
+          formControlName="note-isDeposited"
+          (change)="onInputChange({form: form, input: $event.target})"
+          class="mr-2"
+        >
+        <label for="note-isDeposited" class="text-gray-700 text-sm font-bold">
+          Notes déjà déposées ?
+        </label>
+      </div>
+    </div>
+
+    <!-- Hidden teacher ID field -->
+    <input type="hidden" formControlName="note-assignedTeacherId">
+
+    <!-- Submit button -->
+    <div class="flex items-center justify-between">
+      <button
+        id="notesubmit"
+        type="submit"
+        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        [class.opacity-50]="form.invalid || depositDateError"
+        [disabled]="form.invalid || depositDateError"
+      >
+        {{ submitValue }}
+      </button>
+    </div>
+  </form>
 }
