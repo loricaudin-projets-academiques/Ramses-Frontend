@@ -21,6 +21,7 @@ import { EdtComponent } from './features/edt/pages/edt/edt.component';
 import { PageAccessDeniedComponent } from '@shared/components/page-access-denied/page-access-denied.component';
 import { PageInternalServerErrorComponent } from '@shared/components/page-internal-server-error/page-internal-server-error.component';
 import { RoomStatisticsComponent } from './features/edt/pages/room-statistics/room-statistics.component';
+import { ContributorsComponent } from './contributors/contributors.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -118,6 +119,10 @@ export const routes: Routes = [
   {
     path: 'schedule/validate',
     component: AdminValidateSessionsComponent, canActivate: [adminGuard]
+  },
+  {
+    path: 'contributors',
+    component: ContributorsComponent
   },
   {
     path: 'access-denied',
