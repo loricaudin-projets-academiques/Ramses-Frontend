@@ -5,12 +5,14 @@ import { NoteDetailsComponent } from './components/details/details.component';
 import { NoteEditComponent } from './components/note-edit/note-edit.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { GenerateStudyReportComponent } from './components/generate-study-report/generate-study-report.component';
+import { NoteAddComponent } from './components/note-add/note-add.component';
 
 const routes: Routes = [
   { path: '',
     component: NotesComponent,
     children: [
       { path: '', component: DashboardComponent },
+      { path: 'add', component: NoteAddComponent },
       { path: ':id/details', component: NoteDetailsComponent },
       { path: ':id/edit', component: NoteEditComponent },
       { path: 'studyReport', component: GenerateStudyReportComponent },

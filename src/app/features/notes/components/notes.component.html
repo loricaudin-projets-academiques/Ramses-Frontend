@@ -6,24 +6,6 @@
     <div class="flex-1 p-6 bg-gray-50">
       <!-- Affichage pour les enseignants -->
       @if (!isStudent) {
-        <div class="flex justify-center gap-5">
-          <app-template-modal
-            labelButton="Ajouter une note"
-            title="<i class='fa-solid fa-book'></i> Ajouter une note"
-            [menuItems]="menuItempsModalAjouter"
-            [btnHide]="true">
-            @if (user) {
-              <app-form-note
-                (errorMessage)="onChangeSoftErrorMessage($event)"
-                (successMessage)="onChangeSuccessMessage($event)"
-                (changeLoading)="onChangeSoftLoading($event)"
-                (updated)="onCreateNote($event)"
-                [user]="user"
-                type="create"
-              />
-            }
-          </app-template-modal>
-        </div>
         <router-outlet></router-outlet>
       }
 
