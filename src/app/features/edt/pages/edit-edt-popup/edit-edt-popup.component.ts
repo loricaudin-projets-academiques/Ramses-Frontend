@@ -12,9 +12,13 @@ import { CalendarService } from '../../services/calendar.service';
 import { UserService } from 'app/features/users/services/user.service';
 import { disponibility } from '../../models/disponibility';
 import { error, group, groupEnd } from 'console';
-import { RoomType } from '../../models/room';
+import { Room, RoomType } from '../../models/room';
 import { Semester } from 'app/features/groups/models/semester';
 import { Group } from "app/features/groups/models/group";
+import { Lesson } from '../../models/lesson';
+import { User } from 'app/features/users/models/user';
+import { LessonService } from '../../services/lesson.service';
+import { TicketsService } from '../../services/tickets.service';
 
 @Component({
   selector: 'app-edit-edt-popup',
@@ -41,7 +45,8 @@ export class EditEdtPopupComponent {
   isRoomInfoVisible: boolean = false;
   newTicket:Ticket|undefined
   description: string = ""
-  room: string = ''
+  room: Room|undefined
+  new_lesson: Lesson|undefined
 
   hours = [
     { start: '08:00', end: '10:00' },
@@ -83,25 +88,16 @@ export class EditEdtPopupComponent {
     }
   ]
 
-  @Input({required:true}) popupData: { 
+  @Input({required:true}) popupData!: { 
     id: string,
     title: string,
     type: TicketType,
     hour: string,
     room_type: RoomType,
-    room: string,
+    room?: Room,
     group?: Group,
-    teacher: string,
+    teacherId?: number,
     day: Date,
-  } = { 
-    id: '',
-    title: '',
-    type: TicketType.CHANGE as TicketType,
-    hour: '',
-    room_type: RoomType.CLASSROOM as RoomType,
-    room: '',
-    teacher: '',
-    day: new Date(),
   };
 
   calendarOptions: CalendarOptions = {
@@ -135,7 +131,9 @@ export class EditEdtPopupComponent {
   constructor(
     private readonly calendarService: CalendarService,
     private readonly roomService: RoomService,
-    private readonly userService: UserService
+    private readonly userService: UserService,
+    private readonly lessonService: LessonService,
+    private readonly ticketService: TicketsService,
   ) {console.log(this.popupData)}
   
   getDisponibility() {
@@ -177,8 +175,8 @@ export class EditEdtPopupComponent {
   }
 
   onRoomTypeChange(){
-    if(this.newTicket && this.newTicket.lesson_after){
-      this.roomService.getAvailableRooms(this.newTicket.lesson_after.hour_start, this.newTicket.lesson_after.hour_end, this.popupData.room_type).subscribe((rooms)=>{
+    if(this.newTicket && this.newTicket.new_lesson){
+      this.roomService.getAvailableRooms(this.newTicket.new_lesson.startTime, this.newTicket.new_lesson.endTime, this.popupData.room_type).subscribe((rooms)=>{
         this.rooms = rooms
       })
     }
@@ -246,14 +244,39 @@ export class EditEdtPopupComponent {
         type: TicketType.MOVE as TicketType ,
         hour: '',
         room_type: RoomType.CLASSROOM as RoomType,
-        room: '',
-        teacher: '',
+        room: this.popupData.room,
+        group: this.popupData.group,
         day: new Date(),
       };
     }
 
     addModifInDatabase() {
       let info = {};
+      if (this.new_lesson){
+        this.lessonService.postLesson(this.new_lesson)
+        .subscribe(lesson =>{
+          let newTicket ={
+            description: this.description,
+            user_id: this.currentUser.id,
+            created_by_user_id: this.currentUser.id,
+            type: this.popupData.type,
+            old_lesson_id: +this.popupData.id,
+            new_lesson_id: lesson.id
+          }
+
+          this.ticketService.postTicket(newTicket)
+        })
+      }
+      else{
+        let newTicket ={
+          description: this.description,
+          user_id: this.currentUser.id,
+          created_by_user_id: this.currentUser.id,
+          type: this.popupData.type,
+          old_lesson_id: +this.popupData.id,
+        }
+        this.ticketService.postTicket(newTicket)
+      }
       if (this.popupData.type === TicketType.CHANGE) {
         const eventStartTime = new Date(this.popupData.day);
         const eventEndTime = new Date(eventStartTime);
@@ -349,34 +372,31 @@ export class EditEdtPopupComponent {
   
     handleEventClick(info: any) {
       console.log("zzzzzzzzzzzz ", info.event._instance.range.start)
-      let group = {
-          id: this.popupData.group?.id,
-          name: this.popupData.group?.name,
-          semester: this.popupData.group?.semester,
+      // let lesson_before = {
+      //     name: this.popupData.title,
+      //     teacher: this.popupData.teacherId,
+      //     group: this.popupData.group,
+      //     classroom: this.popupData.room,
+      //     hour_start: info.event._instance.range.start,
+      //     hour_end: info.event._instance.range.end
+      // }
+      this.new_lesson = {
+        courseName: this.popupData.title,
+        teacherId: this.popupData.teacherId,
+        groupId: this.popupData.group?.id,
+        roomId: this.room?.id??this.popupData.room?.id,
+        codeSchedule: this.popupData.title,
+
+        startTime: info.event._instance.range.start,
+        endTime: info.event._instance.range.end,
       }
-      let lesson_before = {
-          name: this.popupData.title,
-          teacher: this.popupData.teacher,
-          group: group as Group,
-          classroom: this.popupData.room,
-          hour_start: info.event._instance.range.start,
-          hour_end: info.event._instance.range.end
-      }
-      let lesson_after = {
-        name: this.popupData.title,
-        teacher: this.popupData.teacher,
-        group: group as Group,
-        classroom: '',
-        hour_start: info.event._instance.range.start,
-        hour_end: info.event._instance.range.end
-    }
-      this.newTicket ={
-        description: '',
-        author: '',
-        type: this.popupData.type,
-        lesson_before: lesson_before,
-        lesson_after: lesson_after
-      }
+      // this.newTicket ={
+      //   description: '',
+      //   user_id: 0,
+      //   type: this.popupData.type,
+      //   old_lesson_id: +this.popupData.id,
+      //   new_lesson_id: lesson_after,
+      // }
       this.isRoomInfoVisible = true;
       console.log(this.newTicket)
     }

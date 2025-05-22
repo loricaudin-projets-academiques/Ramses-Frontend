@@ -1,10 +1,19 @@
-import { Group } from "app/features/groups/models/group";
+import { Group } from 'app/features/groups/models/group';
+import { User } from 'app/features/users/models/user';
+import { Room } from './room';
 
 export interface Lesson {
-  name: string,
-  teacher?: string,
-  group: Group,
-  classroom?: string ,
-  hour_start: Date,
-  hour_end: Date
+  id?:number;
+  courseName: string;
+  startTime: Date;
+  endTime: Date;
+  roomId?: number;
+  teacherId?: number;
+  groupId?: number;
+  courseId?: number;
+  codeSchedule: string;
+  teacher?: User;
+  group?: Group;
+  room?: Room;
+  classroom?: string,
 }

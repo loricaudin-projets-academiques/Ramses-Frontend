@@ -20,7 +20,7 @@ import { Ticket, TicketType } from '../../models/ticket';
 import { Semester } from 'app/features/groups/models/semester';
 import { start } from 'repl';
 import { EditEdtPopupComponent } from '../edit-edt-popup/edit-edt-popup.component';
-import { RoomType } from '../../models/room';
+import { Room, RoomType } from '../../models/room';
 import { Group } from "app/features/groups/models/group";
 
 @Component({
@@ -48,48 +48,6 @@ export class EditEdtComponent implements OnInit {
   hourChange: any[] = [];
 
   public ticketType = TicketType;
-
-  list_tickets: Ticket[] = [
-    {
-      type: TicketType.DELETE,
-      lesson_before: {
-        hour_start: new Date('September 22, 2018 13:00:00'),
-        hour_end: new Date('September 22, 2018 15:00:00'),
-        group: {
-          name: 'RA1',
-          semester: Semester.PRINTEMPS,
-        },
-        name: 'Management',
-      },
-      author: 'Astrid',
-      description: 'Je souhaite annuler le cours de management (chiantos)',
-    },
-    {
-      type: TicketType.CHANGE,
-      lesson_before: {
-        hour_start: new Date('September 22, 2018 13:00:00'),
-        hour_end: new Date('September 22, 2018 15:00:00'),
-        group: {
-          name: 'RA1',
-          semester: Semester.PRINTEMPS,
-        },
-        name: 'Management',
-        classroom: 'S10',
-      },
-      lesson_after: {
-        hour_start: new Date('September 22, 2018 13:00:00'),
-        hour_end: new Date('September 22, 2018 15:00:00'),
-        group: {
-          name: 'RA1',
-          semester: Semester.PRINTEMPS,
-        },
-        name: 'Management',
-        classroom: 'S11',
-      },
-      author: 'Astrid',
-      description: 'Je souhaite annuler le cours de management (chiantos)',
-    },
-  ];
 
   constructor(
     private readonly calendarService: CalendarService,
@@ -137,7 +95,7 @@ export class EditEdtComponent implements OnInit {
     type: TicketType.CHANGE as TicketType,
     hour: '',
     room_type: RoomType.CLASSROOM as RoomType,
-    room: '',
+    room: undefined as Room|undefined,
     group: undefined as Group|undefined,
     teacher: '',
     day: new Date(),
@@ -238,6 +196,7 @@ export class EditEdtComponent implements OnInit {
             },
           }));
           this.calendarOptions.events = [...this.events];
+          console.log(this.events);
         },
         error: (err) =>
           console.error('Erreur lors de la récupération des événements:', err),

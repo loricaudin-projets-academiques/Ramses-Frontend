@@ -3,11 +3,11 @@
         <h2>Modification de l'emploi du temps</h2>
         <full-calendar (datesSet)="onDateSet($event)" [options]="calendarOptions"></full-calendar>
     </div>
-    <div class="w-2/5">
+    <!-- <div class="w-2/5">
         @for (ticket of list_tickets; track $index) {
             <app-ticket-edt [ticket]="ticket"/>
         }
-    </div>
+    </div> -->
 </div>
 
 <div class="popup" *ngIf="isPopupVisible">
