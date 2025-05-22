@@ -108,17 +108,8 @@ export class GenerateStudyReportComponent extends AbstractComponent {
     this.errorMessage = '';
 
     this.noteService.generateStudyReport(this.parsedExcelData).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'rapports-etudiants.zip';
-        document.body.appendChild(a);
-        a.click();
-
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
+      next: (data) => {
+        console.log(data);
         this.resetForm();
       },
       error: (err) => {

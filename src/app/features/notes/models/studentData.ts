@@ -2,6 +2,7 @@ export interface StudentData {
   ID: string;
   Nom: string;
   Prénom: string;
+  Mails_etu: string;
   Apprentissage_BUT2?: string;
   Apprentissage_BUT3?: string;
   Parcours_BUT2?: string;

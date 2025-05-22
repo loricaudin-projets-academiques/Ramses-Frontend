@@ -117,10 +117,8 @@ export class NoteService extends BaseapiService {
     }
   }
 
-    generateStudyReport(formData: StudentData[]): Observable<Blob> {
-      return this.http.post(`${this.noteUrl}/studyReport/generate`, formData, {
-        responseType: 'blob',
-      });
+    generateStudyReport(formData: StudentData[]) {
+      return this.http.post(`${this.noteUrl}/studyReport/generate`, formData);
     }
 
 }
