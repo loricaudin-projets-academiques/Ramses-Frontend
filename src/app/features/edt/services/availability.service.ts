@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BaseapiService } from '@shared/services/baseapi.service';
-import { firstValueFrom, Observable } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { Availability } from '../model/availabilitie.type';
 
 @Injectable({
@@ -8,17 +8,17 @@ import { Availability } from '../model/availabilitie.type';
 })
 export class AvailabilityService extends BaseapiService{
 
-  private prefix: string = "/availability"
+  private prefix = "/availability"
 
   constructor() {
     super();
    }
 
-  saveAvailability(userId: number, availability: Availability[]): Promise<any>{
+  saveAvailability(userId: string, availability: Availability[]): Promise<any>{
     return firstValueFrom(this.http.put(`${this.baseUrl}${this.prefix}/save/${userId}`, availability , { headers: this.headers }))
   }
 
-  getAvailabilityByTeacher(userId: number): Promise<any>{
+  getAvailabilityByTeacher(userId: string): Promise<any>{
     return firstValueFrom(this.http.get(`${this.baseUrl}${this.prefix}/teacher/${userId}`, { headers: this.headers }))
   }
 }
