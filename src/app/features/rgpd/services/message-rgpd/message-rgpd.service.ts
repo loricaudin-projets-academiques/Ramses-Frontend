@@ -9,22 +9,22 @@ import {BaseapiService} from "../../../../shared/services/baseapi.service";
 export class MessageRgpdService extends BaseapiService {
 
   private messages: MessageRgpdModel[] = [];
-  private urlMessage: String = 'message-rgpd';
-  private getAllMessage: String = 'message-normale-user';
-  private urlSendMessageByNormalUser: String = 'send-message-by-user';
-  private urlSendMessageByAdmin: String = 'send-message-by-admin';
+  private urlMessage = 'message-rgpd';
+  private getAllMessage = 'message-normale-user';
+  private urlSendMessageByNormalUser = 'send-message-by-user';
+  private urlSendMessageByAdmin = 'send-message-by-admin';
 
-  private urlNotifMessageForUser: String = 'notif-message-for-user';
-  private urlNotifViewResetUser: String = 'notif-view-reset-for-user';
+  private urlNotifMessageForUser = 'notif-message-for-user';
+  private urlNotifViewResetUser = 'notif-view-reset-for-user';
 
-  private urlNotifMessageAdmin: String = 'notif-message-for-admin';
-  private urlNotiViewResetAdmin: String = 'notif-view-reset-for-admin';
+  private urlNotifMessageAdmin = 'notif-message-for-admin';
+  private urlNotiViewResetAdmin = 'notif-view-reset-for-admin';
 
   constructor() {
     super();
   }
 
-  public fetchAllMessagesForNormalUser(userId: number): Observable<MessageRgpdModel[]> {
+  public fetchAllMessagesForNormalUser(userId: string): Observable<MessageRgpdModel[]> {
     if (this.messages.length <= 0) {
       return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.getAllMessage}/${userId}`, {
         headers: this.headers
@@ -52,7 +52,7 @@ export class MessageRgpdService extends BaseapiService {
     }
   }
 
-  public fetchSendMessageByNormalUser(userId: number, message: string): Observable<any> {
+  public fetchSendMessageByNormalUser(userId: string, message: string): Observable<any> {
     const encodedMessage = encodeURIComponent(message);
     const url = `${this.baseUrl}/${this.urlMessage}/${this.urlSendMessageByNormalUser}/${userId}/${encodedMessage}`;
 
@@ -66,7 +66,7 @@ export class MessageRgpdService extends BaseapiService {
   }
 
 
-  public fetchSendMessageByAdmin(admin: number, userId: number, message: string): Observable<any> {
+  public fetchSendMessageByAdmin(admin: string, userId: string, message: string): Observable<any> {
     const encodedMessage = encodeURIComponent(message);
     const url = `${this.baseUrl}/${this.urlMessage}/${this.urlSendMessageByAdmin}/${admin}/${userId}/${encodedMessage}`;
     return this.http.post<any>(url, {}, {
@@ -94,7 +94,7 @@ export class MessageRgpdService extends BaseapiService {
     });
   }
 
-  public fetchNbNotifMessageNotViewByUser(userId: number): Observable<number> {
+  public fetchNbNotifMessageNotViewByUser(userId: string): Observable<number> {
     return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageForUser}/${userId}`, {
       headers: this.headers
     }).pipe(
@@ -103,7 +103,7 @@ export class MessageRgpdService extends BaseapiService {
     );
   }
 
-  public fetchNbNotifMessageNotViewByAdmin(userId: number): Observable<number> {
+  public fetchNbNotifMessageNotViewByAdmin(userId: string): Observable<number> {
     return this.http.get<any[]>(`${this.baseUrl}/${this.urlMessage}/${this.urlNotifMessageAdmin}/${userId}`, {
       headers: this.headers
     }).pipe(
@@ -112,7 +112,7 @@ export class MessageRgpdService extends BaseapiService {
     );
   }
 
-  public fetchNotifViewResetForUser(userId: number): Observable<any> {
+  public fetchNotifViewResetForUser(userId: string): Observable<any> {
     const url = `${this.baseUrl}/${this.urlMessage}/${this.urlNotifViewResetUser}/${userId}`;
     return this.http.post<any>(url, {}, {
       headers: this.headers
@@ -123,7 +123,7 @@ export class MessageRgpdService extends BaseapiService {
     )
   }
 
-  public fetchNotifViewResetAdmin(userId: number): Observable<any> {
+  public fetchNotifViewResetAdmin(userId: string): Observable<any> {
     const url = `${this.baseUrl}/${this.urlMessage}/${this.urlNotiViewResetAdmin}/${userId}`;
     return this.http.post<any>(url, {}, {
       headers: this.headers

@@ -1,0 +1,39 @@
+<div class="stats-container" *ngIf="selectedRoom">
+    <h3>Statistiques</h3>
+
+    <div class="yearly-stats">
+      <h4>Année</h4>
+      <p><strong>Heures occupées :</strong> {{ hoursByYear.occupied }} heures</p>
+      <p><strong>Heures libres :</strong> {{ hoursByYear.free }} heures</p>
+    </div>
+
+    <div class="month-selection">
+      <label for="monthSelect">Sélectionnez un mois : </label>
+      <select id="monthSelect" [(ngModel)]="selectedMonth">
+        <option *ngFor="let month of getMonthKeys()" [value]="month">
+          {{ getFormattedMonth(month) }}
+        </option>
+      </select>
+
+      <div *ngIf="selectedMonth" class="monthly-stats">
+        <h4>{{ getFormattedMonth(selectedMonth) }}</h4>
+        <p><strong>Heures occupées :</strong> {{ hoursByMonth[selectedMonth].occupied || 0 }} heures</p>
+        <p><strong>Heures libres :</strong> {{ hoursByMonth[selectedMonth].free || 0 }} heures</p>
+      </div>
+    </div>
+
+    <div class="week-selection">
+      <label for="weekSelect">Sélectionnez une semaine : </label>
+      <select id="weekSelect" [(ngModel)]="selectedWeek">
+        <option *ngFor="let week of getWeekKeys()" [value]="week">
+          {{ getFormattedWeek(week) }}
+        </option>
+      </select>
+
+      <div *ngIf="selectedWeek" class="weekly-stats">
+        <h4>{{ getFormattedWeek(selectedWeek) }}</h4>
+        <p><strong>Heures occupées :</strong> {{ hoursByWeek[selectedWeek].occupied || 0 }} heures</p>
+        <p><strong>Heures libres :</strong> {{ hoursByWeek[selectedWeek].free || 0 }} heures</p>
+      </div>
+    </div>
+  </div>

@@ -5,15 +5,11 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { RessourceService } from '../../service/ressource.service';
 import { MaquetteService } from '../../../maquette/service/maquette.service'; 
 import { Maquette } from '../../../maquette/models/maquette.model'; 
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
-import { User } from '../../../users/models/user';
-import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
-
 
 @Component({
   selector: 'app-ressource-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './ressource-form.component.html',
   styleUrls: []
 })
@@ -23,7 +19,6 @@ export class RessourceFormComponent implements OnInit {
   loading = false;
   error: string | null = null;
   maquettes: Maquette[] = [];
-  teachers: User[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -31,10 +26,7 @@ export class RessourceFormComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private maquetteService: MaquetteService,
-    private userAdminService: UserAdminService
   ) {
- 
-
     this.ressourceForm = this.fb.group({
       code: ['', Validators.required],
       nom: ['', Validators.required],
@@ -54,15 +46,13 @@ export class RessourceFormComponent implements OnInit {
         this.maquettes = data;
         console.log("jgf",data)
       },
-      error: (err: any) => {
+      error: (err) => {
         console.error('Erreur lors du chargement des maquettes:', err);
         this.error = 'Erreur lors du chargement des maquettes';
       }
     });
 
-    
-
-      const ressourceId = this.route.snapshot.paramMap.get('ressourceId');
+    const ressourceId = this.route.snapshot.paramMap.get('ressourceId');
     if (ressourceId) {
       this.isEditing = true;
       this.loadRessource(+ressourceId);

@@ -15,7 +15,7 @@ import {AdminAbstractComponent} from "../../../admin-abstract.component";
   styleUrl: './show-user.component.css'
 })
 export class ShowUserAdminComponent extends AdminAbstractComponent implements OnInit {
-  id: number | null = null;
+  id: string | null = null;
   user: User | null = null;
   constructor(
   ) {
@@ -58,8 +58,8 @@ export class ShowUserAdminComponent extends AdminAbstractComponent implements On
     this.loading = true;
     this.errorMessage = undefined;
     if (tmpId) {
-      this.id = parseInt(tmpId);
-      if (isNaN(this.id)) {
+      this.id = tmpId;
+      if (!this.id || this.id === "") {
         this.id = null;
         this.router.navigate(['/']);
       }

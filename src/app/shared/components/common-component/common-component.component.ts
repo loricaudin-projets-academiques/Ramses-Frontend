@@ -1,15 +1,17 @@
-import {AfterViewChecked, Component, Input} from '@angular/core';
+import { AfterViewChecked, Component, Input } from '@angular/core';
 import { LoadingComponent } from "../loading/loading.component";
-import {initFlowbite} from "flowbite";
-import {SubHeaderComponent} from "../sub-header/sub-header.component";
-import {MenuItem} from "../../models/menu-item";
+import { initFlowbite } from "flowbite";
+import { SubHeaderComponent } from "../sub-header/sub-header.component";
+import { MenuItem} from "../../models/menu-item";
+import { EdtComponent } from 'app/features/edt/pages/edt/edt.component';
 
 @Component({
   selector: 'app-common-component',
   standalone: true,
   imports: [
     LoadingComponent,
-    SubHeaderComponent
+    SubHeaderComponent,
+    EdtComponent
   ],
   templateUrl: './common-component.component.html',
   styleUrl: './common-component.component.css'
@@ -17,11 +19,14 @@ import {MenuItem} from "../../models/menu-item";
 export class CommonComponentComponent implements AfterViewChecked {
   @Input() errorMessage?: string;
   @Input() softErrorMessage?: string;
-  @Input() loading: boolean = false;
-  @Input() softLoading: boolean = false;
+  @Input() loading = false;
+  @Input() softLoading = false;
   @Input() successMessage?: string;
   @Input() titlePage = '';
   @Input() menuItems: MenuItem[] = [];
+
+  editable = false;
+
   ngAfterViewChecked() {
     initFlowbite();
     const body = document.getElementsByTagName('body')[0];

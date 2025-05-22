@@ -1,6 +1,6 @@
 <app-template-table [headers]="headers">
-  @if (groups.length > 0) {
-    @for (group of groups; track group.id) {
+  @if (filteredGroups.length > 0) {
+    @for (group of filteredGroups; track group.id) {
       <tr class="bg-white border-b last:border-none hover:bg-yellow-100">
         <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
           {{ group.name }}

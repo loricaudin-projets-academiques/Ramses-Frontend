@@ -14,7 +14,7 @@ export class AbstractPopup {
     protected tabPagination: number[] = [];
     protected isDisplayed: boolean = false
     protected message !: string;
-    protected userId !: number;
+    protected userId !: string;
     protected subscription !: Subscription;
 
     constructor(protected dialogRef: MatDialogRef<AbstractPopup>,
@@ -32,7 +32,7 @@ export class AbstractPopup {
     ngOnInit(): void {
         this.userIdRgpdService.setUserId();
         this.subscription = this.userIdRgpdService.getUserId().subscribe((data) => {
-            if (data > 0) {
+            if (data !== "0") {
                 this.userId = data;
                 this.setTypeConsent();
             }
