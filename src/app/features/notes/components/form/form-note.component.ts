@@ -38,16 +38,11 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
   }
 
   onInputChange(event: { form: FormGroup, input: EventTarget | null }) {
-    // Cast input to HTMLInputElement to access properties
     const input = event.input as HTMLInputElement;
 
-    // If the group ID changes, update the subject options
     if (input.name === 'note-groupId' && input.value) {
-      // Call the noteService's onInputChange method to fetch subjects when a group is selected
       this.noteService.onInputChange(event.form, input, this.fields, this.optionsSubject);
 
-      // After the service call, update the local subjectOptions from fields[1].options
-      // This needs to be done with a slight delay to allow the async operation to complete
       setTimeout(() => {
         if (this.fields.length > 1 && this.fields[1].options) {
           this.subjectOptions = [...this.fields[1].options];
@@ -55,28 +50,22 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
       }, 300); // 300ms delay should be enough for the API call to complete
     }
 
-    // Handle automatic date calculation and validation
     if (input.name === 'note-testDateTime' && input.value) {
       const testDate = new Date(input.value);
 
-      // Calculate deposit date (2 weeks after test date)
       const depositDate = new Date(testDate);
       depositDate.setDate(depositDate.getDate() + 14); // Add 14 days
 
-      // Format the date as YYYY-MM-DD for the input
       const depositDateStr = depositDate.toISOString().split('T')[0];
 
-      // Set the deposit date field
       const depositDateInput = event.form.get('note-depositDateTime');
       if (depositDateInput) {
         depositDateInput.setValue(depositDateStr);
       }
 
-      // Reset deposit date error
       this.depositDateError = false;
     }
 
-    // Validate that deposit date is not before test date
     if (input.name === 'note-depositDateTime' && input.value) {
       const depositDate = new Date(input.value);
       const testDateInput = event.form.get('note-testDateTime');
@@ -85,11 +74,8 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
         const testDate = new Date(testDateInput.value);
 
         if (depositDate < testDate) {
-          // If deposit date is before test date, show error
           this.depositDateError = true;
-          // Don't reset the date automatically, just show the error
         } else {
-          // Clear error if dates are valid
           this.depositDateError = false;
         }
       }
@@ -102,7 +88,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
 
     let resourceIds: string | any[] | undefined = [];
     if (this.note) {
-      // Use type assertion for resourceModules
       const resourceModules = (this.note.group as any).resourceModules;
       resourceIds = resourceModules?.map((resource: any) => resource.id);
       this.subjectOptions = this.optionsSubject.filter(value => resourceIds && resourceIds.includes(value.id));
@@ -121,7 +106,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
       'note-assignedTeacherId': [this.user.id, Validators.required],
     });
 
-    // Keep the fields array for compatibility with the AbstractFormComponent
     this.fields = [
       {
         name: 'note-groupId',
@@ -187,32 +171,26 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
   }
 
   async resetFields(form: FormGroup) {
-    // Reset the form to its initial state
     form.reset({
       'note-assignedTeacherId': this.user.id,
       'note-isDeposited': false
     });
 
-    // Reset the subject options
     this.subjectOptions = [];
 
-    // Reset the deposit date error
     this.depositDateError = false;
 
-    // Refresh the group options
     this.optionsGroup = await this.optionsService.getGroupOptions();
   }
 
   onSubmit(form: FormGroup) {
     if (form.valid && !this.depositDateError) {
-      // Validate dates before submission
       const testDateValue = form.get('note-testDateTime')?.value;
       const depositDateValue = form.get('note-depositDateTime')?.value;
 
       if (testDateValue) {
         const testDate = new Date(testDateValue);
 
-        // If deposit date is not set, set it to 2 weeks after test date
         if (!depositDateValue) {
           const newDepositDate = new Date(testDate);
           newDepositDate.setDate(newDepositDate.getDate() + 14);
@@ -221,7 +199,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
         } else {
           const depositDate = new Date(depositDateValue);
 
-          // Double-check that deposit date is not before test date
           if (depositDate < testDate) {
             this.depositDateError = true;
             this.errorMessage.emit('La date de dépôt ne peut pas être antérieure à la date du contrôle');
@@ -234,14 +211,12 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
       this.successMessage.emit(undefined);
       this.changeLoading.emit(true);
 
-      // Clean up the form values for submission
       const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
         const newKey = key.replace(/^note-/, '');
         acc[newKey] = value;
         return acc;
       }, {} as Record<string, any>);
 
-      // Create or update the note
       let observable;
       if (this.type == 'create') {
         observable = this.noteService.createNote(cleanedValues);
@@ -278,10 +253,8 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
       this.submitValue = 'Ajouter';
     }
 
-    // Initialize the form and fields
     await this.createFields();
 
-    // Check if we need to set the deposit date based on the test date
     const testDateValue = this.form.get('note-testDateTime')?.value;
     const depositDateValue = this.form.get('note-depositDateTime')?.value;
 
@@ -293,7 +266,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
       this.form.get('note-depositDateTime')?.setValue(depositDateStr);
     }
 
-    // Validate the deposit date if both dates are set
     if (testDateValue && depositDateValue) {
       const testDate = new Date(testDateValue);
       const depositDate = new Date(depositDateValue);

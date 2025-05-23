@@ -1,0 +1,46 @@
+form {
+  transition: all 0.3s ease;
+}
+
+.form-group {
+  position: relative;
+}
+
+input:focus, select:focus, textarea:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(37, 99, 235, 0.1);
+}
+
+input[type="date"] {
+  position: relative;
+}
+
+input[type="checkbox"] {
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+select:hover, input:hover, textarea:hover {
+  border-color: #93c5fd;
+}
+
+.text-red-500, .text-blue-500 {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}

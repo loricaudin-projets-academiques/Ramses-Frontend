@@ -10,41 +10,43 @@
     </button>
   </div>
 
-  <!-- Loading indicator -->
-  @if (loading) {
-    <div class="loading-container">
-      <div class="loading-spinner"></div>
-      <p>Chargement en cours...</p>
-    </div>
-  }
-
-  <!-- Error message -->
-  @if (errorMessage) {
-    <div class="error-message">
-      <i class="fa-solid fa-exclamation-circle"></i>
-      <span>{{ errorMessage }}</span>
-    </div>
-  }
-
-  <!-- Success message -->
-  @if (successMessage) {
-    <div class="success-message">
-      <i class="fa-solid fa-check-circle"></i>
-      <span>{{ successMessage }}</span>
-    </div>
-  }
-
-  <!-- Form container -->
-  <div class="form-container">
-    @if (user && !loading) {
-      <app-form-note
-        (errorMessage)="onChangeSoftErrorMessage($event)"
-        (successMessage)="onChangeSuccessMessage($event)"
-        (changeLoading)="onChangeSoftLoading($event)"
-        (updated)="onCreateNote($event)"
-        [user]="user"
-        type="create"
-      />
+  <div class="content-wrapper">
+    @if (loading) {
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <p>Chargement en cours...</p>
+      </div>
     }
+
+    @if (errorMessage) {
+      <div class="error-message">
+        <i class="fa-solid fa-exclamation-circle"></i>
+        <span>{{ errorMessage }}</span>
+      </div>
+    }
+
+    @if (successMessage) {
+      <div class="success-message">
+        <i class="fa-solid fa-check-circle"></i>
+        <span>{{ successMessage }}</span>
+      </div>
+    }
+
+    <div class="form-container">
+      @if (user && !loading) {
+        <div class="form-header">
+          <h2 class="form-title">Informations de la note</h2>
+          <p class="form-subtitle">Veuillez remplir tous les champs obligatoires (*)</p>
+        </div>
+        <app-form-note
+          (errorMessage)="onChangeSoftErrorMessage($event)"
+          (successMessage)="onChangeSuccessMessage($event)"
+          (changeLoading)="onChangeSoftLoading($event)"
+          (updated)="onCreateNote($event)"
+          [user]="user"
+          type="create"
+        />
+      }
+    </div>
   </div>
 </div>

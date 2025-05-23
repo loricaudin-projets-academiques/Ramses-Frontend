@@ -50,10 +50,10 @@
           <div class="text-sm text-gray-600">Total des notes</div>
         </div>
 
-        <!-- Due today -->
+        <!-- Due this week -->
         <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 text-center">
-          <div class="text-3xl font-bold text-yellow-600 mb-1">{{ getStats().dueToday }}</div>
-          <div class="text-sm text-gray-600">À rendre aujourd'hui</div>
+          <div class="text-3xl font-bold text-yellow-600 mb-1">{{ getStats().dueThisWeek }}</div>
+          <div class="text-sm text-gray-600">À rendre cette semaine</div>
         </div>
 
         <!-- Completion rate -->
@@ -192,50 +192,159 @@
     </div>
   </div>
 
-  <!-- Timeline view -->
-  <div class="relative timeline-container">
-    <!-- Vertical timeline line -->
-    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gray-200 vertical-line"></div>
-
-    <!-- Empty state -->
-    @if (filteredNotes.length === 0) {
-      <div class="flex justify-center items-center py-12">
-        <div class="text-center bg-white p-6 rounded-lg shadow-sm z-10">
-          <i class="fa-solid fa-clipboard-list text-gray-400 text-4xl mb-3"></i>
-          <p class="text-gray-600">Aucune note à afficher pour le moment.</p>
-        </div>
+  <!-- Empty state (shared between views) -->
+  @if (filteredNotes.length === 0) {
+    <div class="flex justify-center items-center py-12">
+      <div class="text-center bg-white p-6 rounded-lg shadow-sm z-10">
+        <i class="fa-solid fa-clipboard-list text-gray-400 text-4xl mb-3"></i>
+        <p class="text-gray-600">Aucune note à afficher pour le moment.</p>
       </div>
-    }
+    </div>
+  }
 
-    <!-- Notes timeline -->
-    @for (note of filteredNotes; track note.id) {
-      <div class="relative z-10 mb-8">
-        <!-- Timeline dot -->
-        <div class="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full timeline-dot"
-             [class.bg-green-500]="note.isDeposited"
-             [class.bg-orange-500]="!note.isDeposited && !isOverdue(note)"
-             [class.bg-red-500]="isOverdue(note)">
+  <!-- Timeline view -->
+  @if (currentView === 'timeline' && filteredNotes.length > 0) {
+    <div class="relative timeline-container">
+      <!-- Vertical timeline line -->
+      <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gray-200 vertical-line"></div>
+
+      <!-- Notes timeline -->
+      @for (note of filteredNotes; track note.id) {
+        <div class="relative z-10 mb-8">
+          <!-- Timeline dot -->
+          <div class="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full timeline-dot"
+               [class.bg-green-500]="note.isDeposited"
+               [class.bg-orange-500]="!note.isDeposited && !isOverdue(note)"
+               [class.bg-red-500]="isOverdue(note)">
+          </div>
+
+          <!-- Note card -->
+          <div class="w-5/12 note-card-container"
+               [class.ml-auto]="note.id % 2 === 0"
+               [class.mr-auto]="note.id % 2 !== 0">
+            <div class="bg-white p-4 rounded-lg shadow-sm border note-card"
+                 [class.border-green-200]="note.isDeposited"
+                 [class.border-orange-200]="!note.isDeposited && !isOverdue(note)"
+                 [class.border-red-200]="isOverdue(note)">
+
+              <!-- Status badge -->
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="font-semibold text-gray-800">{{ note.subject.label }}</h3>
+                <span class="px-2 py-1 text-xs rounded-full"
+                      [class.bg-green-100]="note.isDeposited"
+                      [class.text-green-800]="note.isDeposited"
+                      [class.bg-orange-100]="!note.isDeposited && !isOverdue(note)"
+                      [class.text-orange-800]="!note.isDeposited && !isOverdue(note)"
+                      [class.bg-red-100]="isOverdue(note)"
+                      [class.text-red-800]="isOverdue(note)">
+                    @if (note.isDeposited) {
+                      <i class="fa-solid fa-check-circle mr-1"></i> Rendu
+                    } @else if (isDueToday(note)) {
+                      <i class="fa-solid fa-exclamation-circle mr-1"></i> À rendre aujourd'hui
+                    } @else if (isOverdue(note)) {
+                      <i class="fa-solid fa-exclamation-triangle mr-1"></i> En retard de {{ getDaysLate(note) }} jour(s)
+                    } @else {
+                      <i class="fa-solid fa-clock mr-1"></i> À rendre dans {{ getRemainingDays(note) }} jour(s)
+                    }
+                  </span>
+              </div>
+
+              <!-- Remaining time indicator for students -->
+              @if (isStudent && !note.isDeposited) {
+                <div class="mb-3">
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div class="h-2.5 rounded-full"
+                         [style.width.%]="getProgressBarWidth(note)"
+                         [class.bg-green-600]="getRemainingDays(note) > 7"
+                         [class.bg-yellow-400]="getRemainingDays(note) <= 7 && getRemainingDays(note) > 2"
+                         [class.bg-orange-500]="getRemainingDays(note) <= 2 && getRemainingDays(note) > 0"
+                         [class.bg-red-600]="getRemainingDays(note) <= 0">
+                    </div>
+                  </div>
+                  <p class="text-xs text-gray-600 mt-1 text-center">{{ getRemainingTimeText(note) }}</p>
+                </div>
+              }
+
+              <!-- Note details -->
+              <div class="text-sm text-gray-600 mb-2">
+                <p><span class="font-medium">Groupe:</span> {{ note.group.name }}</p>
+                <p><span
+                  class="font-medium">Professeur:</span> {{ note.assignedTeacher.lastName }} {{ note.assignedTeacher.firstName }}
+                </p>
+                @if (note.description) {
+                  <p class="mt-2"><span class="font-medium">Description:</span> {{ note.description }}</p>
+                }
+              </div>
+
+              <!-- Dates -->
+              <div class="flex justify-between text-xs text-gray-500 mt-3 pt-3 border-t border-gray-100">
+                <div>
+                  <i class="fa-solid fa-calendar-day mr-1"></i>
+                  <span class="font-medium">Date du test:</span> {{ note.testDateTime | date:'dd/MM/yyyy' }}
+                </div>
+                <div>
+                  <i class="fa-solid fa-calendar-check mr-1"></i>
+                  <span class="font-medium">Date de dépôt:</span> {{ note.depositDateTime | date:'dd/MM/yyyy' }}
+                </div>
+              </div>
+
+              <!-- Tomuss link if available -->
+              @if (note.linkTomuss) {
+                <div class="mt-3 text-right">
+                  <a [href]="note.linkTomuss" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm">
+                    <i class="fa-solid fa-external-link-alt mr-1"></i>Voir sur Tomuss
+                  </a>
+                </div>
+              }
+            </div>
+          </div>
         </div>
+      }
+    </div>
+  }
 
-        <!-- Note card -->
-        <div class="w-5/12 note-card-container"
-             [class.ml-auto]="note.id % 2 === 0"
-             [class.mr-auto]="note.id % 2 !== 0">
-          <div class="bg-white p-4 rounded-lg shadow-sm border note-card"
-               [class.border-green-200]="note.isDeposited"
-               [class.border-orange-200]="!note.isDeposited && !isOverdue(note)"
-               [class.border-red-200]="isOverdue(note)">
-
-            <!-- Status badge -->
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-semibold text-gray-800">{{ note.subject.label }}</h3>
-              <span class="px-2 py-1 text-xs rounded-full"
-                    [class.bg-green-100]="note.isDeposited"
-                    [class.text-green-800]="note.isDeposited"
-                    [class.bg-orange-100]="!note.isDeposited && !isOverdue(note)"
-                    [class.text-orange-800]="!note.isDeposited && !isOverdue(note)"
-                    [class.bg-red-100]="isOverdue(note)"
-                    [class.text-red-800]="isOverdue(note)">
+  <!-- Table view -->
+  @if (currentView === 'table' && filteredNotes.length > 0) {
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white rounded-lg overflow-hidden shadow-sm">
+        <thead class="bg-gray-100 text-gray-700">
+          <tr>
+            <th class="py-3 px-4 text-left">Module</th>
+            <th class="py-3 px-4 text-left">Groupe</th>
+            <th class="py-3 px-4 text-left">Professeur</th>
+            <th class="py-3 px-4 text-left">Date du test</th>
+            <th class="py-3 px-4 text-left">Date de dépôt</th>
+            <th class="py-3 px-4 text-left">Statut</th>
+            @if (isStudent) {
+              <th class="py-3 px-4 text-left">Progression</th>
+            }
+            <th class="py-3 px-4 text-left">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (note of filteredNotes; track note.id) {
+            <tr class="border-b border-gray-200 hover:bg-gray-50"
+                [class.bg-green-50]="note.isDeposited"
+                [class.bg-orange-50]="!note.isDeposited && !isOverdue(note)"
+                [class.bg-red-50]="isOverdue(note)">
+              <td class="py-3 px-4">
+                <span class="font-medium text-gray-800">{{ note.subject.label }}</span>
+                @if (note.description) {
+                  <p class="text-xs text-gray-600 mt-1">{{ note.description }}</p>
+                }
+              </td>
+              <td class="py-3 px-4">{{ note.group.name }}</td>
+              <td class="py-3 px-4">{{ note.assignedTeacher.lastName }} {{ note.assignedTeacher.firstName }}</td>
+              <td class="py-3 px-4">{{ note.testDateTime | date:'dd/MM/yyyy' }}</td>
+              <td class="py-3 px-4">{{ note.depositDateTime | date:'dd/MM/yyyy' }}</td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-1 text-xs rounded-full inline-block"
+                      [class.bg-green-100]="note.isDeposited"
+                      [class.text-green-800]="note.isDeposited"
+                      [class.bg-orange-100]="!note.isDeposited && !isOverdue(note)"
+                      [class.text-orange-800]="!note.isDeposited && !isOverdue(note)"
+                      [class.bg-red-100]="isOverdue(note)"
+                      [class.text-red-800]="isOverdue(note)">
                   @if (note.isDeposited) {
                     <i class="fa-solid fa-check-circle mr-1"></i> Rendu
                   } @else if (isDueToday(note)) {
@@ -246,58 +355,38 @@
                     <i class="fa-solid fa-clock mr-1"></i> À rendre dans {{ getRemainingDays(note) }} jour(s)
                   }
                 </span>
-            </div>
-
-            <!-- Remaining time indicator for students -->
-            @if (isStudent && !note.isDeposited) {
-              <div class="mb-3">
-                <div class="w-full bg-gray-200 rounded-full h-2.5">
-                  <div class="h-2.5 rounded-full"
-                       [style.width.%]="getProgressBarWidth(note)"
-                       [class.bg-green-600]="getRemainingDays(note) > 7"
-                       [class.bg-yellow-400]="getRemainingDays(note) <= 7 && getRemainingDays(note) > 2"
-                       [class.bg-orange-500]="getRemainingDays(note) <= 2 && getRemainingDays(note) > 0"
-                       [class.bg-red-600]="getRemainingDays(note) <= 0">
-                  </div>
-                </div>
-                <p class="text-xs text-gray-600 mt-1 text-center">{{ getRemainingTimeText(note) }}</p>
-              </div>
-            }
-
-            <!-- Note details -->
-            <div class="text-sm text-gray-600 mb-2">
-              <p><span class="font-medium">Groupe:</span> {{ note.group.name }}</p>
-              <p><span
-                class="font-medium">Professeur:</span> {{ note.assignedTeacher.lastName }} {{ note.assignedTeacher.firstName }}
-              </p>
-              @if (note.description) {
-                <p class="mt-2"><span class="font-medium">Description:</span> {{ note.description }}</p>
+              </td>
+              @if (isStudent) {
+                <td class="py-3 px-4">
+                  @if (!note.isDeposited) {
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                      <div class="h-2.5 rounded-full"
+                           [style.width.%]="getProgressBarWidth(note)"
+                           [class.bg-green-600]="getRemainingDays(note) > 7"
+                           [class.bg-yellow-400]="getRemainingDays(note) <= 7 && getRemainingDays(note) > 2"
+                           [class.bg-orange-500]="getRemainingDays(note) <= 2 && getRemainingDays(note) > 0"
+                           [class.bg-red-600]="getRemainingDays(note) <= 0">
+                      </div>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1">{{ getRemainingTimeText(note) }}</p>
+                  } @else {
+                    <span class="text-xs text-gray-600">Notes déjà rendues</span>
+                  }
+                </td>
               }
-            </div>
-
-            <!-- Dates -->
-            <div class="flex justify-between text-xs text-gray-500 mt-3 pt-3 border-t border-gray-100">
-              <div>
-                <i class="fa-solid fa-calendar-day mr-1"></i>
-                <span class="font-medium">Date du test:</span> {{ note.testDateTime | date:'dd/MM/yyyy' }}
-              </div>
-              <div>
-                <i class="fa-solid fa-calendar-check mr-1"></i>
-                <span class="font-medium">Date de dépôt:</span> {{ note.depositDateTime | date:'dd/MM/yyyy' }}
-              </div>
-            </div>
-
-            <!-- Tomuss link if available -->
-            @if (note.linkTomuss) {
-              <div class="mt-3 text-right">
-                <a [href]="note.linkTomuss" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm">
-                  <i class="fa-solid fa-external-link-alt mr-1"></i>Voir sur Tomuss
-                </a>
-              </div>
-            }
-          </div>
-        </div>
-      </div>
-    }
-  </div>
+              <td class="py-3 px-4">
+                @if (note.linkTomuss) {
+                  <a [href]="note.linkTomuss" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm">
+                    <i class="fa-solid fa-external-link-alt mr-1"></i>Voir sur Tomuss
+                  </a>
+                } @else {
+                  <span class="text-xs text-gray-400">Aucun lien disponible</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </div>

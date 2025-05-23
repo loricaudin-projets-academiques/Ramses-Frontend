@@ -30,7 +30,6 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
   // Make Math available in the template
   Math = Math;
 
-  // Sorting options
   sortOptions = [
     { id: 'closest', name: 'Date de dépôt (plus proche d\'abord)' },
     { id: 'furthest', name: 'Date de dépôt (plus éloignée d\'abord)' },
@@ -41,10 +40,8 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
   ];
   currentSort = 'closest';
 
-  // Search functionality
   searchTerm = '';
 
-  // View options
   viewOptions = [
     { id: 'timeline', name: 'Timeline', icon: 'fa-stream' },
     { id: 'table', name: 'Tableau', icon: 'fa-table' }
@@ -58,21 +55,20 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     super();
   }
 
-  // Get statistics about the notes
   getStats() {
     const total = this.notes.length;
     const deposited = this.notes.filter(note => note.isDeposited).length;
     const pending = total - deposited;
     const overdue = this.notes.filter(note => this.isOverdue(note)).length;
-    const dueToday = this.notes.filter(note => this.isDueToday(note)).length;
-    const upcoming = pending - overdue - dueToday;
+    const dueThisWeek = this.notes.filter(note => this.isDueThisWeek(note)).length;
+    const upcoming = pending - overdue - dueThisWeek;
 
     return {
       total,
       deposited,
       pending,
       overdue,
-      dueToday,
+      dueThisWeek,
       upcoming
     };
   }
@@ -85,11 +81,9 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
       this.errorMessage = undefined;
       this.user = user;
 
-      // Check if the user is a student
       this.isStudent = user.role === "STUDENT";
 
       if (this.isStudent) {
-        // For students, get their notes
         this.noteService.getStudentNotes().subscribe({
           next: (notes) => {
             this.notes = this.sortNotesByDate(notes);
@@ -104,7 +98,6 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
           }
         });
       } else {
-        // For teachers, get their notes
         this.noteService.getNotesOfTeacher(null).subscribe({
           next: (notes) => {
             this.notes = this.sortNotesByDate(notes);
@@ -122,44 +115,36 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     });
   }
 
-  // Sort notes based on the current sort option
   sortNotesByDate(notes: Note[]): Note[] {
     return [...notes].sort((a, b) => {
       switch (this.currentSort) {
         case 'closest':
-          // Sort by deposit date (closest first)
           const dateA1 = new Date(a.depositDateTime);
           const dateB1 = new Date(b.depositDateTime);
           return dateA1.getTime() - dateB1.getTime();
 
         case 'furthest':
-          // Sort by deposit date (furthest first)
           const dateA2 = new Date(a.depositDateTime);
           const dateB2 = new Date(b.depositDateTime);
           return dateB2.getTime() - dateA2.getTime();
 
         case 'test-date-asc':
-          // Sort by test date (ascending)
           const testDateA1 = new Date(a.testDateTime);
           const testDateB1 = new Date(b.testDateTime);
           return testDateA1.getTime() - testDateB1.getTime();
 
         case 'test-date-desc':
-          // Sort by test date (descending)
           const testDateA2 = new Date(a.testDateTime);
           const testDateB2 = new Date(b.testDateTime);
           return testDateB2.getTime() - testDateA2.getTime();
 
         case 'module-asc':
-          // Sort by module name (A-Z)
           return a.subject.label.localeCompare(b.subject.label);
 
         case 'module-desc':
-          // Sort by module name (Z-A)
           return b.subject.label.localeCompare(a.subject.label);
 
         default:
-          // Default to closest first
           const dateA3 = new Date(a.depositDateTime);
           const dateB3 = new Date(b.depositDateTime);
           return dateA3.getTime() - dateB3.getTime();
@@ -174,14 +159,12 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     }
   }
 
-  // Change the current sort option and re-sort the notes
   setSort(sortId: string): void {
     this.currentSort = sortId;
     this.notes = this.sortNotesByDate(this.notes);
     this.applyFilter();
   }
 
-  // Extract unique modules from notes
   extractModules(): void {
     const moduleMap = new Map<string, string>();
 
@@ -197,9 +180,7 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     ];
   }
 
-  // Apply filter based on current filterStatus, filterModule, and searchTerm
   applyFilter(): void {
-    // First filter by status
     let statusFiltered: Note[] = [];
     switch (this.filterStatus) {
       case 'deposited':
@@ -214,7 +195,6 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
         break;
     }
 
-    // Then filter by module
     let moduleFiltered: Note[] = [];
     if (this.filterModule === 'all') {
       moduleFiltered = statusFiltered;
@@ -224,7 +204,6 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
       );
     }
 
-    // Finally, filter by search term if it exists
     if (this.searchTerm.trim() !== '') {
       const searchTermLower = this.searchTerm.toLowerCase().trim();
       this.filteredNotes = moduleFiltered.filter(note =>
@@ -239,38 +218,32 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     }
   }
 
-  // Handle search input changes
   onSearchChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.searchTerm = input.value;
     this.applyFilter();
   }
 
-  // Change the current view
   setView(viewId: string): void {
     this.currentView = viewId;
   }
 
-  // Change filter status and apply filter
   setFilter(status: 'all' | 'deposited' | 'pending'): void {
     this.filterStatus = status;
     this.applyFilter();
   }
 
-  // Change module filter and apply filter
   setModuleFilter(moduleId: string): void {
     this.filterModule = moduleId;
     this.applyFilter();
   }
 
-  // Check if a note is upcoming (deposit date is in the future)
   isUpcoming(note: Note): boolean {
     const today = new Date();
     const depositDate = new Date(note.depositDateTime);
     return depositDate > today;
   }
 
-  // Check if a note is due today
   isDueToday(note: Note): boolean {
     const today = new Date();
     const depositDate = new Date(note.depositDateTime);
@@ -281,7 +254,42 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     );
   }
 
-  // Check if a note is overdue (deposit date is in the past and not deposited)
+  isDueThisWeek(note: Note): boolean {
+    const today = new Date();
+    const depositDate = new Date(note.depositDateTime);
+
+    if (note.isDeposited) return false;
+
+    // Calculate start of week (Monday) - getDay() returns 0 for Sunday, 1 for Monday, etc.
+    const startOfWeek = new Date(today);
+    const dayOfWeek = today.getDay();
+    const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek; // If Sunday (0), go back 6 days, otherwise calculate days until Monday
+    startOfWeek.setDate(today.getDate() + mondayOffset);
+    startOfWeek.setHours(0, 0, 0, 0);
+
+    const endOfWeek = new Date(startOfWeek);
+    endOfWeek.setDate(startOfWeek.getDate() + 6); // End of week is Sunday
+    endOfWeek.setHours(23, 59, 59, 999);
+
+    // Check if the note is due this week, including weekend days
+    if (depositDate >= startOfWeek && depositDate <= endOfWeek) {
+      return true;
+    }
+
+    // Special case: if the note is overdue but was due on a weekend (Saturday or Sunday) of this week
+    if (this.isOverdue(note)) {
+      const depositDay = depositDate.getDay(); // 0 for Sunday, 6 for Saturday
+      const isWeekend = depositDay === 0 || depositDay === 6; // Check if it's Saturday or Sunday
+
+      // If it's a weekend day and it falls within this week's range
+      if (isWeekend && depositDate >= startOfWeek && depositDate <= endOfWeek) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   isOverdue(note: Note): boolean {
     if (note.isDeposited) return false;
 
@@ -290,22 +298,18 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     return depositDate < today;
   }
 
-  // Calculate remaining days before the deposit date
   getRemainingDays(note: Note): number {
     const today = new Date();
     const depositDate = new Date(note.depositDateTime);
 
-    // If already deposited or past the deposit date, return 0
     if (note.isDeposited || depositDate < today) {
       return 0;
     }
 
-    // Calculate difference in days
     const diffTime = depositDate.getTime() - today.getTime();
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   }
 
-  // Get a human-readable string for the remaining time
   getRemainingTimeText(note: Note): string {
     if (note.isDeposited) {
       return 'Notes déjà rendues';
@@ -325,7 +329,6 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     }
   }
 
-  // Get days late for a note
   getDaysLate(note: Note): number {
     if (note.isDeposited) return 0;
 
@@ -344,13 +347,11 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     this.setModuleFilter(selectedModuleId);
   }
 
-  // Calculate the progress bar width with a maximum of 100%
   getProgressBarWidth(note: Note): number {
     if (note.isDeposited || this.getRemainingDays(note) <= 0) {
       return 100; // Full width for deposited or overdue notes
     }
 
-    // Calculate width as a percentage of 14 days, with a maximum of 100%
     return Math.min((this.getRemainingDays(note) / 14) * 100, 100);
   }
 }
