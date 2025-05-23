@@ -30,6 +30,27 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
   // Make Math available in the template
   Math = Math;
 
+  // Sorting options
+  sortOptions = [
+    { id: 'closest', name: 'Date de dépôt (plus proche d\'abord)' },
+    { id: 'furthest', name: 'Date de dépôt (plus éloignée d\'abord)' },
+    { id: 'test-date-asc', name: 'Date du test (croissant)' },
+    { id: 'test-date-desc', name: 'Date du test (décroissant)' },
+    { id: 'module-asc', name: 'Module (A-Z)' },
+    { id: 'module-desc', name: 'Module (Z-A)' }
+  ];
+  currentSort = 'closest';
+
+  // Search functionality
+  searchTerm = '';
+
+  // View options
+  viewOptions = [
+    { id: 'timeline', name: 'Timeline', icon: 'fa-stream' },
+    { id: 'table', name: 'Tableau', icon: 'fa-table' }
+  ];
+  currentView = 'timeline';
+
   constructor(
     private noteService: NoteService,
     private userService: UserService,
@@ -107,13 +128,63 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     });
   }
 
-  // Sort notes by depositDateTime in ascending order (closest first)
+  // Sort notes based on the current sort option
   sortNotesByDate(notes: Note[]): Note[] {
     return [...notes].sort((a, b) => {
-      const dateA = new Date(a.depositDateTime);
-      const dateB = new Date(b.depositDateTime);
-      return dateA.getTime() - dateB.getTime();
+      switch (this.currentSort) {
+        case 'closest':
+          // Sort by deposit date (closest first)
+          const dateA1 = new Date(a.depositDateTime);
+          const dateB1 = new Date(b.depositDateTime);
+          return dateA1.getTime() - dateB1.getTime();
+
+        case 'furthest':
+          // Sort by deposit date (furthest first)
+          const dateA2 = new Date(a.depositDateTime);
+          const dateB2 = new Date(b.depositDateTime);
+          return dateB2.getTime() - dateA2.getTime();
+
+        case 'test-date-asc':
+          // Sort by test date (ascending)
+          const testDateA1 = new Date(a.testDateTime);
+          const testDateB1 = new Date(b.testDateTime);
+          return testDateA1.getTime() - testDateB1.getTime();
+
+        case 'test-date-desc':
+          // Sort by test date (descending)
+          const testDateA2 = new Date(a.testDateTime);
+          const testDateB2 = new Date(b.testDateTime);
+          return testDateB2.getTime() - testDateA2.getTime();
+
+        case 'module-asc':
+          // Sort by module name (A-Z)
+          return a.subject.label.localeCompare(b.subject.label);
+
+        case 'module-desc':
+          // Sort by module name (Z-A)
+          return b.subject.label.localeCompare(a.subject.label);
+
+        default:
+          // Default to closest first
+          const dateA3 = new Date(a.depositDateTime);
+          const dateB3 = new Date(b.depositDateTime);
+          return dateA3.getTime() - dateB3.getTime();
+      }
     });
+  }
+
+  onSortChange(event: Event): void {
+    const target = event.target as HTMLSelectElement | null;
+    if (target) {
+      this.setSort(target.value);
+    }
+  }
+
+  // Change the current sort option and re-sort the notes
+  setSort(sortId: string): void {
+    this.currentSort = sortId;
+    this.notes = this.sortNotesByDate(this.notes);
+    this.applyFilter();
   }
 
   // Extract unique modules from notes
@@ -132,7 +203,7 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     ];
   }
 
-  // Apply filter based on current filterStatus and filterModule
+  // Apply filter based on current filterStatus, filterModule, and searchTerm
   applyFilter(): void {
     // First filter by status
     let statusFiltered: Note[] = [];
@@ -150,13 +221,40 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     }
 
     // Then filter by module
+    let moduleFiltered: Note[] = [];
     if (this.filterModule === 'all') {
-      this.filteredNotes = statusFiltered;
+      moduleFiltered = statusFiltered;
     } else {
-      this.filteredNotes = statusFiltered.filter(note =>
+      moduleFiltered = statusFiltered.filter(note =>
         note.subject.id.toString() === this.filterModule
       );
     }
+
+    // Finally, filter by search term if it exists
+    if (this.searchTerm.trim() !== '') {
+      const searchTermLower = this.searchTerm.toLowerCase().trim();
+      this.filteredNotes = moduleFiltered.filter(note =>
+        note.subject.label.toLowerCase().includes(searchTermLower) ||
+        note.group.name.toLowerCase().includes(searchTermLower) ||
+        note.assignedTeacher.firstName.toLowerCase().includes(searchTermLower) ||
+        note.assignedTeacher.lastName.toLowerCase().includes(searchTermLower) ||
+        (note.description && note.description.toLowerCase().includes(searchTermLower))
+      );
+    } else {
+      this.filteredNotes = moduleFiltered;
+    }
+  }
+
+  // Handle search input changes
+  onSearchChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.searchTerm = input.value;
+    this.applyFilter();
+  }
+
+  // Change the current view
+  setView(viewId: string): void {
+    this.currentView = viewId;
   }
 
   // Change filter status and apply filter
