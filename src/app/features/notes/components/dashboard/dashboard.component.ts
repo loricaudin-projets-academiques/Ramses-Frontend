@@ -9,6 +9,7 @@ import { filter } from 'rxjs';
 import { UserService } from '../../../users/services/user.service';
 import { User } from '../../../users/models/user';
 import { CommonModule, DatePipe } from '@angular/common';
+import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-modal.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -18,6 +19,7 @@ import { CommonModule, DatePipe } from '@angular/common';
     CommonModule,
     DatePipe,
     RouterLink,
+    ConfirmationModalComponent,
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
@@ -25,6 +27,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 export class DashboardComponent extends AbstractComponent implements OnInit {
   id: number | null = null;
   notes: Note[] = [];
+  filteredNotes: Note[] = [];
   user?: User;
   menuItempsModalAjouter: MenuItem[] = [
     {
@@ -38,6 +41,27 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
       },
     },
   ];
+
+  noteToUpdate: Note | null = null;
+  isConfirmationModalOpen = false;
+
+  sortOptions = [
+    { id: 'module-asc', name: 'Module (A-Z)' },
+    { id: 'module-desc', name: 'Module (Z-A)' },
+    { id: 'test-date-asc', name: 'Date du test (croissant)' },
+    { id: 'test-date-desc', name: 'Date du test (décroissant)' },
+    { id: 'deposit-date-asc', name: 'Date de dépôt (croissant)' },
+    { id: 'deposit-date-desc', name: 'Date de dépôt (décroissant)' }
+  ];
+  currentSort = 'module-asc';
+
+  searchTerm = '';
+
+  viewOptions = [
+    { id: 'module', name: 'Par module', icon: 'fa-th-large' },
+    { id: 'table', name: 'Tableau', icon: 'fa-table' }
+  ];
+  currentView = 'module';
 
   constructor(
     private route: ActivatedRoute,
@@ -85,25 +109,25 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
       this.errorMessage = undefined;
       this.user = user;
 
-      // Check if the user is a student
       this.isStudent = user.role === "STUDENT";
 
       if (this.isStudent) {
-        // For students, fetch their notes
         this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';
         this.noteService.getStudentNotes().subscribe({
           next: (notes) => {
             this.notes = notes;
+            this.filteredNotes = [...notes]; // Initialize filteredNotes
+            this.applyFilter(); // Apply initial filtering and sorting
             this.loading = false;
           },
           error: (error) => {
             this.notes = [];
+            this.filteredNotes = [];
             this.loading = false;
             this.errorMessage = error.error.message;
           }
         });
       } else {
-        // For teachers, fetch their notes
         if (tmpId) {
           this.id = parseInt(tmpId);
           if (isNaN(this.id)) {
@@ -114,11 +138,14 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
         this.noteService.getNotesOfTeacher(this.id).subscribe({
           next: (notes) => {
             this.notes = notes;
+            this.filteredNotes = [...notes]; // Initialize filteredNotes
+            this.applyFilter(); // Apply initial filtering and sorting
             this.loading = false;
             this.errorMessage = undefined;
           },
           error: (error) => {
             this.notes = [];
+            this.filteredNotes = [];
             this.loading = false;
             this.errorMessage = error.error.message;
           }
@@ -127,9 +154,7 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
     });
   }
 
-  // Group notes by module for display
   getGroupedNotes() {
-    // Create a map to group notes by subject
     const moduleMap = new Map();
 
     this.notes.forEach(note => {
@@ -145,7 +170,127 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
       moduleMap.get(note.subject.id).notes.push(note);
     });
 
-    // Convert the map to an array for display
     return Array.from(moduleMap.values());
+  }
+
+  onSearchChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.searchTerm = input.value;
+    this.applyFilter();
+  }
+
+  onSortChange(event: Event): void {
+    const target = event.target as HTMLSelectElement | null;
+    if (target) {
+      this.currentSort = target.value;
+      this.applyFilter();
+    }
+  }
+
+  setView(viewId: string): void {
+    this.currentView = viewId;
+  }
+
+  toggleDepositStatus(note: Note): void {
+    this.noteToUpdate = { ...note };
+
+    this.isConfirmationModalOpen = true;
+  }
+
+  confirmStatusChange(): void {
+    if (!this.noteToUpdate) return;
+
+    this.noteToUpdate.isDeposited = !this.noteToUpdate.isDeposited;
+
+    this.noteService.updateNote(this.noteToUpdate).subscribe({
+      next: (updatedNote) => {
+        const index = this.notes.findIndex(n => n.id === updatedNote.id);
+        if (index !== -1) {
+          this.notes[index] = updatedNote;
+        }
+        this.applyFilter();
+
+        this.isConfirmationModalOpen = false;
+
+        this.showToast(
+          updatedNote.isDeposited
+            ? 'La note a bien été marquée comme déposée'
+            : 'La note a bien été marquée comme non déposée'
+        );
+      },
+      error: (error) => {
+        this.isConfirmationModalOpen = false;
+
+        this.softErrorMessage = `Erreur lors de la mise à jour du statut de dépôt: ${error.error.message}`;
+      }
+    });
+  }
+
+  onCancelModal(): void {
+    this.isConfirmationModalOpen = false;
+    this.noteToUpdate = null;
+  }
+
+  showToast(message: string): void {
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50 transition-opacity duration-500';
+    toast.textContent = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => {
+        document.body.removeChild(toast);
+      }, 500);
+    }, 3000);
+  }
+
+  applyFilter(): void {
+    if (this.searchTerm.trim() !== '') {
+      const searchTermLower = this.searchTerm.toLowerCase().trim();
+      this.filteredNotes = this.notes.filter(note =>
+        note.subject.label.toLowerCase().includes(searchTermLower) ||
+        note.group.name.toLowerCase().includes(searchTermLower) ||
+        note.assignedTeacher.firstName.toLowerCase().includes(searchTermLower) ||
+        note.assignedTeacher.lastName.toLowerCase().includes(searchTermLower) ||
+        (note.description && note.description.toLowerCase().includes(searchTermLower))
+      );
+    } else {
+      this.filteredNotes = [...this.notes];
+    }
+
+    this.filteredNotes.sort((a, b) => {
+      switch (this.currentSort) {
+        case 'module-asc':
+          return a.subject.label.localeCompare(b.subject.label);
+
+        case 'module-desc':
+          return b.subject.label.localeCompare(a.subject.label);
+
+        case 'test-date-asc':
+          const testDateA = new Date(a.testDateTime);
+          const testDateB = new Date(b.testDateTime);
+          return testDateA.getTime() - testDateB.getTime();
+
+        case 'test-date-desc':
+          const testDateA2 = new Date(a.testDateTime);
+          const testDateB2 = new Date(b.testDateTime);
+          return testDateB2.getTime() - testDateA2.getTime();
+
+        case 'deposit-date-asc':
+          const depositDateA = new Date(a.depositDateTime);
+          const depositDateB = new Date(b.depositDateTime);
+          return depositDateA.getTime() - depositDateB.getTime();
+
+        case 'deposit-date-desc':
+          const depositDateA2 = new Date(a.depositDateTime);
+          const depositDateB2 = new Date(b.depositDateTime);
+          return depositDateB2.getTime() - depositDateA2.getTime();
+
+        default:
+          return a.subject.label.localeCompare(b.subject.label);
+      }
+    });
   }
 }

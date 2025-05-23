@@ -56,7 +56,6 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
     private userService: UserService,
   ) {
     super();
-    this.titlePage = '<i class="fa-solid fa-clock-rotate-left"></i> Suivi des rendus';
   }
 
   // Get statistics about the notes
@@ -88,11 +87,6 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
 
       // Check if the user is a student
       this.isStudent = user.role === "STUDENT";
-
-      // Set a different title for students
-      if (this.isStudent) {
-        this.titlePage = '<i class="fa-solid fa-clock-rotate-left"></i> Suivi des délais de rendu des notes';
-      }
 
       if (this.isStudent) {
         // For students, get their notes

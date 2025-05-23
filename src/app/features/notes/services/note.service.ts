@@ -127,4 +127,17 @@ export class NoteService extends BaseapiService {
       return this.http.post(`${this.noteUrl}/studyReport/generate`, formData);
     }
 
-}
+    updateNote(note: Note): Observable<Note> {
+      if (!note.id) {
+        throw new Error('Invalid Note ID');
+      }
+
+      const { id, ...noteWithoutId } = note;
+
+      const url = `${this.noteUrl}/${note.id}`;
+      return this.http.put<Note>(url, noteWithoutId, {
+        headers: this.headers,
+      });
+    }
+
+  }

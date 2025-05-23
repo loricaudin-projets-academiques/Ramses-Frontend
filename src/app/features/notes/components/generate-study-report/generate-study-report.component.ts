@@ -4,12 +4,15 @@ import { NoteService } from '../../services/note.service';
 import { HttpClient } from '@angular/common/http';
 import { saveAs } from 'file-saver';
 import * as xlsx from 'xlsx';
+import { CommonModule } from '@angular/common';
 import { StudentData } from '../../models/studentData';
 
 @Component({
   selector: 'app-generate-study-report',
   standalone: true,
-  imports: [],
+  imports: [
+    CommonModule
+  ],
   templateUrl: './generate-study-report.component.html',
   styleUrl: './generate-study-report.component.css',
 })
@@ -17,6 +20,7 @@ export class GenerateStudyReportComponent extends AbstractComponent {
   selectedFile?: File;
   selectedFileName = '';
   override errorMessage = '';
+  override successMessage = '';
   isGenerating = false;
   isButtonDisabled = true;
   parsedExcelData: StudentData[] = [];
@@ -93,6 +97,7 @@ export class GenerateStudyReportComponent extends AbstractComponent {
     this.parsedExcelData = [];
     this.isGenerating = false;
     this.isButtonDisabled = true;
+    this.errorMessage = '';
 
     const input = document.querySelector('input[type="file"]') as HTMLInputElement;
     if (input) input.value = '';
@@ -106,11 +111,17 @@ export class GenerateStudyReportComponent extends AbstractComponent {
 
     this.isGenerating = true;
     this.errorMessage = '';
+    this.successMessage = '';
 
     this.noteService.generateStudyReport(this.parsedExcelData).subscribe({
       next: (data) => {
         console.log(data);
-        this.resetForm();
+        this.successMessage = 'Les rapports ont été générés avec succès!';
+        this.isGenerating = false;
+        setTimeout(() => {
+          this.resetForm();
+          this.successMessage = '';
+        }, 3000); // Show success message for 3 seconds
       },
       error: (err) => {
         console.error(err);
