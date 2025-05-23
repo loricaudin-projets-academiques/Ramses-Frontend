@@ -1,0 +1,27 @@
+h1 {
+    text-align: center;
+    font-weight: bold;
+    font-size: 32px;
+    margin-top: 1em;
+}
+
+#main-central {
+    width: 90%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 1.5em auto 0 auto;
+}
+
+#edt-choice {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#edt-choice a, #edt-choice button {
+    font-size: 24px;
+    text-align: center;
+    background-color: #FFF0AD;
+    width: 40%;
+}

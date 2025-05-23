@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { RoomService } from './room.service';
+import { AvailabilityService } from './availability.service';
 
-describe('RoomService', () => {
-  let service: RoomService;
+describe('AvailabilityService', () => {
+  let service: AvailabilityService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(RoomService);
+    service = TestBed.inject(AvailabilityService);
   });
 
   it('should be created', () => {

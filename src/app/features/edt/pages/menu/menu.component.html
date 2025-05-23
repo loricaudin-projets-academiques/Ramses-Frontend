@@ -2,9 +2,12 @@
     <div>
         <a [routerLink]="['/edt/edit-edt']">Edit EDT</a>
     </div>
+    @if(isTeacher()){
     <div>
         <a [routerLink]="['/edt/available-teacher']">Available Teacher</a>
     </div>
+    }
+
     <div>
         <a [routerLink]="['/edt/room-monitoring']">Room Monitoring</a>
     </div>

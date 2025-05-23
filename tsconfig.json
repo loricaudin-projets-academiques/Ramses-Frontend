@@ -15,6 +15,7 @@
         "app/shared/*"
       ],
     },
+    "useDefineForClassFields": false,
     "outDir": "./dist/out-tsc",
     "strict": true,
     "noImplicitOverride": true,
@@ -33,7 +34,10 @@
     "module": "ES2022",
     "lib": [
       "ES2022",
-      "dom"
+      "dom",
+      "ES5",
+      "ES6",
+      "DOM.Iterable"
     ]
   },
   "angularCompilerOptions": {
