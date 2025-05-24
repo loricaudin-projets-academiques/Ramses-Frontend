@@ -5,8 +5,10 @@
   <p>{{ lesson?.room?.name }}</p>
   <p>{{ lesson?.startTime | date }}</p>
   <div class="flex gap-1 items-center">
-    <p>{{ lesson?.startTime | date : "H:mm" }}</p>
+    <p>
+      {{ getRealTime(lesson?.startTime) | date : "H:mm" }}
+    </p>
     <p class="text-xl">⮕</p>
-    <p>{{ lesson?.endTime | date : "H:mm" }}</p>
+    <p>{{ getRealTime(lesson?.endTime) | date : "H:mm" }}</p>
   </div>
 </div>
