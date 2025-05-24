@@ -32,7 +32,9 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
   countSa = 0;
   headers: string[] = [
     'Modules'
-  ]
+  ];
+  isTeacher: boolean = false;
+
   constructor(
     private userService: UserService,
     private absenceService: AbsenceService,

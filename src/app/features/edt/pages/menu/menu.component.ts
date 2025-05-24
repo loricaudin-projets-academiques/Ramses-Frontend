@@ -1,7 +1,8 @@
-import { Component, computed } from '@angular/core';
+import { Component, computed, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Role } from 'app/features/users/models/role';
 import { User } from 'app/features/users/models/user';
+import { AccessService } from 'app/features/users/services/access.service';
 import { UserService } from 'app/features/users/services/user.service';
 
 @Component({
@@ -11,14 +12,21 @@ import { UserService } from 'app/features/users/services/user.service';
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.css'
 })
-export class MenuComponent {
+export class MenuComponent implements OnInit {
 
   public user: User | null = this.userService.getCurrentUser()
-  public isTeacher = computed(()=>{
-    return this.user != null && this.user.role == Role.TEACHER;
-  })
+  public isTeacher: boolean = false
 
-  constructor(private userService: UserService
-  ) { }
+  constructor(private userService: UserService, private accessService: AccessService) { }
+
+  ngOnInit(): void {
+    if (this.user) {
+      this.accessService.checkPermission(this.user.id, "A MODIFIER").subscribe({
+        next: (value: boolean) => {
+          this.isTeacher = value
+        }
+      })
+    }
+  }
 
 }
