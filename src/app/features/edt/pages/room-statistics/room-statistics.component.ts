@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import { RoomService } from '../../services/room.service';
+import { RoomService } from '../../services/room/room.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
@@ -12,17 +12,20 @@ import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 
 @Component({
-  selector: 'app-room-monitoring',
+  selector: 'app-room-statistics',
   standalone: true,
-  imports: [CommonModule, FormsModule, FullCalendarModule],
-  templateUrl: './room-monitoring.component.html',
-  styleUrl: './room-monitoring.component.css',
+  imports: [
+    CommonModule,
+    FormsModule,
+    FullCalendarModule,
+  ],
+  templateUrl: './room-statistics.component.html',
+  styleUrl: './room-statistics.component.css'
 })
-export class RoomMonitoringComponent {
-
+export class RoomStatisticsComponent implements OnInit {
   selectedRoom: any;
-  selectedMonth: string = '';
-  selectedWeek: string = '';
+  selectedMonth = '';
+  selectedWeek = '';
   currentUser: any;
 
   events: EventInput[] = [];
@@ -74,6 +77,9 @@ export class RoomMonitoringComponent {
     ).subscribe(user => {
       this.currentUser = user;
     });
+
+    const date: Date = new Date();
+    this.selectedMonth = this.monthNames[date.getMonth()]
   }
 
   onRoomSelect() {
@@ -164,7 +170,6 @@ export class RoomMonitoringComponent {
     const startOfCurrentWeek = addWeeks(startOfFirstWeek, parseInt(week, 10) - 1);
 
     const endOfCurrentWeek = addDays(startOfCurrentWeek, 4);
-
 
     const startDateFormatted = format(startOfCurrentWeek, 'd MMMM');
     const endDateFormatted = format(endOfCurrentWeek, 'd MMMM');

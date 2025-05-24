@@ -1,15 +1,22 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { EditEdtComponent } from '../edit-edt/edit-edt.component';
-import { MenuComponent } from '../menu/menu.component';
+import { EdtComponent } from '../edt/edt.component';
+import { ResourceListsComponent } from '../resource-lists/resource-lists.component';
 
 @Component({
   selector: 'app-main-edt',
   standalone: true,
-  imports: [RouterLink, EditEdtComponent, MenuComponent],
+  imports: [RouterLink, EdtComponent, ResourceListsComponent],
   templateUrl: './main-edt.component.html',
   styleUrl: './main-edt.component.css'
 })
 export class MainEdtComponent {
+
+  editable = false;
+
+  toggleEditable() {
+    console.log(this.editable)
+    this.editable = !this.editable;
+  }
 
 }

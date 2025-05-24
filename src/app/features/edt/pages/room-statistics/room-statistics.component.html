@@ -1,22 +1,4 @@
-<div class="container">
-  <div class="calendar-container">
-    <h2>Suivi des salles</h2>
-
-    <div class="room-selection">
-      <label for="roomSelect">Sélectionnez une salle : </label>
-      <select id="roomSelect" [(ngModel)]="selectedRoom" (change)="onRoomSelect()">
-        @for(room of this.allRooms[0]; track $index){
-          <option [value]="room.resourceId">{{ room.name }}</option>
-        }
-      </select>
-    </div>
-
-    <full-calendar [options]="calendarOptions"></full-calendar>
-
-    
-  </div>
-
-  <div class="stats-container" *ngIf="selectedRoom">
+<div class="stats-container" *ngIf="selectedRoom">
     <h3>Statistiques</h3>
 
     <div class="yearly-stats">
@@ -55,4 +37,3 @@
       </div>
     </div>
   </div>
-</div>
