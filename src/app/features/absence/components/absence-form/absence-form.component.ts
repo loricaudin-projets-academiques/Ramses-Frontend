@@ -14,6 +14,7 @@ import {Option} from "../../../../shared/components/common-form/models/option";
 import { OptionsService } from '../../../../shared/services/options.service';
 import { filter } from 'rxjs';
 import { Router } from '@angular/router';
+import { RolesService } from 'app/features/users/services/roles.service';
 
 
 @Component({
@@ -31,6 +32,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     private optionsService: OptionsService,
     private absenceService: AbsenceService,
     private userService: UserService,
+    private roleService: RolesService,
     private router: Router
   ) {
     super();
@@ -42,7 +44,9 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
 
   // Initialisation des champs pour CommonFormComponent
   async initializeFields() {
-    this.optionsTeacher = await this.optionsService.getUserOptions(Role.TEACHER);
+    const teacherRole = await this.roleService.getRoleByName("Professeur").toPromise();
+    this.optionsTeacher = await this.optionsService.getUserOptions(teacherRole);
+    const optionsRole = await this.roleService.getAllRoles().toPromise();
     this.userService.currentUser$.pipe(
       filter(value => value !== null)
     ).subscribe(user =>  {
@@ -55,16 +59,13 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
         detectChanges: false,
         options:this.optionsTeacher
       });
-      const optionsRole = Object.values(Role).map((role) => ({
-        id: role,
-        name: role,
-      }));
+      
       this.fields.push({
         name: "abs-role",
         type: InputType.Select,
         label: "Role",
         required: true,
-        default: Role.TEACHER,
+        default: teacherRole,
         detectChanges: true,
         options: optionsRole,
       });

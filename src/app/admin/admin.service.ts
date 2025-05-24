@@ -6,7 +6,7 @@ import {Option} from "../shared/components/common-form/models/option";
 import {GroupAdminService} from "./groups/services/group-admin.service";
 import {SecondRoleAdminService} from "./second-role/services/second-role-admin.service";
 import {Semester} from "../features/groups/models/semester";
-import { UserService } from '../features/users/services/user.service';
+import { AccessService } from 'app/features/users/services/access.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,15 +17,21 @@ export class AdminService {
     private router: Router,
     private groupAdminService: GroupAdminService,
     private secondRoleAdminService: SecondRoleAdminService,
-    private userService: UserService
+    private accessService: AccessService
   ) { }
 
 
 
 
   checkPermissions(user:User | null): void {
-    if (!user || user.role != Role.ADMIN) {
-      this.router.navigate(['/']);
+    if (user) {
+      this.accessService.checkPermission(user.id, "A MODIFIER").subscribe({
+        next: (value: boolean) => {
+          if (value === true) {
+            this.router.navigate(['/']);
+          }
+        }
+      })
     }
   }
 
