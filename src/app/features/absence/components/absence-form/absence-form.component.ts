@@ -59,15 +59,6 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
         id: role,
         name: role,
       }));
-      this.fields.push({
-        name: "abs-role",
-        type: InputType.Select,
-        label: "Role",
-        required: true,
-        default: Role.TEACHER,
-        detectChanges: true,
-        options: optionsRole,
-      });
       // Champ texte date abs debut
       this.fields.push({
         name: 'abs-dateD',
@@ -112,7 +103,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
       label: 'Justificatif de l\'absence',
       required: false,
       default: '',
-      detectChanges: false
+      detectChanges: true
     });
 
     // Options pour le champ select
@@ -138,7 +129,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
 
   // Soumission du formulaire
   onSubmit(formGroup: FormGroup): void {
-    if (formGroup.invalid) {
+    /*if (formGroup.invalid) {
       console.error('Le formulaire est invalide. Veuillez vérifier les champs.');
       return;
     }
@@ -163,7 +154,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     
     // Construire un objet conforme au modèle `Absence`
     const absence: Absence = {
-      userId: Number(cleanedValues['id']),
+      userId: cleanedValues['id'],
       dateDebut: new Date(cleanedValues['dateD']),
       dateFin: new Date(cleanedValues['dateF']),  
       justification: cleanedValues['motif'] || null,
@@ -184,10 +175,11 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
         console.error('Erreur lors de l\'ajout de l\'absence :', error);
         alert('Une erreur est survenue : ' + error.message);
       },
-    });
+    });*/
   }   
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+    console.log()
     this.absenceService.onInputChange(event.form, event.input, this.fields);
   }
 }
