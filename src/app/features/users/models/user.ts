@@ -5,16 +5,17 @@ import { Role } from './role';
 export interface User {
   id: string;
   casId: string;
-  lastName: string;
   firstName: string;
+  lastName: string;
+  dateBorn?: Date;
   email: string;
   role: Role;
+  secondRole?: SecondRole;
   createdAt: Date;
   updatedAt: Date;
-  secondRole?: SecondRole;
+  resourceCode?: number;
   group?: Group;
-  dateBorn?: Date;
+  secondGroup?: Group;
   status?: string;
-  resourceCode?:number;
   profileDescription: string;
 }

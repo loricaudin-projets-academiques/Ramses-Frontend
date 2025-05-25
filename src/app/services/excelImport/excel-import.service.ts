@@ -255,7 +255,7 @@ async findYearId(annee: string): Promise<number | null> {
       { header: 'Semestre', key: 'semestre', width: 30 },
     ];
 
-    worksheet.getRow(1).eachCell((cell) => {
+    worksheet.getRow(1).eachCell((cell: any) => {
       cell.font = { bold: true, color: { argb: '000000' } };
       cell.fill = {
         type: 'pattern',
@@ -302,7 +302,7 @@ async findYearId(annee: string): Promise<number | null> {
       };
     }
 
-    workbook.xlsx.writeBuffer().then((buffer) => {
+    workbook.xlsx.writeBuffer().then((buffer: any) => {
       const blob = new Blob([buffer], {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       });
@@ -326,7 +326,7 @@ async findYearId(annee: string): Promise<number | null> {
     ];
 
     // Style de la première ligne (en-têtes)
-    worksheet.getRow(1).eachCell((cell) => {
+    worksheet.getRow(1).eachCell((cell: any) => {
       cell.font = { bold: true, color: { argb: '000000' } };
       cell.fill = {
         type: 'pattern',
@@ -403,7 +403,7 @@ async findYearId(annee: string): Promise<number | null> {
     }
 
     // Génération du fichier Excel
-    workbook.xlsx.writeBuffer().then((buffer) => {
+    workbook.xlsx.writeBuffer().then((buffer: any) => {
       const blob = new Blob([buffer], {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       });
@@ -428,7 +428,7 @@ async findYearId(annee: string): Promise<number | null> {
     ];
 
     // Style de l'en-tête
-    worksheet.getRow(1).eachCell((cell) => {
+    worksheet.getRow(1).eachCell((cell: any) => {
       cell.font = { bold: true, color: { argb: '000000' } };
       cell.fill = {
         type: 'pattern',
@@ -472,7 +472,7 @@ async findYearId(annee: string): Promise<number | null> {
     ];
 
     // Style de l'en-tête
-    worksheet.getRow(1).eachCell((cell) => {
+    worksheet.getRow(1).eachCell((cell: any) => {
       cell.font = { bold: true, color: { argb: '000000' } };
       cell.fill = {
         type: 'pattern',

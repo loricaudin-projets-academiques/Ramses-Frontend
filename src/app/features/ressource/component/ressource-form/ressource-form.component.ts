@@ -7,6 +7,7 @@ import { MaquetteService } from '../../../maquette/service/maquette.service';
 import { Maquette } from '../../../maquette/models/maquette.model'; 
 import { User } from '../../../users/models/user';
 import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
+
 @Component({
   selector: 'app-ressource-form',
   standalone: true,
@@ -31,8 +32,6 @@ export class RessourceFormComponent implements OnInit {
     private route: ActivatedRoute,
     private maquetteService: MaquetteService,
   ) {
- 
-
     this.ressourceForm = this.fb.group({
       code: ['', Validators.required],
       nom: ['', Validators.required],
@@ -75,7 +74,6 @@ export class RessourceFormComponent implements OnInit {
       }
     });
 
-  
     const ressourceId = this.route.snapshot.paramMap.get('ressourceId');
     if (ressourceId) {
       this.isEditing = true;
