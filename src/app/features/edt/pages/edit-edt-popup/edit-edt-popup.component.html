@@ -21,6 +21,7 @@
         </label>
 
         <label id="room" *ngIf="popupData.type != ticketType.DELETE && isRoomInfoVisible == true">
+            <p>Déplacer le cours au {{start_new_lesson| date:'dd/MM/yyyy'}} de {{start_new_lesson| date:'HH:mm'}} à {{end_new_lesson| date:'HH:mm'}}</p>
             Type de salle :
             <select [(ngModel)]="popupData.room_type" (change)="onRoomTypeChange()">
                 @for (roomType of classeTypes; track $index) {
@@ -42,6 +43,7 @@
                 <option *ngFor="let hour of hourChange" [value]="hour.start">{{ hour.start }} - {{ hour.end }}</option>
             </select>
         </label>
+        <p>{{error}}</p>
 
         <div class="popup-actions">
             <button (click)="closePopup()">Annuler</button>

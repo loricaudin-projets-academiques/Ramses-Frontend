@@ -181,7 +181,10 @@ export class EditEdtComponent implements OnInit {
         next: (events) => {
           const colorCache: { [title: string]: string } = {};
           this.events = this.assignEventColors(events);
-          this.events = this.events.map((event) => ({
+          console.log(this.events)
+          this.events = this.events.map((event) => {
+            console.log('salut', event['room'])
+            return{
             id: event.id,
             title: event['courseName'],
             start: event['startTime'],
@@ -192,9 +195,10 @@ export class EditEdtComponent implements OnInit {
                 ? event['teacher'].firstName + ' ' + event['teacher'].lastName
                 : '',
               group: event['group'],
-              teacher: event['teacher']
+              teacher: event['teacher'],
+              roomId: event['room'].id
             },
-          }));
+          }});
           this.calendarOptions.events = [...this.events];
           console.log(this.events);
         },
@@ -216,7 +220,9 @@ export class EditEdtComponent implements OnInit {
       type: TicketType.MOVE,
       hour: info.event.start ? info.event.start.toTimeString().slice(0, 5) : '',
       room_type: RoomType.CLASSROOM,
-      room: info.event.extendedProps?.location || '',
+      room: { name: info.event.extendedProps?.location || '',
+                id: info.event.extendedProps?.roomId
+      } as Room,
       group: info.event.extendedProps?.group,
       teacher: info.event.extendedProps?.teacher,
       day: info.event.start
