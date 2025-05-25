@@ -1,13 +1,9 @@
 <app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
-  @if (currentUser) {
-    <section class="flex p-3 gap-12 justify-center">
-      <div class="w-96 h-[760px]">
-        <app-edt [editable]="false" [isDay]="true" [height]="740"></app-edt>
-      </div>
-
-      <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md flex justify-center align-top w-full">
-        <app-template-table [headers]="headers" class="w-full">
-          <tr>
+  <section>
+    <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-300 rounded-lg shadow-md flex justify-center align-top w-full">
+      <app-template-table [headers]="headers" class="w-full">
+        <tbody>
+          <tr *ngIf="currentUser">
             <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
               Stage/Alternance
             </td>
@@ -35,7 +31,7 @@
               </div>
             </td>
           </tr>
-          @if (currentUser.role == Role.TEACHER || currentUser.role == Role.ADMIN) {
+          @if (currentUser && (currentUser.role == Role.TEACHER || currentUser.role == Role.ADMIN)) {
             <tr>
               <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
                 Notes
@@ -51,8 +47,8 @@
               </td>
             </tr>
           }
-        </app-template-table>
-      </div>
-    </section>
-  }
+        </tbody>
+      </app-template-table>
+    </div>
+  </section>
 </app-common-component>

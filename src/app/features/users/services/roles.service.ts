@@ -1,7 +1,5 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { firstValueFrom, Observable } from 'rxjs';
-import { User } from '../models/user';
+import { Observable } from 'rxjs';
 import { BaseapiService } from '@shared/services/baseapi.service';
 import { UserService } from './user.service';
 import { Role } from '../models/role';
@@ -16,40 +14,69 @@ export class RolesService extends BaseapiService{
     super();
   }
 
-  getAllRoles(): Observable<string>{
-    return this.http.get<string>(`${this.apiUrl}`);
+  getAllRoles(): Observable<Role[]>{
+    return this.http.get<Role[]>(`${this.apiUrl}/`, {
+      headers: this.headers,
+    });
   }
 
-  getAllRolesByUserId(userId: string){
-    // TODO retourne une liste de tout les role d'un user
-    return null;
+  getAllRolesByUserId(userId: string): Observable<Role[]>{
+    return this.http.get<Role[]>(`${this.apiUrl}/user/${userId}`, {
+      headers:this.headers
+    });
   }
 
-  getAllAccesByRoleId(roleId: number){
-    // TODO retourne une liste de tout les Access associé à un role
-    return null;
+  getRoleById(id: number): Observable<Role> {
+    return this.http.get<Role>(`${this.apiUrl}/id/${id}`, {
+      headers: this.headers,
+    });
   }
 
-  getAllAccessByUserId(userId: string){
-    // TODO retourne une liste de tout les Access associé à un utilisateur
-    return null;
+  getRoleByName(name: string):Observable<Role> {
+    return this.http.get<Role>(`${this.apiUrl}/name/${name}`, {
+      headers: this.headers,
+    });
   }
 
-  getRoleByName(name: string) {
-    
+  createRole(name: string) {
+    this.http.post(`${this.apiUrl}/add/${name}`, {
+      headers: this.headers,
+    });
   }
 
-  async hasRole(roleName: string): Promise<boolean> {
-      /* const user: User | null = this.userService.getCurrentUser();
-      if (user != null) {
-        const roleList = await firstValueFrom(this.http.get<Role[]>(`${this.apiUrl}/`))
-        for(let r of roleList) {
-          if (r === roleList) {
-            return true;
-          }
-        }
-      } 
-      return false; */
-      return true;
-    }
+  updateRole(id: number, name: string) {
+    this.http.put(`${this.apiUrl}/${id}/update/${name}`, {
+      headers: this.headers,
+    });
+  }
+
+  deleteRole(id: number) {
+    this.http.delete(`${this.apiUrl}/${id}/delete`, {
+      headers: this.headers,
+    });
+  }
+
+  addAccessAtRole(accessId: number, roleId: number ) {
+    this.http.put(`${this.apiUrl}/${roleId}/add/relation/access/${accessId}`, {
+      headers: this.headers,
+    })
+  }
+
+  deleteAccessAtRole(accessId: number, roleId: number) {
+    this.http.put(`${this.apiUrl}/${roleId}/delete/relation/access/${accessId}`, {
+      headers: this.headers,
+    })
+  }
+
+  addUserAtRole(userId: string, roleId: number ) {
+    this.http.put(`${this.apiUrl}/${roleId}/add/relation/user/${userId}`, {
+      headers: this.headers,
+    })
+  }
+
+  deleteUserAtRole(userId: string, roleId: number ) {
+    this.http.put(`${this.apiUrl}/${roleId}/delete/relation/user/${userId}`, {
+      headers: this.headers,
+    })
+  }
 }
