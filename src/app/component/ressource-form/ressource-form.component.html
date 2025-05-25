@@ -7,8 +7,9 @@
       <form [formGroup]="ressourceForm" (ngSubmit)="onSubmit()" class="space-y-4">
         <!-- Code -->
         <div>
-          <label class="block text-sm font-medium text-gray-700">Code</label>
+          <label for="code" class="block text-sm font-medium text-gray-700">Code</label>
           <input 
+            id="code"
             type="text" 
             formControlName="code"
             placeholder="R3.01"
@@ -18,8 +19,9 @@
   
         <!-- Nom -->
         <div>
-          <label class="block text-sm font-medium text-gray-700">Nom</label>
+          <label for="nom" class="block text-sm font-medium text-gray-700">Nom</label>
           <input 
+            id="nom"
             type="text" 
             formControlName="nom"
             placeholder="Nom de la ressource"
@@ -29,8 +31,9 @@
   
         <!-- Description -->
         <div>
-          <label class="block text-sm font-medium text-gray-700">Description</label>
+          <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
           <textarea 
+            id="description"
             formControlName="description"
             rows="3"
             class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
@@ -40,8 +43,9 @@
         <!-- Heures -->
         <div class="grid grid-cols-3 gap-4">
           <div>
-            <label class="block text-sm font-medium text-gray-700">Heures CM</label>
+            <label for="heuresCM" class="block text-sm font-medium text-gray-700">Heures CM</label>
             <input 
+              id="heuresCM"
               type="number" 
               formControlName="heuresCM"
               min="0"
@@ -50,8 +54,9 @@
           </div>
   
           <div>
-            <label class="block text-sm font-medium text-gray-700">Heures TD</label>
+            <label for="heuresTD" class="block text-sm font-medium text-gray-700">Heures TD</label>
             <input 
+              id="heuresTD"
               type="number" 
               formControlName="heuresTD"
               min="0"
@@ -60,8 +65,9 @@
           </div>
   
           <div>
-            <label class="block text-sm font-medium text-gray-700">Heures TP</label>
+            <label for="heuresTP" class="block text-sm font-medium text-gray-700">Heures TP</label>
             <input 
+              id="heuresTP"
               type="number" 
               formControlName="heuresTP"
               min="0"
