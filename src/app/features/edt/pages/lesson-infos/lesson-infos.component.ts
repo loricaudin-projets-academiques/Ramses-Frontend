@@ -11,4 +11,13 @@ import { DatePipe } from '@angular/common';
 })
 export class LessonInfosComponent {
   @Input({ required: true }) lesson: Lesson | undefined;
+
+  getRealTime(date?: Date): Date | null {
+    if (date) {
+      date.setHours(date.getHours() - 2);
+      return date;
+    } else {
+      return null;
+    }
+  }
 }
