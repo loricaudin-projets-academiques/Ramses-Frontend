@@ -73,7 +73,7 @@ export class NoteAdminService extends BaseapiService {
    * @param noteId The ID of the note to send a reminder for
    */
   sendNoteReminder(noteId: number): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/reminder/note/${noteId}`, {}, {
+    return this.http.post<any>(`${this.baseUrl}/notes-reminder/note/${noteId}`, {}, {
       headers: this.headers
     });
   }
