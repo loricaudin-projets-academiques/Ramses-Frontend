@@ -56,9 +56,22 @@
         class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
       >
         <i class="fa-solid fa-chart-bar mr-2"></i>
-        Statistiques des notes
+        Statistiques des notes administrateur
       </a>
     </li>
+
+    <!-- Admin Dashboard - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/admin-dashboard"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-clipboard-list mr-2"></i>
+        Tableau de bord administrateur
+      </a>
+    </li>
+
     <!-- Semester End Date Management - visible to admin only -->
     <li *ngIf="isAdmin">
       <a
@@ -70,5 +83,7 @@
         Dates limites de rendu des notes
       </a>
     </li>
+
+
   </ul>
 </nav>

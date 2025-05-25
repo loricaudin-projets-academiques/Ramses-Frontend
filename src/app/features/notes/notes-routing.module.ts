@@ -9,6 +9,7 @@ import { NoteAddComponent } from './components/note-add/note-add.component';
 import { NoteTrackingComponent } from './components/note-tracking/note-tracking.component';
 import { NoteStatisticsComponent } from './components/note-statistics/note-statistics.component';
 import { SemesterEndDateComponent } from './components/semester-end-date/semester-end-date.component';
+import { NotesAdminDashboardComponent } from './components/notes-admin-dashboard/notes-admin-dashboard.component';
 import { adminGuard } from '@core/guards/admin.guard';
 
 const routes: Routes = [
@@ -23,6 +24,7 @@ const routes: Routes = [
       { path: 'studyReport', component: GenerateStudyReportComponent },
       { path: 'statistics', component: NoteStatisticsComponent },
       { path: 'semester-end-date', component: SemesterEndDateComponent, canActivate: [adminGuard] },
+      { path: 'admin-dashboard', component: NotesAdminDashboardComponent, canActivate: [adminGuard] },
     ]
   },
 ];

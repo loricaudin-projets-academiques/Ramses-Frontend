@@ -68,6 +68,16 @@ export class NoteAdminService extends BaseapiService {
     });
   }
 
+  /**
+   * Sends a reminder email for a specific note
+   * @param noteId The ID of the note to send a reminder for
+   */
+  sendNoteReminder(noteId: number): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/reminder/note/${noteId}`, {}, {
+      headers: this.headers
+    });
+  }
+
   async resetInputs(form: FormGroup, fields: Field[]): Promise<{
     optionsTeachers: Option[],
     groupOptions: Option[],
