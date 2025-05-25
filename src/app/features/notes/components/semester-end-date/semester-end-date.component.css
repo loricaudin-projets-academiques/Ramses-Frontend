@@ -1,0 +1,44 @@
+.container {
+  max-width: 1200px;
+}
+
+input[type="date"] {
+  min-width: 200px;
+}
+
+.date-display {
+  padding: 8px;
+  border-radius: 6px;
+  background-color: rgba(219, 234, 254, 0.3);
+  transition: all 0.3s ease;
+}
+
+.date-display:hover {
+  background-color: rgba(219, 234, 254, 0.5);
+}
+
+.no-date-display {
+  padding: 8px;
+  border-radius: 6px;
+  border-left: 3px solid #3b82f6;
+  background-color: rgba(243, 244, 246, 0.5);
+}
+
+details {
+  margin-top: 8px;
+}
+
+summary {
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+summary:hover {
+  background-color: rgba(219, 234, 254, 0.5);
+}
+
+details[open] summary {
+  margin-bottom: 8px;
+}

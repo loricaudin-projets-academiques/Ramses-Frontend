@@ -12,6 +12,11 @@ import { Note } from '../../models/note';
 export class ConfirmationModalComponent {
   @Input() isOpen = false;
   @Input() note: Note | null = null;
+  @Input() title = 'Confirmation';
+  @Input() message = 'Êtes-vous sûr de vouloir effectuer cette action ?';
+  @Input() detailMessage = '';
+  @Input() confirmButtonText = 'Confirmer';
+  @Input() cancelButtonText = 'Annuler';
   @Output() confirm = new EventEmitter<void>();
   @Output() cancel = new EventEmitter<void>();
 

@@ -8,6 +8,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { NoteService } from '../../services/note.service';
 import { CommonModule } from '@angular/common';
 import { User } from '../../../users/models/user';
+import { Group } from '../../../groups/models/group';
 
 @Component({
   selector: 'app-form-note',
@@ -28,6 +29,9 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
 
   form!: FormGroup;
   depositDateError = false;
+  testDateDeadlineError = false;
+  depositDateDeadlineError = false;
+  selectedGroup: Group | null = null;
 
   constructor(
     private noteService: NoteService,
@@ -41,7 +45,19 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
     const input = event.input as HTMLInputElement;
 
     if (input.name === 'note-groupId' && input.value) {
-      this.noteService.onInputChange(event.form, input, this.fields, this.optionsSubject);
+      this.testDateDeadlineError = false;
+      this.depositDateDeadlineError = false;
+
+      const groupId = parseInt(input.value);
+      this.noteService.groupService.getGroupById(groupId).subscribe({
+        next: group => {
+          this.selectedGroup = group;
+
+          this.validateDatesAgainstDeadline();
+
+          this.noteService.onInputChange(event.form, input, this.fields, this.optionsSubject);
+        }
+      });
 
       setTimeout(() => {
         if (this.fields.length > 1 && this.fields[1].options) {
@@ -53,6 +69,8 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
     if (input.name === 'note-testDateTime' && input.value) {
       const testDate = new Date(input.value);
 
+      this.validateTestDateAgainstDeadline(testDate);
+
       const depositDate = new Date(testDate);
       depositDate.setDate(depositDate.getDate() + 14); // Add 14 days
 
@@ -61,6 +79,8 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
       const depositDateInput = event.form.get('note-depositDateTime');
       if (depositDateInput) {
         depositDateInput.setValue(depositDateStr);
+
+        this.validateDepositDateAgainstDeadline(depositDate);
       }
 
       this.depositDateError = false;
@@ -79,6 +99,8 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
           this.depositDateError = false;
         }
       }
+
+      this.validateDepositDateAgainstDeadline(depositDate);
     }
   }
 
@@ -179,12 +201,15 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
     this.subjectOptions = [];
 
     this.depositDateError = false;
+    this.testDateDeadlineError = false;
+    this.depositDateDeadlineError = false;
+    this.selectedGroup = null;
 
     this.optionsGroup = await this.optionsService.getGroupOptions();
   }
 
   onSubmit(form: FormGroup) {
-    if (form.valid && !this.depositDateError) {
+    if (form.valid && !this.depositDateError && !this.testDateDeadlineError && !this.depositDateDeadlineError) {
       const testDateValue = form.get('note-testDateTime')?.value;
       const depositDateValue = form.get('note-depositDateTime')?.value;
 
@@ -241,6 +266,10 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
       }
     } else if (this.depositDateError) {
       this.errorMessage.emit('La date de dépôt ne peut pas être antérieure à la date du contrôle');
+    } else if (this.testDateDeadlineError) {
+      this.errorMessage.emit('La date du test ne peut pas être après la date limite de rendu des notes');
+    } else if (this.depositDateDeadlineError) {
+      this.errorMessage.emit('La date de dépôt ne peut pas être après la date limite de rendu des notes');
     } else {
       this.errorMessage.emit('Veuillez remplir tous les champs obligatoires');
     }
@@ -249,6 +278,15 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
   async ngOnInit() {
     if (this.note) {
       this.submitValue = 'Modifier';
+
+      if (this.note.group && this.note.group.id) {
+        this.noteService.groupService.getGroupById(this.note.group.id).subscribe({
+          next: group => {
+            this.selectedGroup = group;
+            this.validateDatesAgainstDeadline();
+          }
+        });
+      }
     } else {
       this.submitValue = 'Ajouter';
     }
@@ -273,6 +311,53 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
       if (depositDate < testDate) {
         this.depositDateError = true;
       }
+    }
+  }
+
+  private validateDatesAgainstDeadline() {
+    const testDateValue = this.form.get('note-testDateTime')?.value;
+    const depositDateValue = this.form.get('note-depositDateTime')?.value;
+
+    if (testDateValue) {
+      this.validateTestDateAgainstDeadline(new Date(testDateValue));
+    }
+
+    if (depositDateValue) {
+      this.validateDepositDateAgainstDeadline(new Date(depositDateValue));
+    }
+  }
+
+  private validateTestDateAgainstDeadline(testDate: Date) {
+    if (this.selectedGroup && this.selectedGroup.notesDeadline) {
+      const deadlineDate = new Date(this.selectedGroup.notesDeadline);
+
+      testDate.setHours(0, 0, 0, 0);
+      deadlineDate.setHours(0, 0, 0, 0);
+
+      if (testDate > deadlineDate) {
+        this.testDateDeadlineError = true;
+      } else {
+        this.testDateDeadlineError = false;
+      }
+    } else {
+      this.testDateDeadlineError = false;
+    }
+  }
+
+  private validateDepositDateAgainstDeadline(depositDate: Date) {
+    if (this.selectedGroup && this.selectedGroup.notesDeadline) {
+      const deadlineDate = new Date(this.selectedGroup.notesDeadline);
+
+      depositDate.setHours(0, 0, 0, 0);
+      deadlineDate.setHours(0, 0, 0, 0);
+
+      if (depositDate > deadlineDate) {
+        this.depositDateDeadlineError = true;
+      } else {
+        this.depositDateDeadlineError = false;
+      }
+    } else {
+      this.depositDateDeadlineError = false;
     }
   }
 }

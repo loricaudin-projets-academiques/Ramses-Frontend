@@ -16,7 +16,7 @@ export class NoteService extends BaseapiService {
 
   constructor(
     private optionsService: OptionsService,
-    private groupService: GroupService,
+    public groupService: GroupService,
   ) {
     super();
   }

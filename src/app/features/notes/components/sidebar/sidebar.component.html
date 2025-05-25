@@ -59,5 +59,16 @@
         Statistiques des notes
       </a>
     </li>
+    <!-- Semester End Date Management - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/semester-end-date"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-calendar-check mr-2"></i>
+        Dates limites de rendu des notes
+      </a>
+    </li>
   </ul>
 </nav>
