@@ -33,8 +33,11 @@ export class NoteStatisticsComponent implements OnInit {
       totalNotes: number,
       depositedNotes: number,
       depositRate: number
-    }[]
+    }[],
+    isExpanded: boolean
   }[] = [];
+
+  expandedGroups = new Set<number | undefined>();
 
   constructor(
     private noteAdminService: NoteAdminService,
@@ -97,17 +100,37 @@ export class NoteStatisticsComponent implements OnInit {
         };
       });
 
+      const isExpanded = this.expandedGroups.has(group.id);
+
       this.groupStats.push({
         groupId: group.id,
         groupName: group.name,
         totalNotes,
         depositedNotes,
         depositRate,
-        teacherStats
+        teacherStats,
+        isExpanded
       });
     });
 
     this.groupStats.sort((a, b) => a.depositRate - b.depositRate);
+  }
+
+  /**
+   * Toggle the expanded state of a group
+   * @param groupId The ID of the group to toggle
+   */
+  toggleExpand(groupId: number | undefined): void {
+    if (this.expandedGroups.has(groupId)) {
+      this.expandedGroups.delete(groupId);
+    } else {
+      this.expandedGroups.add(groupId);
+    }
+
+    const groupStat = this.groupStats.find(stat => stat.groupId === groupId);
+    if (groupStat) {
+      groupStat.isExpanded = this.expandedGroups.has(groupId);
+    }
   }
 
   formatNumber(value: number): string {

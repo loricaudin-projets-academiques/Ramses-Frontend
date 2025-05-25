@@ -25,7 +25,7 @@
       </p>
 
       <p *ngIf="note && !detailMessage" class="text-sm text-gray-600 mb-6">
-        {{ note?.isDeposited ? 'La note sera marquée comme non déposée.' : 'La note sera marquée comme déposée.' }}
+        {{ note.isDeposited ? 'La note sera marquée comme non déposée.' : 'La note sera marquée comme déposée.' }}
       </p>
 
       <p *ngIf="detailMessage" class="text-sm text-gray-600 mb-6">
