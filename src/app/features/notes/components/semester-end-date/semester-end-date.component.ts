@@ -6,6 +6,7 @@ import { GroupAdminService } from '../../../../admin/groups/services/group-admin
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-modal.component';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-semester-end-date',
@@ -21,9 +22,25 @@ import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-m
 })
 export class SemesterEndDateComponent implements OnInit {
   groups: Group[] = [];
+  filteredGroups: Group[] = [];
   loading = false;
   errorMessage?: string;
   successMessage?: string;
+
+  sortOptions = [
+    { id: 'name-asc', name: 'Nom du groupe (A-Z)' },
+    { id: 'name-desc', name: 'Nom du groupe (Z-A)' },
+    { id: 'semester-asc', name: 'Semestre (A-Z)' },
+    { id: 'semester-desc', name: 'Semestre (Z-A)' },
+    { id: 'deadline-asc', name: 'Date limite (croissant)' },
+    { id: 'deadline-desc', name: 'Date limite (décroissant)' }
+  ];
+  currentSort = 'name-asc';
+  searchTerm = '';
+
+  dateFilterEnabled = false;
+  dateFilterValue = '';
+  dateFilterType = 'before';
 
   isConfirmationModalOpen = false;
   groupToUpdate: Group | null = null;
@@ -49,6 +66,8 @@ export class SemesterEndDateComponent implements OnInit {
     this.groupAdminService.getAllGroups().subscribe(
       groups => {
         this.groups = groups;
+        this.filteredGroups = [...groups];
+        this.applyFilter();
         this.loading = false;
       },
       error => {
@@ -57,6 +76,110 @@ export class SemesterEndDateComponent implements OnInit {
         console.error('Erreur lors du chargement des groupes:', error);
       }
     );
+  }
+
+  onSearchChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.searchTerm = input.value;
+    this.applyFilter();
+  }
+
+  onSortChange(event: Event): void {
+    const target = event.target as HTMLSelectElement | null;
+    if (target) {
+      this.currentSort = target.value;
+      this.applyFilter();
+    }
+  }
+
+  onDateFilterChange(event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    if (target) {
+      this.dateFilterValue = target.value;
+      this.applyFilter();
+    }
+  }
+
+  onDateFilterTypeChange(event: Event): void {
+    const target = event.target as HTMLSelectElement | null;
+    if (target) {
+      this.dateFilterType = target.value;
+      this.applyFilter();
+    }
+  }
+
+  toggleDateFilter(): void {
+    this.dateFilterEnabled = !this.dateFilterEnabled;
+    this.applyFilter();
+  }
+
+  applyFilter(): void {
+    if (this.searchTerm.trim() !== '') {
+      const searchTermLower = this.searchTerm.toLowerCase().trim();
+      this.filteredGroups = this.groups.filter(group =>
+        group.name.toLowerCase().includes(searchTermLower) ||
+        group.semester.toLowerCase().includes(searchTermLower)
+      );
+    } else {
+      this.filteredGroups = [...this.groups];
+    }
+
+    if (this.dateFilterEnabled && this.dateFilterValue) {
+      const filterDate = new Date(this.dateFilterValue);
+      filterDate.setHours(0, 0, 0, 0);
+
+      this.filteredGroups = this.filteredGroups.filter(group => {
+        if (!group.notesDeadline) {
+          return this.dateFilterType === 'after';
+        }
+
+        const deadlineDate = new Date(group.notesDeadline);
+        deadlineDate.setHours(0, 0, 0, 0);
+
+        if (this.dateFilterType === 'before') {
+          return deadlineDate <= filterDate;
+        } else {
+          return deadlineDate >= filterDate;
+        }
+      });
+    }
+
+    this.filteredGroups.sort((a, b) => {
+      switch (this.currentSort) {
+        case 'name-asc':
+          return a.name.localeCompare(b.name);
+
+        case 'name-desc':
+          return b.name.localeCompare(a.name);
+
+        case 'semester-asc':
+          return a.semester.localeCompare(b.semester);
+
+        case 'semester-desc':
+          return b.semester.localeCompare(a.semester);
+
+        case 'deadline-asc':
+          if (!a.notesDeadline && !b.notesDeadline) return 0;
+          if (!a.notesDeadline) return 1;
+          if (!b.notesDeadline) return -1;
+
+          const dateA = new Date(a.notesDeadline);
+          const dateB = new Date(b.notesDeadline);
+          return dateA.getTime() - dateB.getTime();
+
+        case 'deadline-desc':
+          if (!a.notesDeadline && !b.notesDeadline) return 0;
+          if (!a.notesDeadline) return 1;
+          if (!b.notesDeadline) return -1;
+
+          const dateA2 = new Date(a.notesDeadline);
+          const dateB2 = new Date(b.notesDeadline);
+          return dateB2.getTime() - dateA2.getTime();
+
+        default:
+          return a.name.localeCompare(b.name);
+      }
+    });
   }
 
   updateNotesDeadline(group: Group, event: Event): void {
@@ -88,6 +211,7 @@ export class SemesterEndDateComponent implements OnInit {
         const index = this.groups.findIndex(g => g.id === updatedGroup.id);
         if (index !== -1) {
           this.groups[index] = updatedGroup;
+          this.applyFilter();
         }
         this.successMessage = `Date limite de rendu des notes mise à jour pour le groupe ${updatedGroup.name}`;
         setTimeout(() => {
