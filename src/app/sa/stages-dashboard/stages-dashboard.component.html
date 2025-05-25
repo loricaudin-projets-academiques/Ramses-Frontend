@@ -15,6 +15,9 @@
     <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['liste-offres']">
       <h3>Voir les offres</h3>
     </button>
+    <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['contract']">
+      <h3>Voir les contrats</h3>
+    </button>
     @if (currentUser?.role == Role.ADMIN) {
       <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['gerer-offres']">
         <h3>Gérer les candidatures</h3>
