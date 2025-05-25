@@ -70,9 +70,6 @@
         <a class="text-red-500 hover:underline" href="javascript:void(0);" (click)="deleteUser(user.id)">
           Supprimer
         </a>
-        <a class="text-green-500 hover:underline" [routerLink]="['/admin/user', user.id, 'chat']">
-          Chat ({{getNbMessageNotView(user.id)}})
-        </a>
       </div>
     </td>
   </tr>

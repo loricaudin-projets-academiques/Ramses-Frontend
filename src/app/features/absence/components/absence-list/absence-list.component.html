@@ -9,7 +9,6 @@
       <p>Nombre d'absences injustifiés: {{ nbAbsencesInjustifies }} </p>
     </div>
 
-    @if (user.role == "ADMIN") {
     <div class="flex flex-row gap-2">
       <button 
         [routerLink]="['/absences/new']" 
@@ -38,7 +37,6 @@
         Supprimer
       </button>
     </div>
-  }
   </div>
 
   <!-- Spinner de chargement -->

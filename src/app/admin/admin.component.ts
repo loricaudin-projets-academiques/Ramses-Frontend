@@ -43,11 +43,6 @@ export class AdminComponent extends AdminAbstractComponent implements OnInit {
       side: true,
     },
     {
-      name: 'Gestion deuxième rôle',
-      link: '/admin/second-roles',
-      side: true,
-    },
-    {
       name: 'Gestion notes',
       link: '/admin/notes',
       side: true,
