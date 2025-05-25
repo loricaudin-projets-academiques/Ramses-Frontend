@@ -24,8 +24,8 @@
       </div>
       <div class="bg-white p-3 rounded-lg shadow-sm flex flex-col items-center text-center">
         <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-lg mb-2">3</div>
-        <h3 class="font-medium text-gray-800 mb-1">Générez les rapports</h3>
-        <p class="text-gray-600 text-xs">Cliquez sur le bouton "Générer les rapports" et attendez que le traitement soit terminé.</p>
+        <h3 class="font-medium text-gray-800 mb-1">Téléchargez ou envoyez</h3>
+        <p class="text-gray-600 text-xs">Cliquez sur "Générer les rapports" pour télécharger un fichier ZIP ou utilisez "Envoyer par email" si vous préférez.</p>
       </div>
     </div>
   </div>
@@ -66,18 +66,35 @@
     </div>
   }
 
-  <button
-    class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl shadow hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
-    [disabled]="isButtonDisabled || isGenerating"
-    (click)="generateReport()"
-  >
-    @if (isGenerating) {
-      <div class="flex items-center justify-center">
-        <div class="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white mr-3"></div>
-        <span>Génération en cours...</span>
-      </div>
-    } @else {
-      <i class="fas fa-file-pdf mr-2"></i> Générer les rapports
-    }
-  </button>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <button
+      class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl shadow hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+      [disabled]="isButtonDisabled || isGenerating"
+      (click)="generateReport()"
+    >
+      @if (isGenerating) {
+        <div class="flex items-center justify-center">
+          <div class="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white mr-3"></div>
+          <span>Génération en cours...</span>
+        </div>
+      } @else {
+        <i class="fas fa-download mr-2"></i> Télécharger les rapports
+      }
+    </button>
+
+    <button
+      class="w-full bg-green-600 text-white font-semibold py-3 rounded-xl shadow hover:bg-green-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+      [disabled]="isButtonDisabled || isGenerating"
+      (click)="sendReportsByEmail()"
+    >
+      @if (isGenerating) {
+        <div class="flex items-center justify-center">
+          <div class="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white mr-3"></div>
+          <span>Envoi en cours...</span>
+        </div>
+      } @else {
+        <i class="fas fa-envelope mr-2"></i> Envoyer par email
+      }
+    </button>
+  </div>
 </div>

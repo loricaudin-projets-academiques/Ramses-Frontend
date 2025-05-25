@@ -113,10 +113,54 @@ export class GenerateStudyReportComponent extends AbstractComponent {
     this.errorMessage = '';
     this.successMessage = '';
 
-    this.noteService.generateStudyReport(this.parsedExcelData).subscribe({
+    this.noteService.generateStudyReportForDownload(this.parsedExcelData).subscribe({
+      next: (response) => {
+        const contentDisposition = response.headers.get('content-disposition');
+        let filename = 'study_reports.zip';
+
+        if (contentDisposition) {
+          const filenameMatch = contentDisposition.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+          if (filenameMatch && filenameMatch[1]) {
+            filename = filenameMatch[1].replace(/['"]/g, '');
+          }
+        }
+
+        const blob = response.body;
+        if (blob) {
+          saveAs(blob, filename);
+          this.successMessage = 'Les rapports ont été téléchargés avec succès!';
+        } else {
+          this.errorMessage = 'Erreur: Aucune donnée reçue.';
+        }
+
+        this.isGenerating = false;
+        setTimeout(() => {
+          this.resetForm();
+          this.successMessage = '';
+        }, 3000);
+      },
+      error: (err) => {
+        console.error(err);
+        this.errorMessage = 'Erreur lors de la génération des rapports.';
+        this.isGenerating = false;
+      },
+    });
+  }
+
+  sendReportsByEmail(): void {
+    if (!this.parsedExcelData.length) {
+      this.errorMessage = 'Les données Excel sont vides ou non valides.';
+      return;
+    }
+
+    this.isGenerating = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.noteService.generateStudyReportByEmail(this.parsedExcelData).subscribe({
       next: (data) => {
         console.log(data);
-        this.successMessage = 'Les rapports ont été générés avec succès!';
+        this.successMessage = 'Les rapports ont été envoyés par email avec succès!';
         this.isGenerating = false;
         setTimeout(() => {
           this.resetForm();
@@ -125,7 +169,7 @@ export class GenerateStudyReportComponent extends AbstractComponent {
       },
       error: (err) => {
         console.error(err);
-        this.errorMessage = 'Erreur lors de la génération des rapports.';
+        this.errorMessage = 'Erreur lors de l\'envoi des rapports par email.';
         this.isGenerating = false;
       },
     });

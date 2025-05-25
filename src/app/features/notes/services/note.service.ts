@@ -123,8 +123,15 @@ export class NoteService extends BaseapiService {
     }
   }
 
-    generateStudyReport(formData: StudentData[]) {
-      return this.http.post(`${this.noteUrl}/studyReport/generate`, formData);
+    generateStudyReportByEmail(formData: StudentData[]) {
+      return this.http.post(`${this.noteUrl}/studyReport/generate/mail`, formData);
+    }
+
+    generateStudyReportForDownload(formData: StudentData[]) {
+      return this.http.post(`${this.noteUrl}/studyReport/generate/download`, formData, {
+        responseType: 'blob',
+        observe: 'response'
+      });
     }
 
     updateNote(note: Note): Observable<Note> {
