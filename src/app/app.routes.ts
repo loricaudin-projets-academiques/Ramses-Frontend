@@ -22,6 +22,7 @@ import { AdminValidateSessionsComponent } from './features/schedule/admin-valida
 import { MainEdtComponent } from './features/edt/pages/main-edt/main-edt.component';
 import { PageAccessDeniedComponent } from '@shared/components/page-access-denied/page-access-denied.component';
 import { PageInternalServerErrorComponent } from '@shared/components/page-internal-server-error/page-internal-server-error.component';
+import { AuthBlockGuard } from '@core/guards/auth-block.guard';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -29,6 +30,11 @@ export const routes: Routes = [
     path: "notes",
     loadChildren: ()=> import('./features/notes/notes-routing.module').then((m) => m.NotesRoutingModule),
     canActivate: [notesGuard],
+  },
+  {
+    path: "mail",
+    loadChildren: () => import('./features/mail/mail-routing.module').then((m) => m.MailRoutingModule),
+    canActivate: [AuthBlockGuard],
   },
   {
     path: "admin",
