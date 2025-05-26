@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AbsenceService } from '../../service/absence.service';
-import { Absence } from '../../models/absence.model';
+import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
 import { UserService } from '../../../users/services/user.service';
@@ -10,6 +10,9 @@ import { filter } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
+import { Access } from 'app/features/users/models/access.enum';
+import { AccessService } from 'app/features/users/services/access.service';
+import { Role } from 'app/features/users/models/role';
 
 interface FilterCriteria {
   id: string;
@@ -35,7 +38,7 @@ export class AbsenceListComponent implements OnInit {
   loading = false;
   error: string | null = null;
   user !: User;
-  protected readonly Role = Role;
+  protected readonly role: Role | undefined;
   nbAbsencesInjustifies: number = 0;
 
   filters: FilterCriteria[] = [];
@@ -55,6 +58,7 @@ export class AbsenceListComponent implements OnInit {
   constructor(
     private absenceService: AbsenceService,
     private userService: UserService,
+    public accessService: AccessService,
     private dialog: MatDialog
   ) { }
 
