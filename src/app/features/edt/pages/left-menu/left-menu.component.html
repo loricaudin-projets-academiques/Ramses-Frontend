@@ -1,0 +1,23 @@
+<div class="container">
+    <div class="menu">
+        <div class="content">
+            <a [routerLink]="['/edt/edit-edt']">Edit EDT</a>
+        </div>
+        <div class="content">
+            <a [routerLink]="['/edt/available-teacher']">Available Teacher</a>
+        </div>
+        <div class="title">
+            <h2>Admin</h2>
+        </div>
+        <div class="content">
+            <a [routerLink]="['/edt/stats']">Statistiques</a>
+        </div>
+        <div class="content">
+            <a [routerLink]="['/edt/tickets']">Gestion des tickets</a>
+        </div>
+        <div class="content">
+            <a [routerLink]="['/edt/admin-availability']"> Availability</a>
+        </div>
+    </div>
+    <router-outlet></router-outlet>
+</div>

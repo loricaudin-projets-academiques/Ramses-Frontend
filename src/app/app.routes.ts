@@ -30,6 +30,7 @@ import { AdminAvailabilityComponent } from './features/edt/pages/admin-availabil
 import { TicketsPageComponent } from './features/edt/pages/tickets-page/tickets-page.component';
 import { StatsComponent } from './features/edt/pages/stats/stats.component';
 import { RoomStatisticsComponent } from './features/edt/pages/room-statistics/room-statistics.component';
+import { LeftMenuComponent } from './features/edt/pages/left-menu/left-menu.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -66,6 +67,7 @@ export const routes: Routes = [
   },
   {
     path: 'edt',
+    component: LeftMenuComponent,
     children: [
       {
         path: 'available-teacher',
