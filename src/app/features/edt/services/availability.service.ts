@@ -32,7 +32,7 @@ export class AvailabilityService extends BaseapiService {
       );
     } else {
       return firstValueFrom(
-        this.http.get(`${this.baseUrl}${this.prefix}/teacher/${userId}`, {
+        this.http.get(`${this.baseUrl}${this.prefix}/teacher/?userId=${userId}`, {
           headers: this.headers,
         })
       );

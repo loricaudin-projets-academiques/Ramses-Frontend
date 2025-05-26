@@ -47,7 +47,7 @@ export class RessourceEditComponent implements OnInit {
       this.isEditing = true;
       this.loadRessource(+id);
     }
-    this.userService.getUsersByRole('TEACHER').subscribe({
+    this.userService.getUsersByRole('Professeur').subscribe({
       next: (data) => {
         this.teachers = data;
       },

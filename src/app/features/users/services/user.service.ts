@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, map, Observable, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, first, firstValueFrom, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { AuthService } from '../../../core/services/auth.service';
 import { BaseapiService } from '../../../shared/services/baseapi.service';
 import { User } from '../models/user';
+import { RoleService } from './roles.service';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +11,8 @@ import { User } from '../models/user';
 export class UserService extends BaseapiService {
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   currentUser$ = this.currentUserSubject.asObservable();
-  constructor() {
+  constructor(    private roleService: RoleService
+) {
     super();
   }
   private userUrl = this.baseUrl + '/user';
@@ -56,9 +58,17 @@ export class UserService extends BaseapiService {
     });
   }
 
-  getUsersByRole(role: string): Observable<User[]> {
-    
-    return this.http.get<User[]>(`${this.userUrl}/${role}`);
-  }
+getUsersByRole(role: string): Observable<User[]> {
+  return this.roleService.getRoleByName(role).pipe(
+    map(res => res.id),
+    // Utilise switchMap pour chaîner l'appel HTTP
+    switchMap(roleId => this.http.get<User[]>(`${this.userUrl}/role/${roleId}`)),
+    catchError(err => {
+      // Gère l'erreur et retourne un observable vide
+      console.error(err);
+      return of([]);
+    })
+  );
+}
 }
 

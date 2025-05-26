@@ -26,7 +26,7 @@ export class AdminValidateSessionsComponent implements OnInit {
 
   ngOnInit(): void {
  
-    this.userService.getUsersByRole('TEACHER').subscribe({
+    this.userService.getUsersByRole('Professeur').subscribe({
       next: (data) => this.professors = data,
       error: (err) => console.error("Erreur lors de la récupération des enseignants", err)
     });

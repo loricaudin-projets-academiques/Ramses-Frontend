@@ -2,7 +2,7 @@
 <div class="availability-container">
   <div class="filter">
     <select [(ngModel)]="selectedTeacherId" (change)="reload()">
-      <option [value]="">-- Choisir un enseignant --</option>
+      <option value="">-- Choisir un enseignant --</option>
       @for (teacher of teachers(); track teacher.id) {
         <option [value]="teacher.id">
           {{ teacher.firstName }} {{ teacher.lastName }}
@@ -53,7 +53,7 @@
   [ngClass]="{
     'high-level': rowNode.node.data[day + '_' + time] === 'HIGH',
     'medium-level': rowNode.node.data[day + '_' + time] === 'MEDIUM',
-    'low-level': rowNode.node.data[day + '_' + time] === '-'
+    'low-level': rowNode.node.data[day + '_' + time] === 'LOW'
   }"
 >
   {{
