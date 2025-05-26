@@ -22,7 +22,7 @@ import { UserService } from '../../../users/services/user.service';
 export class NoteEditComponent extends AbstractComponent implements OnInit {
   note: Note | undefined;
   user!: User;
-  id: number | null = null;
+  id: string | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -71,12 +71,7 @@ export class NoteEditComponent extends AbstractComponent implements OnInit {
 
       const noteId = this.route.snapshot.paramMap.get('id');
       if (noteId) {
-        this.id = parseInt(noteId);
-        if (isNaN(this.id)) {
-          this.id = null;
-          this.errorMessage = 'Mauvais ID';
-          this.loading = false;
-        }
+        this.id = noteId;
       }
       const noteDetailsObservable = this.noteService.getNoteDetails(this.id);
       if (noteDetailsObservable) {

@@ -62,7 +62,7 @@ export class ExtensionRequestComponent extends AbstractComponent implements OnIn
     if (noteId && !isNaN(Number(noteId))) {
       this.hasNoteId = true;
       this.loading = true;
-      this.noteService.getNoteDetails(Number(noteId)).subscribe({
+      this.noteService.getNoteDetails(noteId).subscribe({
         next: (note) => {
           if (note) {
             this.selectedNote = note;
@@ -154,7 +154,7 @@ export class ExtensionRequestComponent extends AbstractComponent implements OnIn
 
   onNoteSelect(event: Event): void {
     const selectElement = event.target as HTMLSelectElement;
-    const noteId = Number(selectElement.value);
+    const noteId = selectElement.value;
 
     this.dateError = false;
 

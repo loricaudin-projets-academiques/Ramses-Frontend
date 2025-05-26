@@ -5,8 +5,9 @@ import { NoteService } from '../../services/note.service';
 import { TableNoteComponent } from '../table/table-note.component';
 import { AbstractComponent } from '@shared/components/common-component/abstract/abstract.component';
 import { MenuItem } from '@shared/models/menu-item';
-import { filter } from 'rxjs';
+import { filter, switchMap } from 'rxjs';
 import { UserService } from '../../../users/services/user.service';
+import { RoleService } from '../../../users/services/roles.service';
 import { User } from '../../../users/models/user';
 import { CommonModule, DatePipe } from '@angular/common';
 import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-modal.component';
@@ -15,7 +16,6 @@ import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-m
   selector: 'app-dashboard',
   standalone: true,
   imports: [
-    TableNoteComponent,
     CommonModule,
     DatePipe,
     RouterLink,
@@ -25,7 +25,7 @@ import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-m
   styleUrl: './dashboard.component.css',
 })
 export class DashboardComponent extends AbstractComponent implements OnInit {
-  id: number | null = null;
+  id: string | null = null;
   notes: Note[] = [];
   filteredNotes: Note[] = [];
   user?: User;
@@ -68,6 +68,7 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
     private noteService: NoteService,
     private router: Router,
     private userService: UserService,
+    private roleService: RoleService,
   ) {
     super();
     this.menuItems = [
@@ -103,13 +104,16 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
   ngOnInit(): void {
     this.userService.currentUser$.pipe(
       filter(user => user !== null),
-    ).subscribe(user => {
+      switchMap(user => {
+        this.user = user;
+        return this.roleService.getAllRolesByUserId(user.id);
+      })
+    ).subscribe(roles => {
       const tmpId = this.route.snapshot.paramMap.get('id');
       this.loading = true;
       this.errorMessage = undefined;
-      this.user = user;
 
-      this.isStudent = user.role === "STUDENT";
+      this.isStudent = roles.some(role => role.name === "STUDENT");
 
       if (this.isStudent) {
         this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';
@@ -129,8 +133,8 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
         });
       } else {
         if (tmpId) {
-          this.id = parseInt(tmpId);
-          if (isNaN(this.id)) {
+          this.id = tmpId;
+          if (!this.id) {
             this.id = null;
             this.router.navigate(['/notes']);
           }

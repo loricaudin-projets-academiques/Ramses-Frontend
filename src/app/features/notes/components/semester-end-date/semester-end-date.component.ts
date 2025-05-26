@@ -4,7 +4,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Group } from '../../../groups/models/group';
 import { GroupAdminService } from '../../../../admin/groups/services/group-admin.service';
 import { UserService } from '../../../users/services/user.service';
-import { filter } from 'rxjs';
+import { RoleService } from '../../../users/services/roles.service';
+import { filter, switchMap } from 'rxjs';
 import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-modal.component';
 import { DatePipe } from '@angular/common';
 
@@ -50,15 +51,19 @@ export class SemesterEndDateComponent implements OnInit {
 
   constructor(
     private groupAdminService: GroupAdminService,
-    private userService: UserService
+    private userService: UserService,
+    private roleService: RoleService
   ) {}
 
   ngOnInit(): void {
     this.loading = true;
     this.userService.currentUser$.pipe(
-      filter(user => user !== null && user.role === 'ADMIN')
-    ).subscribe(user => {
-      this.loadGroups();
+      filter(user => user !== null),
+      switchMap(user => this.roleService.getAllRolesByUserId(user.id))
+    ).subscribe(roles => {
+      if (roles.some(role => role.name === 'ADMIN')) {
+        this.loadGroups();
+      }
     });
   }
 

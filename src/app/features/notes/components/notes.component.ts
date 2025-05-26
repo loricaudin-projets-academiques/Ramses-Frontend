@@ -7,8 +7,9 @@ import { TableNoteComponent } from './table/table-note.component';
 import { AbstractComponent } from '@shared/components/common-component/abstract/abstract.component';
 import { FormNoteComponent } from './form/form-note.component';
 import { MenuItem } from '@shared/models/menu-item';
-import { filter } from 'rxjs';
+import { filter, switchMap } from 'rxjs';
 import { UserService } from '../../users/services/user.service';
+import { RoleService } from '../../users/services/roles.service';
 import { User } from '../../users/models/user';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { StudentNotesComponent } from './student-notes/student-notes.component';
@@ -40,6 +41,7 @@ export class NotesComponent extends AbstractComponent implements OnInit {
     private route: ActivatedRoute,
     private noteService: NoteService,
     private userService: UserService,
+    private roleService: RoleService,
   ) {
     super();
     this.menuItems = [
@@ -56,13 +58,15 @@ export class NotesComponent extends AbstractComponent implements OnInit {
   ngOnInit(): void {
     this.userService.currentUser$.pipe(
       filter(user => user !== null),
-    ).subscribe(user => {
-      this.loading = true;
-      this.errorMessage = undefined;
-      this.user = user;
-
+      switchMap(user => {
+        this.loading = true;
+        this.errorMessage = undefined;
+        this.user = user;
+        return this.roleService.getAllRolesByUserId(user.id);
+      })
+    ).subscribe(roles => {
       // Vérifier si l'utilisateur est un étudiant
-      this.isStudent = user.role === "STUDENT";
+      this.isStudent = roles.some(role => role.name === "STUDENT");
 
       if (this.isStudent) {
         // Pour les étudiants, pas besoin de bouton d'ajout
@@ -83,10 +87,7 @@ export class NotesComponent extends AbstractComponent implements OnInit {
         this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';
         const tmpId = this.route.snapshot.paramMap.get('id');
         if (tmpId) {
-          this.id = parseInt(tmpId);
-          if (isNaN(this.id)) {
-            this.id = null;
-          }
+          this.id = tmpId;
         }
 
         this.noteService.getNotesOfTeacher(this.id).subscribe({

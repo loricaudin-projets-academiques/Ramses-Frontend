@@ -18,7 +18,7 @@ import {AbstractComponent} from "../../../../shared/components/common-component/
 })
 export class NoteDetailsComponent extends AbstractComponent implements OnInit {
   note: Note | undefined;
-  id: number | null = null;
+  id: string | null = null;
   editing: boolean = false;
   constructor(
     private route: ActivatedRoute,
@@ -58,12 +58,7 @@ export class NoteDetailsComponent extends AbstractComponent implements OnInit {
 
     const noteId = this.route.snapshot.paramMap.get('id');
     if (noteId) {
-      this.id = parseInt(noteId);
-      if (isNaN(this.id)) {
-        this.id = null;
-        this.errorMessage = 'Mauvais ID';
-        this.loading = false;
-      }
+      this.id = noteId;
     }
     const noteDetailsObservable = this.noteService.getNoteDetails(this.id);
     if (noteDetailsObservable) {

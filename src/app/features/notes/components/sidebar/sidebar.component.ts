@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { UserService } from '../../../users/services/user.service';
-import { filter } from 'rxjs';
+import { RoleService } from '../../../users/services/roles.service';
+import { filter, switchMap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -21,16 +22,17 @@ export class SidebarComponent implements OnInit {
   isStaff = false;
   isAdmin = false;
 
-  constructor(private userService: UserService) {}
+  constructor(private userService: UserService, private roleService: RoleService) {}
 
   ngOnInit(): void {
     this.userService.currentUser$.pipe(
       filter(user => user !== null),
-    ).subscribe(user => {
-      this.isStudent = user.role === "STUDENT";
-      this.isTeacher = user.role === "TEACHER";
-      this.isStaff = user.role === "STAFF";
-      this.isAdmin = user.role === "ADMIN";
+      switchMap(user => this.roleService.getAllRolesByUserId(user.id))
+    ).subscribe(roles => {
+      this.isStudent = roles.some(role => role.name === "STUDENT");
+      this.isTeacher = roles.some(role => role.name === "TEACHER");
+      this.isStaff = roles.some(role => role.name === "STAFF");
+      this.isAdmin = roles.some(role => role.name === "ADMIN");
     });
   }
 }

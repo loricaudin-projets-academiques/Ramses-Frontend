@@ -8,6 +8,8 @@ import { FormControl, FormGroup, NgModel, ReactiveFormsModule, Validators } from
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../../core/services/auth.service';
 import { UserService } from '../../../users/services/user.service';
+import { RoleService } from '../../../users/services/roles.service';
+import { filter, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-note',
@@ -38,7 +40,8 @@ export class NoteComponent implements OnInit {
     private noteService: NoteService,
     private router: Router,
     private authService: AuthService,
-    private userService: UserService
+    private userService: UserService,
+    private roleService: RoleService
   ) {
   }
 
@@ -57,10 +60,11 @@ export class NoteComponent implements OnInit {
   }
 
   checkUserRole(): void {
-    this.userService.currentUser$.subscribe(user => {
-      if (user) {
-        this.isTeacherOrAdmin = user.role === Role.TEACHER || user.role === Role.ADMIN;
-      }
+    this.userService.currentUser$.pipe(
+      filter(user => user !== null),
+      switchMap(user => this.roleService.getAllRolesByUserId(user.id))
+    ).subscribe(roles => {
+      this.isTeacherOrAdmin = roles.some(role => role.name === "TEACHER" || role.name === "ADMIN");
     });
   }
 
@@ -100,7 +104,7 @@ export class NoteComponent implements OnInit {
         isDeposited: this.noteEditFormGroup.value.estDepose,
       };
 
-      this.noteService.editNoteDetails(this.note.id, updatedNote).subscribe({
+      this.noteService.editNoteDetails(String(this.note.id), updatedNote).subscribe({
         next: (response) => {
           console.log('Informations changées avec succès:', response);
           // Update the note with the response data

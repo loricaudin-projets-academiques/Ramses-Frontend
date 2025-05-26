@@ -3,8 +3,9 @@ import { NoteService } from '../../services/note.service';
 import { Note } from '../../models/note';
 import { CommonModule, DatePipe } from '@angular/common';
 import { UserService } from '../../../users/services/user.service';
+import { RoleService } from '../../../users/services/roles.service';
 import { User } from '../../../users/models/user';
-import { filter } from 'rxjs';
+import { filter, switchMap } from 'rxjs';
 import { CommonComponentComponent } from '@shared/components/common-component/common-component.component';
 import { AbstractComponent } from '@shared/components/common-component/abstract/abstract.component';
 
@@ -51,6 +52,7 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
   constructor(
     private noteService: NoteService,
     private userService: UserService,
+    private roleService: RoleService,
   ) {
     super();
   }
@@ -76,12 +78,14 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
   ngOnInit(): void {
     this.userService.currentUser$.pipe(
       filter(user => user !== null),
-    ).subscribe(user => {
-      this.loading = true;
-      this.errorMessage = undefined;
-      this.user = user;
-
-      this.isStudent = user.role === "STUDENT";
+      switchMap(user => {
+        this.user = user;
+        this.loading = true;
+        this.errorMessage = undefined;
+        return this.roleService.getAllRolesByUserId(user.id);
+      })
+    ).subscribe(roles => {
+      this.isStudent = roles.some(role => role.name === "STUDENT");
 
       if (this.isStudent) {
         this.noteService.getStudentNotes().subscribe({

@@ -29,7 +29,7 @@ export class NoteStatisticsComponent implements OnInit {
     depositedNotes: number,
     depositRate: number,
     teacherStats: {
-      teacherId: number,
+      teacherId: string,
       teacherName: string,
       totalNotes: number,
       depositedNotes: number,

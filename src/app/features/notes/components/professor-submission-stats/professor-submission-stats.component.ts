@@ -33,7 +33,7 @@ export class ProfessorSubmissionStatsComponent implements OnInit {
   error = '';
 
   professorStats: ProfessorStats[] = [];
-  expandedProfessors = new Set<number>();
+  expandedProfessors = new Set<string>();
 
   globalStats = {
     totalProfessors: 0,
@@ -74,7 +74,7 @@ export class ProfessorSubmissionStatsComponent implements OnInit {
     this.professorStats = [];
 
     // Group notes by professor
-    const professorMap = new Map<number, Note[]>();
+    const professorMap = new Map<string, Note[]>();
 
     this.notes.forEach(note => {
       const professorId = note.assignedTeacher.id;
@@ -168,7 +168,7 @@ export class ProfessorSubmissionStatsComponent implements OnInit {
     }
   }
 
-  toggleExpand(professorId: number): void {
+  toggleExpand(professorId: string): void {
     if (this.expandedProfessors.has(professorId)) {
       this.expandedProfessors.delete(professorId);
     } else {

@@ -23,7 +23,7 @@ export class NoteService extends BaseapiService {
 
   private noteUrl = this.baseUrl + '/notes';
 
-  editNoteDetails(id: number, updatedNote: Partial<Note>): Observable<Note> {
+  editNoteDetails(id: string, updatedNote: Partial<Note>): Observable<Note> {
     if (!id) {
       throw new Error('Invalid Note ID');
     }
@@ -49,7 +49,7 @@ export class NoteService extends BaseapiService {
     }
   }
 
-  getNoteDetails(id: number | null): Observable<Note> {
+  getNoteDetails(id: string | null): Observable<Note> {
     if (id) {
       return this.http.get<Note>(`${this.noteUrl}/${id}/details`, {
         headers: this.headers,
