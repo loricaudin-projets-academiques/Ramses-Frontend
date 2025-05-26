@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {
   EmailTemplate,
@@ -9,14 +8,20 @@ import {
   ScheduleEmailTemplateDto,
   ScheduleMinutesEmailTemplateDto
 } from '../models/email-template.model';
+import { OptionsService } from '@shared/services/options.service';
+import { BaseapiService } from '@shared/services/baseapi.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class EmailTemplateService {
-  private apiUrl = '/api/email-templates';
+export class EmailTemplateService extends BaseapiService {
+  private apiUrl = this.baseUrl + '/email-templates';
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private optionsService: OptionsService,
+  ) {
+    super();
+  }
 
   // Get all email templates
   getAllTemplates(): Observable<EmailTemplate[]> {
