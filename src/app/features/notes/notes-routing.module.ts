@@ -13,6 +13,7 @@ import { NotesAdminDashboardComponent } from './components/notes-admin-dashboard
 import { ProfessorSubmissionStatsComponent } from './components/professor-submission-stats/professor-submission-stats.component';
 import { ExtensionRequestComponent } from './components/extension-request/extension-request.component';
 import { ExtensionApprovalComponent } from './components/extension-approval/extension-approval.component';
+import { ExtensionHistoryComponent } from './components/extension-history/extension-history.component';
 import { adminGuard } from '@core/guards/admin.guard';
 import { teacherAdminGuard } from '@core/guards/teacher-admin.guard';
 
@@ -33,6 +34,7 @@ const routes: Routes = [
       { path: 'extension-request', component: ExtensionRequestComponent, canActivate: [teacherAdminGuard] },
       { path: ':id/extension-request', component: ExtensionRequestComponent, canActivate: [teacherAdminGuard] },
       { path: 'extension-approval', component: ExtensionApprovalComponent, canActivate: [adminGuard] },
+      { path: 'extension-history', component: ExtensionHistoryComponent, canActivate: [teacherAdminGuard] },
     ]
   },
 ];

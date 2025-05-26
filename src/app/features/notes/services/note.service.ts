@@ -176,4 +176,10 @@ export class NoteService extends BaseapiService {
       });
     }
 
+    getExtensionRequestsByTeacher(teacherId: string): Observable<any[]> {
+      return this.http.get<any[]>(`${this.noteUrl}/extension-requests/teacher/${teacherId}`, {
+        headers: this.headers,
+      });
+    }
+
   }

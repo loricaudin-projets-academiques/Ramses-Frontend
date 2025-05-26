@@ -108,6 +108,18 @@
       </a>
     </li>
 
+    <!-- Extension History - visible to teachers and admin -->
+    <li *ngIf="isTeacher || isAdmin">
+      <a
+        routerLink="/notes/extension-history"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-history mr-2"></i>
+        Historique des extensions
+      </a>
+    </li>
+
     <!-- Extension Approval - visible to admin only -->
     <li *ngIf="isAdmin">
       <a
