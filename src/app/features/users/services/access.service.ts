@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { UserService } from './user.service';
 import { BaseapiService } from '@shared/services/baseapi.service';
-import { Access } from '../models/access';
+import { Access } from '../models/access.model';
 import { Observable } from 'rxjs';
 
 @Injectable({

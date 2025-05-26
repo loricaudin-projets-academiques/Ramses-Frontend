@@ -8,7 +8,7 @@ import {Option} from "../../../shared/components/common-form/models/option";
 import {OptionsService} from "../../../shared/services/options.service";
 import {Role} from "../../../features/users/models/role";
 import {GroupService} from "../../../features/groups/services/group.service";
-import { RolesService } from 'app/features/users/services/roles.service';
+import { RoleService } from 'app/features/users/services/roles.service';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +24,7 @@ export class NoteAdminService extends BaseapiService implements OnInit {
   constructor(
     private optionsService: OptionsService,
     private groupService: GroupService,
-    private roleService: RolesService
+    private roleService: RoleService
   ) {
     super();
   }

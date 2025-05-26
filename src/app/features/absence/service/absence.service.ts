@@ -7,7 +7,7 @@ import { Field } from '../../../shared/components/common-form/models/field';
 import { Role } from '../../users/models/role';
 import { OptionsService } from '../../../shared/services/options.service';
 import { BaseapiService } from '../../../shared/services/baseapi.service';
-import { RolesService } from 'app/features/users/services/roles.service';
+import { RoleService } from 'app/features/users/services/roles.service';
 
 
 @Injectable({
@@ -21,7 +21,7 @@ export class AbsenceService extends BaseapiService implements OnInit {
   staffRole: Role | undefined;
 
   constructor(
-    private roleService: RolesService,
+    private roleService: RoleService,
     private optionsService: OptionsService,
   ) {super(); }
 
@@ -105,22 +105,22 @@ export class AbsenceService extends BaseapiService implements OnInit {
       case "abs-role":
         if (input.value.toLowerCase() === this.teacherRole?.name.toLowerCase()) {
         
-          this.optionsService.getUserOptions(this.teacherRole).then((options) => {
+          this.optionsService.getUserOptions().then((options) => {
             fields[0].options = options;
           });
         } 
         if (input.value.toLowerCase() === this.teacherRole?.name.toLowerCase()){
-          this.optionsService.getUserOptions(this.teacherRole).then((options) => {
+          this.optionsService.getUserOptions().then((options) => {
             fields[0].options = options; 
           });
         }
         if (input.value.toLowerCase() === this.adminRole?.name.toLowerCase()){
-          this.optionsService.getUserOptions(this.adminRole).then((options) => {
+          this.optionsService.getUserOptions().then((options) => {
             fields[0].options = options; 
           });
         }
         if (input.value.toLowerCase() === this.staffRole?.name.toLowerCase()){
-          this.optionsService.getUserOptions(this.staffRole).then((options) => {
+          this.optionsService.getUserOptions().then((options) => {
             fields[0].options = options; 
           });
         }

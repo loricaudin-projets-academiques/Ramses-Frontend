@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbsenceService } from '../../service/absence.service';
-import { Absence, AbsenceStatus } from '../../models/absence.model';
+import { Absence } from '../../models/absence.model';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
-import { Role } from '../../../users/models/role';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
+import { AccessService } from 'app/features/users/services/access.service';
 
 @Component({
   selector: 'app-absence-list',
@@ -19,11 +19,11 @@ export class AbsenceListComponent implements OnInit {
   loading = false;
   error: string | null = null;
   user !: User;
-  protected readonly Role = Role;
 
   constructor(
     private absenceService: AbsenceService,
-    private userService : UserService
+    private userService: UserService,
+    public accessService: AccessService,
   ) {}
 
   ngOnInit(): void {
@@ -31,11 +31,14 @@ export class AbsenceListComponent implements OnInit {
       filter(user => user !== null)
     ).subscribe(user => {
       this.user = user;
-      if (this.user.role !== 'ADMIN') {
-        this.loadAbsencesByUser(this.user.id);
-      } else {
-        this.loadAbsences();
-      }
+      // Admin
+      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
+        if (!hasAccess) {
+          this.loadAbsencesByUser(this.user.id);
+        } else {
+          this.loadAbsences();
+        }
+      });
     });
   }
   

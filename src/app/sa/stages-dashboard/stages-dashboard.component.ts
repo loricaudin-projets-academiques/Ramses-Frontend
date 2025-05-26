@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { User } from '../../features/users/models/user';
-import { Role } from '../../features/users/models/role';
+import { AccessService } from 'app/features/users/services/access.service';
 
 @Component({
   selector: 'app-stages-dashboard',
@@ -13,5 +13,7 @@ import { Role } from '../../features/users/models/role';
 })
 export class StagesDashboardComponent {
   @Input() currentUser: User | null = null;
-  protected readonly Role = Role;
+  constructor(
+    public accessService: AccessService
+  ) { }
 }

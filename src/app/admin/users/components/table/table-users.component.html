@@ -11,22 +11,11 @@
         <td class="px-6 py-4">
           {{ user.email }}
         </td>
-        <td class="px-6 py-4 text-left">
+        <!-- <td class="px-6 py-4 text-left">
           <div>
             <span><strong>Principal:</strong> {{ user.role | titlecase }}</span>
           </div>
-          @if (user.secondRole) {
-            <div>
-              <span>
-                <strong>Second: </strong>
-                <a class="text-blue-500 hover:underline"
-                   [routerLink]="['/admin/second-role', user.secondRole.id, 'show']">
-                  {{ user.secondRole.name | titlecase }}
-                </a>
-              </span>
-            </div>
-          }
-        </td>
+        </td> -->
         <td class="px-6 py-4">
           @if (user.group) {
             <a class="text-blue-500 hover:underline"

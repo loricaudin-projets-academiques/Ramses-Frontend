@@ -14,7 +14,7 @@ import {Option} from "../../../../shared/components/common-form/models/option";
 import { OptionsService } from '../../../../shared/services/options.service';
 import { filter } from 'rxjs';
 import { Router } from '@angular/router';
-import { RolesService } from 'app/features/users/services/roles.service';
+import { RoleService } from 'app/features/users/services/roles.service';
 
 
 @Component({
@@ -32,7 +32,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     private optionsService: OptionsService,
     private absenceService: AbsenceService,
     private userService: UserService,
-    private roleService: RolesService,
+    private roleService: RoleService,
     private router: Router
   ) {
     super();

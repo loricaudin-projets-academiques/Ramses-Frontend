@@ -3,7 +3,7 @@
     <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-300 rounded-lg shadow-md flex justify-center align-top w-full">
       <app-template-table [headers]="headers" class="w-full">
         <tbody>
-          <tr *ngIf="currentUser">
+          <tr ngIf="currentUser">
             <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
               Stage/Alternance
             </td>
@@ -31,7 +31,8 @@
               </div>
             </td>
           </tr>
-          @if (currentUser && (currentUser.role == Role.TEACHER || currentUser.role == Role.ADMIN)) {
+          <!-- Teacher, Admin -->
+          @if (currentUser && this.accessService.checkPermission(this.currentUser.id, '') | async) {
             <tr>
               <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
                 Notes
@@ -40,7 +41,7 @@
                 <div class="flex justify-center gap-4">
                   <button class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
                           type="button"
-                          [routerLink]="currentUser.role == Role.TEACHER ? ['/notes'] : ['/admin/notes']">
+                          [routerLink]="['/notes']">
                     {{countNotes}}
                   </button>
                 </div>

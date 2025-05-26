@@ -1,4 +1,4 @@
-import { Access } from "./access";
+import { Access } from "./access.model";
 import { User } from "./user";
 
 export interface Role {

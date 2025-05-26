@@ -10,7 +10,8 @@
     <button class="dashboard-card" [routerLink]="['liste-offres']">
       <h3>Voir les offres</h3>
     </button>
-    @if (currentUser?.role == Role.ADMIN) {
+    <!-- Admin -->
+    @if (currentUser && this.accessService.checkPermission(this.currentUser.id, '') | async) {
       <button class="dashboard-card" [routerLink]="['gerer-offres']">
         <h3>Gérer les candidatures</h3>
       </button>
