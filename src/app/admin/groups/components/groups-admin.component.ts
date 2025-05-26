@@ -72,7 +72,7 @@ export class GroupsAdminComponent extends AdminAbstractComponent implements OnIn
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(async user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       this.groupAdminService.getAllGroups().subscribe({
         next: (groups: Group[]) => {
           this.groups = groups;

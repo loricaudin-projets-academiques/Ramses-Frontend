@@ -17,6 +17,7 @@ import { Subscription } from 'rxjs';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-planning-grid',
@@ -39,6 +40,7 @@ export class PlanningGridComponent implements OnInit {
   @Input() currentUser: User | null = null;
   maquettes: any[] = [];
   selectedMaquette: number | null = null;
+  AccessEnum = AccessEnum;
 
   constructor(
     private personelDataService: PersonelDataService,

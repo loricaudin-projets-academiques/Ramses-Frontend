@@ -1,9 +1,9 @@
-import {Injectable} from '@angular/core';
-import {BaseapiService} from "../../shared/services/baseapi.service";
-import {catchError, EMPTY, map, Observable, of, switchMap, tap, throwError} from "rxjs";
+import { Injectable } from '@angular/core';
+import { BaseapiService } from "../../shared/services/baseapi.service";
+import { catchError, EMPTY, map, Observable, of, switchMap, tap, throwError } from "rxjs";
 import { parseString } from 'xml2js';
-import {UserService} from "../../features/users/services/user.service";
-import {User} from "../../features/users/models/user";
+import { UserService } from "../../features/users/services/user.service";
+import { User } from "../../features/users/models/user";
 @Injectable({
   providedIn: 'root'
 })
@@ -13,7 +13,7 @@ export class AuthService extends BaseapiService {
     trim: true,
     normalize: true,
     explicitArray: false,
-    tagNameProcessors: [(name: string) => name.toLowerCase().replace('cas:','')],
+    tagNameProcessors: [(name: string) => name.toLowerCase().replace('cas:', '')],
     stripPrefix: true,
   };
   constructor(
@@ -34,7 +34,7 @@ export class AuthService extends BaseapiService {
           throw new Error(`CAS Authentication Failed | ${parsedData.serviceresponse.authenticationfailure['_']}`);
         }
         const { user, attributes } = success;
-        return {user, attributes};
+        return { user, attributes };
       }),
       catchError((error) => {
         console.error('Error validating CAS ticket:', error);
@@ -107,7 +107,7 @@ export class AuthService extends BaseapiService {
     this.userService.removeUserInSession(this.casUrl);
   }
 
-  getNotConnectedUser(error:any) {
+  getNotConnectedUser(error: any) {
     if (error && error.error && error.error.code && error.error.code === "USER_NOT_LOGGED_IN") {
       return this.login()
     }

@@ -61,7 +61,7 @@ export class EditUserAdminComponent extends AdminAbstractComponent implements On
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       const userId = this.activatedRoute.snapshot.paramMap.get('id');
       if (userId) {
         this.id = userId;

@@ -6,9 +6,9 @@ import { User } from "../../../features/users/models/user";
 import { AsyncPipe, NgIf, TitleCasePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { NotifierComponent } from '../../../features/notes/components/notifier/notifier.component';
-import { Observable } from 'rxjs/internal/Observable';
 import { RoleService } from 'app/features/users/services/roles.service';
 import { Role } from 'app/features/users/models/role';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-header',
@@ -29,6 +29,7 @@ export class HeaderComponent implements OnInit {
   menuOpen = false;
   hasAccess = false;
   currentRole: Role | null = null;
+  AccessEnum = AccessEnum;
 
   @Input() currentUser: User | null = null;
   constructor(

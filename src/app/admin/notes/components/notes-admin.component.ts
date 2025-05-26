@@ -57,7 +57,7 @@ export class NotesAdminComponent extends AdminAbstractComponent implements OnIni
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(async user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       this.noteAdminService.getAllNotes().subscribe({
         next: notes => {
           this.notes = notes;

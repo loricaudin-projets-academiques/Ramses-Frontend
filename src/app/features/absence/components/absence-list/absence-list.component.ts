@@ -10,7 +10,7 @@ import { filter } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
-import { Access } from 'app/features/users/models/access.enum';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 import { AccessService } from 'app/features/users/services/access.service';
 import { Role } from 'app/features/users/models/role';
 import { DialogMultiRejetAbsenceComponent } from '../dialog-multi-rejet-absence/dialog-multi-rejet-absence.component';
@@ -41,6 +41,7 @@ export class AbsenceListComponent implements OnInit {
   error: string | null = null;
   user !: User;
   nbAbsencesInjustifies: number = 0;
+  AccessEnum = AccessEnum;
 
   filters: FilterCriteria[] = [];
   showAddFilter = false;
@@ -69,7 +70,7 @@ export class AbsenceListComponent implements OnInit {
     ).subscribe(user => {
       this.user = user;
       // Admin
-      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
+      this.accessService.checkPermission(user.id, AccessEnum.default).subscribe(hasAccess => {
         if (!hasAccess) {
           this.loadAbsencesByUser(this.user.id);
         } else {

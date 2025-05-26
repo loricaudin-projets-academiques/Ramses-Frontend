@@ -2,14 +2,15 @@ import { Injectable } from '@angular/core';
 import { UserService } from './user.service';
 import { BaseapiService } from '@shared/services/baseapi.service';
 import { Access } from '../models/access.model';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { AccessEnum } from '../models/access.enum';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AccessService extends BaseapiService {
 
-  private apiUrl = 'http://localhost:3000/access';
+  private apiUrl = this.baseUrl + '/access';
 
   constructor(private userService: UserService) {
     super();
@@ -57,7 +58,14 @@ export class AccessService extends BaseapiService {
     });
   }
 
-  checkPermission(userId: string, accessName: string): Observable<boolean> {
+  getTrue(): Observable < boolean > {
+    return of(true);
+  };
+
+  checkPermission(userId: string, accessName: AccessEnum): Observable<boolean> {
+    if (accessName == AccessEnum.default) {
+      return this.getTrue();
+    }
     return this.http.get<boolean>(`${this.apiUrl}/checkPermission/${userId}/${accessName}`, {
       headers: this.headers,
     });

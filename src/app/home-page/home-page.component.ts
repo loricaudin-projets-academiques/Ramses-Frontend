@@ -13,6 +13,7 @@ import {OffreService} from "@sa/services/offre.service";
 import { EdtComponent } from '../features/edt/pages/edt/edt.component';
 import { AccessService } from 'app/features/users/services/access.service';
 import { AsyncPipe } from '@angular/common';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-home-page',
@@ -36,6 +37,7 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
     'Modules'
   ];
   isTeacher = false;
+  AccessEnum = AccessEnum;
 
   constructor(
     private userService: UserService,
@@ -58,8 +60,8 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
     ).subscribe(user => {
       this.currentUser = user;
       // Elève
-      firstValueFrom(this.accessService.checkPermission(user.id, '')).then((res) => { return res });
-      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
+      firstValueFrom(this.accessService.checkPermission(user.id, AccessEnum.default)).then((res) => { return res });
+      this.accessService.checkPermission(user.id, AccessEnum.default).subscribe(hasAccess => {
         if (hasAccess) {
           this.offreService.getOffresByStudent().subscribe({
             next: offres => {
@@ -83,7 +85,7 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
         }
       })
       // Admin
-      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
+      this.accessService.checkPermission(user.id, AccessEnum.default).subscribe(hasAccess => {
         if (hasAccess) {
           this.absenceService.getAbsencesByUserId(user.id).subscribe({
             next: (data) => {
@@ -107,7 +109,7 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
         }
       });
       // Professeur
-      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
+      this.accessService.checkPermission(user.id, AccessEnum.default).subscribe(hasAccess => {
         if (hasAccess) {
           this.noteService.getNotesOfTeacher(user.id, true).subscribe({
             next: data => {
@@ -121,7 +123,7 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
         }
       });
       // Admin
-      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
+      this.accessService.checkPermission(user.id, AccessEnum.default).subscribe(hasAccess => {
         if (hasAccess) {
         this.noteAdminService.getAllNotes(true).subscribe({
           next: data => {

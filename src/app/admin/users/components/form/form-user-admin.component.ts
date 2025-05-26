@@ -8,6 +8,7 @@ import {UserAdminService} from "../../services/user-admin.service";
 import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
 import {AbstractFormComponent} from "../../../../shared/components/common-form/AbstractFormComponent";
 import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-form-user-admin',
@@ -38,7 +39,7 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
   async createFields() {
     let hasAccessHavingGroup = false;
     if (this.user) {
-      this.accessService.checkPermission(this.user.id, '').subscribe(hasAccess => {
+      this.accessService.checkPermission(this.user.id, AccessEnum.default).subscribe(hasAccess => {
         hasAccessHavingGroup = hasAccess;
       });
     }
