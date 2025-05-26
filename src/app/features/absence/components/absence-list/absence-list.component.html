@@ -223,7 +223,8 @@
         <thead class="bg-gray-50">
           <tr>
             <!-- Admin -->
-            @if (this.accessService.checkPermission(this.user.id, '') | async){
+            @if (this.accessService.checkPermission(this.user.id,
+            AccessEnum.default) | async){
             <th></th>
             }
             <th
@@ -262,7 +263,8 @@
               Lien justificatif
             </th>
             <!-- Admin -->
-            @if (this.accessService.checkPermission(this.user.id, '') | async) {
+            @if (this.accessService.checkPermission(this.user.id,
+            AccessEnum.default) | async) {
             <th
               class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
             >

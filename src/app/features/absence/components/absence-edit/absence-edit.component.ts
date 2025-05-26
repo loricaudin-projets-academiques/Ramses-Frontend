@@ -1,12 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AbsenceService } from '../../service/absence.service';
 import { CommonFormComponent } from '../../../../shared/components/common-form/common-form.component';
 import {
@@ -22,7 +16,9 @@ import { AbstractFormComponent } from '../../../../shared/components/common-form
 import { Option } from '../../../../shared/components/common-form/models/option';
 import { OptionsService } from '../../../../shared/services/options.service';
 import { filter } from 'rxjs';
+import { Router } from '@angular/router';
 import { monitorEventLoopDelay } from 'perf_hooks';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-absence-edit',

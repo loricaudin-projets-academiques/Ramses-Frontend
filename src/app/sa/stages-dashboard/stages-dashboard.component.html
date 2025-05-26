@@ -1,6 +1,4 @@
-<div class="banner">
-  Gestion des stages et des alternances
-</div>
+<div class="banner">Gestion des stages et des alternances</div>
 
 <div class="dashboard-container">
   <div class="dashboard-grid">
@@ -11,14 +9,15 @@
       <h3>Voir les offres</h3>
     </button>
     <!-- Admin -->
-    @if (currentUser && this.accessService.checkPermission(this.currentUser.id, '') | async) {
-      <button class="dashboard-card" [routerLink]="['gerer-offres']">
-        <h3>Gérer les candidatures</h3>
-      </button>
+    @if (currentUser && this.accessService.checkPermission(this.currentUser.id,
+    AccessEnum.default) | async) {
+    <button class="dashboard-card" [routerLink]="['gerer-offres']">
+      <h3>Gérer les candidatures</h3>
+    </button>
     } @else {
-      <button class="dashboard-card" [routerLink]="['mes-candidatures']">
-        <h3>Mes candidatures</h3>
-      </button>
+    <button class="dashboard-card" [routerLink]="['mes-candidatures']">
+      <h3>Mes candidatures</h3>
+    </button>
     }
   </div>
 </div>

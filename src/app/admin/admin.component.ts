@@ -59,7 +59,7 @@ export class AdminComponent extends AdminAbstractComponent implements OnInit {
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       this.groupAdminService.getAllGroups().subscribe(
         groups => {
           this.groups = groups;

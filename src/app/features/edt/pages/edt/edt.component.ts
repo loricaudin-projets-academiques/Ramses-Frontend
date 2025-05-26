@@ -182,48 +182,15 @@ export class EdtComponent implements OnInit {
     this.calendarService
       .getCalendarEvents({
         id: this.currentUser.id,
-        role: this.currentUser.role,
+        roleName: this.currentUser.role,
       })
       .subscribe({
         next: (events) => {
-          this.events = this.assignEventColors(events);
-          console.log(this.events);
-          this.events = this.events.map((event) => {
-            console.log('salut', event['room']);
-            return {
-              id: event.id,
-              title: event['courseName'],
-              start: event['startTime'],
-              end: event['endTime'],
-              extendedProps: {
-                location: event['room'].name,
-                description: event['teacher']
-                  ? event['teacher'].firstName + ' ' + event['teacher'].lastName
-                  : '',
-                group: event['group'],
-                teacher: event['teacher'],
-                roomId: event['room'].id,
-              },
-            };
-          });
-          this.calendarOptions.events = [...this.events];
-          console.log(this.events);
+          this.updateCalendarOptions(events);
         },
         error: (err) =>
           console.error('Erreur lors de la récupération des événements:', err),
       });
-  }
-
-  reloadCalendar(events: EventInput[]) {
-    const calendarApi = this.calendarComponent.getApi();
-
-    calendarApi.removeAllEvents();
-    calendarApi.addEventSource(events);
-    calendarApi.render();
-
-    const newOptions = this.calendarOptions;
-    newOptions.events = events;
-    this.calendarOptions = newOptions;
   }
 
   updateCalendarOptions(events: EventInput[]) {

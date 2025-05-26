@@ -10,7 +10,7 @@ import { filter } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
-import { Access } from 'app/features/users/models/access.enum';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 import { AccessService } from 'app/features/users/services/access.service';
 import { Role } from 'app/features/users/models/role';
 
@@ -40,6 +40,7 @@ export class AbsenceListComponent implements OnInit {
   user!: User;
   protected readonly role: Role | undefined;
   nbAbsencesInjustifies: number = 0;
+  AccessEnum = AccessEnum;
 
   filters: FilterCriteria[] = [];
   showAddFilter = false;
@@ -69,7 +70,7 @@ export class AbsenceListComponent implements OnInit {
         this.user = user;
         // Admin
         this.accessService
-          .checkPermission(user.id, '')
+          .checkPermission(user.id, AccessEnum.default)
           .subscribe((hasAccess) => {
             if (!hasAccess) {
               this.loadAbsencesByUser(this.user.id);
@@ -267,7 +268,7 @@ export class AbsenceListComponent implements OnInit {
       '[name="selectCheckABS"]'
     ) as NodeListOf<HTMLInputElement>;
     let isChecked = false;
-    let checked = new Array<Absence>();
+    const checked = new Array<Absence>();
     let iteration = 0;
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
@@ -282,7 +283,7 @@ export class AbsenceListComponent implements OnInit {
     if (checked) {
       checked.forEach((absence) => {
         console.log(absence.id);
-        let retour = this.absenceService.approveAbsence(absence.id!);
+        const retour = this.absenceService.approveAbsence(absence.id!);
         if (!retour) {
           window.alert('erreur lors de la validation');
         }

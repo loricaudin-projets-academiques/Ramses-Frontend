@@ -87,7 +87,7 @@ export class UsersAdminComponent extends AdminAbstractComponent implements OnIni
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(async user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       this.userAdminService.getAllUsers().subscribe({
         next: users => {
           this.users = users;

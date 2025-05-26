@@ -1,6 +1,7 @@
-import { Component, computed } from '@angular/core';
+import { Component, computed, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { User } from 'app/features/users/models/user';
+import { AccessService } from 'app/features/users/services/access.service';
 import { UserService } from 'app/features/users/services/user.service';
 
 @Component({
@@ -10,22 +11,22 @@ import { UserService } from 'app/features/users/services/user.service';
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.css',
 })
-export class MenuComponent {
-  public user: User | null = this.userservice.getCurrentUser();
-  public isTeacher = computed(() => {
-    if (!this.user) {
-      return false;
-    }
-    return this.user.role.find((role) => role.name == 'Professeur')
-      ? true
-      : false;
-  });
-  public isAdmin = computed(() => {
-    if (!this.user) {
-      return false;
-    }
-    return this.user.role.find((role) => role.name == 'ADMIN') ? true : false;
-  });
+export class MenuComponent implements OnInit {
+  public user: User | null = this.userService.getCurrentUser();
+  public isTeacher: boolean = false;
 
-  constructor(private userservice: UserService) {}
+  constructor(
+    private userService: UserService,
+    private accessService: AccessService
+  ) {}
+
+  ngOnInit(): void {
+    if (this.user) {
+      this.accessService.checkPermission(this.user.id, 'A MODIFIER').subscribe({
+        next: (value: boolean) => {
+          this.isTeacher = value;
+        },
+      });
+    }
+  }
 }
