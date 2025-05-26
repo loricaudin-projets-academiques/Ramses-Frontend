@@ -20,8 +20,8 @@ export class ContributorsComponent {
     {
         nom:"AUDIN",
         prenom:"Loric",
-        role:"Développeur",
-        photo_url:""
+        role:"Développeur / User / Absence",
+        photo_url:"/contributors/loric.png"
     },
     {
         nom:"BA",
@@ -56,8 +56,8 @@ export class ContributorsComponent {
     {
         nom:"BOURBON",
         prenom:"Mehdi",
-        role:"Développeur",
-        photo_url:""
+        role:"Développeur / Chef de projet",
+        photo_url:"/contributors/mehdi.png"
     },
     {
         nom:"DÉLÉPINE",
@@ -80,8 +80,8 @@ export class ContributorsComponent {
     {
         nom:"MAYRAND",
         prenom:"Hugo",
-        role:"Développeur",
-        photo_url:""
+        role:"Développeur / User / Absence",
+        photo_url:"/contributors/hugo.png"
     },
     {
         nom:"MORFIN",
@@ -98,8 +98,8 @@ export class ContributorsComponent {
     {
         nom:"SAUVAGET",
         prenom:"Eliott",
-        role:"Développeur",
-        photo_url:""
+        role:"Développeur / User / Role",
+        photo_url:"https://parraindex.lilian.dev/img/pictures/63bb458f47cb8.jpg"
     },
     {
         nom:"SONNEY",
