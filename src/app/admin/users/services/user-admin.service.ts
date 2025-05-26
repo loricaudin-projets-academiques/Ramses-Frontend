@@ -73,10 +73,15 @@ export class UserAdminService extends BaseapiService {
     }
   }
 
-  async resetInputs(form: FormGroup, fields: Field[]):Promise<{
+  async resetInputs(form: FormGroup, fields: Field[]): Promise<{
+    roleOptions: Option[];
+    secondRoleOptions: Option[];
     groupOptions: Option[];
   }> {
     const groupOptions = await this.optionsService.getGroupOptions();
+    const roleOptions = await this.optionsService.getRoleOptions();
+    fields[4].options = roleOptions;
+    fields[6].hide = fields[4].default != Role.STUDENT;
     fields[6].options = groupOptions;
 
     for (const field of fields) {

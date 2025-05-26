@@ -118,7 +118,8 @@ export class AvailableTeacherComponent {
             room: "",
             roomType: "CLASSROOM",
             subject: "",
-            id: undefined
+            id: undefined,
+            user: undefined
           });
         }
         else {

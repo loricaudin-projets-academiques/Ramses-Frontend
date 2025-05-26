@@ -42,6 +42,7 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
         hasAccessHavingGroup = hasAccess;
       });
     }
+    this.optionsRole = await this.optionsService.getRoleOptions();
     this.optionsGroup = await this.optionsService.getGroupOptions();
     this.fields = [
       {
