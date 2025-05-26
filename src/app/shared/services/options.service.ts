@@ -67,7 +67,7 @@ export class OptionsService extends BaseapiService {
   async getUserOptions(role?: Role): Promise<Option[]> {
     return this.http.get<User[]>(`${this.baseUrl}/admin/users`, {
       headers: this.headers,
-      params: { role: (role ? role : '') }
+      params: { role: (role ? role.name : "") }
     }).toPromise().then(users => {
       // @ts-ignore
       return users.map(user => ({

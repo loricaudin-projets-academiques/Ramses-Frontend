@@ -21,8 +21,8 @@ export class AdminAvailabilityComponent implements OnInit {
   public timeSlots = ['08h-10h', '10h-12h', '14h-16h', '16h-18h'];
   public days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
   public columns: any[] = [];
-  public selectedDay: string = "";
-  public selectedTeacherId: number = -1
+  public selectedDay = "";
+  public selectedTeacherId = "";
   public availability: WritableSignal<Availability[]> = signal([]);
 public data = computed((): TreeNode[] => {
   const data = this.availability();

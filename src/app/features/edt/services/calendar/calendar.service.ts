@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { BaseapiService } from "../../../../shared/services/baseapi.service";
 import ICAL from "ical.js";
+import { Role } from 'app/features/users/models/role';
 
 @Injectable({
   providedIn: 'root',
@@ -13,8 +14,8 @@ export class CalendarService extends BaseapiService {
   }
 
   // Appeler le backend pour récupérer les événements
-  getCalendarEvents(user: {id: string; role: string}): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/calendar/events`, { params: { 'id': user.id, 'role': user.role }, headers: this.headers });
+  getCalendarEvents(user: {id: string; roleName: string}): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/calendar/events`, { params: { 'id': user.id, 'role': user.roleName }, headers: this.headers });
   }
 
   createRequest(body: any): Observable<any> {

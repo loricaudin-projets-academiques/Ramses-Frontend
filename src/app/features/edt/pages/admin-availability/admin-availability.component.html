@@ -2,7 +2,7 @@
 <div class="availability-container">
   <div class="filter">
     <select [(ngModel)]="selectedTeacherId" (change)="reload()">
-      <option [value]="-1">-- Choisir un enseignant --</option>
+      <option [value]="">-- Choisir un enseignant --</option>
       @for (teacher of teachers(); track teacher.id) {
         <option [value]="teacher.id">
           {{ teacher.firstName }} {{ teacher.lastName }}

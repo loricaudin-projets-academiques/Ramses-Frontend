@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {CommonComponentComponent} from "../shared/components/common-component/common-component.component";
 import {AbstractComponent} from "../shared/components/common-component/abstract/abstract.component";
 import {User} from "../features/users/models/user";
-import {filter} from "rxjs";
+import {filter, firstValueFrom} from "rxjs";
 import {UserService} from "../features/users/services/user.service";
 import {NoteService} from "../features/notes/services/note.service";
 import {TemplateTableComponent} from "../shared/components/template-table/template-table.component";
@@ -58,6 +58,7 @@ export class HomePageComponent extends AbstractComponent implements OnInit {
     ).subscribe(user => {
       this.currentUser = user;
       // Elève
+      firstValueFrom(this.accessService.checkPermission(user.id, '')).then((res) => { return res });
       this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
         if (hasAccess) {
           this.offreService.getOffresByStudent().subscribe({
