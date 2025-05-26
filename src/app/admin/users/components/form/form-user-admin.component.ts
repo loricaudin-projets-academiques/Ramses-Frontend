@@ -35,7 +35,7 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
   }
 
   async createFields() {
-    this.optionsRole = this.optionsService.getRoleOptions();
+    this.optionsRole = await this.optionsService.getRoleOptions();
     this.optionsGroup = await this.optionsService.getGroupOptions();
     this.optionsSecondRole = await this.optionsService.getSecondRoleOptions();
     const tmpSecondRole = this.user ? this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(<string>this.user?.role.toLowerCase())) : this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(Role.STUDENT.toLowerCase()))

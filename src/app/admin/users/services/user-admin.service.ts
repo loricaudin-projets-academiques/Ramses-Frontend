@@ -87,7 +87,7 @@ export class UserAdminService extends BaseapiService {
   }> {
     const secondRoleOptions = await this.optionsService.getSecondRoleOptions();
     const groupOptions = await this.optionsService.getGroupOptions();
-    const roleOptions = this.optionsService.getRoleOptions();
+    const roleOptions = await this.optionsService.getRoleOptions();
     fields[4].options = roleOptions;
     fields[5].options = secondRoleOptions.filter(value => value.name.toLowerCase().includes(fields[4].default.toLowerCase()))
     fields[6].hide = fields[4].default != Role.STUDENT;

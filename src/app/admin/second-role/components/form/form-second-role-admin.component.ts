@@ -27,7 +27,7 @@ export class FormSecondRoleAdminComponent extends AbstractFormComponent implemen
     super();
   }
   async createFields() {
-    this.optionsRole = this.optionsService.getRoleOptions();
+    this.optionsRole = await this.optionsService.getRoleOptions();
     this.fields = [
       {
         name: "second-role-name",
