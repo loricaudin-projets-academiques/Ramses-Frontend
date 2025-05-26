@@ -10,7 +10,11 @@ import { NoteTrackingComponent } from './components/note-tracking/note-tracking.
 import { NoteStatisticsComponent } from './components/note-statistics/note-statistics.component';
 import { SemesterEndDateComponent } from './components/semester-end-date/semester-end-date.component';
 import { NotesAdminDashboardComponent } from './components/notes-admin-dashboard/notes-admin-dashboard.component';
+import { ProfessorSubmissionStatsComponent } from './components/professor-submission-stats/professor-submission-stats.component';
+import { ExtensionRequestComponent } from './components/extension-request/extension-request.component';
+import { ExtensionApprovalComponent } from './components/extension-approval/extension-approval.component';
 import { adminGuard } from '@core/guards/admin.guard';
+import { teacherAdminGuard } from '@core/guards/teacher-admin.guard';
 
 const routes: Routes = [
   { path: '',
@@ -25,6 +29,10 @@ const routes: Routes = [
       { path: 'statistics', component: NoteStatisticsComponent },
       { path: 'semester-end-date', component: SemesterEndDateComponent, canActivate: [adminGuard] },
       { path: 'admin-dashboard', component: NotesAdminDashboardComponent, canActivate: [adminGuard] },
+      { path: 'professor-submission-stats', component: ProfessorSubmissionStatsComponent, canActivate: [adminGuard] },
+      { path: 'extension-request', component: ExtensionRequestComponent, canActivate: [teacherAdminGuard] },
+      { path: ':id/extension-request', component: ExtensionRequestComponent, canActivate: [teacherAdminGuard] },
+      { path: 'extension-approval', component: ExtensionApprovalComponent, canActivate: [adminGuard] },
     ]
   },
 ];

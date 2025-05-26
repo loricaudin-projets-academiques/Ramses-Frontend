@@ -24,6 +24,7 @@ export class NoteStatisticsComponent implements OnInit {
   groupStats: {
     groupId?: number,
     groupName: string,
+    semester: string,
     totalNotes: number,
     depositedNotes: number,
     depositRate: number,
@@ -105,6 +106,7 @@ export class NoteStatisticsComponent implements OnInit {
       this.groupStats.push({
         groupId: group.id,
         groupName: group.name,
+        semester: group.semester,
         totalNotes,
         depositedNotes,
         depositRate,

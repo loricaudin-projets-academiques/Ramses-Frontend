@@ -28,7 +28,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
   @Input() user!: User;
 
   form!: FormGroup;
-  depositDateError = false;
   testDateDeadlineError = false;
   depositDateDeadlineError = false;
   selectedGroup: Group | null = null;
@@ -71,35 +70,33 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
 
       this.validateTestDateAgainstDeadline(testDate);
 
+      // Calculate deposit date (2 weeks after test date)
       const depositDate = new Date(testDate);
       depositDate.setDate(depositDate.getDate() + 14); // Add 14 days
+
+      // Check if there's a deadline and if it's before the calculated deposit date
+      if (this.selectedGroup && this.selectedGroup.notesDeadline) {
+        const deadlineDate = new Date(this.selectedGroup.notesDeadline);
+        deadlineDate.setHours(0, 0, 0, 0);
+        depositDate.setHours(0, 0, 0, 0);
+
+        // If deadline is before the calculated deposit date, use the deadline instead
+        if (deadlineDate < depositDate) {
+          depositDate.setTime(deadlineDate.getTime());
+        }
+      }
 
       const depositDateStr = depositDate.toISOString().split('T')[0];
 
       const depositDateInput = event.form.get('note-depositDateTime');
       if (depositDateInput) {
         depositDateInput.setValue(depositDateStr);
-
         this.validateDepositDateAgainstDeadline(depositDate);
       }
-
-      this.depositDateError = false;
     }
 
     if (input.name === 'note-depositDateTime' && input.value) {
       const depositDate = new Date(input.value);
-      const testDateInput = event.form.get('note-testDateTime');
-
-      if (testDateInput && testDateInput.value) {
-        const testDate = new Date(testDateInput.value);
-
-        if (depositDate < testDate) {
-          this.depositDateError = true;
-        } else {
-          this.depositDateError = false;
-        }
-      }
-
       this.validateDepositDateAgainstDeadline(depositDate);
     }
   }
@@ -200,7 +197,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
 
     this.subjectOptions = [];
 
-    this.depositDateError = false;
     this.testDateDeadlineError = false;
     this.depositDateDeadlineError = false;
     this.selectedGroup = null;
@@ -209,27 +205,31 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
   }
 
   onSubmit(form: FormGroup) {
-    if (form.valid && !this.depositDateError && !this.testDateDeadlineError && !this.depositDateDeadlineError) {
+    if (form.valid && !this.testDateDeadlineError && !this.depositDateDeadlineError) {
       const testDateValue = form.get('note-testDateTime')?.value;
-      const depositDateValue = form.get('note-depositDateTime')?.value;
 
       if (testDateValue) {
         const testDate = new Date(testDateValue);
 
-        if (!depositDateValue) {
-          const newDepositDate = new Date(testDate);
-          newDepositDate.setDate(newDepositDate.getDate() + 14);
-          const newDepositDateStr = newDepositDate.toISOString().split('T')[0];
-          form.get('note-depositDateTime')?.setValue(newDepositDateStr);
-        } else {
-          const depositDate = new Date(depositDateValue);
+        // Recalculate deposit date to ensure it's correct
+        // Calculate deposit date (2 weeks after test date)
+        const depositDate = new Date(testDate);
+        depositDate.setDate(depositDate.getDate() + 14); // Add 14 days
 
-          if (depositDate < testDate) {
-            this.depositDateError = true;
-            this.errorMessage.emit('La date de dépôt ne peut pas être antérieure à la date du contrôle');
-            return; // Prevent form submission
+        // Check if there's a deadline and if it's before the calculated deposit date
+        if (this.selectedGroup && this.selectedGroup.notesDeadline) {
+          const deadlineDate = new Date(this.selectedGroup.notesDeadline);
+          deadlineDate.setHours(0, 0, 0, 0);
+          depositDate.setHours(0, 0, 0, 0);
+
+          // If deadline is before the calculated deposit date, use the deadline instead
+          if (deadlineDate < depositDate) {
+            depositDate.setTime(deadlineDate.getTime());
           }
         }
+
+        const depositDateStr = depositDate.toISOString().split('T')[0];
+        form.get('note-depositDateTime')?.setValue(depositDateStr);
       }
 
       this.errorMessage.emit(undefined);
@@ -264,8 +264,6 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
           },
         });
       }
-    } else if (this.depositDateError) {
-      this.errorMessage.emit('La date de dépôt ne peut pas être antérieure à la date du contrôle');
     } else if (this.testDateDeadlineError) {
       this.errorMessage.emit('La date du test ne peut pas être après la date limite de rendu des notes');
     } else if (this.depositDateDeadlineError) {
@@ -296,22 +294,29 @@ export class FormNoteComponent extends AbstractFormComponent implements OnInit {
     const testDateValue = this.form.get('note-testDateTime')?.value;
     const depositDateValue = this.form.get('note-depositDateTime')?.value;
 
-    if (testDateValue && !depositDateValue) {
+    if (testDateValue) {
       const testDate = new Date(testDateValue);
+
+      // Calculate deposit date (2 weeks after test date)
       const depositDate = new Date(testDate);
-      depositDate.setDate(depositDate.getDate() + 14);
+      depositDate.setDate(depositDate.getDate() + 14); // Add 14 days
+
+      // Check if there's a deadline and if it's before the calculated deposit date
+      if (this.selectedGroup && this.selectedGroup.notesDeadline) {
+        const deadlineDate = new Date(this.selectedGroup.notesDeadline);
+        deadlineDate.setHours(0, 0, 0, 0);
+        depositDate.setHours(0, 0, 0, 0);
+
+        // If deadline is before the calculated deposit date, use the deadline instead
+        if (deadlineDate < depositDate) {
+          depositDate.setTime(deadlineDate.getTime());
+        }
+      }
+
       const depositDateStr = depositDate.toISOString().split('T')[0];
       this.form.get('note-depositDateTime')?.setValue(depositDateStr);
     }
 
-    if (testDateValue && depositDateValue) {
-      const testDate = new Date(testDateValue);
-      const depositDate = new Date(depositDateValue);
-
-      if (depositDate < testDate) {
-        this.depositDateError = true;
-      }
-    }
   }
 
   private validateDatesAgainstDeadline() {

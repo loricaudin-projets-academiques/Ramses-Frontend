@@ -84,6 +84,41 @@
       </a>
     </li>
 
+    <!-- Professor Submission Statistics - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/professor-submission-stats"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-clock mr-2"></i>
+        Temps de rendu des professeurs
+      </a>
+    </li>
+
+    <!-- Extension Request - visible to teachers and admin -->
+    <li *ngIf="isTeacher || isAdmin">
+      <a
+        routerLink="/notes/extension-request"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-calendar-plus mr-2"></i>
+        Demander une extension
+      </a>
+    </li>
+
+    <!-- Extension Approval - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/extension-approval"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-check-circle mr-2"></i>
+        Approuver les extensions
+      </a>
+    </li>
 
   </ul>
 </nav>

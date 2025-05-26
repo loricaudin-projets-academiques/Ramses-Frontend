@@ -147,4 +147,33 @@ export class NoteService extends BaseapiService {
       });
     }
 
+    getExtensionRequests(): Observable<any[]> {
+      return this.http.get<any[]>(`${this.noteUrl}/extension-requests`, {
+        headers: this.headers,
+      });
+    }
+
+    approveExtensionRequest(requestId: number): Observable<any> {
+      return this.http.put<any>(`${this.noteUrl}/extension-requests/${requestId}`, {
+        status: 'APPROVED'
+      }, {
+        headers: this.headers,
+      });
+    }
+
+    rejectExtensionRequest(requestId: number): Observable<any> {
+      return this.http.put<any>(`${this.noteUrl}/extension-requests/${requestId}`, {
+        status: 'REJECTED'
+      }, {
+        headers: this.headers,
+      });
+    }
+
+    requestExtension(extensionData: any): Observable<any> {
+      console.log(extensionData);
+      return this.http.post<any>(`${this.noteUrl}/extension-requests`, extensionData, {
+        headers: this.headers,
+      });
+    }
+
   }

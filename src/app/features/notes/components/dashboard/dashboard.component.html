@@ -136,7 +136,7 @@
                              class="inline-flex items-center px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white text-xs font-medium rounded transition-colors duration-300">
                             <i class="fa-solid fa-info-circle mr-1"></i>Détails
                           </a>
-                          <a [routerLink]="['/notes', note.id, 'edit']"
+                          <a [routerLink]="['/notes', note.id, 'details']" [queryParams]="{modify: true}"
                              class="inline-flex items-center px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-medium rounded transition-colors duration-300">
                             <i class="fa-solid fa-edit mr-1"></i>Modifier
                           </a>
@@ -215,7 +215,7 @@
                          class="inline-flex items-center px-3 py-1 bg-gray-600 hover:bg-gray-700 text-white text-xs font-medium rounded transition-colors duration-300">
                         <i class="fa-solid fa-info-circle mr-1"></i>Détails
                       </a>
-                      <a [routerLink]="['/notes', note.id, 'edit']"
+                      <a [routerLink]="['/notes', note.id, 'details']" [queryParams]="{modify: true}"
                          class="inline-flex items-center px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-medium rounded transition-colors duration-300">
                         <i class="fa-solid fa-edit mr-1"></i>Modifier
                       </a>
