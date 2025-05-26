@@ -8,7 +8,7 @@ import { User } from "../../features/users/models/user";
   providedIn: 'root'
 })
 export class AuthService extends BaseapiService {
-  private casUrl = "https://cas.univ-lyon1.fr/cas"
+  private casUrl = "/cas"
   private xmlOptions = {
     trim: true,
     normalize: true,
