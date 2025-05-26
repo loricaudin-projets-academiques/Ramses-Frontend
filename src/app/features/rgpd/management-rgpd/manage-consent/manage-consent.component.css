@@ -43,7 +43,7 @@
     width: 100%;
     background-color: #FFF5D3;
     display: grid;
-    grid-template: 100% / 60% 40%;
+    grid-template: 100% / 65% 35%;
     justify-content: center;
     align-items: center;
     border-radius: 5px;

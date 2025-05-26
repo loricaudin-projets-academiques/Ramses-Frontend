@@ -1,7 +1,9 @@
 <app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" titlePage="<i class='fa-solid fa-people-group'></i> Gestion Groupes">
 
-    <div class="flex justify-center gap-5">
+  <div class="p-4">
+    <div class="flex justify-center gap-5 p-2">
       <app-research-bar 
+        [window]="'group'"
         (searchChange)="onSearchChange($event)"
       />
       <app-template-modal
@@ -18,13 +20,14 @@
 
       </app-template-modal>
     </div>
-  <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
-      <app-table-groups-admin  
-        [searchQuery]="searchQuery" 
-        (changeLoading)="onChangeSoftLoading($event)" 
-        (successMessage)="onChangeSuccessMessage($event)" 
-        (errorMessage)="onSoftErrorMessage($event)" 
-        [groups]="groups" 
-      />
+    <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md">
+        <app-table-groups-admin  
+          [searchQuery]="searchQuery" 
+          (changeLoading)="onChangeSoftLoading($event)" 
+          (successMessage)="onChangeSuccessMessage($event)" 
+          (errorMessage)="onSoftErrorMessage($event)" 
+          [groups]="groups" 
+        />
+    </div>
   </div>
 </app-common-component>
