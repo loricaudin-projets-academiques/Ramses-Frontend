@@ -8,6 +8,9 @@ import { GererOffresComponent } from '@sa/gerer-offres/gerer-offres.component';
 import { CreerOffreComponent } from '@sa/creer-offre/creer-offre.component';
 import { GererOffresExistantesComponent } from '@sa/gerer-offres-existantes/gerer-offres-existantes.component';
 import { EditOfferComponent } from '@sa/edit-offer/edit-offer.component';
+import { CompanyListComponent } from '@sa/company-list/company-list.component';
+import { CompanyPageComponent } from '@sa/company-page/company-page.component';
+import { ContractComponent } from './contract/contract.component';
 
 const routes: Routes = [
   {
@@ -15,6 +18,9 @@ const routes: Routes = [
     component: StagesDashboardComponent,
     children: [
       { path: 'liste-offres', component: OfferListComponent },
+      {path: 'company-list', component: CompanyListComponent},
+      {path: 'contract', component: ContractComponent},
+      {path: 'company-info/:id', component: CompanyPageComponent},
       { path: 'mes-candidatures', component: MyOfferComponent },
       { path: 'mon-profil', component: OfferProfilComponent },
       {

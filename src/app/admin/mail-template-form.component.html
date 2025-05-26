@@ -1,0 +1,22 @@
+<div class="mail-template-form">
+  <h3>{{ isEdit ? 'Éditer' : 'Créer' }} un template</h3>
+  <form (ngSubmit)="save()">
+    <label>Nom : <input [(ngModel)]="form.name" name="name" required /></label><br />
+    <label>Sujet : <input [(ngModel)]="form.subject" name="subject" required /></label><br />
+    <label>Texte : <textarea [(ngModel)]="form.text" name="text" required></textarea></label><br />
+    <label>HTML : <textarea [(ngModel)]="form.html" name="html" required></textarea></label><br />
+    <label>Délimiteur : <input [(ngModel)]="form.delimiter" name="delimiter" /></label><br />
+    <label>Variables :</label>
+    <div>
+      <input [(ngModel)]="variableInput" name="variableInput" placeholder="Nom de variable" />
+      <button type="button" (click)="addVariable()">Ajouter</button>
+    </div>
+    <ul>
+      <li *ngFor="let v of form.variables">
+        {{ v }} <button type="button" (click)="removeVariable(v)">x</button>
+      </li>
+    </ul>
+    <button type="submit">{{ isEdit ? 'Mettre à jour' : 'Créer' }}</button>
+    <button type="button" (click)="cancel()">Annuler</button>
+  </form>
+</div>
