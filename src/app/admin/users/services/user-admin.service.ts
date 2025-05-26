@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import {User} from "../../../features/users/models/user";
-import {EMPTY, Observable} from "rxjs";
+import {EMPTY, firstValueFrom, Observable} from "rxjs";
 import {BaseapiService} from "../../../shared/services/baseapi.service";
 import {FormGroup} from "@angular/forms";
 import {Field} from "../../../shared/components/common-form/models/field";
 import {Option} from "../../../shared/components/common-form/models/option";
 import {OptionsService} from "../../../shared/services/options.service";
+import { RoleService } from 'app/features/users/services/roles.service';
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +15,7 @@ export class UserAdminService extends BaseapiService {
 
   constructor(
     private optionsService: OptionsService,
+    private roleService: RoleService,
   ) {
     super();
   }
@@ -75,13 +77,14 @@ export class UserAdminService extends BaseapiService {
 
   async resetInputs(form: FormGroup, fields: Field[]): Promise<{
     roleOptions: Option[];
-    secondRoleOptions: Option[];
     groupOptions: Option[];
   }> {
     const groupOptions = await this.optionsService.getGroupOptions();
     const roleOptions = await this.optionsService.getRoleOptions();
     fields[4].options = roleOptions;
-    fields[6].hide = fields[4].default != Role.STUDENT;
+    firstValueFrom(this.roleService.getRoleByName("Elève")).then((res) => { 
+      fields[6].hide = res != fields[4].default;
+    }) 
     fields[6].options = groupOptions;
 
     for (const field of fields) {
@@ -93,6 +96,7 @@ export class UserAdminService extends BaseapiService {
       }
     }
     return {
+      roleOptions: roleOptions,
       groupOptions: groupOptions,
     }
   }

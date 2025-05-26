@@ -13,7 +13,7 @@ export class AvailabilityService extends BaseapiService {
     super();
   }
 
-  saveAvailability(userId: number, availability: Availability[]): Promise<any> {
+  saveAvailability(userId: string, availability: Availability[]): Promise<any> {
     return firstValueFrom(
       this.http.put(
         `${this.baseUrl}${this.prefix}/save/${userId}`,
@@ -23,7 +23,7 @@ export class AvailabilityService extends BaseapiService {
     );
   }
 
-  getAvailabilityByTeacher(userId?: number): Promise<any> {
+  getAvailabilityByTeacher(userId?: string): Promise<any> {
     if (!userId) {
       return firstValueFrom(
         this.http.get(`${this.baseUrl}${this.prefix}/teacher`, {

@@ -219,7 +219,7 @@ export class EdtComponent implements OnInit, OnChanges {
       this.currentUser = user;
     });
 
-    this.calendarService.getCalendarEvents({ id: this.currentUser.id, role: this.currentUser.role }).subscribe({
+    this.calendarService.getCalendarEvents({ id: this.currentUser.id, roleName: this.currentUser.role }).subscribe({
       next: (events) => {
         this.updateCalendarOptions(events);
       },

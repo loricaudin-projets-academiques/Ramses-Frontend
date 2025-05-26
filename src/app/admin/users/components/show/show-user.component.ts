@@ -1,8 +1,9 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, WritableSignal} from '@angular/core';
 import {CommonComponentComponent} from "../../../../shared/components/common-component/common-component.component";
 import {User} from "../../../../features/users/models/user";
-import {DatePipe} from "@angular/common";
+import {AsyncPipe, DatePipe} from "@angular/common";
 import {AdminAbstractComponent} from "../../../admin-abstract.component";
+import { AccessService } from 'app/features/users/services/access.service';
 
 @Component({
   selector: 'app-show-user-admin',
@@ -10,6 +11,7 @@ import {AdminAbstractComponent} from "../../../admin-abstract.component";
   imports: [
     CommonComponentComponent,
     DatePipe,
+    AsyncPipe
   ],
   templateUrl: './show-user.component.html',
   styleUrl: './show-user.component.css'
@@ -17,7 +19,9 @@ import {AdminAbstractComponent} from "../../../admin-abstract.component";
 export class ShowUserAdminComponent extends AdminAbstractComponent implements OnInit {
   id: string | null = null;
   user: User | null = null;
+
   constructor(
+    public accessService: AccessService
   ) {
     super();
     this.menuItems = [
