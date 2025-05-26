@@ -52,6 +52,12 @@ export class NoteAdminService extends BaseapiService implements OnInit {
     })
   }
 
+  getNotesByGroupId(id:number):Observable<any> {
+    return this.http.get<Note[]>(`${this.adminUrl}/notes/group/${id}`, {
+      headers: this.headers
+    })
+  }
+
   getNoteById(id: number | null){
     if (id) {
       return this.http.get<Note>(`${this.adminUrl}/note/${id}`, {
@@ -64,6 +70,16 @@ export class NoteAdminService extends BaseapiService implements OnInit {
 
   deleteNoteById(id: number | undefined): Observable<Note> {
     return this.http.delete<Note>(`${this.adminUrl}/note/${id}`, {
+      headers: this.headers
+    });
+  }
+
+  /**
+   * Sends a reminder email for a specific note
+   * @param noteId The ID of the note to send a reminder for
+   */
+  sendNoteReminder(noteId: number): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/notes-reminder/note/${noteId}`, {}, {
       headers: this.headers
     });
   }

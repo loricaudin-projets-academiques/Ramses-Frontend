@@ -79,7 +79,7 @@ public data = computed((): TreeNode[] => {
       )
     ];
 
-    this.userService.getUsersByRole("TEACHER").subscribe({
+    this.userService.getUsersByRole("Professeur").subscribe({
       next: (data) => {
         this.teachers.set(data)
       },
@@ -120,5 +120,5 @@ public data = computed((): TreeNode[] => {
     Friday: 'Ven'
   };
 
-  
+
 }

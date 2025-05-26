@@ -1,0 +1,125 @@
+<div class="container mx-auto p-4">
+  <h1 class="text-2xl font-bold mb-6">Statistiques des Notes</h1>
+  <p class="text-sm text-gray-500 mb-4">
+    <!-- TODO: remplacer par responsable formation -->
+    Cette page est réservée aux administrateurs pour suivre le taux de remplissage des notes.
+  </p>
+
+  <div *ngIf="loading" class="flex justify-center items-center py-8">
+    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+  </div>
+
+  <div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error">
+    <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+      <h2 class="text-xl font-semibold mb-2">Résumé Global</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-blue-50 p-3 rounded-md">
+          <p class="text-sm text-gray-600">Nombre total de groupes</p>
+          <p class="text-2xl font-bold">{{ groupStats.length }}</p>
+        </div>
+        <div class="bg-green-50 p-3 rounded-md">
+          <p class="text-sm text-gray-600">Nombre total de notes</p>
+          <p class="text-2xl font-bold">{{ notes.length }}</p>
+        </div>
+        <div class="bg-yellow-50 p-3 rounded-md">
+          <p class="text-sm text-gray-600">Taux de dépôt global</p>
+          <p class="text-2xl font-bold">
+            {{ getGlobalDepositRate() }}%
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mb-4">Statistiques par Groupe</h2>
+    <div class="space-y-6">
+      <div *ngFor="let group of groupStats" class="bg-white rounded-lg shadow-md overflow-hidden">
+        <!-- Group Header - Always visible and clickable -->
+        <div
+          (click)="toggleExpand(group.groupId)"
+          class="p-4 cursor-pointer hover:bg-gray-50 transition-colors flex flex-col md:flex-row justify-between items-start md:items-center"
+        >
+          <div class="flex items-center">
+            <!-- Dropdown icon that rotates based on expanded state -->
+            <i class="fa-solid fa-chevron-down mr-2 transition-transform"
+               [ngClass]="{'transform rotate-180': group.isExpanded}"></i>
+            <div>
+              <h3 class="text-lg font-semibold">{{ group.groupName }} - {{ group.semester }}</h3>
+              <p class="text-sm text-gray-600">ID: {{ group.groupId }}</p>
+            </div>
+          </div>
+          <div class="mt-2 md:mt-0 flex items-center">
+            <div class="w-32 bg-gray-200 rounded-full h-2.5 mr-2">
+              <div class="bg-blue-600 h-2.5 rounded-full" [style.width.%]="group.depositRate"></div>
+            </div>
+            <span class="text-sm font-medium">{{ formatNumber(group.depositRate) }}%</span>
+          </div>
+        </div>
+
+        <!-- Group Details - Only visible when expanded -->
+        <div *ngIf="group.isExpanded" class="p-4 border-t border-gray-100">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div class="bg-gray-50 p-3 rounded-md">
+              <p class="text-sm text-gray-600">Notes totales</p>
+              <p class="text-xl font-bold">{{ group.totalNotes }}</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-md">
+              <p class="text-sm text-gray-600">Notes déposées</p>
+              <p class="text-xl font-bold">{{ group.depositedNotes }}</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-md">
+              <p class="text-sm text-gray-600">Notes en attente</p>
+              <p class="text-xl font-bold">{{ group.totalNotes - group.depositedNotes }}</p>
+            </div>
+          </div>
+
+          <h4 class="text-md font-semibold mb-2">Statistiques par Enseignant</h4>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Enseignant
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Notes totales
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Notes déposées
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Taux de dépôt
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr *ngFor="let teacher of group.teacherStats">
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm font-medium text-gray-900">{{ teacher.teacherName }}</div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-900">{{ teacher.totalNotes }}</div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-900">{{ teacher.depositedNotes }}</div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="flex items-center">
+                      <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                        <div class="bg-blue-600 h-2 rounded-full" [style.width.%]="teacher.depositRate"></div>
+                      </div>
+                      <span class="text-sm font-medium">{{ formatNumber(teacher.depositRate) }}%</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

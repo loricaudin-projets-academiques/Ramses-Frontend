@@ -1,0 +1,8 @@
+/* Additional styles for professor submission stats component */
+.transform.rotate-180 {
+  transform: rotate(180deg);
+}
+
+.space-x-4 > * + * {
+  margin-left: 1rem;
+}

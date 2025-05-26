@@ -1,0 +1,17 @@
+trailingComma: 'es5'
+semi: true
+singleQuote: true
+arrowParens: 'always'
+bracketSpacing: true
+bracketSameLine: true
+plugins:
+  - prettier-plugin-organize-imports
+  - prettier-plugin-sh
+  - prettier-plugin-sql
+overrides:
+  - files: '*.sql'
+    options:
+      indentStyle: 'tabularLeft'
+      expressionWidth: 9999
+      language: 'mysql'
+      keywordCase: 'upper'
