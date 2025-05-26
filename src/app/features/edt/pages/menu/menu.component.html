@@ -8,6 +8,9 @@
   <div>
     <a [routerLink]="['/edt/room-monitoring']">Room Monitoring</a>
   </div>
+  <div>
+    <a [routerLink]="['/edt/stats']">Statistiques</a>
+  </div>
   @if (userservice.getCurrentUser()?.role==='ADMIN') {
   <div>
     <a [routerLink]="['/edt/tickets']">Gestion des tickets (admin)</a>

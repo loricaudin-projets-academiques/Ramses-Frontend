@@ -25,26 +25,44 @@ export class TicketEdtComponent {
 
   constructor(private readonly ticketsService: TicketsService) {}
 
-  toggleShowDetails() {
+  toggleShowDetails(event?: Event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     this.showDetails = !this.showDetails;
   }
 
-  validate() {
+  validate(event?: Event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    if (!this.ticket || !this.ticket.id) return;
+
     this.ticketsService
-      .changeTicketStatus(this.ticket!.id!, TicketStatus.validated)
+      .changeTicketStatus(this.ticket.id, TicketStatus.validated)
       .subscribe();
     this.changeTicketStatus.emit({
-      ticketId: this.ticket!.id!,
+      ticketId: this.ticket.id,
       status: TicketStatus.validated,
     });
   }
 
-  refuse() {
+  refuse(event?: Event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    if (!this.ticket || !this.ticket.id) return;
+
     this.ticketsService
-      .changeTicketStatus(this.ticket!.id!, TicketStatus.refused)
+      .changeTicketStatus(this.ticket.id, TicketStatus.refused)
       .subscribe();
     this.changeTicketStatus.emit({
-      ticketId: this.ticket!.id!,
+      ticketId: this.ticket.id,
       status: TicketStatus.refused,
     });
   }

@@ -1,75 +1,120 @@
-<h1 class="text-center mt-2 text-2xl bold">Tickets</h1>
-@if (userService.getCurrentUser()?.role === userRole.ADMIN) {
-<div class="flex justify-center gap-2">
-  <select
-    [(ngModel)]="targettedGroupId"
-    (change)="onGroupOrTeacherChange()"
-    class="px-3 py-2 mb-2 rounded"
-  >
-    <option [value]="undefined">Tous les groupes</option>
-    @for (group of groups; track $index) {
-    <option [value]="group.id">{{ group.name }}</option>
-    }
-  </select>
-  <select
-    [(ngModel)]="targettedTeacherId"
-    (change)="onGroupOrTeacherChange()"
-    class="px-3 py-2 mb-2 rounded"
-  >
-    <option [value]="undefined">Tous les enseignants</option>
-    @for (teacher of teachers; track $index) {
-    <option [value]="teacher.id">
-      {{ teacher.lastName }} {{ teacher.firstName }}
-    </option>
-    }
-  </select>
-</div>
-<hr />
-}
-<div class="flex w-full mt-3">
-  <div class="w-1/2 flex flex-col items-center">
-    <h2>Tickets en attente</h2>
-    <div class="self-start">
-      <select
-        [(ngModel)]="sortPendingTickets"
-        class="px-3 py-2 self-start ml-3 rounded"
-      >
-        <option value="new">Les plus récents d'abord</option>
-        <option value="old">Les plus anciens d'abord</option>
-      </select>
-      <select
-        [(ngModel)]="pendingTicketsToShow"
-        class="px-3 py-2 self-start ml-3 rounded"
-      >
-        <option value="all">Tous</option>
-        <option value="move">Déplacements</option>
-        <option value="change">Changements</option>
-        <option value="delete">Suppressions</option>
-      </select>
+<div class="container mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Tickets</h1>
+
+    @if (userService.getCurrentUser()?.role === userRole.ADMIN) {
+    <div class="flex flex-wrap gap-2">
+      <div class="flex-1 min-w-[180px]">
+        <div class="flex items-center bg-white rounded-lg shadow-md">
+          <select
+            [(ngModel)]="targettedGroupId"
+            (change)="onGroupOrTeacherChange()"
+            class="w-full px-4 py-3 rounded-lg focus:outline-none"
+          >
+            <option [value]="undefined">Tous les groupes</option>
+            @for (group of groups; track $index) {
+            <option [value]="group.id">{{ group.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="flex-1 min-w-[180px]">
+        <div class="flex items-center bg-white rounded-lg shadow-md">
+          <select
+            [(ngModel)]="targettedTeacherId"
+            (change)="onGroupOrTeacherChange()"
+            class="w-full px-4 py-3 rounded-lg focus:outline-none"
+          >
+            <option [value]="undefined">Tous les enseignants</option>
+            @for (teacher of teachers; track $index) {
+            <option [value]="teacher.id">
+              {{ teacher.lastName }} {{ teacher.firstName }}
+            </option>
+            }
+          </select>
+        </div>
+      </div>
     </div>
-    <div class="w-full flex flex-col gap-2 p-3">
-      @for (ticket of getFilteredPendingTickets(); track $index) {
-      <app-ticket-edt
-        [ticket]="ticket"
-        (changeTicketStatus)="changeTicketStatus($event)"
-      />
-      }
-    </div>
+    }
   </div>
-  <div class="w-1/2 flex items-center flex-col">
-    <h2>Tickets traités</h2>
-    <select
-      [(ngModel)]="treatedTicketsToShow"
-      class="px-3 py-2 self-start ml-3 rounded"
-    >
-      <option value="all">Tous</option>
-      <option value="validated">Validés</option>
-      <option value="refused">Refusés</option>
-    </select>
-    <div class="w-full flex flex-col gap-2 p-3">
-      @for (ticket of getFilteredTreatedTickets(); track $index) {
-      <app-ticket-edt [ticket]="ticket" [treated]="true" />
-      }
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Colonne des tickets en attente -->
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <div class="bg-blue-600 text-white px-6 py-4 flex justify-between items-center">
+        <h2 class="font-bold text-lg">Tickets en attente</h2>
+        <div class="flex space-x-2">
+          <div class="flex items-center bg-white bg-opacity-20 rounded-lg">
+            <select
+              [(ngModel)]="sortPendingTickets"
+              class="bg-transparent text-white px-3 py-2 rounded-l-lg focus:outline-none"
+            >
+              <option value="new" class="text-gray-800">Les plus récents d'abord</option>
+              <option value="old" class="text-gray-800">Les plus anciens d'abord</option>
+            </select>
+          </div>
+          <div class="flex items-center bg-white bg-opacity-20 rounded-lg">
+            <select
+              [(ngModel)]="pendingTicketsToShow"
+              class="bg-transparent text-white px-3 py-2 rounded-lg focus:outline-none"
+            >
+              <option value="all" class="text-gray-800">Tous</option>
+              <option value="move" class="text-gray-800">Déplacements</option>
+              <option value="change" class="text-gray-800">Changements</option>
+              <option value="delete" class="text-gray-800">Suppressions</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 max-h-[70vh] overflow-y-auto">
+        <div class="flex flex-col gap-4">
+          @for (ticket of getFilteredPendingTickets(); track $index) {
+          <app-ticket-edt
+            [ticket]="ticket"
+            (changeTicketStatus)="changeTicketStatus($event)"
+            class="stats-card hover:shadow-lg transition-all"
+          />
+          }
+          @if (getFilteredPendingTickets().length === 0) {
+          <div class="bg-gray-50 p-4 rounded-lg text-center text-gray-500">
+            Aucun ticket en attente
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne des tickets traités -->
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <div class="bg-gray-700 text-white px-6 py-4 flex justify-between items-center">
+        <h2 class="font-bold text-lg">Tickets traités</h2>
+        <div class="flex items-center bg-white bg-opacity-20 rounded-lg">
+          <select
+            [(ngModel)]="treatedTicketsToShow"
+            class="bg-transparent text-white px-3 py-2 rounded-lg focus:outline-none"
+          >
+            <option value="all" class="text-gray-800">Tous</option>
+            <option value="validated" class="text-gray-800">Validés</option>
+            <option value="refused" class="text-gray-800">Refusés</option>
+          </select>
+        </div>
+      </div>
+      <div class="p-4 max-h-[70vh] overflow-y-auto">
+        <div class="flex flex-col gap-4">
+          @for (ticket of getFilteredTreatedTickets(); track $index) {
+          <app-ticket-edt
+            [ticket]="ticket"
+            [treated]="true"
+            class="stats-card hover:shadow-lg transition-all"
+          />
+          }
+          @if (getFilteredTreatedTickets().length === 0) {
+          <div class="bg-gray-50 p-4 rounded-lg text-center text-gray-500">
+            Aucun ticket traité
+          </div>
+          }
+        </div>
+      </div>
     </div>
   </div>
 </div>

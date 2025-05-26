@@ -1,0 +1,840 @@
+<div class="container mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {{
+        showRoomStats
+          ? "Statistiques des Salles"
+          : "Statistiques des Professeurs"
+      }}
+    </h1>
+    <div class="flex space-x-2">
+      <button
+        (click)="toggleView()"
+        [ngClass]="{
+          'bg-blue-600': !showRoomStats,
+          'bg-gray-300': showRoomStats
+        }"
+        class="px-4 py-2 rounded text-white"
+      >
+        Professeurs
+      </button>
+      <button
+        (click)="toggleView()"
+        [ngClass]="{
+          'bg-blue-600': showRoomStats,
+          'bg-gray-300': !showRoomStats
+        }"
+        class="px-4 py-2 rounded text-white"
+      >
+        Salles
+      </button>
+    </div>
+  </div>
+
+  @if (!showRoomStats) {
+  <div class="mb-6">
+    <div class="flex items-center rounded-lg shadow-md">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+        placeholder="Rechercher un professeur..."
+        class="w-full px-4 py-3 rounded-l-lg focus:outline-none bg-gray-50"
+      />
+    </div>
+  </div>
+
+  @if (loading) {
+  <div class="flex justify-center items-center h-64">
+    <div
+      class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"
+    ></div>
+  </div>
+  } @if (error) {
+  <div
+    class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"
+  >
+    {{ error }}
+  </div>
+  } @if (!loading && filteredProfessors.length > 0) {
+  <div class="bg-white shadow-md rounded-lg overflow-hidden mb-8">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+            (click)="toggleProfessorSort('name')"
+          >
+            Nom @if (professorSortType !== 'name') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+              />
+            </svg>
+            } @if (professorSortType === 'name' && professorSortDirection ===
+            'asc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+            } @if (professorSortType === 'name' && professorSortDirection ===
+            'desc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+            }
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+            (click)="toggleProfessorSort('hours')"
+          >
+            Heures Totales @if (professorSortType !== 'hours') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+              />
+            </svg>
+            } @if (professorSortType === 'hours' && professorSortDirection ===
+            'asc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+            } @if (professorSortType === 'hours' && professorSortDirection ===
+            'desc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+            }
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+          >
+            Cours
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+          >
+            Groupes
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+          >
+            Absences
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+          >
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        @for (professor of filteredProfessors; track professor) {
+        <tr
+          (click)="selectProfessor(professor)"
+          [class.bg-blue-50]="selectedProfessor === professor"
+          class="hover:bg-gray-50 cursor-pointer"
+        >
+          <td class="px-6 py-4 whitespace-nowrap">
+            <div class="flex items-center">
+              <div
+                class="flex-shrink-0 h-10 w-10 bg-gray-300 rounded-full flex items-center justify-center text-white font-bold"
+              >
+                {{ professor.firstName.charAt(0)
+                }}{{ professor.lastName.charAt(0) }}
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-medium text-gray-900">
+                  {{ professor.firstName }} {{ professor.lastName }}
+                </div>
+                <div class="text-sm text-gray-500">
+                  {{ professor.email }}
+                </div>
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+            {{ professor.statistics.totalHours }}h
+          </td>
+          <td class="px-6 py-4">
+            <div class="flex flex-wrap gap-1 max-h-20 overflow-auto">
+              <span
+                *ngFor="
+                  let course of professor.statistics.coursesByClass.slice(0, 3)
+                "
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+              >
+                {{ course.title }} ({{ course.hours }}h)
+              </span>
+              <span
+                *ngIf="professor.statistics.coursesByClass.length > 3"
+                class="text-xs text-gray-500"
+              >
+                +{{ professor.statistics.coursesByClass.length - 3 }} autres
+              </span>
+            </div>
+          </td>
+          <td class="px-6 py-4">
+            <div class="flex flex-wrap gap-1 max-h-20 overflow-auto">
+              <span
+                *ngFor="
+                  let group of professor.statistics.hoursByGroup.slice(0, 3)
+                "
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800"
+              >
+                {{ group.groupName }} ({{ group.hours }}h)
+              </span>
+              <span
+                *ngIf="professor.statistics.hoursByGroup.length > 3"
+                class="text-xs text-gray-500"
+              >
+                +{{ professor.statistics.hoursByGroup.length - 3 }} autres
+              </span>
+            </div>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <span
+              [ngClass]="
+                getAbsenceHoursClass(professor.statistics.absenceHours)
+              "
+              class="font-semibold"
+            >
+              {{ professor.statistics.absenceHours }}h
+            </span>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <button
+              class="text-blue-600 hover:text-blue-900"
+              (click)="selectProfessor(professor)"
+            >
+              {{ selectedProfessor === professor ? "Masquer" : "Détails" }}
+            </button>
+          </td>
+        </tr>
+
+        @if (selectedProfessor === professor) {
+        <tr>
+          <td colspan="6" class="p-0">
+            <div class="bg-blue-50 p-6 border-t border-b border-blue-100">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">
+                  Détails pour {{ professor.firstName }}
+                  {{ professor.lastName }}
+                </h3>
+                <button
+                  (click)="selectedProfessor = null"
+                  class="text-gray-500 hover:text-gray-700"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                  <h4 class="text-lg font-semibold mb-3">Cours enseignés</h4>
+                  <div class="space-y-3 max-h-60 overflow-y-auto">
+                    @for (course of professor.statistics.coursesByClass; track
+                    course) {
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium">{{
+                          course.title
+                        }}</span>
+                        <span class="text-sm text-gray-600">
+                          {{ course.hours }}h ({{
+                            getUsagePercentage(
+                              course.hours,
+                              professor.statistics.totalHours
+                            )
+                          }}%)
+                        </span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div
+                          class="bg-blue-600 h-2 rounded-full"
+                          [style.width.%]="
+                            getUsagePercentage(
+                              course.hours,
+                              professor.statistics.totalHours
+                            )
+                          "
+                        ></div>
+                      </div>
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                  <h4 class="text-lg font-semibold mb-3">
+                    Répartition par groupe
+                  </h4>
+                  <div class="space-y-3 max-h-60 overflow-y-auto">
+                    @for (group of professor.statistics.hoursByGroup; track
+                    group) {
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span class="text-sm font-medium">{{
+                          group.groupName
+                        }}</span>
+                        <span class="text-sm text-gray-600">
+                          {{ group.hours }}h ({{
+                            getUsagePercentage(
+                              group.hours,
+                              professor.statistics.totalHours
+                            )
+                          }}%)
+                        </span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div
+                          class="bg-green-500 h-2 rounded-full"
+                          [style.width.%]="
+                            getUsagePercentage(
+                              group.hours,
+                              professor.statistics.totalHours
+                            )
+                          "
+                        ></div>
+                      </div>
+                    </div>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white p-4 rounded-lg shadow-sm mt-6">
+                <h4 class="text-lg font-semibold mb-3">
+                  Informations générales
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="bg-gray-50 p-3 rounded-md">
+                    <div class="text-sm text-gray-500">Heures totales</div>
+                    <div class="text-xl font-bold">
+                      {{ professor.statistics.totalHours }}h
+                    </div>
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-md">
+                    <div class="text-sm text-gray-500">Nombre de cours</div>
+                    <div class="text-xl font-bold">
+                      {{ professor.statistics.coursesByClass.length }}
+                    </div>
+                  </div>
+                  <div class="bg-gray-50 p-3 rounded-md">
+                    <div class="text-sm text-gray-500">Heures d'absence</div>
+                    <div
+                      class="text-xl font-bold"
+                      [ngClass]="
+                        getAbsenceHoursClass(professor.statistics.absenceHours)
+                      "
+                    >
+                      {{ professor.statistics.absenceHours }}h
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+        } }
+      </tbody>
+    </table>
+  </div>
+  } @if (!loading && filteredProfessors.length === 0) {
+  <div
+    class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-4"
+  >
+    Aucun professeur trouvé avec ces critères.
+  </div>
+  } } @if (showRoomStats) {
+  <div class="mb-6 flex flex-col md:flex-row gap-4">
+    <div class="flex-1">
+      <div class="flex items-center bg-white rounded-lg shadow-md">
+        <select
+          [(ngModel)]="selectedRoomId"
+          (change)="onRoomSelect($event)"
+          class="w-full px-4 py-3 rounded-lg focus:outline-none"
+        >
+          <option [value]="null">Toutes les salles</option>
+          @for (room of rooms; track room) {
+          <option [value]="room.id">
+            {{ room.name }} - {{ getRoomTypeTranslation(room.type) }}
+          </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="flex-1">
+      <div class="flex items-center bg-white rounded-lg shadow-md">
+        <select
+          [(ngModel)]="roomTypeFilter"
+          (change)="onRoomTypeFilterChange($event)"
+          class="w-full px-4 py-3 rounded-lg focus:outline-none"
+        >
+          <option value="ALL">Tous les types de salles</option>
+          @for (type of availableRoomTypes; track type) { @if (type !== 'ALL') {
+          <option [value]="type">
+            {{ getRoomTypeTranslation(type) }}
+          </option>
+          } }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  @if (loadingRooms) {
+  <div class="flex justify-center items-center h-64">
+    <div
+      class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"
+    ></div>
+  </div>
+  } @if (!loadingRooms && selectedRoom) {
+  <div class="bg-white shadow-md rounded-lg p-6">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">
+        {{ selectedRoom.name }} -
+        {{ getRoomTypeTranslation(selectedRoom.type) }}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-gray-50 p-4 rounded-lg shadow-md">
+        <h3 class="text-lg font-semibold mb-4">Utilisation par groupe</h3>
+        <div class="max-h-96 overflow-y-auto">
+          @for (groupUsage of selectedRoom.statistics.hoursByGroup; track
+          groupUsage) {
+          <div class="mb-3">
+            <div class="flex justify-between mb-1">
+              <span class="text-sm font-medium">{{
+                groupUsage.groupName
+              }}</span>
+              <span class="text-sm text-gray-600">
+                {{ groupUsage.hours }}h ({{
+                  getUsagePercentage(
+                    groupUsage.hours,
+                    selectedRoom.statistics.totalHours
+                  )
+                }}%)
+              </span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div
+                class="bg-blue-500 h-2 rounded-full"
+                [style.width.%]="
+                  getUsagePercentage(
+                    groupUsage.hours,
+                    selectedRoom.statistics.totalHours
+                  )
+                "
+              ></div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="bg-gray-50 p-4 rounded-lg shadow-md">
+        <h3 class="text-lg font-semibold mb-4">Utilisation par enseignant</h3>
+        <div class="max-h-96 overflow-y-auto">
+          @for (teacherUsage of selectedRoom.statistics.hoursByTeacher; track
+          teacherUsage) {
+          <div class="mb-3">
+            <div class="flex justify-between mb-1">
+              <span class="text-sm font-medium">{{
+                teacherUsage.teacherName
+              }}</span>
+              <span class="text-sm text-gray-600">
+                {{ teacherUsage.hours }}h ({{
+                  getUsagePercentage(
+                    teacherUsage.hours,
+                    selectedRoom.statistics.totalHours
+                  )
+                }}%)
+              </span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div
+                class="bg-green-500 h-2 rounded-full"
+                [style.width.%]="
+                  getUsagePercentage(
+                    teacherUsage.hours,
+                    selectedRoom.statistics.totalHours
+                  )
+                "
+              ></div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 p-4 rounded-lg shadow-md mt-6">
+      <h3 class="text-lg font-semibold mb-3">Informations générales</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white p-3 rounded-md shadow-sm">
+          <div class="text-sm text-gray-500">Heures totales</div>
+          <div class="text-xl font-bold">
+            {{ selectedRoom.statistics.totalHours }}h
+          </div>
+        </div>
+        <div class="bg-white p-3 rounded-md shadow-sm">
+          <div class="text-sm text-gray-500">Nombre de groupes</div>
+          <div class="text-xl font-bold">
+            {{ selectedRoom.statistics.hoursByGroup.length }}
+          </div>
+        </div>
+        <div class="bg-white p-3 rounded-md shadow-sm">
+          <div class="text-sm text-gray-500">Nombre d'enseignants</div>
+          <div class="text-xl font-bold">
+            {{ selectedRoom.statistics.hoursByTeacher.length }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  } @if (!loadingRooms && !selectedRoom && filteredRooms.length > 0) {
+  <div class="bg-white shadow-md rounded-lg overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+            (click)="toggleRoomSort('name')"
+          >
+            Salle @if (roomSortType !== 'name') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+              />
+            </svg>
+            } @if (roomSortType === 'name' && roomSortDirection === 'asc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+            } @if (roomSortType === 'name' && roomSortDirection === 'desc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+            }
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+          >
+            Type
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+            (click)="toggleRoomSort('hours')"
+          >
+            Heures Totales @if (roomSortType !== 'hours') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+              />
+            </svg>
+            } @if (roomSortType === 'hours' && roomSortDirection === 'asc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+            } @if (roomSortType === 'hours' && roomSortDirection === 'desc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+            }
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+            (click)="toggleRoomSort('groups')"
+          >
+            Nombre de Groupes @if (roomSortType !== 'groups') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+              />
+            </svg>
+            } @if (roomSortType === 'groups' && roomSortDirection === 'asc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+            } @if (roomSortType === 'groups' && roomSortDirection === 'desc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+            }
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+            (click)="toggleRoomSort('teachers')"
+          >
+            Nombre d'Enseignants @if (roomSortType !== 'teachers') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+              />
+            </svg>
+            } @if (roomSortType === 'teachers' && roomSortDirection === 'asc') {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+            } @if (roomSortType === 'teachers' && roomSortDirection === 'desc')
+            {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="inline-block h-4 w-4 ml-1 text-blue-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+            }
+          </th>
+          <th
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+          >
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        @for (room of filteredRooms; track room) {
+        <tr
+          class="hover:bg-gray-50 cursor-pointer"
+          (click)="selectedRoom = room; selectedRoomId = room.id"
+        >
+          <td class="px-6 py-4 whitespace-nowrap">
+            <div class="flex items-center">
+              <div
+                class="flex-shrink-0 h-10 w-10 bg-blue-200 rounded flex items-center justify-center text-blue-600 font-bold"
+              >
+                {{ room.name.charAt(0) }}
+              </div>
+              <div class="ml-4">
+                <div class="text-sm font-medium text-gray-900">
+                  {{ room.name }}
+                </div>
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            {{ getRoomTypeTranslation(room.type) }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+            {{ room.statistics.totalHours }}h
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+            {{ room.statistics.hoursByGroup.length }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+            {{ room.statistics.hoursByTeacher.length }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <button class="text-blue-600 hover:text-blue-900">Détails</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  } @if (!loadingRooms && rooms.length === 0) {
+  <div
+    class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-4"
+  >
+    Aucune salle disponible.
+  </div>
+  } }
+</div>

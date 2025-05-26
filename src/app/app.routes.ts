@@ -20,6 +20,7 @@ import { ValidatedHoursComponent } from './features/schedule/component/validated
 import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
 import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';
 import { TicketsPageComponent } from './features/edt/pages/tickets-page/tickets-page.component';
+import { StatsComponent } from './features/edt/pages/stats/stats.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -68,6 +69,10 @@ export const routes: Routes = [
       {
         path: 'tickets',
         component: TicketsPageComponent,
+      },
+      {
+        path: 'stats',
+        component: StatsComponent,
       },
     ],
   },

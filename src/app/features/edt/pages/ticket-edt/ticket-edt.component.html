@@ -1,67 +1,271 @@
-<div class="border rounded w-full flex flex-col">
+<div
+  class="border rounded-lg shadow-sm overflow-hidden w-full flex flex-col transition-all hover:shadow-md"
+  [class]="{
+    'ticket-pending': !treated,
+    'ticket-validated': treated && ticket?.status === ticketstatus.validated,
+    'ticket-refused': treated && ticket?.status === ticketstatus.refused
+  }"
+>
   @switch (ticket?.type) { @case (tickettype.CHANGE) {
-  <div class="bg-yellow-300 p-3 flex justify-between">
-    <p>Changement</p>
-    <p>{{ ticket?.created_date | date : "d/MM/yyyy" }}</p>
+  <div
+    class="bg-yellow-100 border-b border-yellow-200 p-4 flex justify-between items-center"
+  >
+    <div class="flex items-center">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 text-yellow-600 mr-2"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+        />
+      </svg>
+      <p class="font-semibold text-yellow-800">Changement</p>
+    </div>
+    <p class="text-sm text-gray-600">
+      {{ ticket?.created_date | date : "d MMMM yyyy" }}
+    </p>
   </div>
   } @case (tickettype.DELETE) {
-  <div class="bg-red-300 p-3 flex justify-between">
-    <p>Suppression</p>
-    <p>{{ ticket?.created_date | date : "d/MM/yyyy" }}</p>
+  <div
+    class="bg-red-100 border-b border-red-200 p-4 flex justify-between items-center"
+  >
+    <div class="flex items-center">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 text-red-600 mr-2"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+        />
+      </svg>
+      <p class="font-semibold text-red-800">Suppression</p>
+    </div>
+    <p class="text-sm text-gray-600">
+      {{ ticket?.created_date | date : "d MMMM yyyy" }}
+    </p>
   </div>
-  } @default{
-  <div class="bg-blue-300 p-3 flex justify-between">
-    <p>Déplacement</p>
-    <p>{{ ticket?.created_date | date : "d/MM/yyyy" }}</p>
+  } @default {
+  <div
+    class="bg-blue-100 border-b border-blue-200 p-4 flex justify-between items-center"
+  >
+    <div class="flex items-center">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 text-blue-600 mr-2"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
+        />
+      </svg>
+      <p class="font-semibold text-blue-800">Déplacement</p>
+    </div>
+    <p class="text-sm text-gray-600">
+      {{ ticket?.created_date | date : "d MMMM yyyy" }}
+    </p>
   </div>
   } }
-  <div class="p-3 bg-white">
-    @if (treated) {
-    <p
-      [class]="
-        ticket?.status === ticketstatus.validated
-          ? 'text-green-600' + ' italic'
-          : 'text-red-500' + ' italic'
-      "
-    >
-      @if (ticket?.status === ticketstatus.validated) {Validé} @else {Refusé}
-      par {{ ticket?.user?.firstName | titlecase }}
-    </p>
-    }
-    <p>
-      {{ ticket?.user?.firstName | titlecase }}
-      {{ ticket?.user?.lastName | titlecase }}
-    </p>
-    <p>{{ ticket?.description }}</p>
+
+  <div class="p-5 bg-white">
+    <div class="flex flex-col space-y-3">
+      @if (treated) {
+      <div class="flex items-center mb-2">
+        @if (ticket?.status === ticketstatus.validated) {
+        <div class="flex items-center text-green-600">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 mr-1"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
+          <span class="font-medium"
+            >Validé par {{ ticket?.user?.firstName | titlecase }}</span
+          >
+        </div>
+        } @else {
+        <div class="flex items-center text-red-600">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 mr-1"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+          <span class="font-medium"
+            >Refusé par {{ ticket?.user?.firstName | titlecase }}</span
+          >
+        </div>
+        }
+      </div>
+      }
+
+      <div class="flex items-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5 text-gray-500 mr-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+          />
+        </svg>
+        <p class="text-gray-800">
+          {{ ticket?.user?.firstName | titlecase }}
+          {{ ticket?.user?.lastName | titlecase }}
+        </p>
+      </div>
+
+      <p class="text-gray-700 font-medium">{{ ticket?.description }}</p>
+    </div>
+
     @if (!showDetails) {
     <button
-      (click)="toggleShowDetails()"
-      class="text-blue-500 hover:underline flex justify-center w-full"
+      (click)="toggleShowDetails($event)"
+      class="mt-4 text-blue-600 hover:text-blue-800 flex items-center justify-center w-full py-2 transition-colors duration-200"
     >
-      Voir plus
+      <span>Voir plus</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-4 w-4 ml-1"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
     </button>
     } @else {
-    <div class="flex justify-center gap-3 items-center my-3">
-      <app-lesson-infos [lesson]="ticket?.old_lesson" />
-      @if (ticket?.new_lesson) {
-      <p class="text-xl">⮕</p>
-      <app-lesson-infos [lesson]="ticket?.new_lesson" />
+    <div class="mt-4 bg-gray-50 rounded-lg p-4 border">
+      <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+        <app-lesson-infos [lesson]="ticket?.old_lesson" />
+        @if (ticket?.new_lesson) {
+        <div class="flex items-center justify-center py-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 text-blue-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 8l4 4m0 0l-4 4m4-4H3"
+            />
+          </svg>
+        </div>
+        <app-lesson-infos [lesson]="ticket?.new_lesson" />
+        }
+      </div>
+
+      @if (!treated) {
+      <div class="flex flex-wrap gap-3 justify-end mt-4">
+        <button
+          class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md transition-colors duration-200 flex items-center"
+          (click)="validate($event)"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 mr-1"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
+          Valider
+        </button>
+        <button
+          class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md transition-colors duration-200 flex items-center"
+          (click)="refuse($event)"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 mr-1"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+          Refuser
+        </button>
+      </div>
       }
     </div>
-    @if (!treated) {
-    <div class="flex gap-3 justify-end">
-      <button class="bg-green-300 p-3 rounded" (click)="validate()">
-        Valider
-      </button>
-      <button class="bg-red-300 p-3 rounded" (click)="refuse()">Refuser</button>
-    </div>
-    <br />
-    }
+
     <button
-      (click)="toggleShowDetails()"
-      class="text-blue-500 hover:underline flex justify-center w-full"
+      (click)="toggleShowDetails($event)"
+      class="mt-4 text-blue-600 hover:text-blue-800 flex items-center justify-center w-full py-2 transition-colors duration-200"
     >
-      Voir moins
+      <span>Voir moins</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-4 w-4 ml-1"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 15l7-7 7 7"
+        />
+      </svg>
     </button>
     }
   </div>

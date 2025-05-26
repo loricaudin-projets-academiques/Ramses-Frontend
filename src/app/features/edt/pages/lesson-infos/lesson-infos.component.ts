@@ -12,12 +12,20 @@ import { DatePipe } from '@angular/common';
 export class LessonInfosComponent {
   @Input({ required: true }) lesson: Lesson | undefined;
 
-  getRealTime(date?: Date): Date | null {
-    if (date) {
-      date.setHours(date.getHours() - 2);
-      return date;
-    } else {
+  getRealTime(date?: Date | string): Date | null {
+    if (!date) {
       return null;
     }
+
+    const dateObj = date instanceof Date ? date : new Date(date);
+
+    if (isNaN(dateObj.getTime())) {
+      console.error('Date invalide:', date);
+      return null;
+    }
+
+    const newDate = new Date(dateObj);
+    newDate.setHours(newDate.getHours() + 2);
+    return newDate;
   }
 }

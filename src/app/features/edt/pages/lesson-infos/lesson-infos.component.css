@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.space-y-2 > * + * {
+  margin-top: 0.5rem;
+}
+
+div.rounded-lg {
+  transition: all 0.2s ease;
+}
+
+div.rounded-lg:hover {
+  border-color: #93c5fd; /* blue-300 */
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1);
+}
+:host {
+  display: block;
+  width: 100%;
+}
+
+.space-y-2 > * + * {
+  margin-top: 0.5rem;
+}
+
+div.rounded-lg {
+  transition: all 0.2s ease;
+}
+
+div.rounded-lg:hover {
+  border-color: #93c5fd; /* blue-300 */
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1);
+}

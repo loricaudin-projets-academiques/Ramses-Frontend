@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.ticket-pending {
+  border-left: 4px solid #f59e0b;
+}
+
+.ticket-validated {
+  border-left: 4px solid #10b981;
+}
+
+.ticket-refused {
+  border-left: 4px solid #ef4444;
+}
+
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .flex-col-mobile {
+    flex-direction: column;
+  }
+}
+
+button {
+  position: relative;
+  z-index: 2;
+}
+
+.mt-4.bg-gray-50 {
+  position: relative;
+  z-index: 1;
+}
+
+.transition-all {
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  button {
+    padding: 0.6rem;
+  }
+}
