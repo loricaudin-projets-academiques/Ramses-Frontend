@@ -23,7 +23,7 @@ export class ConsentService extends BaseapiService {
     super();
   }
 
-  public fetchAllConsentByUser(userId: number): Observable<ConsentModel[]> {
+  public fetchAllConsentByUser(userId: string): Observable<ConsentModel[]> {
     if (this.consentList.length <= 0) {
       return this.http.get<any[]>(`${this.baseUrl}/${this.urlConsent}/${userId}`, {
         headers: this.headers
@@ -50,7 +50,7 @@ export class ConsentService extends BaseapiService {
     }
   }
 
-  public fetchUpdateConsentChanged(userId: number): Observable<any> {
+  public fetchUpdateConsentChanged(userId: string): Observable<any> {
     const consentChanged = this.getChangedConsent();
     let updateConsent: UpdateConsentModel[] = [];
 
@@ -82,15 +82,15 @@ export class ConsentService extends BaseapiService {
     }
   }
 
-  public getConsentGlobalRgpdRule(userId: number): Observable<ConsentModel> {
+  public getConsentGlobalRgpdRule(userId: string): Observable<ConsentModel> {
     return this.fetchGetOneConsent(userId, 1);
   }
 
-  public getConsentGlobalWarning(userId: number): Observable<ConsentModel> {
+  public getConsentGlobalWarning(userId: string): Observable<ConsentModel> {
     return this.fetchGetOneConsent(userId, 2);
   }
 
-  public fetchGetOneConsent(userId: number, typeData: number): Observable<ConsentModel> {
+  public fetchGetOneConsent(userId: string, typeData: number): Observable<ConsentModel> {
     return this.http.get<any>(`${this.baseUrl}/${this.urlConsent}/${this.urlGetOneConsent}/${userId}/${typeData}`).pipe(
       map((data) => {
         const consent: ConsentModel = {
@@ -135,7 +135,7 @@ export class ConsentService extends BaseapiService {
     this.newConsentList = [];
   }
 
-  updateConsent(userId: number, purposeId: number, consented: boolean): Observable<any> {
+  updateConsent(userId: string, purposeId: number, consented: boolean): Observable<any> {
     let value: number;
     if (consented) {
       value = 0;

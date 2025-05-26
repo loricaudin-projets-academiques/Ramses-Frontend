@@ -16,7 +16,7 @@ export class MessageListComponent {
   messages !: MessageRgpdModel[];
 
   @Input()
-  userId !: number;
+  userId !: string;
 
   @Input()
   state: boolean = false;

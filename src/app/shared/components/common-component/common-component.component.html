@@ -19,11 +19,8 @@
           {{ successMessage }}
         </div>
       }
-      <div class="p-3">
-        <ng-content></ng-content>
-      </div>
+      <ng-content></ng-content>
     </div>
-
   }
 } @else {
   <app-loading />

@@ -21,4 +21,10 @@ export class GroupService extends BaseapiService {
       return EMPTY;
     }
   }
+
+  getAllGroups(): Observable<Group[]> {
+    return this.http.get<Group[]>(`${this.baseUrl}/groupe/all-groups`, {
+      headers: this.headers
+    });
+  }
 }

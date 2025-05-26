@@ -21,12 +21,18 @@ export class RgpdRetractionService {
     },
     {
       id: 3,
+      name: 'Modifier votre mot de passe',
+      route: 'modify-password',
+      isClicked: false
+    },
+    {
+      id: 4,
       name: 'Regarder vos consentements',
       route: 'consent',
       isClicked: false
     },
     {
-      id: 4,
+      id: 5,
       name: 'Annuler une opération',
       route: 'cancel-operation',
       isClicked: false
@@ -38,9 +44,9 @@ export class RgpdRetractionService {
     return this.retractionParameters;
   }
 
-  public toggleParameters(id: number) {
+  public toggleParameters(route: string) {
     this.retractionParameters.forEach(parameter => {
-      if (parameter.id === id) {
+      if (parameter.route === route) {
         parameter.isClicked = true;
       } else {
         parameter.isClicked = false;

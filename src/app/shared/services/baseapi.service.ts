@@ -14,5 +14,7 @@ export class BaseapiService {
       'http://localhost:4200',
     ],
   });
-  constructor() {} 
+
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
+  constructor() {}
 }
