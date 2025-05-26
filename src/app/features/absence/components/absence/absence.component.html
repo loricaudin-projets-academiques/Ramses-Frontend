@@ -6,6 +6,9 @@
         {{ absence.user?.firstName }} {{ absence.user?.lastName }}
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.user?.group?.name }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
         {{ absence.dateDebut | date: 'dd/MM/yyyy' }}
     </td>
     <td class="px-6 py-4 whitespace-nowrap">

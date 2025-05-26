@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AbsenceService } from '../../service/absence.service';
 import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { RouterModule } from '@angular/router';
@@ -11,19 +12,47 @@ import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
 
+interface FilterCriteria {
+  id: string;
+  field: string;
+  value: string;
+  label: string;
+}
+
+interface FilterableField {
+  value: string;
+  label: string;
+}
+
 @Component({
   selector: 'app-absence-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, AbsenceComponent],
+  imports: [CommonModule, RouterModule, AbsenceComponent, FormsModule],
   templateUrl: './absence-list.component.html',
 })
 export class AbsenceListComponent implements OnInit {
   absences: Absence[] = [];
+  filteredAbsences: Absence[] = [];
   loading = false;
   error: string | null = null;
   user !: User;
   protected readonly Role = Role;
   nbAbsencesInjustifies: number = 0;
+
+  filters: FilterCriteria[] = [];
+  showAddFilter = false;
+  newFilter = {
+    field: '',
+    value: ''
+  };
+
+  filterableFields: FilterableField[] = [
+    { value: 'user.firstName', label: 'Prénom utilisateur' },
+    { value: 'user.lastName', label: 'Nom utilisateur' },
+    { value: 'user.group.name', label: 'Groupe utilisateur' },
+    { value: 'status', label: 'Statut' },
+  ];
+
   constructor(
     private absenceService: AbsenceService,
     private userService: UserService,
@@ -43,7 +72,93 @@ export class AbsenceListComponent implements OnInit {
     });
   }
 
+  private getNestedValue(obj: any, path: string): any {
+    return path.split('.').reduce((current, key) => current?.[key], obj);
+  }
 
+  // Appliquer les filtres
+  private applyFilters(): void {
+    let result = [...this.absences];
+    
+    // Appliquer les filtres sauvegardés
+    result = result.filter(absence => {
+      return this.filters.every(filter => {
+        const fieldValue = this.getNestedValue(absence, filter.field);
+        console.log(fieldValue);
+        if (fieldValue === undefined || fieldValue === null) return false;
+        
+        const stringValue = String(fieldValue).toLowerCase();
+        console.log(stringValue);
+        const filterValue = filter.value.toLowerCase();
+        console.log(filterValue);
+        return stringValue.includes(filterValue);
+      });
+    });
+    
+    // Appliquer le filtre en cours de saisie si présent
+    if (this.newFilter.field && this.newFilter.value.trim()) {
+      result = result.filter(absence => {
+        const fieldValue = this.getNestedValue(absence, this.newFilter.field);
+        if (fieldValue === undefined || fieldValue === null) return false;
+        
+        const stringValue = String(fieldValue).toLowerCase();
+        const filterValue = this.newFilter.value.toLowerCase();
+        
+        return stringValue.includes(filterValue);
+      });
+    }
+    
+    this.filteredAbsences = result;
+  }
+
+  // Gestion des filtres
+  onFieldChange(): void {
+    this.newFilter.value = '';
+    this.applyFilters();
+  }
+
+  onFilterValueChange(): void {
+    this.applyFilters();
+  }
+
+  addFilter(): void {
+    if (this.newFilter.field && this.newFilter.value.trim()) {
+      const fieldConfig = this.filterableFields.find(f => f.value === this.newFilter.field);
+      
+      const filter: FilterCriteria = {
+        id: Date.now().toString(),
+        field: this.newFilter.field,
+        value: this.newFilter.value.trim(),
+        label: `${fieldConfig?.label}: "${this.newFilter.value.trim()}"`
+      };
+      
+      this.filters.push(filter);
+      this.newFilter = { field: '', value: '' };
+      this.showAddFilter = false;
+      this.applyFilters();
+    }
+  }
+
+  removeFilter(filterId: string): void {
+    this.filters = this.filters.filter(f => f.id !== filterId);
+    this.applyFilters();
+  }
+
+  clearAllFilters(): void {
+    this.filters = [];
+    this.newFilter = { field: '', value: '' };
+    this.applyFilters();
+  }
+
+  cancelAddFilter(): void {
+    this.showAddFilter = false;
+    this.newFilter = { field: '', value: '' };
+    this.applyFilters();
+  }
+
+  getFieldLabel(fieldValue: string): string {
+    return this.filterableFields.find(f => f.value === fieldValue)?.label || '';
+  }
 
   onDelete(id: number): void {
     console.log("uyguy", this.absenceService.deleteAbsence(id));
@@ -94,6 +209,7 @@ export class AbsenceListComponent implements OnInit {
     this.absenceService.getAllAbsences().subscribe({
       next: (data) => {
         this.absences = data;
+        this.filteredAbsences = data;
         this.loading = false;
       },
       error: (err) => {
@@ -201,7 +317,7 @@ export class AbsenceListComponent implements OnInit {
   deleteMultiple(absencelist:Absence[]){
     absencelist.forEach((absence) => {
       console.log(absence.id)
-      this.onDelete(absence.id);
+      this.onDelete(absence.id!);
     })
   }
 }
