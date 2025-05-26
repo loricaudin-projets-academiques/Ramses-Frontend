@@ -16,7 +16,9 @@ export class MenuComponent {
     if (!this.user) {
       return false;
     }
-    return this.user.role.find((role) => role.name == 'TEACHER') ? true : false;
+    return this.user.role.find((role) => role.name == 'Professeur')
+      ? true
+      : false;
   });
   public isAdmin = computed(() => {
     if (!this.user) {

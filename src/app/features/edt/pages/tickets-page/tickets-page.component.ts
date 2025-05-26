@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, computed, OnInit } from '@angular/core';
 import { Ticket, TicketStatus, TicketType } from '../../models/ticket';
 import { TicketEdtComponent } from '../ticket-edt/ticket-edt.component';
 import { TicketsService } from '../../services/tickets.service';
@@ -6,7 +6,6 @@ import { FormsModule } from '@angular/forms';
 import { GroupAdminService } from 'app/admin/groups/services/group-admin.service';
 import { Group } from 'app/features/groups/models/group';
 import { UserService } from 'app/features/users/services/user.service';
-import { Role } from 'app/features/users/models/role';
 import { User } from 'app/features/users/models/user';
 
 @Component({
@@ -26,13 +25,23 @@ export class TicketsPageComponent implements OnInit {
   sortPendingTickets = 'new';
   targettedGroupId: string | undefined = undefined;
   targettedTeacherId: string | undefined = undefined;
-  userRole = Role;
 
   constructor(
     private readonly ticketsService: TicketsService,
     private readonly groupService: GroupAdminService,
     public readonly userService: UserService
   ) {}
+
+  public isAdmin = computed(() => {
+    if (!this.userService.getCurrentUser()) {
+      return false;
+    }
+    return this.userService
+      .getCurrentUser()
+      ?.role.find((role) => role.name == 'ADMIN')
+      ? true
+      : false;
+  });
 
   ngOnInit() {
     this.getGroups();
@@ -47,11 +56,13 @@ export class TicketsPageComponent implements OnInit {
   }
 
   getTeachers() {
-    this.userService.getUsersByRole('TEACHER').subscribe((teachers: User[]) => {
-      this.teachers = teachers.sort((a, b) =>
-        a.lastName.localeCompare(b.lastName)
-      );
-    });
+    this.userService
+      .getUsersByRole('Professeur')
+      .subscribe((teachers: User[]) => {
+        this.teachers = teachers.sort((a, b) =>
+          a.lastName.localeCompare(b.lastName)
+        );
+      });
   }
 
   getTickets() {

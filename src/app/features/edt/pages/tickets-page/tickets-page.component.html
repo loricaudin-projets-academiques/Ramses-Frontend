@@ -2,7 +2,7 @@
   <div class="flex justify-between items-center mb-6">
     <h1 class="text-3xl font-bold text-gray-800">Tickets</h1>
 
-    @if (userService.getCurrentUser()?.role === userRole.ADMIN) {
+    @if (isAdmin()) {
     <div class="flex flex-wrap gap-2">
       <div class="flex-1 min-w-[180px]">
         <div class="flex items-center bg-white rounded-lg shadow-md">
@@ -41,7 +41,9 @@
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <!-- Colonne des tickets en attente -->
     <div class="bg-white shadow-md rounded-lg overflow-hidden">
-      <div class="bg-blue-600 text-white px-6 py-4 flex justify-between items-center">
+      <div
+        class="bg-blue-600 text-white px-6 py-4 flex justify-between items-center"
+      >
         <h2 class="font-bold text-lg">Tickets en attente</h2>
         <div class="flex space-x-2">
           <div class="flex items-center bg-white bg-opacity-20 rounded-lg">
@@ -49,8 +51,12 @@
               [(ngModel)]="sortPendingTickets"
               class="bg-transparent text-white px-3 py-2 rounded-l-lg focus:outline-none"
             >
-              <option value="new" class="text-gray-800">Les plus récents d'abord</option>
-              <option value="old" class="text-gray-800">Les plus anciens d'abord</option>
+              <option value="new" class="text-gray-800">
+                Les plus récents d'abord
+              </option>
+              <option value="old" class="text-gray-800">
+                Les plus anciens d'abord
+              </option>
             </select>
           </div>
           <div class="flex items-center bg-white bg-opacity-20 rounded-lg">
@@ -74,8 +80,7 @@
             (changeTicketStatus)="changeTicketStatus($event)"
             class="stats-card hover:shadow-lg transition-all"
           />
-          }
-          @if (getFilteredPendingTickets().length === 0) {
+          } @if (getFilteredPendingTickets().length === 0) {
           <div class="bg-gray-50 p-4 rounded-lg text-center text-gray-500">
             Aucun ticket en attente
           </div>
@@ -86,7 +91,9 @@
 
     <!-- Colonne des tickets traités -->
     <div class="bg-white shadow-md rounded-lg overflow-hidden">
-      <div class="bg-gray-700 text-white px-6 py-4 flex justify-between items-center">
+      <div
+        class="bg-gray-700 text-white px-6 py-4 flex justify-between items-center"
+      >
         <h2 class="font-bold text-lg">Tickets traités</h2>
         <div class="flex items-center bg-white bg-opacity-20 rounded-lg">
           <select
@@ -107,8 +114,7 @@
             [treated]="true"
             class="stats-card hover:shadow-lg transition-all"
           />
-          }
-          @if (getFilteredTreatedTickets().length === 0) {
+          } @if (getFilteredTreatedTickets().length === 0) {
           <div class="bg-gray-50 p-4 rounded-lg text-center text-gray-500">
             Aucun ticket traité
           </div>
