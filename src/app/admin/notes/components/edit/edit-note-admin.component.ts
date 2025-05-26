@@ -62,7 +62,7 @@ export class EditNoteAdminComponent extends AdminAbstractComponent implements On
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       const noteId = this.activatedRoute.snapshot.paramMap.get('id');
       if (noteId) {
         this.id = parseInt(noteId);

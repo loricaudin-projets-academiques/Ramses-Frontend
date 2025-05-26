@@ -20,17 +20,17 @@ export class AdminService {
 
 
 
-  checkPermissions(user:User | null): void {
-    if (user) {
-      this.accessService.checkPermission(user.id, "A MODIFIER").subscribe({
-        next: (value: boolean) => {
-          if (value === true) {
-            this.router.navigate(['/']);
-          }
-        }
-      })
-    }
-  }
+  // checkPermissions(user:User | null): void {
+  //   if (user) {
+  //     this.accessService.checkPermission(user.id, "A MODIFIER").subscribe({
+  //       next: (value: boolean) => {
+  //         if (value === true) {
+  //           this.router.navigate(['/']);
+  //         }
+  //       }
+  //     })
+  //   }
+  // }
 
 
   getSemesterOptions() {

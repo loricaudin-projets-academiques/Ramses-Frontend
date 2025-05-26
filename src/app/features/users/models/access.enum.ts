@@ -1,3 +1,4 @@
-export enum Access {
-    
+export enum AccessEnum {
+    default = "",
+
 }

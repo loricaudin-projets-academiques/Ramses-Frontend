@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AbsenceService } from '../../service/absence.service';
-import { Absence } from '../../models/absence.model';
+import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
 import { UserService } from '../../../users/services/user.service';
@@ -10,6 +10,8 @@ import { filter } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
+import { AccessEnum } from 'app/features/users/models/access.enum';
+import { AccessService } from 'app/features/users/services/access.service';
 
 interface FilterCriteria {
   id: string;
@@ -35,8 +37,7 @@ export class AbsenceListComponent implements OnInit {
   loading = false;
   error: string | null = null;
   user !: User;
-  protected readonly Role = Role;
-  nbAbsencesInjustifies: number = 0;
+  nbAbsencesInjustifies = 0;
 
   filters: FilterCriteria[] = [];
   showAddFilter = false;
@@ -55,7 +56,8 @@ export class AbsenceListComponent implements OnInit {
   constructor(
     private absenceService: AbsenceService,
     private userService: UserService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private accessService: AccessService,
   ) { }
 
   ngOnInit(): void {
@@ -64,7 +66,7 @@ export class AbsenceListComponent implements OnInit {
     ).subscribe(user => {
       this.user = user;
       // Admin
-      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
+      this.accessService.checkPermission(user.id, AccessEnum.default).subscribe(hasAccess => {
         if (!hasAccess) {
           this.loadAbsencesByUser(this.user.id);
         } else {
@@ -249,7 +251,7 @@ export class AbsenceListComponent implements OnInit {
   onValidSelection() {
     const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
     let isChecked = false
-    let checked = new Array<Absence>()
+    const checked = new Array<Absence>()
     let iteration = 0
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
@@ -264,7 +266,7 @@ export class AbsenceListComponent implements OnInit {
     if (checked) {
       checked.forEach((absence) => {
         console.log(absence.id)
-        let retour = this.absenceService.approveAbsence(absence.id!);
+        const retour = this.absenceService.approveAbsence(absence.id!);
         if (!retour) {
           window.alert("erreur lors de la validation")
         }
