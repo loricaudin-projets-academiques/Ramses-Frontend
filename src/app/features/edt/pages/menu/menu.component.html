@@ -18,7 +18,7 @@
   <div>
     <a [routerLink]="['/edt/stats']">Statistiques</a>
   </div>
-  @if (userservice.getCurrentUser()?.role==='ADMIN') {
+  @if (isAdmin()) {
   <div>
     <a [routerLink]="['/edt/tickets']">Gestion des tickets (admin)</a>
   </div>

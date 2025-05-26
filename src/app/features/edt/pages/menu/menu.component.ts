@@ -1,8 +1,6 @@
 import { Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Role } from 'app/features/users/models/role';
 import { User } from 'app/features/users/models/user';
-import { UserService } from 'app/features/users/services/user.service';
 import { UserService } from 'app/features/users/services/user.service';
 
 @Component({
@@ -13,10 +11,19 @@ import { UserService } from 'app/features/users/services/user.service';
   styleUrl: './menu.component.css',
 })
 export class MenuComponent {
-  public user: User | null = this.userService.getCurrentUser();
+  public user: User | null = this.userservice.getCurrentUser();
   public isTeacher = computed(() => {
-    return this.user != null && this.user.role == Role.TEACHER;
+    if (!this.user) {
+      return false;
+    }
+    return this.user.role.find((role) => role.name == 'TEACHER') ? true : false;
+  });
+  public isAdmin = computed(() => {
+    if (!this.user) {
+      return false;
+    }
+    return this.user.role.find((role) => role.name == 'ADMIN') ? true : false;
   });
 
-  constructor(private userService: UserService) {}
+  constructor(private userservice: UserService) {}
 }

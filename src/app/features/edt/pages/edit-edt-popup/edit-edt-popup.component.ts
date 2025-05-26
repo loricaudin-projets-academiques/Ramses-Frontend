@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Ticket, TicketType } from '../../models/ticket';
 import { CalendarOptions, EventInput } from '@fullcalendar/core/';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -7,33 +7,25 @@ import interactionPlugin from '@fullcalendar/interaction';
 import { FormsModule } from '@angular/forms';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FullCalendarModule } from '@fullcalendar/angular';
-import { RoomService } from '../../services/room.service';
+import { RoomService } from '../../services/room/room.service';
 import { CalendarService } from '../../services/calendar.service';
 import { UserService } from 'app/features/users/services/user.service';
 import { disponibility } from '../../models/disponibility';
-import { error, group, groupEnd } from 'console';
 import { Room, RoomType } from '../../models/room';
-import { Semester } from 'app/features/groups/models/semester';
-import { Group } from "app/features/groups/models/group";
+import { Group } from 'app/features/groups/models/group';
 import { Lesson } from '../../models/lesson';
-import { User } from 'app/features/users/models/user';
 import { LessonService } from '../../services/lesson.service';
 import { TicketsService } from '../../services/tickets.service';
 
 @Component({
   selector: 'app-edit-edt-popup',
   standalone: true,
-  imports: [
-    FormsModule,
-    CommonModule,
-    FullCalendarModule
-  ],
+  imports: [FormsModule, CommonModule, FullCalendarModule],
   templateUrl: './edit-edt-popup.component.html',
   styleUrl: './edit-edt-popup.component.css',
-  providers: [DatePipe]
+  providers: [DatePipe],
 })
-export class EditEdtPopupComponent {
-
+export class EditEdtPopupComponent implements OnInit {
   public ticketType = TicketType;
   events: EventInput[] = [];
   currentUser: any;
@@ -41,15 +33,15 @@ export class EditEdtPopupComponent {
   best: any[] = [];
   roomsChange: any[] = [];
   hourChange: any[] = [];
-  startWeek: Date = new Date()
-  endWeek: Date = new Date()
-  isRoomInfoVisible: boolean = false;
-  newTicket:Ticket|undefined
-  description: string = ""
-  room: Room|undefined
-  new_lesson: Lesson|undefined
-  error: string = ""
-  infoSelectedEvent: string =""
+  startWeek: Date = new Date();
+  endWeek: Date = new Date();
+  isRoomInfoVisible = false;
+  newTicket: Ticket | undefined;
+  description = '';
+  room: Room | undefined;
+  new_lesson: Lesson | undefined;
+  error = '';
+  infoSelectedEvent = '';
 
   hours = [
     { start: '08:00', end: '10:00' },
@@ -60,47 +52,47 @@ export class EditEdtPopupComponent {
   modificationTypes = [
     {
       type: TicketType.MOVE,
-      label: "Déplacer le cours"
+      label: 'Déplacer le cours',
     },
     {
       type: TicketType.CHANGE,
-      label: "Modifier la salle"
+      label: 'Modifier la salle',
     },
     {
       type: TicketType.DELETE,
-      label: "Supprimer le cours"
-    }
+      label: 'Supprimer le cours',
+    },
   ];
 
   classeTypes = [
     {
       type: RoomType.CLASSROOM,
-      label: "Salle classique"
+      label: 'Salle classique',
     },
     {
       type: RoomType.COMPUTER_LAB,
-      label: "Salle informatique"
+      label: 'Salle informatique',
     },
     {
       type: RoomType.EXAM_ROOM,
-      label: "Salle de DS"
+      label: 'Salle de DS',
     },
     {
       type: RoomType.AUDITORIUM,
-      label: "Amphithéâtre"
-    }
-  ]
+      label: 'Amphithéâtre',
+    },
+  ];
 
-  @Input({required:true}) popupData!: { 
-    id: string,
-    title: string,
-    type: TicketType,
-    hour: string,
-    room_type: RoomType,
-    room?: Room,
-    group?: Group,
-    teacherId?: number,
-    day: Date,
+  @Input({ required: true }) popupData!: {
+    id: string;
+    title: string;
+    type: TicketType;
+    hour: string;
+    room_type: RoomType;
+    room?: Room;
+    group?: Group;
+    teacherId?: number;
+    day: Date;
   };
 
   calendarOptions: CalendarOptions = {
@@ -138,220 +130,224 @@ export class EditEdtPopupComponent {
     private readonly roomService: RoomService,
     private readonly userService: UserService,
     private readonly lessonService: LessonService,
-    private readonly ticketService: TicketsService,
+    private readonly ticketService: TicketsService
   ) {
-    this.currentUser = this.userService.getCurrentUser()
+    this.currentUser = this.userService.getCurrentUser();
   }
 
-  ngOnInit(){
-    console.log(this.popupData)
-    console.log(this.popupData.room?.id)
-    console.log("aaaaaaaaaaaaa")
-    this.room = this.popupData.room
+  ngOnInit() {
+    console.log(this.popupData);
+    console.log(this.popupData.room?.id);
+    console.log('aaaaaaaaaaaaa');
+    this.room = this.popupData.room;
   }
-  
-  generateRandomString(length: number = 15): string {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+
+  generateRandomString(length = 15): string {
+    const chars =
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     let result = '';
     const charactersLength = chars.length;
-  
+
     for (let i = 0; i < length; i++) {
       result += chars.charAt(Math.floor(Math.random() * charactersLength));
     }
-  
+
     return result;
   }
 
   getDisponibility() {
-      this.getRooms();
-      // this.room = this.popupData.room
-      this.startWeek.setDate(this.startWeek.getDate());
-      this.endWeek.setDate(this.endWeek.getDate())
-      this.calendarService
-        .getCalendarDisponibility(this.popupData.id, this.startWeek.toString(), this.endWeek.toString())
-        .then((res:disponibility[]) =>{
-          console.log(this.events)
-          this.events = res.map((event) => ({
-            title: 'Créneau libre',
-            start: event.startTime,
-            end: event.endTime,
-            // extendedProps: {
-            //   location: event.room,
-            //   description:'',
-            // },
-          }));
+    this.getRooms();
+    // this.room = this.popupData.room
+    this.startWeek.setDate(this.startWeek.getDate());
+    this.endWeek.setDate(this.endWeek.getDate());
+    this.calendarService
+      .getCalendarDisponibility(
+        this.popupData.id,
+        this.startWeek.toString(),
+        this.endWeek.toString()
+      )
+      .then((res: disponibility[]) => {
+        console.log(this.events);
+        this.events = res.map((event) => ({
+          title: 'Créneau libre',
+          start: event.startTime,
+          end: event.endTime,
+          // extendedProps: {
+          //   location: event.room,
+          //   description:'',
+          // },
+        }));
         this.calendarOptions.events = [...this.events];
-        })
-        .catch((e)=>{
-          return e
-        })     
-    }
+      })
+      .catch((e) => {
+        return e;
+      });
+  }
 
-  getRooms(): any[] {
+  getRooms() {
     this.roomService.getRooms().subscribe((rooms) => {
       this.rooms = rooms;
     });
     return this.rooms;
   }
 
-  onDateSet(event: any){
-    this.startWeek = event.start
-    this.endWeek = event.end
-    this.getDisponibility()
+  onDateSet(event: any) {
+    this.startWeek = event.start;
+    this.endWeek = event.end;
+    this.getDisponibility();
   }
 
-  onRoomTypeChange(){
-    if(this.newTicket && this.newTicket.new_lesson){
-      this.roomService.getAvailableRooms(this.newTicket.new_lesson.startTime, this.newTicket.new_lesson.endTime, this.popupData.room_type).subscribe((rooms)=>{
-        this.rooms = rooms
-      })
+  onRoomTypeChange() {
+    if (this.newTicket && this.newTicket.new_lesson) {
+      this.roomService
+        .getAvailableRooms(
+          this.newTicket.new_lesson.startTime,
+          this.newTicket.new_lesson.endTime,
+          this.popupData.room_type
+        )
+        .subscribe((rooms) => {
+          this.rooms = rooms;
+        });
     }
-    return this.rooms
+    return this.rooms;
   }
   onRoomChange() {
-      this.best = [];
-      this.calendarService
-        .getBestRoomAndHour(
-          this.popupData.day.toString().replace('T', ' ').replace('Z', '')
-        )
-        .subscribe({
-          next: (data) => {
-            this.best = data;
-  
-            this.roomsChange = [];
-            data.forEach((element: { room: any; freeTimeSlots: any }) => {
-              this.roomsChange.push(element.room);
+    this.best = [];
+    this.calendarService
+      .getBestRoomAndHour(
+        this.popupData.day.toString().replace('T', ' ').replace('Z', '')
+      )
+      .subscribe({
+        next: (data) => {
+          this.best = data;
+
+          this.roomsChange = [];
+          data.forEach((element: { room: any; freeTimeSlots: any }) => {
+            this.roomsChange.push(element.room);
+          });
+
+          const room = this.popupData.room;
+
+          this.hourChange = this.best
+            .filter((element) => element.room === room)
+            .flatMap((element) => element.freeTimeSlots)
+            .map((slot) => {
+              if (
+                slot.start.substring(11, 16) === '08:00' &&
+                slot.end.substring(11, 16) === '18:00'
+              ) {
+                return { start: 0, end: 0 };
+              } else {
+                return {
+                  start: slot.start.substring(11, 16),
+                  end: slot.end.substring(11, 16),
+                };
+              }
             });
-  
-            const room = this.popupData.room;
-  
-            this.hourChange = this.best
-              .filter((element) => element.room === room)
-              .flatMap((element) => element.freeTimeSlots)
-              .map((slot) => {
-                if (
-                  slot.start.substring(11, 16) === '08:00' &&
-                  slot.end.substring(11, 16) === '18:00'
-                ) {
-                  return { start: 0, end: 0 };
-                } else {
-                  return {
-                    start: slot.start.substring(11, 16),
-                    end: slot.end.substring(11, 16),
-                  };
-                }
-              });
-  
-            if (
-              this.hourChange.length > 0 &&
-              this.hourChange[0].start === 0 &&
-              this.hourChange[0].end === 0
-            ) {
-              this.hourChange = this.hours;
-            }
-          },
-          error: (err) => {
-            console.error('❌ Erreur lors de la récupération des données :', err);
-          },
-        });
-      
-    }
 
-    @Output()
-    closepopupEmitter = new EventEmitter<void>()
-  
-    closePopup() {
-      console.log(this.popupData)
-      this.closepopupEmitter.emit();
-      this.isRoomInfoVisible = true;
-      this.popupData = {
-        id: '',
-        title: '',
-        type: TicketType.MOVE as TicketType ,
-        hour: '',
-        room_type: RoomType.CLASSROOM as RoomType,
-        room: this.popupData.room,
-        group: this.popupData.group,
-        day: new Date(),
-      };
-    }
-
-    addModifInDatabase() {
-      let info = {};
-      if (this.new_lesson && this.new_lesson.roomId){
-        this.lessonService.postLesson(this.new_lesson)
-        .subscribe(lesson =>{
-          let newTicket ={
-            description: this.description,
-            user_id: this.currentUser.id,
-            created_by_user_id: this.currentUser.id,
-            type: this.popupData.type,
-            old_lesson_id: +this.popupData.id,
-            new_lesson_id: lesson.id
+          if (
+            this.hourChange.length > 0 &&
+            this.hourChange[0].start === 0 &&
+            this.hourChange[0].end === 0
+          ) {
+            this.hourChange = this.hours;
           }
-          console.log("ooooooooooooooooooooo", newTicket)
-          this.ticketService.postTicket(newTicket)
-          .subscribe()
-        })
-        this.closePopup()
-      }
-      if(!this.new_lesson?.roomId && this.popupData.type != 'DELETE'){
-        this.error = "Veuiller séléctionner une salle"
-      }
-      else{
-        let newTicket ={
+        },
+        error: (err) => {
+          console.error('❌ Erreur lors de la récupération des données :', err);
+        },
+      });
+  }
+
+  @Output()
+  closepopupEmitter = new EventEmitter<void>();
+
+  closePopup() {
+    console.log(this.popupData);
+    this.closepopupEmitter.emit();
+    this.isRoomInfoVisible = true;
+    this.popupData = {
+      id: '',
+      title: '',
+      type: TicketType.MOVE as TicketType,
+      hour: '',
+      room_type: RoomType.CLASSROOM as RoomType,
+      room: this.popupData.room,
+      group: this.popupData.group,
+      day: new Date(),
+    };
+  }
+
+  addModifInDatabase() {
+    if (this.new_lesson && this.new_lesson.roomId) {
+      this.lessonService.postLesson(this.new_lesson).subscribe((lesson) => {
+        const newTicket = {
           description: this.description,
           user_id: this.currentUser.id,
           created_by_user_id: this.currentUser.id,
           type: this.popupData.type,
           old_lesson_id: +this.popupData.id,
-        }
-        this.ticketService.postTicket(newTicket)
-        .subscribe()
-
-        this.closePopup()
-      }
-    }
-
-    assignEventColors(events: EventInput[]): EventInput[] {
-      const colorCache: { [title: string]: string } = {};
-  
-      return events.map((event) => {
-        if (!colorCache[event.title as string]) {
-          colorCache[event.title as string] = this.generateRandomColor();
-        }
-  
-        return {
-          ...event,
-          backgroundColor: colorCache[event.title as string],
-          borderColor: colorCache[event.title as string],
+          new_lesson_id: lesson.id,
         };
+        console.log('ooooooooooooooooooooo', newTicket);
+        this.ticketService.postTicket(newTicket).subscribe();
       });
+      this.closePopup();
     }
+    if (!this.new_lesson?.roomId && this.popupData.type != 'DELETE') {
+      this.error = 'Veuiller séléctionner une salle';
+    } else {
+      const newTicket = {
+        description: this.description,
+        user_id: this.currentUser.id,
+        created_by_user_id: this.currentUser.id,
+        type: this.popupData.type,
+        old_lesson_id: +this.popupData.id,
+      };
+      this.ticketService.postTicket(newTicket).subscribe();
 
-    generateRandomColor(): string {
-      const letters = '0123456789ABCDEF';
-      let color = '#';
-      for (let i = 0; i < 6; i++) {
-        color += letters[Math.floor(Math.random() * 16)];
-      }
-      return color;
+      this.closePopup();
     }
-  
-    handleEventClick(info: any) {
-      this.new_lesson = {
-        courseName: this.popupData.title,
-        teacherId: this.popupData.teacherId,
-        groupId: this.popupData.group?.id,
-        roomId: this.room?.id??this.popupData.room?.id,
-        codeSchedule: this.popupData.title+this.generateRandomString(),
-        startTime: info.event._instance.range.start,
-        endTime: info.event._instance.range.end,
-      }
-      this.isRoomInfoVisible = true;
-      this.infoSelectedEvent = "Déplacer le cours de "
-      this.start_new_lesson = info.event._instance.range.start
-      this.end_new_lesson = info.event._instance.range.end
-    }
+  }
 
+  assignEventColors(events: EventInput[]): EventInput[] {
+    const colorCache: Record<string, string> = {};
+
+    return events.map((event) => {
+      if (!colorCache[event.title as string]) {
+        colorCache[event.title as string] = this.generateRandomColor();
+      }
+
+      return {
+        ...event,
+        backgroundColor: colorCache[event.title as string],
+        borderColor: colorCache[event.title as string],
+      };
+    });
+  }
+
+  generateRandomColor(): string {
+    const letters = '0123456789ABCDEF';
+    let color = '#';
+    for (let i = 0; i < 6; i++) {
+      color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
+  }
+
+  handleEventClick(info: any) {
+    this.new_lesson = {
+      courseName: this.popupData.title,
+      teacherId: this.popupData.teacherId,
+      groupId: this.popupData.group?.id,
+      roomId: this.room?.id ?? this.popupData.room?.id,
+      codeSchedule: this.popupData.title + this.generateRandomString(),
+      startTime: info.event._instance.range.start,
+      endTime: info.event._instance.range.end,
+    };
+    this.isRoomInfoVisible = true;
+    this.infoSelectedEvent = 'Déplacer le cours de ';
+    this.start_new_lesson = info.event._instance.range.start;
+    this.end_new_lesson = info.event._instance.range.end;
+  }
 }
