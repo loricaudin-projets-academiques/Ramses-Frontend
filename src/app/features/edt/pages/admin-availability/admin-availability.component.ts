@@ -9,7 +9,6 @@ import { TreeNode } from 'primeng/api';
 import { CommonModule } from '@angular/common';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-// Pour XLSX :
 import * as XLSX from 'xlsx';
 
 @Component({
@@ -28,6 +27,7 @@ export class AdminAvailabilityComponent implements OnInit {
   public selectedDay = "";
   public selectedTeacherId = "";
   public availability: WritableSignal<Availability[]> = signal([]);
+  public exportFormat: string = "CSV"
 public data = computed((): TreeNode[] => {
   const data = this.availability();
   const filtered = this.selectedDay ? data.filter(d => d.day === this.selectedDay) : data;
@@ -151,14 +151,13 @@ public data = computed((): TreeNode[] => {
     Friday: 'Ven'
   };
 
-  exportFormat: string = 'csv';
-
   public exportSelected() {
-    if (this.exportFormat === 'csv') {
+    console.log(this.exportFormat)
+    if (this.exportFormat === 'CSV') {
       this.export();
-    } else if (this.exportFormat === 'pdf') {
+    } else if (this.exportFormat === 'PDF') {
       this.exportPDF();
-    } else if (this.exportFormat === 'xls') {
+    } else if (this.exportFormat === 'XLS') {
       this.exportXLS();
     }
   }
