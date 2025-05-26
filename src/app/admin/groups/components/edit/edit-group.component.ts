@@ -60,7 +60,7 @@ export class EditGroupAdminComponent extends AdminAbstractComponent implements O
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
-     this.adminService.checkPermissions(user);
+    //  this.adminService.checkPermissions(user);
       const groupId = this.activatedRoute.snapshot.paramMap.get('id');
       if (groupId) {
         this.id = parseInt(groupId);

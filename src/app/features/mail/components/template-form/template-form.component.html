@@ -1,0 +1,163 @@
+<div class="container mx-auto">
+  <div class="mb-6">
+    <h2 class="text-xl font-semibold text-gray-800">
+      {{ isEditMode ? 'Modifier le Template' : 'Créer un Nouveau Template' }}
+    </h2>
+    <p class="text-gray-600">
+      {{ isEditMode ? 'Modifiez les détails du template existant' : 'Créez un nouveau template pour l\'envoi d\'emails' }}
+    </p>
+  </div>
+
+  @if (loading) {
+    <div class="flex justify-center my-8">
+      <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+    </div>
+  }
+
+  @if (error) {
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (success) {
+    <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4" role="alert">
+      <p>{{ success }}</p>
+    </div>
+  }
+
+  <form [formGroup]="templateForm" (ngSubmit)="onSubmit()" class="bg-white shadow-md rounded-lg p-6">
+    <!-- Template Name -->
+    <div class="mb-4">
+      <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Nom du Template *</label>
+      <input
+        type="text"
+        id="name"
+        formControlName="name"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        [ngClass]="{'border-red-500': templateForm.get('name')?.invalid && templateForm.get('name')?.touched}"
+      >
+      @if (templateForm.get('name')?.invalid && templateForm.get('name')?.touched) {
+        <p class="text-red-500 text-xs italic">Le nom est requis (minimum 3 caractères)</p>
+      }
+    </div>
+
+    <!-- Subject -->
+    <div class="mb-4">
+      <label for="subject" class="block text-gray-700 text-sm font-bold mb-2">Sujet de l'Email *</label>
+      <input
+        type="text"
+        id="subject"
+        formControlName="subject"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        [ngClass]="{'border-red-500': templateForm.get('subject')?.invalid && templateForm.get('subject')?.touched}"
+      >
+      @if (templateForm.get('subject')?.invalid && templateForm.get('subject')?.touched) {
+        <p class="text-red-500 text-xs italic">Le sujet est requis</p>
+      }
+    </div>
+
+    <!-- Delimiter -->
+    <div class="mb-4">
+      <label for="delimiter" class="block text-gray-700 text-sm font-bold mb-2">Délimiteur de Variables *</label>
+      <input
+        type="text"
+        id="delimiter"
+        formControlName="delimiter"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        [ngClass]="{'border-red-500': templateForm.get('delimiter')?.invalid && templateForm.get('delimiter')?.touched}"
+      >
+      @if (templateForm.get('delimiter')?.invalid && templateForm.get('delimiter')?.touched) {
+        <p class="text-red-500 text-xs italic">Le délimiteur est requis</p>
+      }
+      <p class="text-gray-500 text-xs mt-1">
+        Exemple: avec le délimiteur "§§", une variable s'écrit §§nomVariable§§
+      </p>
+    </div>
+
+    <!-- Variables -->
+    <div class="mb-6">
+      <label class="block text-gray-700 text-sm font-bold mb-2">Variables</label>
+
+      <div formArrayName="variables" class="mb-2">
+        @for (variable of variablesArray.controls; track i; let i = $index) {
+          <div class="flex items-center mb-2">
+            <input
+              [formControlName]="i"
+              class="shadow appearance-none border rounded flex-grow py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline mr-2"
+              [ngClass]="{'border-red-500': variable.invalid && variable.touched}"
+              placeholder="Nom de la variable"
+            >
+            <button
+              type="button"
+              (click)="removeVariable(i)"
+              class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded focus:outline-none focus:shadow-outline"
+            >
+              Supprimer
+            </button>
+          </div>
+        }
+      </div>
+
+      <button
+        type="button"
+        (click)="addVariable()"
+        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+      >
+        Ajouter une Variable
+      </button>
+    </div>
+
+    <!-- Text Content -->
+    <div class="mb-4">
+      <label for="text" class="block text-gray-700 text-sm font-bold mb-2">Contenu Texte *</label>
+      <textarea
+        id="text"
+        formControlName="text"
+        rows="6"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        [ngClass]="{'border-red-500': templateForm.get('text')?.invalid && templateForm.get('text')?.touched}"
+      ></textarea>
+      @if (templateForm.get('text')?.invalid && templateForm.get('text')?.touched) {
+        <p class="text-red-500 text-xs italic">Le contenu texte est requis</p>
+      }
+      <p class="text-gray-500 text-xs mt-1">
+        Utilisez les variables avec le format: {{ templateForm.get('delimiter')?.value }}nomVariable{{ templateForm.get('delimiter')?.value }}
+      </p>
+    </div>
+
+    <!-- HTML Content -->
+    <div class="mb-6">
+      <label for="html" class="block text-gray-700 text-sm font-bold mb-2">Contenu HTML (optionnel)</label>
+      <textarea
+        id="html"
+        formControlName="html"
+        rows="10"
+        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+      ></textarea>
+      <p class="text-gray-500 text-xs mt-1">
+        Utilisez les variables avec le format: {{ templateForm.get('delimiter')?.value }}nomVariable{{ templateForm.get('delimiter')?.value }}
+      </p>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex items-center justify-between">
+      <button
+        type="submit"
+        class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        [disabled]="loading"
+      >
+        {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+      </button>
+
+      <button
+        type="button"
+        (click)="previewTemplate()"
+        class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        [disabled]="loading || templateForm.invalid"
+      >
+        Prévisualiser
+      </button>
+    </div>
+  </form>
+</div>

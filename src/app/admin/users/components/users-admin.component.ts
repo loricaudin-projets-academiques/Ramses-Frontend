@@ -7,6 +7,7 @@ import {CsvInputComponent} from "../../../shared/components/csv-input/csv-input.
 import {ParseResult} from "papaparse";
 import {MenuItem} from "../../../shared/models/menu-item";
 import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
+import { ResearchBarComponent } from '@shared/components/research-bar/research-bar.component';
 import {AdminAbstractComponent} from "../../admin-abstract.component";
 import {FormUserAdminComponent} from "./form/form-user-admin.component";
 
@@ -18,13 +19,15 @@ import {FormUserAdminComponent} from "./form/form-user-admin.component";
     TableUsersAdminComponent,
     CsvInputComponent,
     TemplateModalComponent,
-    FormUserAdminComponent
+    FormUserAdminComponent,
+    ResearchBarComponent
   ],
   templateUrl: './users-admin.component.html',
   styleUrl: './users-admin.component.css'
 })
 export class UsersAdminComponent extends AdminAbstractComponent implements OnInit{
   users: User[] = [];
+  searchQuery = '';
   menuItempsModalAjouter: MenuItem[] = [
     {
       side: false,
@@ -48,7 +51,7 @@ export class UsersAdminComponent extends AdminAbstractComponent implements OnIni
       },
     ]
   }
-  onCreateUser(user: any) {
+  onCreateUser(user: User) {
     this.users.push(user);
     const modal = document.getElementById("static-modal");
     if (modal) {
@@ -74,6 +77,9 @@ export class UsersAdminComponent extends AdminAbstractComponent implements OnIni
     })
   }
 
+  onSearchChange(query: string): void {
+    this.searchQuery = query;
+  }
 
   ngOnInit() {
     this.loading = true;
@@ -81,7 +87,7 @@ export class UsersAdminComponent extends AdminAbstractComponent implements OnIni
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(async user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       this.userAdminService.getAllUsers().subscribe({
         next: users => {
           this.users = users;

@@ -1,0 +1,32 @@
+<div class="mail-template-container">
+  <h2>Gestion des templates d'email</h2>
+  <button (click)="openCreateForm()">Créer un template</button>
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Sujet</th>
+        <th>Variables</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let template of templates">
+        <td>{{ template.name }}</td>
+        <td>{{ template.subject }}</td>
+        <td>{{ template.variables.join(', ') }}</td>
+        <td>
+          <button (click)="editTemplate(template)">Éditer</button>
+          <button (click)="deleteTemplate(template)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-mail-template-form
+    *ngIf="showForm"
+    [template]="selectedTemplate"
+    (close)="closeForm($event instanceof Event ? false : $event)"
+    (refresh)="loadTemplates()"
+  ></app-mail-template-form>
+</div>

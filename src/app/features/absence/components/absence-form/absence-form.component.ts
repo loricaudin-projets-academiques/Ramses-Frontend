@@ -8,19 +8,19 @@ import { Role } from '../../../users/models/role';
 import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { Motif } from '../../models/Motif';
 import { Statut } from '../../models/Statut';
-import { BackgroundAnimationComponent } from "../../../../shared/background-animation/background-animation.component";
 import { UserService } from '../../../users/services/user.service';
 import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
 import {Option} from "../../../../shared/components/common-form/models/option";
 import { OptionsService } from '../../../../shared/services/options.service';
 import { filter } from 'rxjs';
 import { Router } from '@angular/router';
+import { RoleService } from 'app/features/users/services/roles.service';
 
 
 @Component({
   selector: 'app-absence-form',
   standalone: true,
-  imports: [CommonModule, CommonFormComponent, BackgroundAnimationComponent],
+  imports: [CommonModule, CommonFormComponent],
   templateUrl: './absence-form.component.html',
   styleUrl: './absence-form.component.css',
 })
@@ -32,6 +32,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     private optionsService: OptionsService,
     private absenceService: AbsenceService,
     private userService: UserService,
+    private roleService: RoleService,
     private router: Router
   ) {
     super();
@@ -43,7 +44,9 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
 
   // Initialisation des champs pour CommonFormComponent
   async initializeFields() {
-    this.optionsTeacher = await this.optionsService.getUserOptions(Role.TEACHER);
+    const teacherRole = await this.roleService.getRoleByName("Professeur").toPromise();
+    this.optionsTeacher = await this.optionsService.getUserOptions(teacherRole);
+    const optionsRole = await this.roleService.getAllRoles().toPromise();
     this.userService.currentUser$.pipe(
       filter(value => value !== null)
     ).subscribe(user =>  {
@@ -55,19 +58,6 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
         default: user.id,
         detectChanges: false,
         options:this.optionsTeacher
-      });
-      const optionsRole = Object.values(Role).map((role) => ({
-        id: role,
-        name: role,
-      }));
-      this.fields.push({
-        name: "abs-role",
-        type: InputType.Select,
-        label: "Role",
-        required: true,
-        default: Role.TEACHER,
-        detectChanges: true,
-        options: optionsRole,
       });
       // Champ texte date abs debut
       this.fields.push({
@@ -113,7 +103,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
       label: 'Justificatif de l\'absence',
       required: false,
       default: '',
-      detectChanges: false
+      detectChanges: true
     });
 
     // Options pour le champ select
@@ -164,7 +154,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     
     // Construire un objet conforme au modèle `Absence`
     const absence: Absence = {
-      userId: Number(cleanedValues['id']),
+      userId: cleanedValues['id'],
       dateDebut: new Date(cleanedValues['dateD']),
       dateFin: new Date(cleanedValues['dateF']),  
       justification: cleanedValues['motif'] || null,
@@ -189,6 +179,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
   }   
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+    console.log()
     this.absenceService.onInputChange(event.form, event.input, this.fields);
   }
 }

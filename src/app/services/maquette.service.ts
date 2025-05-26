@@ -1,22 +1,25 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Maquette } from '../models/maquette.model';
+import { Maquette } from 'app/features/maquette/models/maquette.model';
+import { BaseapiService } from '@shared/services/baseapi.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class MaquetteService {
-  private apiUrl = 'http://localhost:3000/api/maquettes';
+export class MaquetteService extends BaseapiService{
 
-  constructor(private http: HttpClient) {}
+  private apiUrl = this.baseUrl + "/maquettes";
+
+  constructor() {
+    super();
+  }
 
   getAll(): Observable<Maquette[]> {
     return this.http.get<Maquette[]>(this.apiUrl);
   }
 
   getOne(id: number): Observable<Maquette> {
-    return this.http.get<Maquette>(`${this.apiUrl}/${id}`);
+    return this.http.get<Maquette>(`${this.apiUrl}/get/${id}`);
   }
 
   create(maquette: Omit<Maquette, 'id'>): Observable<Maquette> {
@@ -24,10 +27,16 @@ export class MaquetteService {
   }
 
   update(id: number, maquette: Partial<Maquette>): Observable<Maquette> {
-    return this.http.put<Maquette>(`${this.apiUrl}/${id}`, maquette);
+    return this.http.put<Maquette>(`${this.apiUrl}/update/${id}`, maquette);
   }
 
   delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    return this.http.delete<void>(`${this.apiUrl}/delete/${id}`);
+  }
+
+  getByFormation(formation: string): Observable<Maquette[]> {
+    return this.http.get<Maquette[]>(`${this.apiUrl}/getFormation`, {
+      params: { formation: formation }
+    })
   }
 }

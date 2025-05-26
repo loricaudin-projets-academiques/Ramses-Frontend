@@ -8,6 +8,7 @@ import {AdminAbstractComponent} from "../../admin-abstract.component";
 import {TemplateModalComponent} from "../../../shared/components/template-modal/template-modal.component";
 import {MenuItem} from "../../../shared/models/menu-item";
 import {FormGroupAdminComponent} from "./form/form-group-admin.component";
+import { ResearchBarComponent } from "@shared/components/research-bar/research-bar.component";
 
 @Component({
   selector: 'app-groups-admin',
@@ -17,13 +18,15 @@ import {FormGroupAdminComponent} from "./form/form-group-admin.component";
     CommonComponentComponent,
     TemplateModalComponent,
     FormGroupAdminComponent,
-  ],
+    ResearchBarComponent
+],
   templateUrl: './groups-admin.component.html',
   styleUrl: './groups-admin.component.css'
 })
 export class GroupsAdminComponent extends AdminAbstractComponent implements OnInit {
   groups: Group[] = [];
   fields:Field[] = []
+  searchQuery = '';
   menuItempsModalAjouter: MenuItem[] = [
     {
       side: false,
@@ -50,12 +53,17 @@ export class GroupsAdminComponent extends AdminAbstractComponent implements OnIn
   onSoftErrorMessage(message: string | undefined): void {
     this.softErrorMessage = message;
   }
-  onCreateGroup(group: any) {
+  onCreateGroup(group: Group) {
     this.groups.push(group);
     const modal = document.getElementById("static-modal");
     if (modal) {
       modal.classList.add("hidden");
     }
+  }
+
+  onSearchChange(query: string): void {
+    this.searchQuery = query;
+    console.log("q",query)
   }
 
   ngOnInit() {
@@ -64,7 +72,7 @@ export class GroupsAdminComponent extends AdminAbstractComponent implements OnIn
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(async user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       this.groupAdminService.getAllGroups().subscribe({
         next: (groups: Group[]) => {
           this.groups = groups;

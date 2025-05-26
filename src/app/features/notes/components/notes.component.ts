@@ -31,7 +31,7 @@ import {CommonModule, DatePipe} from '@angular/common';
   styleUrl: './notes.component.css',
 })
 export class NotesComponent extends AbstractComponent implements OnInit {
-  id: number | null = null;
+  id: string | null = null;
   notes: Note[] = [];
   user?: User;
   isStudent = false;

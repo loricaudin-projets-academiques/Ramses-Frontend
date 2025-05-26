@@ -6,25 +6,23 @@ import { PlanificationService } from '../../service/planification.service';
 import { RessourceService } from '../../../ressource/service/ressource.service';
 import { Ressource } from '../../../ressource/models/ressource.model';
 import { Planification } from '../../models/planification.model';
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { MaquetteService } from '../../../maquette/service/maquette.service';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ActivatedRoute } from '@angular/router';
-import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
 import { User } from '../../../users/models/user';
-import { Route } from '@angular/router';
-import { Role } from '../../../users/models/role';
 import { PersonalDataRgpdModel } from '../../../rgpd/models/personel-data-rgpd.model';
 import { PersonelDataService } from '../../../rgpd/services/personel-data/personel-data.service';
 import { Subscription } from 'rxjs';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
+import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-planning-grid',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './planning-grid.component.html',
   styleUrls: []
 })
@@ -39,10 +37,10 @@ export class PlanningGridComponent implements OnInit {
   subsrciptionIdUser !: Subscription;
   selectedSemaine = 1;
   user !: User;
-  protected readonly Role = Role;
   @Input() currentUser: User | null = null;
   maquettes: any[] = [];
   selectedMaquette: number | null = null;
+  AccessEnum = AccessEnum;
 
   constructor(
     private personelDataService: PersonelDataService,
@@ -52,7 +50,8 @@ export class PlanningGridComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private authService: AuthService,
-    private userService : UserService
+    private userService: UserService,
+    public accessService: AccessService,
   ) {}
 
   ngOnInit(): void {
@@ -60,7 +59,7 @@ export class PlanningGridComponent implements OnInit {
             filter(user => user !== null)
           ).subscribe(user => {
             this.user = user;
-            console.log("User : " + user.role)
+            console.log("User : " + user.role) // Peut être à enlever mtn ou à modifier
           });
 
     const teacherIdParam = this.route.snapshot.paramMap.get('teacherId');

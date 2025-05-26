@@ -1,52 +1,55 @@
 <app-common-component [successMessage]="successMessage" [softLoading]="softLoading" [softErrorMessage]="softErrorMessage" [loading]="loading" [errorMessage]="errorMessage" [menuItems]="menuItems" [titlePage]="titlePage ? titlePage: ''">
-  @if (currentUser) {
-    <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-200 rounded-lg shadow-md flex justify-center align-top w-full">
+  <section>
+    <div class="relative overflow-x-auto mt-4 bg-yellow-50 border border-yellow-300 rounded-lg shadow-md flex justify-center align-top w-full">
       <app-template-table [headers]="headers" class="w-full">
-        <tr>
-          <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
-            Stage/Alternance
-          </td>
-          <td class="px-6 py-4">
-            <div class="flex justify-center gap-4">
-              <button class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
-                      type="button"
-                      [routerLink]="['/stages/liste-offres']">
-                {{ countSa }}
-              </button>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
-            Absences
-          </td>
-          <td class="px-6 py-4">
-            <div class="flex justify-center gap-4">
-              <button class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
-                      type="button"
-                      [routerLink]="['/absences']">
-                {{countAbs}}
-              </button>
-            </div>
-          </td>
-        </tr>
-        @if (currentUser.role == Role.TEACHER || currentUser.role == Role.ADMIN || currentUser.role == Role.STUDENT) {
-          <tr>
-            <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
-              Notes
+        <tbody>
+          <tr ngIf="currentUser">
+            <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+              Stage/Alternance
             </td>
             <td class="px-6 py-4">
               <div class="flex justify-center gap-4">
                 <button class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
                         type="button"
-                        [routerLink]="currentUser.role == Role.ADMIN ? ['/admin/notes'] : ['/notes']">
-                  {{countNotes}}
+                        [routerLink]="['/stages/liste-offres']">
+                  {{ countSa }}
                 </button>
               </div>
             </td>
           </tr>
-        }
+          <tr>
+            <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+              Absences
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex justify-center gap-4">
+                <button class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
+                        type="button"
+                        [routerLink]="['/absences']">
+                  {{countAbs}}
+                </button>
+              </div>
+            </td>
+          </tr>
+          <!-- Teacher, Admin -->
+          @if (currentUser && this.accessService.checkPermission(this.currentUser.id, AccessEnum.default) | async) {
+            <tr>
+              <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                Notes
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex justify-center gap-4">
+                  <button class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-red-500 dark:hover:bg-red-600 focus:outline-none dark:focus:ring-red-300"
+                          type="button"
+                          [routerLink]="['/notes']">
+                    {{countNotes}}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
       </app-template-table>
     </div>
-  }
+  </section>
 </app-common-component>

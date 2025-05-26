@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { PersonalDataRgpdModel } from '../models/personel-data-rgpd.model';
 import { PersonelDataService } from '../services/personel-data/personel-data.service';
 import { DatePipe } from '@angular/common';
-import { Subscription } from 'rxjs';
+import { Subscription, takeUntil, filter, switchMap, Subject } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserIdRgpdService } from '../services/user-id-rgpd/user-id-rgpd.service';
 
@@ -16,30 +16,38 @@ import { UserIdRgpdService } from '../services/user-id-rgpd/user-id-rgpd.service
 export class PersonalDataComponent {
 
   personalData !: PersonalDataRgpdModel;
-  isLoading: boolean = true;
+  isLoading = true;
   subscriptionData !: Subscription;
   subsrciptionIdUser !: Subscription;
-  i: number = 0;
+  i = 0;
   constructor(private personelDataService: PersonelDataService,
     private userIdRgpdService: UserIdRgpdService,
     private router: Router,
     private route: ActivatedRoute
   ) { }
 
+  private destroy$ = new Subject<void>();
+
+
   ngOnInit(): void {
     this.userIdRgpdService.setUserId();
-    this.subsrciptionIdUser = this.userIdRgpdService.getUserId().subscribe((data) => {
-      if (data >= 0) {
+    this.userIdRgpdService.getUserId().pipe(
+      filter(id => !!id), // ignore empty string
+      switchMap(id => {
         this.personelDataService.resetPersonalData();
-        this.personelDataService.fetchUserById(data).subscribe(data => {
-          this.subscriptionData = this.personelDataService.getPersonalData().subscribe((data => {
-            this.personalData = data;
-            this.i++;
-          }));
-          this.isLoading = false;
-        })
-      }
+        return this.personelDataService.fetchUserById(id);
+      }),
+      switchMap(() => this.personelDataService.getPersonalData()),
+      takeUntil(this.destroy$)
+    ).subscribe(data => {
+      this.personalData = data;
+      this.isLoading = false;
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   onClick(): void {

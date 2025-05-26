@@ -1,25 +1,33 @@
 import { Routes } from '@angular/router';
-import {adminGuard} from "@core/guards/admin.guard";
-import {notesGuard} from "@core/guards/notes.guard";
+import { adminGuard } from "@core/guards/admin.guard";
+import { notesGuard } from "@core/guards/notes.guard";
 import { AvailableTeacherComponent } from './features/edt/pages/available-teacher/available-teacher.component';
-import { EditEdtComponent } from './features/edt/pages/edit-edt/edit-edt.component';
-import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
 import { AbsenceListComponent } from './features/absence/components/absence-list/absence-list.component';
 import { AbsenceFormComponent } from './features/absence/components/absence-form/absence-form.component';
 import { PlanningGridComponent } from './features/planification/component/planning-grid/planning-grid.component';
 import { RessourceListComponent } from './features/ressource/component/ressource-list/ressource-list.component';
 import { RessourceFormComponent } from './features/ressource/component/ressource-form/ressource-form.component';
 import { MaquetteFormComponent } from './features/maquette/component/maquette-form/maquette-form.component';
-import { MaquetteEditFormComponent } from './features/maquette/component/maquette-edit-form/maquette-edit-form.component';
 import { RessourceEditComponent } from './features/ressource/component/ressource-edit/ressource-edit.component';
-import {HomePageComponent} from "./home-page/home-page.component";
+import { HomePageComponent } from "./home-page/home-page.component";
 import { AbsenceEditComponent } from './features/absence/components/absence-edit/absence-edit.component';
 import { PageNotFoundComponent } from '@shared/components/page-not-found/page-not-found.component';
-import { MenuComponent } from './features/edt/pages/menu/menu.component';
 import { ValidatedHoursComponent } from './features/schedule/component/validated-hours/validated-hours.component';
 import { ValidatedHoursAllComponent } from './features/schedule/component/validated-hours-all/validated-hours-all.component';
 import { AdminValidateSessionsComponent } from './features/schedule/admin-validate-sessions/admin-validate-sessions.component';
 import { MainEdtComponent } from './features/edt/pages/main-edt/main-edt.component';
+import { MaquetteShowRessourcesComponent } from './features/maquette/component/maquette-show-ressources/maquette-show-ressources.component';
+import { YearsComponent } from './features/year/years/years.component';
+import { FormYearComponent } from './features/year/form-year/form-year.component';
+import { SemestersComponent } from './features/semester/semesters/semesters.component';
+import { FormSemesterComponent } from './features/semester/form-semester/form-semester.component';
+import { EdtComponent } from './features/edt/pages/edt/edt.component';
+import { PageAccessDeniedComponent } from '@shared/components/page-access-denied/page-access-denied.component';
+import { PageInternalServerErrorComponent } from '@shared/components/page-internal-server-error/page-internal-server-error.component';
+import { AuthBlockGuard } from '@core/guards/auth-block.guard';
+import { ContributorsComponent } from './contributors/contributors.component';
+import { AdminAvailabilityComponent } from './features/edt/pages/admin-availability/admin-availability.component';
+// import { RoomMonitoringComponent } from './features/edt/pages/room-monitoring/room-monitoring.component';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },
@@ -27,6 +35,11 @@ export const routes: Routes = [
     path: "notes",
     loadChildren: ()=> import('./features/notes/notes-routing.module').then((m) => m.NotesRoutingModule),
     canActivate: [notesGuard],
+  },
+  {
+    path: "mail",
+    loadChildren: () => import('./features/mail/mail-routing.module').then((m) => m.MailRoutingModule),
+    canActivate: [AuthBlockGuard],
   },
   {
     path: "admin",
@@ -46,11 +59,15 @@ export const routes: Routes = [
       },
       {
         path: 'edit-edt',
-        component: EditEdtComponent,
+        component: EdtComponent,
       },
+      // {
+      //   path: 'room-monitoring',
+      //   component: RoomMonitoringComponent,
+      // },
       {
-        path: 'room-monitoring',
-        component: RoomMonitoringComponent,
+        path: 'admin-availability',
+        component: AdminAvailabilityComponent,
       },
       {
         path: '',
@@ -69,7 +86,11 @@ export const routes: Routes = [
     component: RessourceListComponent
   },
   {
-    path: 'ressources/maquettes/:maquetteId/ressources/new',
+    path: 'ressources/maquettes/:maquetteId/new',
+    component: RessourceFormComponent
+  },
+  {
+    path: 'ressources/maquettes/new',
     component: RessourceFormComponent
   },
   {
@@ -77,12 +98,40 @@ export const routes: Routes = [
     component: MaquetteFormComponent
   },
   {
-    path: 'ressource/edit/:idRessource',
+    path: 'ressources/edit/:idRessource',
     component: RessourceEditComponent
   },
   {
+    path: 'maquettes/:maquetteId/ressources',
+    component: MaquetteShowRessourcesComponent
+  },
+  {
     path: 'maquettes/edit/:maquetteId',
-    component: MaquetteEditFormComponent
+    component: MaquetteFormComponent
+  },
+  {
+    path: 'years',
+    component: YearsComponent,
+  },
+  {
+    path: 'years/new',
+    component: FormYearComponent,
+  },
+  {
+    path: 'years/edit/:id',
+    component: FormYearComponent,
+  },
+  {
+    path: 'semesters',
+    component: SemestersComponent
+  },
+  {
+    path: 'semesters/new',
+    component: FormSemesterComponent
+  },
+  {
+    path: 'semesters/edit/:id',
+    component: FormSemesterComponent
   },
   {
     path: 'absences',
@@ -117,6 +166,18 @@ export const routes: Routes = [
   {
     path: 'schedule/validate',
     component: AdminValidateSessionsComponent, canActivate: [adminGuard]
+  },
+  {
+    path: 'contributors',
+    component: ContributorsComponent
+  },
+  {
+    path: 'access-denied',
+    component: PageAccessDeniedComponent
+  },
+  {
+    path: 'internal-server-error',
+    component: PageInternalServerErrorComponent
   },
   // Add the error 404 route
   {

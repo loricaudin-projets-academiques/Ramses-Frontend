@@ -1,4 +1,4 @@
-import { Component, ViewChild, Input, numberAttribute } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MessageRgpdModel } from '../../../../features/rgpd/models/message-rgpd.model';
 import { MessageRgpdService } from '../../../../features/rgpd/services/message-rgpd/message-rgpd.service';
@@ -15,6 +15,8 @@ import { TemplateTableComponent } from '../../../../shared/components/template-t
 import { NotificationListComponent } from '../../../../features/rgpd/notification-list/notification-list.component';
 import { NbNotificationComponent } from '../../../../features/rgpd/nb-notification/nb-notification.component';
 import { NotificationRgpdService } from '../../../../features/rgpd/services/notification-rgpd/notification-rgpd.service';
+import { Role } from 'app/features/users/models/role';
+import { RoleService } from 'app/features/users/services/roles.service';
 
 @Component({
   selector: 'app-chat-admin',
@@ -25,15 +27,16 @@ import { NotificationRgpdService } from '../../../../features/rgpd/services/noti
 })
 export class ChatAdminComponent {
   formGroup!: FormGroup;
-  messageValue: string = '';
+  messageValue = '';
   messages: MessageRgpdModel[] = [];
-  srcImgSend: String = "icon/send.png";
-  loader: boolean = true;
+  srcImgSend = "icon/send.png";
+  loader = true;
   subscription !: Subscription;
-  adminId !: number;
-  userId !: number;
-  animationZoom: boolean = false;
+  adminId !: string;
+  userId !: string;
+  animationZoom = false;
   user: User | null = null;
+  currentRole: Role | null = null;
   headers: string[] = [
     'CasId',
     'Nom',
@@ -43,10 +46,10 @@ export class ChatAdminComponent {
     'Mis à jour le',
   ];
 
-  displayMessageOrNotificationPage: boolean = true;
-  nbMessage: number = 0;
-  nbNotif: number = 0;
-  time: number = 500;
+  displayMessageOrNotificationPage = true;
+  nbMessage = 0;
+  nbNotif = 0;
+  time = 500;
 
   @ViewChild(MessageListComponent) childMessageList!: MessageListComponent;
 
@@ -55,15 +58,25 @@ export class ChatAdminComponent {
     private userIdRgpdService: UserIdRgpdService,
     private route: ActivatedRoute,
     private userAdminService: UserAdminService,
-    private notificationRgpdService: NotificationRgpdService
+    private notificationRgpdService: NotificationRgpdService,
+    private roleService: RoleService,
   ) { }
 
   ngOnInit(): void {
     this.loadInput();
     this.userIdRgpdService.setUserId();
     const tmpId = this.route.snapshot.paramMap.get('id');
+    if (this.user) {
+      this.roleService.getAllRolesByUserId(this.user.id).subscribe(roles => {
+        for (const role of roles ){
+          if (role.name === 'Admin' || role.name === 'Elève' || role.name === 'Staff' || role.name === 'Professeur') {
+            this.currentRole = role;
+          }
+        }
+      });
+    }
     if (tmpId) {
-      this.userId = parseInt(tmpId);
+      this.userId = tmpId;
       this.setUser();
     }
 
@@ -80,7 +93,7 @@ export class ChatAdminComponent {
       this.nbMessage = nb;
     });
 
-    this.messageRgpdService.fetchNotifViewResetAdmin(this.userId).subscribe((data) => {
+    this.messageRgpdService.fetchNotifViewResetAdmin(this.userId).subscribe(() => {
       setTimeout(() => {
         this.nbMessage = 0;
       }, this.time)

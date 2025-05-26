@@ -5,15 +5,13 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { RessourceService } from '../../service/ressource.service';
 import { MaquetteService } from '../../../maquette/service/maquette.service'; 
 import { Maquette } from '../../../maquette/models/maquette.model'; 
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { User } from '../../../users/models/user';
 import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
-
 
 @Component({
   selector: 'app-ressource-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './ressource-form.component.html',
   styleUrls: []
 })
@@ -24,6 +22,8 @@ export class RessourceFormComponent implements OnInit {
   error: string | null = null;
   maquettes: Maquette[] = [];
   teachers: User[] = [];
+  maquette?: Maquette;
+  disabled = false;
 
   constructor(
     private fb: FormBuilder,
@@ -31,10 +31,7 @@ export class RessourceFormComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private maquetteService: MaquetteService,
-    private userAdminService: UserAdminService
   ) {
- 
-
     this.ressourceForm = this.fb.group({
       code: ['', Validators.required],
       nom: ['', Validators.required],
@@ -48,25 +45,59 @@ export class RessourceFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.maquetteService.findAll().subscribe({
       next: (data: Maquette[]) => {
         this.maquettes = data;
-        console.log("jgf",data)
+        // Vérification si un maquetteId est présent dans l'URL
+        const maquetteId = this.route.snapshot.paramMap.get('maquetteId');
+        const isEditRoute = this.route.snapshot.url.some(segment => segment.path === 'edit');
+
+        if (maquetteId && isEditRoute) {
+          this.isEditing = true;
+        }
+        if(maquetteId){
+          this.loadMaquette(+maquetteId);
+          if(!this.isEditing){
+            this.disabled = true;
+            this.ressourceForm.get('maquetteId')?.disable();
+          }
+        }else {
+          // Si aucun maquetteId, on assigne une valeur vide par défaut
+          this.ressourceForm.patchValue({
+            maquetteId: '' // Affiche la valeur par défaut "-- Sélectionnez une maquette --"
+          });
+        }
       },
-      error: (err: any) => {
+      error: (err) => {
         console.error('Erreur lors du chargement des maquettes:', err);
         this.error = 'Erreur lors du chargement des maquettes';
       }
     });
 
-    
-
-      const ressourceId = this.route.snapshot.paramMap.get('ressourceId');
+    const ressourceId = this.route.snapshot.paramMap.get('ressourceId');
     if (ressourceId) {
       this.isEditing = true;
       this.loadRessource(+ressourceId);
     }
+  }
+  
+  loadMaquette(id: number): void {
+    this.loading = true;
+    this.maquetteService.getOne(id).subscribe({
+      next: (data) => {
+        this.loading = false;
+        this.maquette = data;
+        // Assigner la maquette récupérée au formulaire
+        this.ressourceForm.patchValue({
+          maquetteId: this.maquette.id
+        });
+      },
+      error: (err) => {
+        this.error = 'Erreur lors du chargement de la maquette';
+        this.loading = false;
+        console.error('Erreur:', err);
+      }
+    })
   }
 
   loadRessource(id: number): void {

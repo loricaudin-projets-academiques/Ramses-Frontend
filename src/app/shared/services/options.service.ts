@@ -18,15 +18,16 @@ export class OptionsService extends BaseapiService {
     super();
   }
 
-  getRoleOptions() {
-    const optionsRole: Option[] = []
-    for (const role of Object.values(Role)) {
-      optionsRole.push({
-        id: role,
-        name: role,
-      })
-    }
-    return optionsRole
+  getRoleOptions(): Promise<Option[]> {
+    return this.http.get<Group[]>(`${this.baseUrl}/role`, {
+      headers: this.headers
+    }).toPromise().then(roles => {
+      // @ts-ignore
+      return roles.map(role => ({
+        id: role.id,
+        name: role.name,
+      }));
+    });
   }
 
   getSemesterOptions() {
@@ -66,7 +67,7 @@ export class OptionsService extends BaseapiService {
   async getUserOptions(role?: Role): Promise<Option[]> {
     return this.http.get<User[]>(`${this.baseUrl}/admin/users`, {
       headers: this.headers,
-      params: { role: (role ? role : '') }
+      params: { role: (role ? role.name : "") }
     }).toPromise().then(users => {
       // @ts-ignore
       return users.map(user => ({

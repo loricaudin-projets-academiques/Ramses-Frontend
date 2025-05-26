@@ -15,28 +15,28 @@ import { PopupRgpdService } from '../services/popup-rgpd/popup-rgpd.service';
 export class NotificationListComponent {
 
   @Input()
-  userId !: number;
+  userId !: string;
 
   @Input()
-  type: boolean = false;
+  type = false;
 
   @Output()
   resetNbNotif = new EventEmitter()
 
   notificationList: NotificationRgpdModel[] = [];
-  isLoading: boolean = true;
-  srcImageDate: String = 'icon/date.png';
-  timer: number = 0;
-  displayMessage: boolean = false;
-  displayButton: boolean = false;
-  message: String = "";
+  isLoading = true;
+  srcImageDate = 'icon/date.png';
+  timer = 0;
+  displayMessage = false;
+  displayButton = false;
+  message = "";
 
   state !: number;
   idNotif !: number;
 
-  srcAccepted: String = "icon/accepted.png";
-  srcRefused: String = "icon/refused.png";
-  srcProgress: String = "icon/progress.png"
+  srcAccepted = "icon/accepted.png";
+  srcRefused = "icon/refused.png";
+  srcProgress = "icon/progress.png"
 
   constructor(private notificationRgpdService: NotificationRgpdService,
     private popupRgpdService: PopupRgpdService

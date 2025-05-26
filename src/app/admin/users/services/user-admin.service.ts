@@ -1,13 +1,12 @@
 import { Injectable } from '@angular/core';
 import {User} from "../../../features/users/models/user";
-import {EMPTY, Observable} from "rxjs";
+import {EMPTY, firstValueFrom, Observable} from "rxjs";
 import {BaseapiService} from "../../../shared/services/baseapi.service";
-import {Role} from "../../../features/users/models/role";
-import {Form, FormGroup} from "@angular/forms";
+import {FormGroup} from "@angular/forms";
 import {Field} from "../../../shared/components/common-form/models/field";
 import {Option} from "../../../shared/components/common-form/models/option";
-import {AdminService} from "../../admin.service";
 import {OptionsService} from "../../../shared/services/options.service";
+import { RoleService } from 'app/features/users/services/roles.service';
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +15,7 @@ export class UserAdminService extends BaseapiService {
 
   constructor(
     private optionsService: OptionsService,
+    private roleService: RoleService,
   ) {
     super();
   }
@@ -26,7 +26,7 @@ export class UserAdminService extends BaseapiService {
       headers: this.headers
     })
   }
-  getUserById(id: number | null): Observable<User> {
+  getUserById(id: string | null): Observable<User> {
     if (id) {
       return this.http.get<User>(`${this.adminUrl}/user/${id}`, {
         headers: this.headers
@@ -41,11 +41,11 @@ export class UserAdminService extends BaseapiService {
       headers: this.headers
     })
   }
-  deleteUserById(id: number): Observable<User> {
+  deleteUserById(id: string): Observable<User> {
     return this.http.delete<User>(`${this.adminUrl}/user/${id}`, {})
   }
 
-  updateUserById(id:number, user: any): Observable<User> {
+  updateUserById(id:string, user: any): Observable<User> {
     return this.http.put<User>(`${this.adminUrl}/user/${id}`, user, {
       headers: this.headers
     });
@@ -57,10 +57,10 @@ export class UserAdminService extends BaseapiService {
     })
   }
 
-  onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[], optionsSecondRole: Option[]) {
+  onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[]) {
     switch (input.id) {
       case "user-role":
-        if (input.value.toLowerCase() == Role.STUDENT.toLowerCase()) {
+        if (input.value.toLowerCase() == "Elève") {
           fields[6].hide = false;
         } else {
           fields[6].hide = true;
@@ -69,28 +69,22 @@ export class UserAdminService extends BaseapiService {
           inputGroup.defaultValue = '';
           form.value['user-groupId'] = '';
         }
-        fields[5].options = optionsSecondRole.filter(value => value.name.toLowerCase().includes(input.value.toLowerCase()));
-        const inputSecondRole = document.getElementById('user-secondRoleId') as HTMLInputElement;
-        inputSecondRole.value = ''
-        inputSecondRole.defaultValue = '';
-        form.value['user-secondRoleId'] = '';
         break;
       default:
         break;
     }
   }
 
-  async resetInputs(form: FormGroup, fields: Field[]):Promise<{
+  async resetInputs(form: FormGroup, fields: Field[]): Promise<{
     roleOptions: Option[];
-    secondRoleOptions: Option[];
     groupOptions: Option[];
   }> {
-    const secondRoleOptions = await this.optionsService.getSecondRoleOptions();
     const groupOptions = await this.optionsService.getGroupOptions();
-    const roleOptions = this.optionsService.getRoleOptions();
+    const roleOptions = await this.optionsService.getRoleOptions();
     fields[4].options = roleOptions;
-    fields[5].options = secondRoleOptions.filter(value => value.name.toLowerCase().includes(fields[4].default.toLowerCase()))
-    fields[6].hide = fields[4].default != Role.STUDENT;
+    firstValueFrom(this.roleService.getRoleByName("Elève")).then((res) => { 
+      fields[6].hide = res != fields[4].default;
+    }) 
     fields[6].options = groupOptions;
 
     for (const field of fields) {
@@ -103,7 +97,6 @@ export class UserAdminService extends BaseapiService {
     }
     return {
       roleOptions: roleOptions,
-      secondRoleOptions: secondRoleOptions,
       groupOptions: groupOptions,
     }
   }
