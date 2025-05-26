@@ -46,7 +46,6 @@ export class AbsenceListComponent implements OnInit {
   }
 
   onValid(id: number): void {
-    console.log(this.absenceService.approveAbsence(id));
     this.absenceService.approveAbsence(id).subscribe({
       next: () => {
         this.absences = this.absences.filter(r => r.id !== id);
@@ -60,7 +59,6 @@ export class AbsenceListComponent implements OnInit {
   }
 
   onRefus(id: number): void {
-    console.log(this.absenceService.rejectAbsence(id));
     this.absenceService.rejectAbsence(id).subscribe({
       next: () => {
         this.absences = this.absences.filter(r => r.id !== id);
@@ -74,7 +72,6 @@ export class AbsenceListComponent implements OnInit {
   }
 
   onDelete(id: number): void {
-    console.log(this.absenceService.deleteAbsence(id));
     this.absenceService.deleteAbsence(id).subscribe({
       next: () => {
         this.absences = this.absences.filter(r => r.id !== id);
@@ -88,6 +85,12 @@ export class AbsenceListComponent implements OnInit {
   }
 
   refreshAbsences(): void {
+    const buttonValid = document.getElementById("AdminABSSelectionValidButton")
+    const buttonRefuse = document.getElementById("AdminABSSelectionRefuseButton")
+    const buttonDel = document.getElementById("AdminABSSelectionDeleteButton")
+    buttonValid?.setAttribute("hidden", "true")
+    buttonRefuse?.setAttribute("hidden", "true")
+    buttonDel?.setAttribute("hidden", "true")
     this.absenceService.getAllAbsences().subscribe({
       next: (absences) => {
         this.absences = absences;
@@ -135,7 +138,6 @@ export class AbsenceListComponent implements OnInit {
 
   onChecked(): void {
     const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    console.log("couin")
     let isChecked = false
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
@@ -176,7 +178,6 @@ export class AbsenceListComponent implements OnInit {
     if (isChecked) {
       if(popupactivation){
         const list=checked.filter(absence => absence.status=="UNJUSTIFIED")
-        console.log(list)
         this.openValidDialog(list,checked)
       }
       else{this.validMultiple(checked)}
@@ -186,7 +187,6 @@ export class AbsenceListComponent implements OnInit {
 
   onRefusSelection() {
     const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    console.log("")
     let isChecked = false
     let popupactivation=false
     const checked = new Array<Absence>()
@@ -204,7 +204,6 @@ export class AbsenceListComponent implements OnInit {
     if (isChecked) {
       if(popupactivation){
         const list=checked.filter(absence => absence.status=="JUSTIFIED")
-        console.log(list)
         this.openRejetDialog(list,checked)
       }
       else{this.refusMultiple(checked)}
@@ -214,7 +213,6 @@ export class AbsenceListComponent implements OnInit {
 
   onDeleteSelection() {
     const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    console.log("")
     let isChecked = false
     let popupactivation=false
     const checked = new Array<Absence>()
@@ -232,7 +230,6 @@ export class AbsenceListComponent implements OnInit {
     if (isChecked) {
       if(popupactivation){
         const list=checked.filter(absence => absence.status=="UNJUSTIFIED" || absence.status=="JUSTIFIED")
-        console.log(list)
         this.openDeleteDialog(list,checked)
       }
       else{this.deleteMultiple(checked)}
@@ -245,14 +242,11 @@ export class AbsenceListComponent implements OnInit {
     {
       data:{absences:absencelist}
     });
-    console.log("banane")
     dialogRef.afterClosed().subscribe(result =>{
-      console.log(result)
       if(result === true){
         this.validMultiple(absencestovalid)
       }
     }) 
-    console.log("banane")
   }
 
   openRejetDialog(absencelist:Absence[],absencestorejet:Absence[]): void {
@@ -260,14 +254,11 @@ export class AbsenceListComponent implements OnInit {
     {
       data:{absences:absencelist}
     });
-    console.log("banane")
     dialogRef.afterClosed().subscribe(result =>{
-      console.log(result)
       if(result === true){
         this.refusMultiple(absencestorejet)
       }
     }) 
-    console.log("banane")
   }
 
   openDeleteDialog(absencelist:Absence[],absencestodelete:Absence[]): void {
@@ -275,34 +266,28 @@ export class AbsenceListComponent implements OnInit {
     {
       data:{absences:absencelist}
     });
-    console.log("banane")
     dialogRef.afterClosed().subscribe(result =>{
-      console.log(result)
       if(result === true){
         this.deleteMultiple(absencestodelete)
       }
     }) 
-    console.log("banane")
   }
 
   deleteMultiple(absencelist:Absence[]){
     absencelist.forEach((absence) => {
-      console.log(absence.id)
-      this.onDelete(absence.id);
+      this.onDelete(absence.id!);
     })
   }
 
   validMultiple(absencelist:Absence[]){
     absencelist.forEach((absence) => {
-      console.log(absence.id)
-      this.onValid(absence.id);
+      this.onValid(absence.id!);
     })
   }
 
   refusMultiple(absencelist:Absence[]){
     absencelist.forEach((absence) => {
-      console.log(absence.id)
-      this.onRefus(absence.id);
+      this.onRefus(absence.id!);
     })
   }
 }
