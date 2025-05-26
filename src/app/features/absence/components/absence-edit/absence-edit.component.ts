@@ -12,10 +12,12 @@ import { UserService } from '../../../users/services/user.service';
 import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
 import {Option} from "../../../../shared/components/common-form/models/option";
 import { OptionsService } from '../../../../shared/services/options.service';
-import { filter } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { monitorEventLoopDelay } from 'perf_hooks';
 import { ActivatedRoute } from '@angular/router';
+import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 
 @Component({
@@ -34,6 +36,7 @@ export class AbsenceEditComponent extends AbstractFormComponent implements OnIni
     private absenceService: AbsenceService,
     private userService: UserService,
     private router: Router,
+    private accessService: AccessService,
     private route: ActivatedRoute
   ) {
     super();
@@ -58,7 +61,27 @@ export class AbsenceEditComponent extends AbstractFormComponent implements OnIni
   async initializeFields() {
     this.userService.currentUser$.pipe(
       filter(value => value !== null)
-    ).subscribe(user =>  {
+    ).subscribe(async user =>  {
+
+      const hasAccess = await firstValueFrom(this.accessService.checkPermission(user.id, AccessEnum.creation_absence)).then((res) => { return res });
+      if (hasAccess) {
+        // Options pour le champ select
+    const optionsStatus = Object.entries(Statut).map(([key, statut]) => ({
+      id: key,
+      name: statut,
+    }));
+    // Champ select Statut
+    const selected = optionsStatus.find(option => option.id === this.absence.status);
+    this.fields.push({
+        name: 'abs-statut',
+        type: InputType.Select,
+        label: 'Statut de l\'absence',
+        required: true,
+        options: optionsStatus,
+        default: selected?.id,
+        detectChanges: false
+      });
+    }
     // Motif abs
     // Options pour le champ select
     const motifOptions = Object.values(Motif).map((motif) => ({
@@ -86,22 +109,7 @@ export class AbsenceEditComponent extends AbstractFormComponent implements OnIni
       detectChanges: true
     });
 
-    // Options pour le champ select
-    const optionsStatus = Object.entries(Statut).map(([key, statut]) => ({
-      id: key,
-      name: statut,
-    }));
-    // Champ select Statut
-    const selected = optionsStatus.find(option => option.id === this.absence.status);
-    this.fields.push({
-        name: 'abs-statut',
-        type: InputType.Select,
-        label: 'Statut de l\'absence',
-        required: true,
-        options: optionsStatus,
-        default: selected?.id,
-        detectChanges: false
-      });
+    
       this.nbInputs = this.fields.length
     })
   }

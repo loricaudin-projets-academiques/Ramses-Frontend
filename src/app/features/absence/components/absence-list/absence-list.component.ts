@@ -42,6 +42,7 @@ export class AbsenceListComponent implements OnInit {
   user !: User;
   nbAbsencesInjustifies: number = 0;
   AccessEnum = AccessEnum;
+  hasAdminAccess: boolean = false;
 
   filters: FilterCriteria[] = [];
   showAddFilter = false;
@@ -51,9 +52,9 @@ export class AbsenceListComponent implements OnInit {
   };
 
   filterableFields: FilterableField[] = [
-    { value: 'user.firstName', label: 'Prénom utilisateur' },
-    { value: 'user.lastName', label: 'Nom utilisateur' },
-    { value: 'user.group.name', label: 'Groupe utilisateur' },
+    { value: 'user.firstName', label: 'Prénom' },
+    { value: 'user.lastName', label: 'Nom' },
+    { value: 'user.group.name', label: 'Groupe' },
     { value: 'status', label: 'Statut' },
   ];
 
@@ -70,7 +71,8 @@ export class AbsenceListComponent implements OnInit {
     ).subscribe(user => {
       this.user = user;
       // Admin
-      this.accessService.checkPermission(user.id, AccessEnum.default).subscribe(hasAccess => {
+      this.accessService.checkPermission(user.id, AccessEnum.creation_absence).subscribe(hasAccess => {
+        this.hasAdminAccess = hasAccess;
         if (!hasAccess) {
           this.loadAbsencesByUser(this.user.id);
         } else {
@@ -92,13 +94,10 @@ export class AbsenceListComponent implements OnInit {
     result = result.filter(absence => {
       return this.filters.every(filter => {
         const fieldValue = this.getNestedValue(absence, filter.field);
-        console.log(fieldValue);
         if (fieldValue === undefined || fieldValue === null) return false;
         
         const stringValue = String(fieldValue).toLowerCase();
-        console.log(stringValue);
         const filterValue = filter.value.toLowerCase();
-        console.log(filterValue);
         return stringValue.includes(filterValue);
       });
     });
@@ -198,6 +197,7 @@ export class AbsenceListComponent implements OnInit {
     this.absenceService.deleteAbsence(id).subscribe({
       next: () => {
         this.absences = this.absences.filter(r => r.id !== id);
+        this.refreshAbsences();
       },
       error: (err) => {
         this.error = 'Erreur lors de la suppression';
@@ -217,6 +217,8 @@ export class AbsenceListComponent implements OnInit {
     this.absenceService.getAllAbsences().subscribe({
       next: (absences) => {
         this.absences = absences;
+        this.filteredAbsences = this.absences;
+        this.applyFilters();
       },
       error: (error) => {
         console.error('Erreur lors du rafraîchissement des absences :', error);
@@ -228,7 +230,7 @@ export class AbsenceListComponent implements OnInit {
     this.absenceService.getAbsencesByUserId(userId).subscribe({
       next: (data) => {
         this.absences = data;
-
+        this.filteredAbsences = data;
         this.absences.forEach(absence => {
           if(absence.status === AbsenceStatus.EN_ATTENTE || absence.status === AbsenceStatus.REJETEE) {
             this.nbAbsencesInjustifies += 1;
@@ -292,10 +294,10 @@ export class AbsenceListComponent implements OnInit {
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
         isChecked = true
-        if (this.absences[iteration].status === "UNJUSTIFIED") {
+        if (this.filteredAbsences[iteration].status === "UNJUSTIFIED") {
           popupactivation=true
         }
-        checked.push(this.absences[iteration])
+        checked.push(this.filteredAbsences[iteration])
       }
       iteration += 1
     })
@@ -318,10 +320,10 @@ export class AbsenceListComponent implements OnInit {
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
         isChecked = true
-        if (this.absences[iteration].status === "JUSTIFIED") {
+        if (this.filteredAbsences[iteration].status === "JUSTIFIED") {
           popupactivation=true
         }
-        checked.push(this.absences[iteration])
+        checked.push(this.filteredAbsences[iteration])
       }
       iteration += 1
     })
@@ -344,10 +346,10 @@ export class AbsenceListComponent implements OnInit {
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
         isChecked = true
-        if (this.absences[iteration].status === "UNJUSTIFIED" || this.absences[iteration].status === "JUSTIFIED") {
+        if (this.filteredAbsences[iteration].status === "UNJUSTIFIED" || this.filteredAbsences[iteration].status === "JUSTIFIED") {
           popupactivation=true
         }
-        checked.push(this.absences[iteration])
+        checked.push(this.filteredAbsences[iteration])
       }
       iteration += 1
     })

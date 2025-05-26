@@ -12,9 +12,11 @@ import { UserService } from '../../../users/services/user.service';
 import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
 import {Option} from "../../../../shared/components/common-form/models/option";
 import { OptionsService } from '../../../../shared/services/options.service';
-import { filter } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { RoleService } from 'app/features/users/services/roles.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
+import { AccessService } from 'app/features/users/services/access.service';
 
 
 @Component({
@@ -27,12 +29,14 @@ import { RoleService } from 'app/features/users/services/roles.service';
 export class AbsenceFormComponent extends AbstractFormComponent implements OnInit {
   optionsTeacher: Option[] = []
   @Input() absence?: Absence;
+  userId: string | undefined;
 
   constructor(
     private optionsService: OptionsService,
     private absenceService: AbsenceService,
     private userService: UserService,
     private roleService: RoleService,
+    private accessService: AccessService,
     private router: Router
   ) {
     super();
@@ -51,16 +55,38 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     this.optionsTeacher = await this.optionsService.getUserOptions(teacherRole);
     this.userService.currentUser$.pipe(
       filter(value => value !== null)
-    ).subscribe(user =>  {
-      this.fields.push({
-        name: 'abs-id',
-        type: InputType.Select,
-        label: 'User absent',
-        required: true,
-        default: user.id,
-        detectChanges: false,
-        options:this.optionsTeacher
-      });
+    ).subscribe(async user =>  {
+      const hasAccess = await firstValueFrom(this.accessService.checkPermission(user.id, AccessEnum.creation_absence)).then((res) => { return res });
+      if (hasAccess) {
+          this.fields.push({
+            name: 'abs-id',
+            type: InputType.Select,
+            label: 'User absent',
+            required: true,
+            default: user.id,
+            detectChanges: false,
+            options:this.optionsTeacher
+          });
+
+          const optionsStatus = Object.values(Statut).map((statut) => ({
+            id: statut,
+            name: statut,
+          }));
+
+          // Champ select Statut
+          this.fields.push({
+              name: 'abs-statut',
+              type: InputType.Select,
+              label: 'Statut de l\'absence',
+              required: true,
+              default: Statut.PENDING,
+              options: optionsStatus,
+              detectChanges: false
+            });
+      } else {
+        this.userId = user.id;
+      }
+
       // Champ texte date abs debut
       this.fields.push({
         name: 'abs-dateD',
@@ -107,30 +133,14 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
       default: '',
       detectChanges: true
     });
-
-    // Options pour le champ select
-    const optionsStatus = Object.values(Statut).map((statut) => ({
-      id: statut,
-      name: statut,
-    }));
-
-    // Champ select Statut
-    this.fields.push({
-        name: 'abs-statut',
-        type: InputType.Select,
-        label: 'Statut de l\'absence',
-        required: true,
-        default: Statut.PENDING,
-        options: optionsStatus,
-        detectChanges: false
-      });
-      this.nbInputs = this.fields.length
+    
+    this.nbInputs = this.fields.length
 
     })
   }
 
   // Soumission du formulaire
-  onSubmit(formGroup: FormGroup): void {
+  async onSubmit(formGroup: FormGroup): Promise<void> {
     if (formGroup.invalid) {
       console.error('Le formulaire est invalide. Veuillez vérifier les champs.');
       return;
@@ -153,10 +163,9 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     };
     
     const statusForm = statusMapping[cleanedValues['statut']] || AbsenceStatus.EN_ATTENTE;
-    
     // Construire un objet conforme au modèle `Absence`
     const absence: Absence = {
-      userId: cleanedValues['id'],
+      userId: cleanedValues['id'] !== undefined ? cleanedValues['id'] : this.userId,
       dateDebut: new Date(cleanedValues['dateD']),
       dateFin: new Date(cleanedValues['dateF']),  
       justification: cleanedValues['motif'] || null,
