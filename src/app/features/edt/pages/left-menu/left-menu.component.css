@@ -30,5 +30,9 @@
 
 .content:hover{
     transform: scale(1.1);
-    color: rgb(228, 182, 118);
+    color: rgb(218, 191, 154);
+}
+
+.menu .content.active a {
+  color: rgb(228, 182, 118);
 }
