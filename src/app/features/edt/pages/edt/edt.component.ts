@@ -233,6 +233,18 @@ export class EdtComponent implements OnInit {
     this.reloadCalendar(this.events);
   }
 
+  reloadCalendar(events: EventInput[]) {
+    const calendarApi = this.calendarComponent.getApi();
+
+    calendarApi.removeAllEvents();
+    calendarApi.addEventSource(events);
+    calendarApi.render();
+
+    const newOptions = this.calendarOptions;
+    newOptions.events = events;
+    this.calendarOptions = newOptions;
+  }
+
   handleEventClick(info: any) {
     this.calendarService.getCalendarDisponibility(
       info.event.id,

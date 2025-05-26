@@ -1,5 +1,6 @@
 import { Component, computed, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 import { User } from 'app/features/users/models/user';
 import { AccessService } from 'app/features/users/services/access.service';
 import { UserService } from 'app/features/users/services/user.service';
@@ -22,11 +23,13 @@ export class MenuComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.user) {
-      this.accessService.checkPermission(this.user.id, 'A MODIFIER').subscribe({
-        next: (value: boolean) => {
-          this.isTeacher = value;
-        },
-      });
+      this.accessService
+        .checkPermission(this.user.id, AccessEnum.default)
+        .subscribe({
+          next: (value: boolean) => {
+            this.isTeacher = value;
+          },
+        });
     }
   }
 }

@@ -13,9 +13,9 @@ export class CalendarService extends BaseapiService {
   }
 
   // Appeler le backend pour récupérer les événements
-  getCalendarEvents(user: { id: number; role: string }): Observable<any[]> {
+  getCalendarEvents(user: { id: number; roleName: string }): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/calendar/events`, {
-      params: { id: user.id, role: user.role },
+      params: { id: user.id, role: user.roleName },
       headers: this.headers,
     });
   }
@@ -24,11 +24,13 @@ export class CalendarService extends BaseapiService {
     lessonId: string,
     startDate: string,
     endDate: string
-  ):Promise<disponibility[]>{
+  ): Promise<disponibility[]> {
     const params = { lessonId, startDate, endDate };
-    return firstValueFrom(this.http.get<disponibility[]>(`${this.baseUrl}/calendar/disponibility`, {
-      params,
-    }));
+    return firstValueFrom(
+      this.http.get<disponibility[]>(`${this.baseUrl}/calendar/disponibility`, {
+        params,
+      })
+    );
   }
 
   createRequest(body: any): Observable<any> {
