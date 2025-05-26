@@ -8,12 +8,14 @@ import {filter} from "rxjs";
 export const adminGuard: CanActivateFn = (route, state) => {
   const userService = inject(UserService);
   const router = inject(Router);
+  const accessService = inject(AccessService)
 
   return userService.currentUser$.pipe(
     take(3),
     filter(user => user !== null && user !== undefined),
     map(user => {
-      if (user && user.role === Role.ADMIN) {
+      /* Admin */
+      if (currentUser && this.accessService.checkPermission(this.currentUser.id, '') | async) {
         return true;
       } else {
         return router.createUrlTree(['/']);

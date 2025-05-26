@@ -1,13 +1,13 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {User} from "../../../../features/users/models/user";
 import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
-import {Role} from "../../../../features/users/models/role";
 import {OptionsService} from "../../../../shared/services/options.service";
 import {Option} from "../../../../shared/components/common-form/models/option";
 import {FormGroup} from "@angular/forms";
 import {UserAdminService} from "../../services/user-admin.service";
 import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
 import {AbstractFormComponent} from "../../../../shared/components/common-form/AbstractFormComponent";
+import { AccessService } from 'app/features/users/services/access.service';
 
 @Component({
   selector: 'app-form-user-admin',
@@ -26,19 +26,23 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
   constructor(
     private optionsService: OptionsService,
     private userAdminService: UserAdminService,
+    private accessService: AccessService,
   ) {
     super();
   }
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
-    this.userAdminService.onInputChange(event.form, event.input, this.fields, this.optionsSecondRole);
+    this.userAdminService.onInputChange(event.form, event.input, this.fields);
   }
 
   async createFields() {
-    this.optionsRole = this.optionsService.getRoleOptions();
+    let hasAccessHavingGroup = false;
+    if (this.user) {
+      this.accessService.checkPermission(this.user.id, '').subscribe(hasAccess => {
+        hasAccessHavingGroup = hasAccess;
+      });
+    }
     this.optionsGroup = await this.optionsService.getGroupOptions();
-    this.optionsSecondRole = await this.optionsService.getSecondRoleOptions();
-    const tmpSecondRole = this.user ? this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(<string>this.user?.role.toLowerCase())) : this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(Role.STUDENT.toLowerCase()))
     this.fields = [
       {
         name: "user-casId",
@@ -77,18 +81,9 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
         type: InputType.Select,
         label: "Role",
         required: true,
-        default: this.user ? this.user.role : Role.STUDENT,
+        default: this.user ? this.user.role : [],
         options: this.optionsRole,
         detectChanges: true,
-      },
-      {
-        name: "user-secondRoleId",
-        type: InputType.Select,
-        label: "Deuxième rôle",
-        required: false,
-        default: this.user ? this.user.secondRole?.id : '',
-        options: tmpSecondRole,
-        detectChanges: false,
       },
       {
         name: "user-groupId",
@@ -98,7 +93,8 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
         default: this.user ? this.user.group?.id : '',
         options: this.optionsGroup,
         detectChanges: false,
-        hide: this.user ? this.user.role != Role.STUDENT : false,
+        
+        hide: hasAccessHavingGroup,
       },
       {
         name: 'user-dateBorn',
@@ -120,9 +116,7 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
     this.nbInputs = this.fields.length
   }
   async resetFields(form: FormGroup) {
-    const {roleOptions, secondRoleOptions, groupOptions} = await this.userAdminService.resetInputs(form, this.fields);
-    this.optionsRole = roleOptions;
-    this.optionsSecondRole = secondRoleOptions;
+    const {groupOptions} = await this.userAdminService.resetInputs(form, this.fields);
     this.optionsGroup = groupOptions;
   }
 

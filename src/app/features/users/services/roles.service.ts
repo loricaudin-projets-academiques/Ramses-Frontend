@@ -7,7 +7,7 @@ import { Role } from '../models/role';
 @Injectable({
   providedIn: 'root'
 })
-export class RolesService extends BaseapiService{
+export class RoleService extends BaseapiService{
   private apiUrl = 'http://localhost:3000/role';
 
   constructor(private userService: UserService) {

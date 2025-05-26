@@ -1,11 +1,14 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from "@angular/forms";
 import { AuthService } from "../../../core/services/auth.service";
+import { AccessService } from 'app/features/users/services/access.service';
 import { User } from "../../../features/users/models/user";
-import { NgIf, TitleCasePipe } from "@angular/common";
-import { Role } from "../../../features/users/models/role";
+import { AsyncPipe, NgIf, TitleCasePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { NotifierComponent } from '../../../features/notes/components/notifier/notifier.component';
+import { Observable } from 'rxjs/internal/Observable';
+import { RoleService } from 'app/features/users/services/roles.service';
+import { Role } from 'app/features/users/models/role';
 
 @Component({
   selector: 'app-header',
@@ -15,20 +18,38 @@ import { NotifierComponent } from '../../../features/notes/components/notifier/n
     TitleCasePipe,
     RouterLink,
     NotifierComponent,
-    NgIf
+    NgIf,
+    AsyncPipe,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   srcLogo = 'icon/logo.png';
   menuOpen = false;
+  hasAccess = false;
+  currentRole: Role | null = null;
 
   @Input() currentUser: User | null = null;
-  protected readonly Role = Role;
   constructor(
     private authService: AuthService,
+    public accessService: AccessService,
+    private roleService: RoleService,
   ) { }
+
+  ngOnInit() {
+    if (this.currentUser) {
+      let allRoles: Role[] = [];
+      this.roleService.getAllRolesByUserId(this.currentUser.id).subscribe( result => {
+        allRoles = result;
+      });
+      for (const role of allRoles) {
+        if (role.name === "Admin" || role.name === "Professeur" || role.name === "Elève") {
+          this.currentRole = role;
+        }
+      }
+    }
+  }
 
   logout(): void {
     this.authService.logout();

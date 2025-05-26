@@ -9,7 +9,7 @@ import {Option} from "../../../../shared/components/common-form/models/option";
 import {Role} from "../../../../features/users/models/role";
 import {NoteAdminService} from "../../services/note-admin.service";
 import {NoteService} from "../../../../features/notes/services/note.service";
-import { RolesService } from 'app/features/users/services/roles.service';
+import { RoleService } from 'app/features/users/services/roles.service';
 
 @Component({
   selector: 'app-form-note-admin',
@@ -31,7 +31,7 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
     private optionsService: OptionsService,
     private notesAdminService: NoteAdminService,
     private noteService: NoteService,
-    private roleService: RolesService
+    private roleService: RoleService
   ) {
     super();
   }
@@ -41,7 +41,7 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
   }
   async createFields() {
     this.optionsGroup = await this.optionsService.getGroupOptions();
-    this.optionsTeachers = await this.optionsService.getUserOptions(this.teacherRole)
+    this.optionsTeachers = await this.optionsService.getUserOptions();
     this.optionsSubject = await this.optionsService.getResourceApogeeOptions();
     let resourceIds;
     if (this.note) {
