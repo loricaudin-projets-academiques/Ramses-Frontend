@@ -1,24 +1,33 @@
 <div class="container">
-  <div class="menu">
-    <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <a [routerLink]="['/edt/edit-edt']">Edit EDT</a>
-    </div>
-    <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <a [routerLink]="['/edt/available-teacher']">Available Teacher</a>
-    </div>
-    <div class="title">
-      <h2>Admin</h2>
-    </div>
-    <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <a [routerLink]="['/edt/stats']">Statistiques</a>
-    </div>
-    <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <a [routerLink]="['/edt/tickets']">Gestion des tickets</a>
-    </div>
-    <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <a [routerLink]="['/edt/admin-availability']">Availability</a>
-    </div>
-  </div>
+    @if(isAdmin() || isProf() ){
 
-  <router-outlet></router-outlet>
+    <div class="menu">
+        @if(isProf()){
+
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/edit-edt']">Edit EDT</a>
+        </div>
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/available-teacher']">Available Teacher</a>
+        </div>
+        }
+        @if(isAdmin()){
+        <div class="title">
+
+            <h2>Admin</h2>
+        </div>
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/stats']">Statistiques</a>
+        </div>
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/tickets']">Gestion des tickets</a>
+        </div>
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/admin-availability']">Availability</a>
+        </div>
+        }
+    </div>
+    }
+
+    <router-outlet></router-outlet>
 </div>
