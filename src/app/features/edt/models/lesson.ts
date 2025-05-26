@@ -3,7 +3,7 @@ import { User } from 'app/features/users/models/user';
 import { Room } from './room';
 
 export interface Lesson {
-  id?:number;
+  id?: number;
   courseName: string;
   startTime: Date;
   endTime: Date;
@@ -12,8 +12,9 @@ export interface Lesson {
   groupId?: number;
   courseId?: number;
   codeSchedule: string;
+  isActual?: boolean;
   teacher?: User;
   group?: Group;
   room?: Room;
-  classroom?: string,
+  classroom?: string;
 }

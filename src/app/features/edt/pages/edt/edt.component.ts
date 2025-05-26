@@ -1,5 +1,11 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { CalendarOptions, EventInput } from '@fullcalendar/core';
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import { CalendarOptions, EventClickArg, EventInput } from '@fullcalendar/core';
 import { CalendarService } from '../../services/calendar.service';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
@@ -31,7 +37,7 @@ import { CurrentScheduleService } from '../../services/current-schedule/current-
   templateUrl: './edt.component.html',
   styleUrl: './edt.component.css',
 })
-export class EdtComponent implements OnInit {
+export class EdtComponent implements OnInit, AfterViewInit {
   constructor(
     private readonly calendarService: CalendarService,
     private readonly roomService: RoomService,
@@ -177,7 +183,25 @@ export class EdtComponent implements OnInit {
       .pipe(filter((user) => user !== null))
       .subscribe((user) => {
         this.currentUser = user;
+        // Charger les événements une fois l'utilisateur connu
+        this.loadEvents();
       });
+  }
+
+  ngAfterViewInit() {
+    // S'assurer que le composant calendrier est initialisé
+    setTimeout(() => {
+      if (this.events.length > 0 && this.calendarComponent) {
+        this.reloadCalendar(this.events);
+      }
+    }, 0);
+  }
+
+  loadEvents() {
+    if (!this.currentUser || !this.currentUser.id) {
+      console.error('Utilisateur non disponible');
+      return;
+    }
 
     this.calendarService
       .getCalendarEvents({
@@ -186,7 +210,9 @@ export class EdtComponent implements OnInit {
       })
       .subscribe({
         next: (events) => {
-          this.updateCalendarOptions(events);
+          if (events && events.length > 0) {
+            this.updateCalendarOptions(events);
+          }
         },
         error: (err) =>
           console.error('Erreur lors de la récupération des événements:', err),
@@ -194,79 +220,91 @@ export class EdtComponent implements OnInit {
   }
 
   updateCalendarOptions(events: EventInput[]) {
-    if (events.length === 0) return;
+    if (!events || events.length === 0) return;
 
-    // events = this.assignEventColors(events);
-
-    for (const event of events) {
+    // Traitement des événements
+    const processedEvents = events.map((event) => {
+      let teacher = '.';
       if (event['description'] !== null && event['description'] !== undefined) {
         const fullName = event['description'].split('\n')[3];
-        event['teacher'] = fullName;
-      } else {
-        event['teacher'] = '.';
+        teacher = fullName || '.';
       }
-    }
 
-    this.events = events
-      // .filter((event) => event['teacher'] !== null) // Filter out events without a teacher
-      .map((event) => ({
-        title:
-          event['courseName'] === undefined
-            ? event['title']
-            : event['courseName'],
-        start:
-          event['startTime'] === undefined
-            ? event['start']
-            : event['startTime'],
-        end: event['endTime'] === undefined ? event['end'] : event['endTime'],
+      return {
+        id: event.id || `event-${Math.random().toString(36).substr(2, 9)}`,
+        title: event['courseName'] || event['title'] || 'Sans titre',
+        start: event['startTime'] || event['start'],
+        end: event['endTime'] || event['end'],
         extendedProps: {
           location:
-            event['room'] === undefined
-              ? event['location']
-              : event['room']['name'] === undefined
-              ? event['location']
-              : event['room']['name'],
-          description: event['teacher'],
+            event['room']?.['name'] || event['location'] || 'Non défini',
+          description: teacher,
+          roomId: event['room']?.['id'],
+          group: event['group'],
+          teacherId: event['teacherId'],
         },
-      }));
+      };
+    });
 
-    this.reloadCalendar(this.events);
+    this.events = processedEvents;
+
+    // Mettre à jour les options du calendrier
+    this.calendarOptions = {
+      ...this.calendarOptions,
+      events: this.events,
+    };
+
+    // Si le calendrier est déjà initialisé, le mettre à jour
+    if (this.calendarComponent && this.calendarComponent.getApi()) {
+      this.reloadCalendar(this.events);
+    }
   }
 
   reloadCalendar(events: EventInput[]) {
-    const calendarApi = this.calendarComponent.getApi();
-
-    calendarApi.removeAllEvents();
-    calendarApi.addEventSource(events);
-    calendarApi.render();
-
-    const newOptions = this.calendarOptions;
-    newOptions.events = events;
-    this.calendarOptions = newOptions;
+    // Vérifier si le calendrier est initialisé
+    if (this.calendarComponent && this.calendarComponent.getApi) {
+      try {
+        const calendarApi = this.calendarComponent.getApi();
+        calendarApi.removeAllEvents();
+        calendarApi.addEventSource(events);
+      } catch (error) {
+        console.error('Erreur lors du rechargement du calendrier:', error);
+      }
+    }
   }
 
   handleEventClick(info: any) {
+    if (!info.event || !info.event.id) {
+      console.error('Événement sans identifiant');
+      return;
+    }
+
+    console.log('Événement sélectionné:', info.event);
+
+    // Récupérer les informations de disponibilité
     this.calendarService.getCalendarDisponibility(
       info.event.id,
       this.startWeek.toISOString(),
       this.endWeek.toISOString()
     );
+
+    // Afficher la popup
     this.isPopupVisible = true;
+
+    // Renseigner les données pour la popup
     this.popupData = {
       id: info.event.id,
-      title: info.event.title,
+      title: info.event.title || '',
       type: TicketType.MOVE,
       hour: info.event.start ? info.event.start.toTimeString().slice(0, 5) : '',
       room_type: RoomType.CLASSROOM,
       room: {
-        name: info.event.extendedProps?.location || '',
         id: info.event.extendedProps?.roomId,
+        name: info.event.extendedProps?.location || '',
       } as Room,
       group: info.event.extendedProps?.group,
       teacher: info.event.extendedProps?.teacher,
-      day: info.event.start
-        ? info.event.start.toISOString().split(' ')[0]
-        : new Date().toISOString().split(' ')[0],
+      day: info.event.start ? new Date(info.event.start) : new Date(),
     };
   }
 

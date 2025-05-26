@@ -156,6 +156,7 @@ export class EditEdtPopupComponent implements OnInit {
   }
 
   getDisponibility() {
+    console.log('TTTTTT', this.popupData);
     this.getRooms();
     // this.room = this.popupData.room
     this.startWeek.setDate(this.startWeek.getDate());
@@ -167,7 +168,6 @@ export class EditEdtPopupComponent implements OnInit {
         this.endWeek.toString()
       )
       .then((res: disponibility[]) => {
-        console.log(this.events);
         this.events = res.map((event) => ({
           title: 'Créneau libre',
           start: event.startTime,
@@ -279,6 +279,9 @@ export class EditEdtPopupComponent implements OnInit {
   }
 
   addModifInDatabase() {
+    console.log('IIIIIIII', this.popupData);
+    const old_id = +this.popupData.id;
+    console.log('OOOLLLLDD', old_id);
     if (this.new_lesson && this.new_lesson.roomId) {
       this.lessonService.postLesson(this.new_lesson).subscribe((lesson) => {
         const newTicket = {
@@ -286,7 +289,7 @@ export class EditEdtPopupComponent implements OnInit {
           user_id: this.currentUser.id,
           created_by_user_id: this.currentUser.id,
           type: this.popupData.type,
-          old_lesson_id: +this.popupData.id,
+          old_lesson_id: old_id,
           new_lesson_id: lesson.id,
         };
         console.log('ooooooooooooooooooooo', newTicket);
@@ -344,6 +347,7 @@ export class EditEdtPopupComponent implements OnInit {
       codeSchedule: this.popupData.title + this.generateRandomString(),
       startTime: info.event._instance.range.start,
       endTime: info.event._instance.range.end,
+      isActual: false,
     };
     this.isRoomInfoVisible = true;
     this.infoSelectedEvent = 'Déplacer le cours de ';

@@ -36,11 +36,9 @@ export class TicketsPageComponent implements OnInit {
     if (!this.userService.getCurrentUser()) {
       return false;
     }
-    return this.userService
-      .getCurrentUser()
-      ?.role.find((role) => role.name == 'ADMIN')
-      ? true
-      : false;
+    return this.userService.currentUser$.subscribe((user) =>
+      user?.role.find((role) => role.name == 'ADMIN') ? true : false
+    );
   });
 
   ngOnInit() {

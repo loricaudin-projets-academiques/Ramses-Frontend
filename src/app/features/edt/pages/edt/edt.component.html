@@ -2,6 +2,7 @@
   <div class="calendar-container w-full">
     <h2>Modification de l'emploi du temps</h2>
     <full-calendar
+      #calendar
       (datesSet)="onDateSet($event)"
       [options]="calendarOptions"
     ></full-calendar>
