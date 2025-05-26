@@ -8,7 +8,7 @@ services:
         command: npx ng serve --host 0.0.0.0 --disable-host-check --poll=2000
         environment:
             URL: "http://localhost:4200/"
-            API_URL: "http://api:3000"
+            API_URL: "http://localhost:3000"
             SESSION_SECRET: "un truc secret"
             CAS_URL: "https://cas.univ-lyon1.fr/cas"
         networks:
