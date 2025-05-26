@@ -8,7 +8,7 @@ import { Role } from '../models/role';
   providedIn: 'root'
 })
 export class RoleService extends BaseapiService{
-  private apiUrl = 'http://localhost:3000/role';
+  private apiUrl = this.baseUrl + '/role';
 
   constructor(private userService: UserService) {
     super();

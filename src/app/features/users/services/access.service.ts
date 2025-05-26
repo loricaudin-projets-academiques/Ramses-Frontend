@@ -9,7 +9,7 @@ import { AccessEnum } from '../models/access.enum';
   providedIn: 'root',
 })
 export class AccessService extends BaseapiService {
-  private apiUrl = 'http://localhost:3000/access';
+  private apiUrl = this.baseUrl + '/access';
 
   constructor(private userService: UserService) {
     super();
