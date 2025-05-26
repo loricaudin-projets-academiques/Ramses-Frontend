@@ -66,10 +66,6 @@ export class AbsenceFormComponent
           detectChanges: false,
           options: this.optionsTeacher,
         });
-        const optionsRole = Object.values(Role).map((role) => ({
-          id: role,
-          name: role,
-        }));
         // Champ texte date abs debut
         this.fields.push({
           name: 'abs-dateD',
@@ -139,8 +135,10 @@ export class AbsenceFormComponent
 
   // Soumission du formulaire
   onSubmit(formGroup: FormGroup): void {
-    /*if (formGroup.invalid) {
-      console.error('Le formulaire est invalide. Veuillez vérifier les champs.');
+    if (formGroup.invalid) {
+      console.error(
+        'Le formulaire est invalide. Veuillez vérifier les champs.'
+      );
       return;
     }
 
@@ -188,7 +186,7 @@ export class AbsenceFormComponent
         console.error("Erreur lors de l'ajout de l'absence :", error);
         alert('Une erreur est survenue : ' + error.message);
       },
-    });*/
+    });
   }
 
   onInputChange(event: { form: FormGroup; input: HTMLInputElement }) {
