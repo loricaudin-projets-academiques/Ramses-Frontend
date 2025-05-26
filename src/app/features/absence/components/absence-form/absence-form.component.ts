@@ -59,7 +59,6 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
         detectChanges: false,
         options:this.optionsTeacher
       });
-
       // Champ texte date abs debut
       this.fields.push({
         name: 'abs-dateD',
