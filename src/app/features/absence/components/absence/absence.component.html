@@ -1,0 +1,46 @@
+<tr>
+@if (user.role == "ADMIN"){
+        <td><input type="checkbox" name="selectCheckABS" (click)="onChecked()" class="text-align-center"></td>
+    }
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.user?.firstName }} {{ absence.user?.lastName }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.user?.group?.name }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.dateDebut | date: 'dd/MM/yyyy' }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.dateFin | date: 'dd/MM/yyyy' }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.justification }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ getStatutLabel(absence.status) }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        @if (absence.justificationURL === null) {
+            <p>Aucun justificatif</p>
+        } @else {
+        <a [href]="fileUrl" target="_blank" class="text-blue-500 hover:underline">
+            Visualiser le justificatif
+        </a>
+        }
+    </td>
+    <!-- @if (user.role == "ADMIN") { -->
+    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+        <button 
+        [routerLink]="['/absences/edit', absence.id]"
+        class="text-blue-600 hover:text-blue-900">
+        Éditer
+        </button>
+        <button 
+        class="text-red-600 hover:text-red-900 ml-2"
+        (click)="onDelete()">
+        Supprimer
+        </button>
+    </td>
+    <!-- } -->
+</tr>

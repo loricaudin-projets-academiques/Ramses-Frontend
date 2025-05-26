@@ -16,7 +16,18 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
         class="mr-2 leading-tight"
         (change)="onFileChange($event)"
       />
-      <div *ngIf="fileName" class="text-sm text-gray-500 mt-2">Fichier sélectionné : {{ fileName }}</div>
+      @if (fileLoading) {
+        <div class="mt-2 text-blue-500">
+          Chargement du fichier en cours...
+        </div>
+      }
+      @if (filePreview && !fileLoading) {
+        <div class="mt-2">
+            <a [href]="filePreview" target="_blank" class="text-blue-500 hover:underline">
+              Aperçu du fichier existant
+            </a>
+        </div>
+      }
     </div>
   `,
   styles: `
@@ -41,17 +52,79 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   standalone: true
 })
 export class FileInputComponent {
+  @Input() control?: FormControl;
   @Input() label!: string;
   @Input() id!: string;
+  @Input() value?: string;
   @Input() required: boolean = false;
   @Output() fileChanged = new EventEmitter<File | null>();
 
-  fileName: string | null = null;
+  filePreview: string | null = null;
+  fileLoading: boolean = false;
 
-  onFileChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input?.files?.[0] || null;
-    this.fileName = file ? file.name : null;
-    this.fileChanged.emit(file);
+  ngOnInit(): void{
+    if(this.value) {
+      this.control?.setValue(this.value);
+      const file = URL.createObjectURL(this.convertBase64ToFile(this.value));
+      this.filePreview = file;
+    }
   }
+  onFileChange(event: Event): void {
+    const input = event?.target as HTMLInputElement;
+    const file = input.files?.[0];
+    
+    if (file) {
+      this.fileLoading = true;
+      this.convertFileToBase64(file).then(base64String => {
+        this.control?.setValue(base64String);
+        this.filePreview = URL.createObjectURL(file);
+        this.fileChanged.emit(file);
+        this.fileLoading = false;
+      }).catch(error =>{
+        console.error('Erreur lors de la récupération du fichier ');
+        this.fileLoading = false;
+      })
+    }
+
+    
+  }
+
+  /**
+   * Convertit un fichier en chaîne Base64
+   */
+  convertFileToBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      
+      reader.onload = () => {
+        // Le résultat est au format "data:application/pdf;base64,XXXX..."
+        // On extrait uniquement la partie Base64 si nécessaire
+        const base64String = reader.result as string;
+        const base64 = base64String.split(',')[1];
+        resolve(base64);
+      };
+      
+      reader.onerror = () => {
+        reject(new Error('Échec de la lecture du fichier'));
+      };
+      
+      reader.readAsDataURL(file);
+    });
+  }
+
+  convertBase64ToFile(base64: string){
+      const byteCharacters = atob(base64);
+      const byteNumbers = new Array(byteCharacters.length);
+      
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: 'application/pdf' });
+
+      return blob;
+  }
+
 }
+

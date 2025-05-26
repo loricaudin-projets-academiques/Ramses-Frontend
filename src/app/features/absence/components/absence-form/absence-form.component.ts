@@ -59,16 +59,10 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
         detectChanges: false,
         options:this.optionsTeacher
       });
-      
-      this.fields.push({
-        name: "abs-role",
-        type: InputType.Select,
-        label: "Role",
-        required: true,
-        default: teacherRole,
-        detectChanges: true,
-        options: optionsRole,
-      });
+      const optionsRole = Object.values(Role).map((role) => ({
+        id: role,
+        name: role,
+      }));
       // Champ texte date abs debut
       this.fields.push({
         name: 'abs-dateD',
@@ -113,7 +107,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
       label: 'Justificatif de l\'absence',
       required: false,
       default: '',
-      detectChanges: false
+      detectChanges: true
     });
 
     // Options pour le champ select
@@ -164,7 +158,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
     
     // Construire un objet conforme au modèle `Absence`
     const absence: Absence = {
-      userId: Number(cleanedValues['id']),
+      userId: cleanedValues['id'],
       dateDebut: new Date(cleanedValues['dateD']),
       dateFin: new Date(cleanedValues['dateF']),  
       justification: cleanedValues['motif'] || null,
@@ -189,6 +183,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
   }   
 
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+    console.log()
     this.absenceService.onInputChange(event.form, event.input, this.fields);
   }
 }

@@ -74,6 +74,8 @@ import { FileInputComponent } from './file-input.component';
       <app-file-input
         *ngSwitchCase="InputType.File"
         [label]="label"
+        [control]="control"
+        [value]="value"
         [id]="id"
         [required]="required"
         (fileChanged)="onChangeFile($event)"
