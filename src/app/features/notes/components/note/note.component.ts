@@ -64,7 +64,7 @@ export class NoteComponent implements OnInit {
       filter(user => user !== null),
       switchMap(user => this.roleService.getAllRolesByUserId(user.id))
     ).subscribe(roles => {
-      this.isTeacherOrAdmin = roles.some(role => role.name === "TEACHER" || role.name === "ADMIN");
+      this.isTeacherOrAdmin = roles.some(role => role.name === "Professeur" || role.name === "Admin");
     });
   }
 

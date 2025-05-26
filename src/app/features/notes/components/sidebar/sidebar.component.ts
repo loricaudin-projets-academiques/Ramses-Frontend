@@ -29,10 +29,10 @@ export class SidebarComponent implements OnInit {
       filter(user => user !== null),
       switchMap(user => this.roleService.getAllRolesByUserId(user.id))
     ).subscribe(roles => {
-      this.isStudent = roles.some(role => role.name === "STUDENT");
-      this.isTeacher = roles.some(role => role.name === "TEACHER");
-      this.isStaff = roles.some(role => role.name === "STAFF");
-      this.isAdmin = roles.some(role => role.name === "ADMIN");
+      this.isStudent = roles.some(role => role.name === "Elève");
+      this.isTeacher = roles.some(role => role.name === "Professeur");
+      this.isStaff = roles.some(role => role.name === "Staff");
+      this.isAdmin = roles.some(role => role.name === "Admin");
     });
   }
 }

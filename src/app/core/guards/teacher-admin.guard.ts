@@ -16,7 +16,7 @@ export const teacherAdminGuard: CanActivateFn = (route, state) => {
     filter(user => user !== null && user !== undefined),
     switchMap(user => roleService.getAllRolesByUserId(user.id)),
     map(roles => {
-      if (roles.some(role => role.name === "TEACHER" || role.name === "ADMIN")) {
+      if (roles.some(role => role.name === "Professeur" || role.name === "Admin")) {
         return true;
       } else {
         return router.createUrlTree(['/']);

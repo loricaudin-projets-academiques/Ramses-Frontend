@@ -66,7 +66,7 @@ export class NotesComponent extends AbstractComponent implements OnInit {
       })
     ).subscribe(roles => {
       // Vérifier si l'utilisateur est un étudiant
-      this.isStudent = roles.some(role => role.name === "STUDENT");
+      this.isStudent = roles.some(role => role.name === "Elève");
 
       if (this.isStudent) {
         // Pour les étudiants, pas besoin de bouton d'ajout

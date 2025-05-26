@@ -21,12 +21,12 @@ export class AdminValidateSessionsComponent implements OnInit {
 
   constructor(
     private scheduleService: ScheduleService,
-    private userService: UserService, 
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
- 
-    this.userService.getUsersByRole('TEACHER').subscribe({
+
+    this.userService.getUsersByRole('Professeur').subscribe({
       next: (data) => this.professors = data,
       error: (err) => console.error("Erreur lors de la récupération des enseignants", err)
     });

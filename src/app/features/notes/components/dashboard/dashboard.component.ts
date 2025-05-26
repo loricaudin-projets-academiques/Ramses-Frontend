@@ -113,7 +113,7 @@ export class DashboardComponent extends AbstractComponent implements OnInit {
       this.loading = true;
       this.errorMessage = undefined;
 
-      this.isStudent = roles.some(role => role.name === "STUDENT");
+      this.isStudent = roles.some(role => role.name === "Elève");
 
       if (this.isStudent) {
         this.titlePage = '<i class=\'fa-solid fa-book\'></i> Mes Notes';

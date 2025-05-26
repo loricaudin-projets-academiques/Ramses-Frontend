@@ -8,6 +8,7 @@ import { RoleService } from '../../../users/services/roles.service';
 import { filter, switchMap } from 'rxjs';
 import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-modal.component';
 import { DatePipe } from '@angular/common';
+import { log } from 'node:util';
 
 @Component({
   selector: 'app-semester-end-date',
@@ -61,7 +62,8 @@ export class SemesterEndDateComponent implements OnInit {
       filter(user => user !== null),
       switchMap(user => this.roleService.getAllRolesByUserId(user.id))
     ).subscribe(roles => {
-      if (roles.some(role => role.name === 'ADMIN')) {
+      console.log(roles);
+      if (roles.some(role => role.name === 'Admin')) {
         this.loadGroups();
       }
     });
@@ -70,6 +72,7 @@ export class SemesterEndDateComponent implements OnInit {
   loadGroups(): void {
     this.groupAdminService.getAllGroups().subscribe(
       groups => {
+        console.log(groups);
         this.groups = groups;
         this.filteredGroups = [...groups];
         this.applyFilter();

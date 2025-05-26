@@ -85,7 +85,7 @@ export class NoteTrackingComponent extends AbstractComponent implements OnInit {
         return this.roleService.getAllRolesByUserId(user.id);
       })
     ).subscribe(roles => {
-      this.isStudent = roles.some(role => role.name === "STUDENT");
+      this.isStudent = roles.some(role => role.name === "Elève");
 
       if (this.isStudent) {
         this.noteService.getStudentNotes().subscribe({
