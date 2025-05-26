@@ -2,7 +2,6 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { User } from '../../features/users/models/user';
-import { Role } from '../../features/users/models/role';
 
 @Component({
   selector: 'app-gerer-offres',
@@ -13,5 +12,4 @@ import { Role } from '../../features/users/models/role';
 })
 export class GererOffresComponent {
   @Input() currentUser: User | null = null;
-  protected readonly Role = Role;
 }

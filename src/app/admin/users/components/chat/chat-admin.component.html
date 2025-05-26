@@ -13,7 +13,7 @@
                 {{ user.email }}
             </td>
             <td class="px-6 py-4 text-center">
-                {{ user.role | titlecase }}
+                {{ this.currentRole ? this.currentRole.name: "" | titlecase }}
             </td>
             <td class="px-6 py-4">
                 {{ user.createdAt | date }}

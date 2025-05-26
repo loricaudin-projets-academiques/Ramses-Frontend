@@ -1,0 +1,70 @@
+
+<div class="availability-container">
+  <div class="filter">
+    <select [(ngModel)]="selectedTeacherId" (change)="reload()">
+      <option [value]="">-- Choisir un enseignant --</option>
+      @for (teacher of teachers(); track teacher.id) {
+        <option [value]="teacher.id">
+          {{ teacher.firstName }} {{ teacher.lastName }}
+        </option>
+      }
+    </select>
+
+        <select [(ngModel)]="selectedDay" (change)="reload()">
+            <option value="">-- Choisir un jour --</option>
+            @for(day of days; track $index){
+            <option [value]="day">{{ day }}</option>
+            }
+        </select>
+
+    <button (click)="export()">Export</button>
+  </div>
+
+  <div class="content">
+    <p-treeTable [value]="data()">
+      <ng-template pTemplate="header">
+        <tr>
+          <th colspan="2"></th>
+          @for (day of days; track day) {
+            <th colspan="4" style="text-align: center;">{{ dayTranslations[day] }}</th>
+          }
+        </tr>
+
+        <tr>
+          <th colspan="2">Enseignant</th>
+
+          @for (day of days; track day) {
+            @for (time of timeSlots; track time) {
+              <th style="text-align: center;">{{ time }}</th>
+            }
+          }
+        </tr>
+      </ng-template>
+
+
+      <ng-template pTemplate="body" let-rowNode>
+        <tr>
+          <td colspan="2"><strong>{{ rowNode.node.data.user }}</strong></td>
+
+          @for (day of days; track day) {
+            @for (time of timeSlots; track time) {
+              <td
+  style="text-align: center;"
+  [ngClass]="{
+    'high-level': rowNode.node.data[day + '_' + time] === 'HIGH',
+    'medium-level': rowNode.node.data[day + '_' + time] === 'MEDIUM',
+    'low-level': rowNode.node.data[day + '_' + time] === '-'
+  }"
+>
+  {{
+    rowNode.node.data[day + '_' + time] || '-'
+  }}
+</td>
+
+            }
+          }
+        </tr>
+      </ng-template>
+    </p-treeTable>
+  </div>
+</div>

@@ -91,7 +91,7 @@ export class RessourceEditComponent implements OnInit {
       this.ressourceService.update(id, ressourceData).subscribe({
         next: () => {
           this.loading = false;
-          this.router.navigate(['/planning']);
+          this.router.navigate(['/ressource']);
         },
         error: (err) => {
           this.loading = false;

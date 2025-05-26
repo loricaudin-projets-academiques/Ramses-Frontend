@@ -1,24 +1,27 @@
 import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
-import { map, take } from 'rxjs/operators';
+import { map, switchMap, take, filter } from 'rxjs/operators';
 import { UserService } from "../../features/users/services/user.service";
-import { Role } from "../../features/users/models/role";
-import {filter} from "rxjs";
+import { AccessService } from 'app/features/users/services/access.service';
 
 export const notesGuard: CanActivateFn = (route, state) => {
   const userService = inject(UserService);
+  const accessService = inject(AccessService);
   const router = inject(Router);
 
   return userService.currentUser$.pipe(
-    take(3),
+    take(1), // Une seule valeur suffit généralement
     filter(user => user !== null && user !== undefined),
-    map(user => {
-      if (user && user.role !== Role.STUDENT) {
-        return true;
-      } else {
-        return router.createUrlTree(['/']);
-      }
-
-    })
+    switchMap(user => 
+      accessService.checkPermission(user.id, '').pipe(
+        map(hasAccess => {
+          if (hasAccess) {
+            return true;
+          } else {
+            return router.createUrlTree(['/']); // Redirection si pas d'accès
+          }
+        })
+      )
+    )
   );
 };

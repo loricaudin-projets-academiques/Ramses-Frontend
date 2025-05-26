@@ -2,10 +2,9 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AbsenceService } from '../../service/absence.service';
-import { Absence, AbsenceStatus } from '../../models/absence.model';
+import { Absence } from '../../models/absence.model';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
-import { Role } from '../../../users/models/role';
 import { UserService } from '../../../users/services/user.service';
 import { filter } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -64,11 +63,14 @@ export class AbsenceListComponent implements OnInit {
       filter(user => user !== null)
     ).subscribe(user => {
       this.user = user;
-      if (this.user.role !== 'ADMIN') {
-        this.loadAbsencesByUser(this.user.id);
-      } else {
-        this.loadAbsences();
-      }
+      // Admin
+      this.accessService.checkPermission(user.id, '').subscribe(hasAccess => {
+        if (!hasAccess) {
+          this.loadAbsencesByUser(this.user.id);
+        } else {
+          this.loadAbsences();
+        }
+      });
     });
   }
 
