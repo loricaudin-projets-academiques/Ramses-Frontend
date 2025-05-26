@@ -59,10 +59,7 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
         detectChanges: false,
         options:this.optionsTeacher
       });
-      const optionsRole = Object.values(Role).map((role) => ({
-        id: role,
-        name: role,
-      }));
+
       // Champ texte date abs debut
       this.fields.push({
         name: 'abs-dateD',
