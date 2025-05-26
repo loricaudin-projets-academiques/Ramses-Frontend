@@ -3,6 +3,8 @@ import { BehaviorSubject, catchError, map, Observable, of, tap } from 'rxjs';
 import { AuthService } from '../../../core/services/auth.service';
 import { BaseapiService } from '../../../shared/services/baseapi.service';
 import { User } from '../models/user';
+import { Role } from '../models/role';
+import { RoleService } from './roles.service';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +12,9 @@ import { User } from '../models/user';
 export class UserService extends BaseapiService {
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   currentUser$ = this.currentUserSubject.asObservable();
-  constructor() {
+  constructor(
+    private readonly roleService: RoleService,
+  ) {
     super();
   }
   private userUrl = this.baseUrl + '/user';
@@ -56,9 +60,12 @@ export class UserService extends BaseapiService {
     });
   }
 
-  getUsersByRole(role: string): Observable<User[]> {
-    
-    return this.http.get<User[]>(`${this.userUrl}/${role}`);
+  getUsersByRole(roleName: string): Observable<User[]> {
+    let role: Role;
+      this.roleService.getRoleByName(roleName).subscribe(res => {
+        role = res;
+    })
+    return this.http.get<User[]>(`${this.userUrl}/${role!.id}`);
   }
 }
 
