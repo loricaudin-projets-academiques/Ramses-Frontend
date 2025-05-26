@@ -2,36 +2,41 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Ressource } from '../models/ressource.model';
+import { BaseapiService } from '@shared/services/baseapi.service';
 
 @Injectable({
- providedIn: 'root'
+  providedIn: 'root'
 })
-export class RessourceService {
- private apiUrl = 'http://localhost:3000/api/ressources';
+export class RessourceService extends BaseapiService {
 
- constructor(private http: HttpClient) {}
+  constructor(
+  ) {
+    super();
+  }
+  private apiUrl = this.baseUrl + "/ressources";
 
- getAll(): Observable<Ressource[]> {
-   return this.http.get<Ressource[]>(this.apiUrl);
- }
 
- getByMaquette(maquetteId: number): Observable<Ressource[]> {
-   return this.http.get<Ressource[]>(`${this.apiUrl}?maquetteId=${maquetteId}`);
- }
+  getAll(): Observable<Ressource[]> {
+    return this.http.get<Ressource[]>(this.apiUrl);
+  }
 
- getOne(id: number): Observable<Ressource> {
-   return this.http.get<Ressource>(`${this.apiUrl}/${id}`);
- }
+  getByMaquette(maquetteId: number): Observable<Ressource[]> {
+    return this.http.get<Ressource[]>(`${this.apiUrl}?maquetteId=${maquetteId}`);
+  }
 
- create(ressource: Omit<Ressource, 'id'>): Observable<Ressource> {
-   return this.http.post<Ressource>(this.apiUrl, ressource);
- }
+  getOne(id: number): Observable<Ressource> {
+    return this.http.get<Ressource>(`${this.apiUrl}/${id}`);
+  }
 
- update(id: number, ressource: Partial<Ressource>): Observable<Ressource> {
-   return this.http.put<Ressource>(`${this.apiUrl}/${id}`, ressource);
- }
+  create(ressource: Omit<Ressource, 'id'>): Observable<Ressource> {
+    return this.http.post<Ressource>(this.apiUrl, ressource);
+  }
 
- delete(id: number): Observable<void> {
-   return this.http.delete<void>(`${this.apiUrl}/${id}`);
- }
+  update(id: number, ressource: Partial<Ressource>): Observable<Ressource> {
+    return this.http.put<Ressource>(`${this.apiUrl}/${id}`, ressource);
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }

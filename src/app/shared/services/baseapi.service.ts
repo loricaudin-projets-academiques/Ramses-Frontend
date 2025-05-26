@@ -8,5 +8,5 @@ export class BaseapiService {
   protected http = inject(HttpClient);
   protected baseUrl = (window as any).env?.API_URL || 'http://localhost:3000';
   protected headers = new HttpHeaders({});
-  constructor() {}
+  constructor() { }
 }

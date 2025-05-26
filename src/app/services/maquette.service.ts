@@ -1,15 +1,19 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Maquette } from '../models/maquette.model';
+import { Maquette } from 'app/features/maquette/models/maquette.model';
+import { BaseapiService } from '@shared/services/baseapi.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class MaquetteService {
-  private apiUrl = 'http://localhost:3000/api/maquettes';
+export class MaquetteService extends BaseapiService {
+  private apiUrl = this.baseUrl + "/maquettes";
 
-  constructor(private http: HttpClient) {}
+  constructor(
+  ) {
+    super();
+  }
 
   getAll(): Observable<Maquette[]> {
     return this.http.get<Maquette[]>(this.apiUrl);
