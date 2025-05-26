@@ -44,9 +44,11 @@ export class AbsenceFormComponent extends AbstractFormComponent implements OnIni
 
   // Initialisation des champs pour CommonFormComponent
   async initializeFields() {
-    const teacherRole = await this.roleService.getRoleByName("Professeur").toPromise();
+    let teacherRole;
+    this.roleService.getRoleByName("Professeur").subscribe(data => {
+      teacherRole = data;
+    });
     this.optionsTeacher = await this.optionsService.getUserOptions(teacherRole);
-    const optionsRole = await this.roleService.getAllRoles().toPromise();
     this.userService.currentUser$.pipe(
       filter(value => value !== null)
     ).subscribe(user =>  {
