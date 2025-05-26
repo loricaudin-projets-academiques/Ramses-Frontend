@@ -65,7 +65,7 @@ export class UserService extends BaseapiService {
       this.roleService.getRoleByName(roleName).subscribe(res => {
         role = res;
     })
-    return this.http.get<User[]>(`${this.userUrl}/${role!.id}`);
+    return this.http.get<User[]>(`${this.userUrl}/role/${role!.id}`);
   }
 }
 
