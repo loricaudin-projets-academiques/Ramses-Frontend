@@ -4,6 +4,7 @@ import {User} from "../../../../features/users/models/user";
 import {AsyncPipe, DatePipe} from "@angular/common";
 import {AdminAbstractComponent} from "../../../admin-abstract.component";
 import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-show-user-admin',
@@ -19,6 +20,7 @@ import { AccessService } from 'app/features/users/services/access.service';
 export class ShowUserAdminComponent extends AdminAbstractComponent implements OnInit {
   id: string | null = null;
   user: User | null = null;
+  AccessEnum = AccessEnum;
 
   constructor(
     public accessService: AccessService

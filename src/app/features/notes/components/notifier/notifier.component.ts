@@ -5,8 +5,8 @@ import { UserService } from '../../../users/services/user.service';
 import { Note } from '../../models/note';
 import { User } from '../../../users/models/user';
 import { Router } from '@angular/router';
-import {Role} from "../../../users/models/role";
 import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-notifier',
@@ -18,13 +18,14 @@ import { AccessService } from 'app/features/users/services/access.service';
 export class NotifierComponent implements OnInit {
   notes: Note[] = [];
   showNotifications = false;
+  AccessEnum = AccessEnum;
 
   constructor(private noteService: NoteService, private userService: UserService, private accessService: AccessService, private router: Router) {}
 
   ngOnInit() {
     this.userService.currentUser$.subscribe((user: User | null) => {
       if (user) {
-        this.accessService.checkPermission(user.id, "A MODIFIER").subscribe({
+        this.accessService.checkPermission(user.id, AccessEnum.default).subscribe({
           next: (value: boolean) => {
             this.noteService.getNotesOfTeacher(user.id).subscribe(notes => {
               this.notes = notes;

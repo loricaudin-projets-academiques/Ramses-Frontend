@@ -10,10 +10,9 @@ import { filter } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
-import { Access } from 'app/features/users/models/access.enum';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 import { AccessService } from 'app/features/users/services/access.service';
 import { Role } from 'app/features/users/models/role';
-import { AccessEnum } from 'app/features/users/models/access.enum';
 
 interface FilterCriteria {
   id: string;
@@ -41,6 +40,7 @@ export class AbsenceListComponent implements OnInit {
   user !: User;
   protected readonly role: Role | undefined;
   nbAbsencesInjustifies: number = 0;
+  AccessEnum = AccessEnum;
 
   filters: FilterCriteria[] = [];
   showAddFilter = false;

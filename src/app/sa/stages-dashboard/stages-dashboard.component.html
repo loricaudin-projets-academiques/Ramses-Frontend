@@ -11,7 +11,7 @@
       <h3>Voir les offres</h3>
     </button>
     <!-- Admin -->
-    @if (currentUser && this.accessService.checkPermission(this.currentUser.id, '') | async) {
+    @if (currentUser && this.accessService.checkPermission(this.currentUser.id, AccessEnum.default) | async) {
       <button class="dashboard-card" [routerLink]="['gerer-offres']">
         <h3>Gérer les candidatures</h3>
       </button>

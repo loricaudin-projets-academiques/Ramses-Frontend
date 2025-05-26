@@ -24,7 +24,7 @@
         <p><span class="font-semibold">Email:</span> {{user.email}}</p>
         <p><span class="font-semibold">casId:</span> {{user.casId}}</p>
         <!-- Student -->
-        @if (accessService.checkPermission(user.id, '') | async) {
+        @if (accessService.checkPermission(user.id, AccessEnum.default) | async) {
           <p><span class="font-semibold">Groupe:</span> {{user.group?.name}}</p>
         }
         <p><span class="font-semibold">Créé le:</span> {{user.createdAt | date}}</p>
