@@ -11,8 +11,11 @@ import { NgClass } from '@angular/common';
 export class RgpdButtonComponent {
 
   @Input()
-  name: String = 'nameless';
+  name = 'nameless';
 
   @Input()
-  color: boolean = false;
+  color = false;
+
+  @Input()
+  disabled = false;
 }
