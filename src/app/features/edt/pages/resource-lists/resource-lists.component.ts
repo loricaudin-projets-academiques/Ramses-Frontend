@@ -7,8 +7,8 @@ import { GroupService } from 'app/features/groups/services/group.service';
 import { Group } from 'app/features/groups/models/group';
 import { RoomService } from 'app/features/edt/services/room/room.service';
 import { DynamicScheduleService } from 'app/features/edt/services/dynamic-schedule/dynamic-schedule.service';
-import { TeacherService } from '../../services/teacher/teacher.service';
 import { CurrentScheduleService } from '../../services/current-schedule/current-schedule.service';
+import { UserService } from 'app/features/users/services/user.service';
 
 @Component({
 	selector: 'app-resource-lists',
@@ -20,11 +20,12 @@ import { CurrentScheduleService } from '../../services/current-schedule/current-
 export class ResourceListsComponent implements OnInit, OnDestroy {
 
 	constructor(
-		private teacherService: TeacherService,
 		private groupService: GroupService,
 		private roomService: RoomService,
 		private dynamicScheduleService: DynamicScheduleService,
-		private currentScheduleService: CurrentScheduleService) {}
+		private currentScheduleService: CurrentScheduleService,
+		private userService: UserService
+	) {}
 
 	subscriptions: Subscription[] = [];
 
@@ -65,7 +66,7 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 	}
 
 	getTeachers(): void {
-		this.teacherService.getAllTeachers().subscribe({
+		this.userService.getUsersByRole('Professeur').subscribe({
 			next: (teachers) => {
 				this.allTeachers = teachers;
 			},

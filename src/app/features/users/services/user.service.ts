@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, map, Observable, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, map, Observable, of, switchMap, tap } from 'rxjs';
 import { AuthService } from '../../../core/services/auth.service';
 import { BaseapiService } from '../../../shared/services/baseapi.service';
 import { User } from '../models/user';
@@ -60,12 +60,16 @@ export class UserService extends BaseapiService {
     });
   }
 
+  // getUsersByRole(roleName: string): Observable<User[]> {
+  //   this.roleService.getRoleByName(roleName).subscribe(res => {
+  //       return this.http.get<User[]>(`${this.userUrl}/${res!.id}`);
+  //   })
+  // }
+
   getUsersByRole(roleName: string): Observable<User[]> {
-    let role: Role;
-      this.roleService.getRoleByName(roleName).subscribe(res => {
-        role = res;
-    })
-    return this.http.get<User[]>(`${this.userUrl}/role/${role!.id}`);
-  }
+  return this.roleService.getRoleByName(roleName).pipe(
+    switchMap(res => this.http.get<User[]>(`${this.userUrl}/role/${res.id}`))
+  );
+}
 }
 
