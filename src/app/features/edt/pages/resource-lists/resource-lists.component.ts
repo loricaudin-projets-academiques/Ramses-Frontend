@@ -27,6 +27,7 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 		private roomService: RoomService,
 		private dynamicScheduleService: DynamicScheduleService,
 		private currentScheduleService: CurrentScheduleService,
+		private userService: UserService,
 	) {}
 
 	subscriptions: Subscription[] = [];
