@@ -7,7 +7,6 @@ import { GroupService } from 'app/features/groups/services/group.service';
 import { Group } from 'app/features/groups/models/group';
 import { RoomService } from 'app/features/edt/services/room/room.service';
 import { DynamicScheduleService } from 'app/features/edt/services/dynamic-schedule/dynamic-schedule.service';
-import { TeacherService } from '../../services/teacher/teacher.service';
 import { CurrentScheduleService } from '../../services/current-schedule/current-schedule.service';
 import { UserService } from 'app/features/users/services/user.service';
 
@@ -21,13 +20,13 @@ import { UserService } from 'app/features/users/services/user.service';
 export class ResourceListsComponent implements OnInit, OnDestroy {
 
 	constructor(
-		private teacherService: TeacherService,
 		private groupService: GroupService,
 		private roomService: RoomService,
-			private userService: UserService,
 		
 		private dynamicScheduleService: DynamicScheduleService,
-		private currentScheduleService: CurrentScheduleService) {}
+		private currentScheduleService: CurrentScheduleService,
+		private userService: UserService
+	) {}
 
 	subscriptions: Subscription[] = [];
 
@@ -68,21 +67,14 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 	}
 
 	getTeachers(): void {
-		    this.userService.getUsersByRole("Professeur").subscribe({
-      next: (data) => {
-        this.allTeachers = data
-      },
-      error: (err) => console.error("Erreur lors de la récupération des enseignants", err)
-    });
-
-		// this.teacherService.getAllTeachers().subscribe({
-		// 	next: (teachers) => {
-		// 		this.allTeachers = teachers;
-		// 	},
-		// 	error: (err) => {
-		// 		console.error("Error while fetching teachers : ", err);
-		// 	}
-		// });
+		this.userService.getUsersByRole('Professeur').subscribe({
+			next: (teachers) => {
+				this.allTeachers = teachers;
+			},
+			error: (err) => {
+				console.error("Error while fetching teachers : ", err);
+			}
+		});
 	}
 
 	getGroups(): void {

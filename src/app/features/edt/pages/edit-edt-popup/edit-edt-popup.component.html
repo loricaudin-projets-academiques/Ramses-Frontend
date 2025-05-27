@@ -4,11 +4,7 @@
     <div class="flex flex-col">
       <label>
         Cours :
-        <input
-          type="text"
-          [(ngModel)]="popupData.title"
-          placeholder="Nom du cours"
-        />
+        <input type="text" [(ngModel)]="popupData.title" placeholder="Nom du cours" />
       </label>
       <label>
         Type :
@@ -24,36 +20,31 @@
       <full-calendar [options]="calendarOptions"></full-calendar>
     </label>
 
-    <label
-      id="room"
-      *ngIf="popupData.type != ticketType.DELETE && isRoomInfoVisible == true"
-    >
-<p>
-  Déplacer le cours au {{ start_new_lesson | minusHours:2 | date: "dd/MM/yyyy" }} de
-  {{ start_new_lesson | minusHours:2 | date: "HH:mm" }} à
-  {{ end_new_lesson | minusHours:2 | date: "HH:mm" }}
-</p>
-
-      Type de salle :
-      <select [(ngModel)]="popupData.room_type" (change)="onRoomTypeChange()">
-        @for (roomType of classeTypes; track $index) {
-        <option [value]="roomType.type">{{ roomType.label }}</option>
-        }
-      </select>
-      Salle :
-      <select [(ngModel)]="room" (change)="onRoomChange()">
-        <option *ngFor="let r of rooms" [value]="r.name">{{ r.name }}</option>
-      </select>
-    </label>
-    <label>
+    <label id="room"
+      *ngIf="popupData.type == ticketType.CHANGE || (popupData.type == ticketType.MOVE && isRoomInfoVisible == true)">
+      <p>
+        Déplacer le cours au {{ start_new_lesson | minusHours:2 | date: "dd/MM/yyyy" }} de
+        {{ start_new_lesson | minusHours:2 | date: "HH:mm" }} à
+        {{ end_new_lesson | minusHours:2 | date: "HH:mm" }}
+      </p>
+      <div>
+        Type de salle :
+        <select [(ngModel)]="popupData.room_type" (change)="onRoomTypeChange()">
+          @for (roomType of classeTypes; track $index) {
+            <option [value]="roomType.type">{{ roomType.label }}</option>
+          }
+        </select>
+        Salle :
+        <select [(ngModel)]="room" (change)="onRoomChange()">
+          <option *ngFor="let r of rooms" [value]="r.name">{{ r.name }}</option>
+        </select>
+      </div>
+      </label>
+      <label>
       Commentaire:
       <textarea [(ngModel)]="description"></textarea>
     </label>
-    <label
-      id="hour"
-      *ngIf="popupData.type === ticketType.CHANGE"
-      style="display: none"
-    >
+    <label id="hour" *ngIf="popupData.type === ticketType.CHANGE" style="display: none">
       Horaire :
       <select [(ngModel)]="popupData.hour">
         <option *ngFor="let hour of hourChange" [value]="hour.start">

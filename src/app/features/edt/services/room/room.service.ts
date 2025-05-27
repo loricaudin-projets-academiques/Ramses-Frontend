@@ -35,7 +35,7 @@ export class RoomService extends BaseapiService {
         type: roomType,
       };
     }
-    return this.http.get<any[]>(`${this.baseUrl}/availability`, {
+    return this.http.get<any[]>(`${this.baseUrl}/room/availability`, {
       params: params,
       headers: this.headers,
     });

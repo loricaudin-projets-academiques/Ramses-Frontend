@@ -60,17 +60,16 @@ export class UserService extends BaseapiService {
     });
   }
 
-getUsersByRole(role: string): Observable<User[]> {
-  return this.roleService.getRoleByName(role).pipe(
-    map(res => res.id),
-    switchMap(roleId => this.http.get<User[]>(`${this.userUrl}/role/${roleId}`)),
-    catchError(err => {
-      // Gère l'erreur et retourne un observable vide
-      console.error(err);
-      return of([]);
-    })
-  );
-}
+  getUsersByRole(roleName: string): Observable<User[]> {
+    return this.roleService.getRoleByName(roleName).pipe(
+      switchMap(res => this.http.get<User[]>(`${this.userUrl}/role/${res.id}`)),
+      catchError(err => {
+        // Gère l'erreur et retourne un observable vide
+        console.error(err);
+        return of([]);
+      })
+    );
+  }
 
 }
 

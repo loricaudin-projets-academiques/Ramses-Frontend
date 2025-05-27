@@ -22,7 +22,12 @@ export class LeftMenuComponent {
   })
 
   public isProf: Signal<boolean> = computed(()=>{
-    return this.roles().findIndex(role => role.name == 'Professeur' || role.name == 'Délégué') >=0
+    return this.roles().findIndex(role => role.name == 'Professeur') >=0
+  })
+
+  public isDeleg: Signal<boolean> = computed(()=>{
+    return this.roles().findIndex(role => role.name == 'Délégué') >=0
+
   })
 
   constructor(

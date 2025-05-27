@@ -2,13 +2,15 @@
     @if(isAdmin() || isProf() ){
 
     <div class="menu">
-        @if(isProf()){
+        @if(isProf() || isDeleg()){
 
         <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-            <a [routerLink]="['/edt/edit-edt']">Edit EDT</a>
+            <a [routerLink]="['/edt/edit-edt']">Modification EDT</a>
         </div>
+        }
+        @if(isDeleg()){
         <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-            <a [routerLink]="['/edt/available-teacher']">Available Teacher</a>
+            <a [routerLink]="['/edt/available-teacher']">Vos disponibilité</a>
         </div>
         }
         @if(isAdmin()){
@@ -23,7 +25,7 @@
             <a [routerLink]="['/edt/tickets']">Gestion des tickets</a>
         </div>
         <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-            <a [routerLink]="['/edt/admin-availability']">Availability</a>
+            <a [routerLink]="['/edt/admin-availability']">Gestion disponibilité </a>
         </div>
         }
     </div>
