@@ -3,7 +3,8 @@ import {
   Component,
   Input,
   OnInit,
-  ViewChild,
+  SimpleChanges,
+  ViewChild, OnChanges,
 } from '@angular/core';
 import { CalendarOptions, EventClickArg, EventInput } from '@fullcalendar/core';
 import { CalendarService } from '../../services/calendar.service';
@@ -37,7 +38,7 @@ import { CurrentScheduleService } from '../../services/current-schedule/current-
   templateUrl: './edt-calendar-base.component.html',
   styleUrl: './edt-calendar-base.component.css',
 })
-export class EdtBaseComponent implements OnInit, AfterViewInit {
+export class EdtBaseComponent implements OnInit, AfterViewInit, OnChanges {
   constructor(
     private readonly calendarService: CalendarService,
     private readonly roomService: RoomService,
@@ -55,6 +56,9 @@ export class EdtBaseComponent implements OnInit, AfterViewInit {
 
   @Input()
   height!: number;
+
+  @Input()
+  selectedCalendars: any[]|undefined
 
   rooms: any[] = [];
   currentUser: any;
@@ -132,7 +136,7 @@ export class EdtBaseComponent implements OnInit, AfterViewInit {
         `,
       };
     },
-  };
+};
 
   onDateSet(event: any) {
     this.startWeek = event.start;
@@ -298,4 +302,16 @@ export class EdtBaseComponent implements OnInit, AfterViewInit {
       };
     });
   }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['selectedCalendars']) {
+      if(this.selectedCalendars===undefined) {
+        this.reloadCalendar(this.events)
+      } else {
+        this.reloadCalendar(this.selectedCalendars as EventInput[])
+      }
+    }
+  }
 }
+
+

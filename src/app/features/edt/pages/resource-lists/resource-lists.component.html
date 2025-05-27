@@ -1,56 +1,56 @@
-<section class="flex gap-4 ml-6">
-    <section class="list">
-        <h1>Enseignants</h1>
-        @for (teacher of displayTeachers(); track teacher.id) {
-            <div class="list-element">
-                <input
+<section class="flex-col gap-8 ml-6"> 
+        <section class="list">
+            <h1>Enseignants</h1>
+            @for (teacher of displayTeachers(); track teacher.id) {
+                <div class="list-element">
+                    <input
                     type="checkbox"
                     className="mr-2"
                     [name]="teacher.resourceCode"
                     (click)="updateSelection(teacher.resourceCode)"
-                />
-                <label [for]="teacher.resourceCode">
-                    {{ teacher.lastName.toUpperCase() }} {{ teacher.firstName.toUpperCase() }}
-                </label>
-            </div>
-        }
-    </section>
-    
-    <section class="list">
-        <h1>Groupes</h1>
-        @for (group of displayGroups(); track group.id) {
-            <div class="list-element">
-                <input
+                    />
+                    <label [for]="teacher.resourceCode">
+                        {{ teacher.lastName.toUpperCase() }} {{ teacher.firstName.toUpperCase() }}
+                    </label>
+                </div>
+            }
+        </section>
+        
+        <section class="list">
+            <h1>Groupes</h1>
+            @for (group of displayGroups(); track group.id) {
+                <div class="list-element">
+                    <input
                     type="checkbox"
                     className="mr-2"
                     [name]="group.resourceCode"
                     (click)="updateSelection(group.resourceCode)"
-                />
-                <label [for]="group.resourceCode">
-                    {{ group.name }}
-                </label>
-            </div>
-        }
-    </section>
-
-    <section class="list">
-        <h1>Salles</h1>
-        @for (room of displayRooms(); track room.id) {
-            <div class="list-element">
-                <input
+                    />
+                    <label [for]="group.resourceCode">
+                        {{ group.name }}
+                    </label>
+                </div>
+            }
+        </section>
+        
+        <section class="list">
+            <h1>Salles</h1>
+            @for (room of displayRooms(); track room.id) {
+                <div class="list-element">
+                    <input
                     type="checkbox"
                     className="mr-2"
                     [name]="room.resourceId"
                     (click)="updateSelection(room.resourceId)"
-                />
-                <label [for]="room.resourceId">
-                    {{ room.name }}
-                </label>
-            </div>
-        }
+                    />
+                    <label [for]="room.resourceId">
+                        {{ room.name }}
+                    </label>
+                </div>
+            }
+        </section>
     </section>
-</section>
-
+    
 <section class="flex flex-col items-center">
     <button (click)="getSchedules(true)" class="bg-[#FFF8D6] mt-8 rounded-[16px] px-2 py-2 text-2xl font-bold">
         Exporter la sélection

@@ -15,9 +15,15 @@ export class MainEdtComponent {
 
   editable = false;
 
+  selectedCalendar: any[]|undefined;
+
   toggleEditable() {
     console.log(this.editable)
     this.editable = !this.editable;
+  }
+
+  setSelectedCalendar(events: any[]) {
+    this.selectedCalendar = events
   }
 
 }

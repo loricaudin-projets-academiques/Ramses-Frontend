@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import { BaseapiService } from '@shared/services/baseapi.service';
 import { Observable } from 'rxjs';
 
@@ -6,6 +6,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class DynamicScheduleService extends BaseapiService{
+
+  public ressourceCodes: WritableSignal<number[]>  =signal([])
 
   constructor() {
     super();
