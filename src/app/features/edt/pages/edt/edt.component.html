@@ -1,54 +1,19 @@
-<div class="calendar-container">
-    <h2 *ngIf="editable">Modification de l'emploi du temps</h2>
-    <h2 *ngElse>Emploi du temps</h2>
-    <full-calendar #calendar [options]="calendarOptions" />
-</div>
+<div class="flex mx-auto w-10/12 mt-5 gap-4">
+  <div class="calendar-container w-full">
+    <h2>Modification de l'emploi du temps</h2>
+    <full-calendar
+      #calendar
+      (datesSet)="onDateSet($event)"
+      [options]="calendarOptions"
+    ></full-calendar>
+  </div>
 
-<div class="popup" *ngIf="isPopupVisible">
+  <div class="popup" *ngIf="isPopupVisible">
     <div class="popup-content">
-        <h3>Modification d'un cours</h3>
-
-        <div>
-            Cours :
-            <input type="text" [(ngModel)]="popupData.title" placeholder="Nom du cours" />
-        </div>
-
-        <div>
-            Type :
-            <select [(ngModel)]="popupData.type" (change)="onChange(popupData.type)">
-                <option *ngFor="let modifType of modificationTypes | keyvalue" [value]="modifType.key">{{ modifType.value.label }}</option>
-            </select>
-        </div>
-        
-        <div>
-            Jour :
-            <input  id="dayInput" type="date" [(ngModel)]="popupData.day" [min]="minDate | date:'yyyy-MM-dd'" [max]="maxDate | date:'yyyy-MM-dd'" (change)="onDayChange()" />
-        </div>
-
-        <div *ngIf="popupData.type === 'MOVE'" for="dayInput"></div>
-
-        <div id="room" *ngIf="popupData.type === 'CHANGE' || popupData.type === 'MOVE'"  style="display: none;">
-            Salle :
-            <select [(ngModel)]="popupData.room" (change)="onRoomChange()">
-                @if(popupData.type === 'CHANGE'){
-                    <option *ngFor="let room of rooms" [value]="room.name">{{ room.name }}</option>
-                }
-                @if(popupData.type === 'MOVE'){
-                    <option *ngFor="let room of roomsChange" [value]="room">{{ room }}</option>
-                }
-            </select>
-        </div>
-
-        <div id="hour" *ngIf="popupData.type === 'MOVE'" style="display: none;">
-            Horaire :
-            <select [(ngModel)]="popupData.hour">
-                <option *ngFor="let hour of hourChange" [value]="hour.start">{{ hour.start }} - {{ hour.end }}</option>
-            </select>
-        </div>
-        
-        <div class="popup-actions">
-            <button (click)="closePopup()">Annuler</button>
-            <button (click)="addModifInDatabase()">Enregistrer</button>
-        </div>
+      <app-edit-edt-popup
+        [popupData]="popupData"
+        (closepopupEmitter)="isPopupVisible = false"
+      ></app-edit-edt-popup>
     </div>
+  </div>
 </div>

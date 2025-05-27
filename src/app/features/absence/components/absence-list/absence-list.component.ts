@@ -37,7 +37,7 @@ export class AbsenceListComponent implements OnInit {
   filteredAbsences: Absence[] = [];
   loading = false;
   error: string | null = null;
-  user !: User;
+  user!: User;
   protected readonly role: Role | undefined;
   nbAbsencesInjustifies: number = 0;
   AccessEnum = AccessEnum;
@@ -46,7 +46,7 @@ export class AbsenceListComponent implements OnInit {
   showAddFilter = false;
   newFilter = {
     field: '',
-    value: ''
+    value: '',
   };
 
   filterableFields: FilterableField[] = [
@@ -61,22 +61,24 @@ export class AbsenceListComponent implements OnInit {
     private userService: UserService,
     public accessService: AccessService,
     private dialog: MatDialog
-  ) { }
+  ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.pipe(
-      filter(user => user !== null)
-    ).subscribe(user => {
-      this.user = user;
-      // Admin
-      this.accessService.checkPermission(user.id, AccessEnum.default).subscribe(hasAccess => {
-        if (!hasAccess) {
-          this.loadAbsencesByUser(this.user.id);
-        } else {
-          this.loadAbsences();
-        }
+    this.userService.currentUser$
+      .pipe(filter((user) => user !== null))
+      .subscribe((user) => {
+        this.user = user;
+        // Admin
+        this.accessService
+          .checkPermission(user.id, AccessEnum.default)
+          .subscribe((hasAccess) => {
+            if (!hasAccess) {
+              this.loadAbsencesByUser(this.user.id);
+            } else {
+              this.loadAbsences();
+            }
+          });
       });
-    });
   }
 
   private getNestedValue(obj: any, path: string): any {
@@ -86,14 +88,14 @@ export class AbsenceListComponent implements OnInit {
   // Appliquer les filtres
   private applyFilters(): void {
     let result = [...this.absences];
-    
+
     // Appliquer les filtres sauvegardés
-    result = result.filter(absence => {
-      return this.filters.every(filter => {
+    result = result.filter((absence) => {
+      return this.filters.every((filter) => {
         const fieldValue = this.getNestedValue(absence, filter.field);
         console.log(fieldValue);
         if (fieldValue === undefined || fieldValue === null) return false;
-        
+
         const stringValue = String(fieldValue).toLowerCase();
         console.log(stringValue);
         const filterValue = filter.value.toLowerCase();
@@ -101,20 +103,20 @@ export class AbsenceListComponent implements OnInit {
         return stringValue.includes(filterValue);
       });
     });
-    
+
     // Appliquer le filtre en cours de saisie si présent
     if (this.newFilter.field && this.newFilter.value.trim()) {
-      result = result.filter(absence => {
+      result = result.filter((absence) => {
         const fieldValue = this.getNestedValue(absence, this.newFilter.field);
         if (fieldValue === undefined || fieldValue === null) return false;
-        
+
         const stringValue = String(fieldValue).toLowerCase();
         const filterValue = this.newFilter.value.toLowerCase();
-        
+
         return stringValue.includes(filterValue);
       });
     }
-    
+
     this.filteredAbsences = result;
   }
 
@@ -130,15 +132,17 @@ export class AbsenceListComponent implements OnInit {
 
   addFilter(): void {
     if (this.newFilter.field && this.newFilter.value.trim()) {
-      const fieldConfig = this.filterableFields.find(f => f.value === this.newFilter.field);
-      
+      const fieldConfig = this.filterableFields.find(
+        (f) => f.value === this.newFilter.field
+      );
+
       const filter: FilterCriteria = {
         id: Date.now().toString(),
         field: this.newFilter.field,
         value: this.newFilter.value.trim(),
-        label: `${fieldConfig?.label}: "${this.newFilter.value.trim()}"`
+        label: `${fieldConfig?.label}: "${this.newFilter.value.trim()}"`,
       };
-      
+
       this.filters.push(filter);
       this.newFilter = { field: '', value: '' };
       this.showAddFilter = false;
@@ -147,7 +151,7 @@ export class AbsenceListComponent implements OnInit {
   }
 
   removeFilter(filterId: string): void {
-    this.filters = this.filters.filter(f => f.id !== filterId);
+    this.filters = this.filters.filter((f) => f.id !== filterId);
     this.applyFilters();
   }
 
@@ -164,19 +168,21 @@ export class AbsenceListComponent implements OnInit {
   }
 
   getFieldLabel(fieldValue: string): string {
-    return this.filterableFields.find(f => f.value === fieldValue)?.label || '';
+    return (
+      this.filterableFields.find((f) => f.value === fieldValue)?.label || ''
+    );
   }
 
   onDelete(id: number): void {
-    console.log("uyguy", this.absenceService.deleteAbsence(id));
+    console.log('uyguy', this.absenceService.deleteAbsence(id));
     this.absenceService.deleteAbsence(id).subscribe({
       next: () => {
-        this.absences = this.absences.filter(r => r.id !== id);
+        this.absences = this.absences.filter((r) => r.id !== id);
       },
       error: (err) => {
         this.error = 'Erreur lors de la suppression';
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -196,8 +202,11 @@ export class AbsenceListComponent implements OnInit {
       next: (data) => {
         this.absences = data;
 
-        this.absences.forEach(absence => {
-          if(absence.status === AbsenceStatus.EN_ATTENTE || absence.status === AbsenceStatus.REJETEE) {
+        this.absences.forEach((absence) => {
+          if (
+            absence.status === AbsenceStatus.EN_ATTENTE ||
+            absence.status === AbsenceStatus.REJETEE
+          ) {
             this.nbAbsencesInjustifies += 1;
           }
         });
@@ -207,7 +216,7 @@ export class AbsenceListComponent implements OnInit {
         this.error = 'Erreur lors du chargement des absences';
         this.loading = false;
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -223,109 +232,121 @@ export class AbsenceListComponent implements OnInit {
         this.error = 'Erreur lors du chargement des ressources';
         this.loading = false;
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
   onChecked(): void {
-    const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    console.log("couin")
-    let isChecked = false
+    const checkboxs = document.querySelectorAll(
+      '[name="selectCheckABS"]'
+    ) as NodeListOf<HTMLInputElement>;
+    console.log('couin');
+    let isChecked = false;
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
-        isChecked = true
+        isChecked = true;
       }
-    })
-    const buttonValid = document.getElementById("AdminABSSelectionValidButton")
-    const buttonRefuse = document.getElementById("AdminABSSelectionRefuseButton")
-    const buttonDel = document.getElementById("AdminABSSelectionDeleteButton")
+    });
+    const buttonValid = document.getElementById('AdminABSSelectionValidButton');
+    const buttonRefuse = document.getElementById(
+      'AdminABSSelectionRefuseButton'
+    );
+    const buttonDel = document.getElementById('AdminABSSelectionDeleteButton');
     if (isChecked) {
-      buttonValid?.removeAttribute("hidden")
-      buttonRefuse?.removeAttribute("hidden")
-      buttonDel?.removeAttribute("hidden")
-    }
-    else {
-      buttonValid?.setAttribute("hidden", "true")
-      buttonRefuse?.setAttribute("hidden", "true")
-      buttonDel?.setAttribute("hidden", "true")
+      buttonValid?.removeAttribute('hidden');
+      buttonRefuse?.removeAttribute('hidden');
+      buttonDel?.removeAttribute('hidden');
+    } else {
+      buttonValid?.setAttribute('hidden', 'true');
+      buttonRefuse?.setAttribute('hidden', 'true');
+      buttonDel?.setAttribute('hidden', 'true');
     }
   }
 
   onValidSelection() {
-    const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    let isChecked = false
-    const checked = new Array<Absence>()
-    let iteration = 0
+    const checkboxs = document.querySelectorAll(
+      '[name="selectCheckABS"]'
+    ) as NodeListOf<HTMLInputElement>;
+    let isChecked = false;
+    const checked = new Array<Absence>();
+    let iteration = 0;
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
-        isChecked = true
+        isChecked = true;
         /*if(this.absences[iteration].status==="UNJUSTIFIED"){
           window.confirm("j'aime l'oignon")
         }*/
-        checked.push(this.absences[iteration])
+        checked.push(this.absences[iteration]);
       }
-      iteration += 1
-    })
+      iteration += 1;
+    });
     if (checked) {
       checked.forEach((absence) => {
-        console.log(absence.id)
+        console.log(absence.id);
         const retour = this.absenceService.approveAbsence(absence.id!);
         if (!retour) {
-          window.alert("erreur lors de la validation")
+          window.alert('erreur lors de la validation');
         }
-      })
+      });
     }
-    this.refreshAbsences()
-    console.log(checked)
+    this.refreshAbsences();
+    console.log(checked);
   }
 
   onDeleteSelection() {
-    const checkboxs = document.querySelectorAll('[name="selectCheckABS"]') as NodeListOf<HTMLInputElement>
-    console.log("")
-    let isChecked = false
-    let popupactivation=false
-    const checked = new Array<Absence>()
-    let iteration = 0
+    const checkboxs = document.querySelectorAll(
+      '[name="selectCheckABS"]'
+    ) as NodeListOf<HTMLInputElement>;
+    console.log('');
+    let isChecked = false;
+    let popupactivation = false;
+    const checked = new Array<Absence>();
+    let iteration = 0;
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
-        isChecked = true
-        if (this.absences[iteration].status === "UNJUSTIFIED" || this.absences[iteration].status === "JUSTIFIED") {
-          popupactivation=true
+        isChecked = true;
+        if (
+          this.absences[iteration].status === 'UNJUSTIFIED' ||
+          this.absences[iteration].status === 'JUSTIFIED'
+        ) {
+          popupactivation = true;
         }
-        checked.push(this.absences[iteration])
+        checked.push(this.absences[iteration]);
       }
-      iteration += 1
-    })
+      iteration += 1;
+    });
     if (isChecked) {
-      if(popupactivation){
-        const list=checked.filter(absence => absence.status=="UNJUSTIFIED" || absence.status=="JUSTIFIED")
-        console.log(list)
-        this.openDialog(list,checked)
+      if (popupactivation) {
+        const list = checked.filter(
+          (absence) =>
+            absence.status == 'UNJUSTIFIED' || absence.status == 'JUSTIFIED'
+        );
+        console.log(list);
+        this.openDialog(list, checked);
+      } else {
+        this.deleteMultiple(checked);
       }
-      else{this.deleteMultiple(checked)}
     }
     //this.refreshAbsences()
   }
-  openDialog(absencelist:Absence[],absencestodelete:Absence[]): void {
-    const dialogRef = this.dialog.open(DialogMultiSuppressionAbsenceComponent,
-    {
-      data:{absences:absencelist}
+  openDialog(absencelist: Absence[], absencestodelete: Absence[]): void {
+    const dialogRef = this.dialog.open(DialogMultiSuppressionAbsenceComponent, {
+      data: { absences: absencelist },
     });
-    console.log("banane")
-    dialogRef.afterClosed().subscribe(result =>{
-      console.log(result)
-      if(result === true){
-        this.deleteMultiple(absencestodelete)
+    console.log('banane');
+    dialogRef.afterClosed().subscribe((result) => {
+      console.log(result);
+      if (result === true) {
+        this.deleteMultiple(absencestodelete);
       }
-    }) 
-    console.log("banane")
+    });
+    console.log('banane');
   }
 
-  deleteMultiple(absencelist:Absence[]){
+  deleteMultiple(absencelist: Absence[]) {
     absencelist.forEach((absence) => {
-      console.log(absence.id)
+      console.log(absence.id);
       this.onDelete(absence.id!);
-    })
+    });
   }
 }
-

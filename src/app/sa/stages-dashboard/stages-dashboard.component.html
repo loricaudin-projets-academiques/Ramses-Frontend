@@ -4,29 +4,48 @@
 
 <div class="">
   <div class="flex flex-wrap justify-center gap-4 md:flex-row">
-    <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['mon-profil']">
+    <button
+      class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300"
+      [routerLink]="['mon-profil']"
+    >
       <h3>Mon profil</h3>
     </button>
-    
-    <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['company-list']">
+
+    <button
+      class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300"
+      [routerLink]="['company-list']"
+    >
       <h3>Liste d&apos;entreprises</h3>
     </button>
 
-    <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['liste-offres']">
+    <button
+      class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300"
+      [routerLink]="['liste-offres']"
+    >
       <h3>Voir les offres</h3>
     </button>
     <!-- Admin -->
-    <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['contract']">
+    <button
+      class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300"
+      [routerLink]="['contract']"
+    >
       <h3>Voir les contrats</h3>
     </button>
-    @if (currentUser && this.accessService.checkPermission(this.currentUser.id, AccessEnum.default) | async) {
-      <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['gerer-offres']">
-        <h3>Gérer les candidatures</h3>
-      </button>
+    @if (currentUser && this.accessService.checkPermission(this.currentUser.id,
+    AccessEnum.default) | async) {
+    <button
+      class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300"
+      [routerLink]="['gerer-offres']"
+    >
+      <h3>Gérer les candidatures</h3>
+    </button>
     } @else {
-      <button class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300" [routerLink]="['mes-candidatures']">
-        <h3>Mes candidatures</h3>
-      </button>
+    <button
+      class="flex flex-row px-3 border rounded-full bg-white hover:bg-gray-100 active:bg-gray-300"
+      [routerLink]="['mes-candidatures']"
+    >
+      <h3>Mes candidatures</h3>
+    </button>
     }
   </div>
 </div>
