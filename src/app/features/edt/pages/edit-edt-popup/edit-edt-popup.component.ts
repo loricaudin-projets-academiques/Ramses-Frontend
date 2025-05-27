@@ -17,6 +17,7 @@ import { Lesson } from '../../models/lesson';
 import { LessonService } from '../../services/lesson.service';
 import { TicketsService } from '../../services/tickets.service';
 import { MinusHoursPipe } from './min-hours.pipe';
+import { stringify } from 'querystring';
 
 @Component({
   selector: 'app-edit-edt-popup',
@@ -24,7 +25,7 @@ import { MinusHoursPipe } from './min-hours.pipe';
   imports: [FormsModule, CommonModule, FullCalendarModule, MinusHoursPipe],
   templateUrl: './edit-edt-popup.component.html',
   styleUrl: './edit-edt-popup.component.css',
-  providers: [DatePipe, ],
+  providers: [DatePipe,],
 })
 export class EditEdtPopupComponent implements OnInit {
   public ticketType = TicketType;
@@ -94,6 +95,8 @@ export class EditEdtPopupComponent implements OnInit {
     group?: Group;
     teacherId?: number;
     day: Date;
+    startTime: Date
+    endTime: Date
   };
 
   calendarOptions: CalendarOptions = {
@@ -138,6 +141,7 @@ export class EditEdtPopupComponent implements OnInit {
 
   ngOnInit() {
     this.room = this.popupData.room;
+
   }
 
   generateRandomString(length = 15): string {
@@ -195,19 +199,35 @@ export class EditEdtPopupComponent implements OnInit {
   }
 
   onRoomTypeChange() {
-    if (this.newTicket && this.newTicket.new_lesson) {
+    // console.log(this.new_lesson)
+    if (this.popupData.type === this.ticketType.MOVE && this.new_lesson) {
       this.roomService
         .getAvailableRooms(
-          this.newTicket.new_lesson.startTime,
-          this.newTicket.new_lesson.endTime,
+          this.new_lesson.startTime,
+          this.new_lesson.endTime,
           this.popupData.room_type
         )
         .subscribe((rooms) => {
+          // console.log(rooms)
+          this.rooms = rooms;
+        });
+    }
+    else if (this.popupData.type === this.ticketType.CHANGE) {
+      // console.log("moove")
+      this.roomService
+        .getAvailableRooms(
+          this.popupData.startTime,
+          this.popupData.endTime,
+          this.popupData.room_type
+        )
+        .subscribe((rooms) => {
+          // console.log(rooms)
           this.rooms = rooms;
         });
     }
     return this.rooms;
   }
+
   onRoomChange() {
     this.best = [];
     this.calendarService
@@ -272,6 +292,8 @@ export class EditEdtPopupComponent implements OnInit {
       room: this.popupData.room,
       group: this.popupData.group,
       day: new Date(),
+      startTime: new Date(),
+      endTime: new Date()
     };
   }
 

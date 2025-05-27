@@ -104,6 +104,8 @@ export class EdtComponent implements OnInit, AfterViewInit {
     group: undefined as Group | undefined,
     teacher: '',
     day: new Date(),
+    startTime: new Date(),
+    endTime: new Date()
   };
 
   calendarOptions: CalendarOptions = {
@@ -174,7 +176,7 @@ export class EdtComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.getRooms();
-
+    
     this.minDate = new Date(Date.now());
     this.maxDate = new Date(this.minDate);
     this.maxDate.setMonth(this.maxDate.getMonth() + 1);
@@ -305,6 +307,8 @@ export class EdtComponent implements OnInit, AfterViewInit {
       group: info.event.extendedProps?.group,
       teacher: info.event.extendedProps?.teacher,
       day: info.event.start ? new Date(info.event.start) : new Date(),
+      startTime:info.event._instance.range.start,
+      endTime: info.event._instance.range.end
     };
   }
 
