@@ -67,4 +67,9 @@ export class EmailTemplateService extends BaseapiService {
   scheduleEmailInMinutes(name: string, data: ScheduleMinutesEmailTemplateDto): Observable<any> {
     return this.http.post(`${this.apiUrl}/schedule-minutes/${name}`, data);
   }
+
+  // Test email template
+  testEmailTemplate(name: string, data: SendEmailTemplateDto): Observable<any> {
+    return this.http.post(`${this.apiUrl}/send-not-id/${name}`, data);
+  }
 }

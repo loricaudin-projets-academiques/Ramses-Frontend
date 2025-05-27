@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { EmailTemplate } from '../../models/email-template.model';
+import { EmailTemplate, SendEmailTemplateDto } from '../../models/email-template.model';
 import { EmailTemplateService } from '../../services/email-template.service';
 
 @Component({
@@ -49,5 +49,22 @@ export class TemplateListComponent implements OnInit {
         }
       });
     }
+  }
+
+  testTemplate(name: string): void {
+    const testData: SendEmailTemplateDto = {
+      to: "th.biabiany@protonmail.com",
+      variables: { prenom: "thomas" },
+      isNotification: false
+    };
+
+    this.emailTemplateService.testEmailTemplate(name, testData).subscribe({
+      next: () => {
+        alert('Email de test envoyé avec succès!');
+      },
+      error: (err) => {
+        this.error = 'Erreur lors de l\'envoi de l\'email de test: ' + (err.message || 'Erreur inconnue');
+      }
+    });
   }
 }
