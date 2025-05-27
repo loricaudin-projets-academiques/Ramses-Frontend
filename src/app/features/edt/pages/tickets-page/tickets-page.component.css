@@ -1,0 +1,82 @@
+/* Importer les styles de base de stats.component.css */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Styles de base */
+.container {
+  max-width: 1400px;
+}
+
+/* Styles pour les cartes de tickets */
+.stats-card {
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Styles pour les sélecteurs */
+select {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+select:focus {
+  border-color: #3b82f6;
+}
+
+/* Style pour les titres de section */
+h1, h2 {
+  font-weight: 600;
+}
+
+/* Styles responsifs */
+@media (max-width: 768px) {
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  
+  select {
+    width: 100%;
+  }
+}
+
+/* Styles pour les filtres */
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Styles pour les états de tickets */
+.ticket-validated {
+  border-left: 4px solid #10b981; /* green-500 */
+}
+
+.ticket-refused {
+  border-left: 4px solid #ef4444; /* red-500 */
+}
+
+.ticket-pending {
+  border-left: 4px solid #f59e0b; /* amber-500 */
+}
+
+/* Animation de transition pour les changements d'état */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}

@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { BaseapiService } from '@shared/services/baseapi.service';
-import { UserService } from './user.service';
 import { Role } from '../models/role';
 
 @Injectable({
@@ -10,7 +9,7 @@ import { Role } from '../models/role';
 export class RoleService extends BaseapiService{
   private apiUrl = this.baseUrl + '/role';
 
-  constructor(private userService: UserService) {
+  constructor() {
     super();
   }
 

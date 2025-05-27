@@ -3,14 +3,17 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AbsenceService } from '../../service/absence.service';
 import { CommonFormComponent } from '../../../../shared/components/common-form/common-form.component';
-import { Field, InputType } from '../../../../shared/components/common-form/models/field';
-import { Role } from '../../../users/models/role'; 
+import {
+  Field,
+  InputType,
+} from '../../../../shared/components/common-form/models/field';
+import { Role } from '../../../users/models/role';
 import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { Motif } from '../../models/Motif';
 import { Statut } from '../../models/Statut';
 import { UserService } from '../../../users/services/user.service';
 import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
-import {Option} from "../../../../shared/components/common-form/models/option";
+import { Option } from '../../../../shared/components/common-form/models/option';
 import { OptionsService } from '../../../../shared/services/options.service';
 import { filter, firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
@@ -27,8 +30,11 @@ import { AccessEnum } from 'app/features/users/models/access.enum';
   templateUrl: './absence-edit.component.html',
   styleUrl: './absence-edit.component.css',
 })
-export class AbsenceEditComponent extends AbstractFormComponent implements OnInit {
-  optionsTeacher: Option[] = []
+export class AbsenceEditComponent
+  extends AbstractFormComponent
+  implements OnInit
+{
+  optionsTeacher: Option[] = [];
   absence!: Absence;
 
   constructor(
@@ -43,18 +49,19 @@ export class AbsenceEditComponent extends AbstractFormComponent implements OnIni
   }
 
   async ngOnInit() {
-    this.absenceService.getAbsenceById(Number(this.route.snapshot.paramMap.get('id'))).subscribe({
-      next: async (data) => {
-        console.log('Absence récupérée avec succès.');
-        this.absence = data;
-        await this.initializeFields();
-      },
-      error: (error) => {
-        console.error('Erreur lors de la récupération de l\'absence :', error);
-        alert('Une erreur est survenue : ' + error.message);
-      },
-    });
-    
+    this.absenceService
+      .getAbsenceById(Number(this.route.snapshot.paramMap.get('id')))
+      .subscribe({
+        next: async (data) => {
+          console.log('Absence récupérée avec succès.');
+          this.absence = data;
+          await this.initializeFields();
+        },
+        error: (error) => {
+          console.error("Erreur lors de la récupération de l'absence :", error);
+          alert('Une erreur est survenue : ' + error.message);
+        },
+      });
   }
 
   // Initialisation des champs pour CommonFormComponent
@@ -99,15 +106,15 @@ export class AbsenceEditComponent extends AbstractFormComponent implements OnIni
       detectChanges: false
     });
 
-    // Champ justificatifs
-    this.fields.push({
-      name: 'abs-justificatif',
-      type: InputType.File,
-      label: 'Justificatif de l\'absence',
-      required: false,
-      default: this.absence.justificationURL,
-      detectChanges: true
-    });
+        // Champ justificatifs
+        this.fields.push({
+          name: 'abs-justificatif',
+          type: InputType.File,
+          label: "Justificatif de l'absence",
+          required: false,
+          default: this.absence.justificationURL,
+          detectChanges: true,
+        });
 
     
       this.nbInputs = this.fields.length
@@ -117,25 +124,30 @@ export class AbsenceEditComponent extends AbstractFormComponent implements OnIni
   // Soumission du formulaire
   onSubmit(formGroup: FormGroup): void {
     if (formGroup.invalid) {
-      console.error('Le formulaire est invalide. Veuillez vérifier les champs.');
+      console.error(
+        'Le formulaire est invalide. Veuillez vérifier les champs.'
+      );
       return;
     }
-  
+
     // Récupérer les valeurs brutes du formulaire
     const formValues = formGroup.getRawValue();
     // Nettoyer les clés pour enlever le préfixe `abs-`
-    const cleanedValues = Object.entries(formValues).reduce((acc, [key, value]) => {
-      const newKey = key.replace(/^abs-/, '');
-      acc[newKey] = value;
-      return acc;
-    }, {} as Record<string, any>);
+    const cleanedValues = Object.entries(formValues).reduce(
+      (acc, [key, value]) => {
+        const newKey = key.replace(/^abs-/, '');
+        acc[newKey] = value;
+        return acc;
+      },
+      {} as Record<string, any>
+    );
 
     this.absence.justificationURL = cleanedValues['justificatif'] || null;
     this.absence.justification = cleanedValues['motif'] || null;
-    this.absence.status = cleanedValues['statut'];    
-  
-    console.log("Objet absence préparé :", this.absence);
-  
+    this.absence.status = cleanedValues['statut'];
+
+    console.log('Objet absence préparé :', this.absence);
+
     this.absenceService.updateAbsence(this.absence).subscribe({
       next: () => {
         console.log('Absence modifiée avec succès.');
@@ -143,13 +155,13 @@ export class AbsenceEditComponent extends AbstractFormComponent implements OnIni
         this.router.navigate(['/absences']);
       },
       error: (error) => {
-        console.error('Erreur lors de la modification de l\'absence :', error);
+        console.error("Erreur lors de la modification de l'absence :", error);
         alert('Une erreur est survenue : ' + error.message);
       },
     });
-  }   
+  }
 
-  onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
+  onInputChange(event: { form: FormGroup; input: HTMLInputElement }) {
     this.absenceService.onInputChange(event.form, event.input, this.fields);
   }
 }

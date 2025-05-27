@@ -48,7 +48,7 @@ export class AbsenceListComponent implements OnInit {
   showAddFilter = false;
   newFilter = {
     field: '',
-    value: ''
+    value: '',
   };
 
   filterableFields: FilterableField[] = [
@@ -63,7 +63,7 @@ export class AbsenceListComponent implements OnInit {
     private userService: UserService,
     public accessService: AccessService,
     private dialog: MatDialog
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.userService.currentUser$.pipe(
@@ -89,32 +89,32 @@ export class AbsenceListComponent implements OnInit {
   // Appliquer les filtres
   private applyFilters(): void {
     let result = [...this.absences];
-    
+
     // Appliquer les filtres sauvegardés
-    result = result.filter(absence => {
-      return this.filters.every(filter => {
+    result = result.filter((absence) => {
+      return this.filters.every((filter) => {
         const fieldValue = this.getNestedValue(absence, filter.field);
         if (fieldValue === undefined || fieldValue === null) return false;
-        
+
         const stringValue = String(fieldValue).toLowerCase();
         const filterValue = filter.value.toLowerCase();
         return stringValue.includes(filterValue);
       });
     });
-    
+
     // Appliquer le filtre en cours de saisie si présent
     if (this.newFilter.field && this.newFilter.value.trim()) {
-      result = result.filter(absence => {
+      result = result.filter((absence) => {
         const fieldValue = this.getNestedValue(absence, this.newFilter.field);
         if (fieldValue === undefined || fieldValue === null) return false;
-        
+
         const stringValue = String(fieldValue).toLowerCase();
         const filterValue = this.newFilter.value.toLowerCase();
-        
+
         return stringValue.includes(filterValue);
       });
     }
-    
+
     this.filteredAbsences = result;
   }
 
@@ -130,15 +130,17 @@ export class AbsenceListComponent implements OnInit {
 
   addFilter(): void {
     if (this.newFilter.field && this.newFilter.value.trim()) {
-      const fieldConfig = this.filterableFields.find(f => f.value === this.newFilter.field);
-      
+      const fieldConfig = this.filterableFields.find(
+        (f) => f.value === this.newFilter.field
+      );
+
       const filter: FilterCriteria = {
         id: Date.now().toString(),
         field: this.newFilter.field,
         value: this.newFilter.value.trim(),
-        label: `${fieldConfig?.label}: "${this.newFilter.value.trim()}"`
+        label: `${fieldConfig?.label}: "${this.newFilter.value.trim()}"`,
       };
-      
+
       this.filters.push(filter);
       this.newFilter = { field: '', value: '' };
       this.showAddFilter = false;
@@ -147,7 +149,7 @@ export class AbsenceListComponent implements OnInit {
   }
 
   removeFilter(filterId: string): void {
-    this.filters = this.filters.filter(f => f.id !== filterId);
+    this.filters = this.filters.filter((f) => f.id !== filterId);
     this.applyFilters();
   }
 
@@ -202,7 +204,7 @@ export class AbsenceListComponent implements OnInit {
       error: (err) => {
         this.error = 'Erreur lors de la suppression';
         console.error('Erreur:', err);
-      }
+      },
     });
     this.refreshAbsences()
   }
@@ -242,7 +244,7 @@ export class AbsenceListComponent implements OnInit {
         this.error = 'Erreur lors du chargement des absences';
         this.loading = false;
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -258,7 +260,7 @@ export class AbsenceListComponent implements OnInit {
         this.error = 'Erreur lors du chargement des ressources';
         this.loading = false;
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -267,21 +269,22 @@ export class AbsenceListComponent implements OnInit {
     let isChecked = false
     checkboxs.forEach((checkbox) => {
       if (checkbox.checked == true) {
-        isChecked = true
+        isChecked = true;
       }
-    })
-    const buttonValid = document.getElementById("AdminABSSelectionValidButton")
-    const buttonRefuse = document.getElementById("AdminABSSelectionRefuseButton")
-    const buttonDel = document.getElementById("AdminABSSelectionDeleteButton")
+    });
+    const buttonValid = document.getElementById('AdminABSSelectionValidButton');
+    const buttonRefuse = document.getElementById(
+      'AdminABSSelectionRefuseButton'
+    );
+    const buttonDel = document.getElementById('AdminABSSelectionDeleteButton');
     if (isChecked) {
-      buttonValid?.removeAttribute("hidden")
-      buttonRefuse?.removeAttribute("hidden")
-      buttonDel?.removeAttribute("hidden")
-    }
-    else {
-      buttonValid?.setAttribute("hidden", "true")
-      buttonRefuse?.setAttribute("hidden", "true")
-      buttonDel?.setAttribute("hidden", "true")
+      buttonValid?.removeAttribute('hidden');
+      buttonRefuse?.removeAttribute('hidden');
+      buttonDel?.removeAttribute('hidden');
+    } else {
+      buttonValid?.setAttribute('hidden', 'true');
+      buttonRefuse?.setAttribute('hidden', 'true');
+      buttonDel?.setAttribute('hidden', 'true');
     }
   }
 
@@ -351,8 +354,8 @@ export class AbsenceListComponent implements OnInit {
         }
         checked.push(this.filteredAbsences[iteration])
       }
-      iteration += 1
-    })
+      iteration += 1;
+    });
     if (isChecked) {
       if(popupactivation){
         const list=checked.filter(absence => absence.status=="UNJUSTIFIED" || absence.status=="JUSTIFIED")
@@ -399,7 +402,7 @@ export class AbsenceListComponent implements OnInit {
     }) 
   }
 
-  deleteMultiple(absencelist:Absence[]){
+  deleteMultiple(absencelist: Absence[]) {
     absencelist.forEach((absence) => {
       this.onDelete(absence.id!);
     })
@@ -417,4 +420,3 @@ export class AbsenceListComponent implements OnInit {
     })
   }
 }
-

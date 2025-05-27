@@ -24,19 +24,19 @@ import { AccessEnum } from 'app/features/users/models/access.enum';
   standalone: true,
   imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './planning-grid.component.html',
-  styleUrls: []
+  styleUrls: [],
 })
 export class PlanningGridComponent implements OnInit {
-  personalData !: PersonalDataRgpdModel;
+  personalData!: PersonalDataRgpdModel;
   teacherId!: number;
   planifications: Planification[] = [];
   ressources: Ressource[] = [];
   semaines: number[] = Array.from({ length: 30 }, (_, i) => i + 1);
   loading = false;
   error: string | null = null;
-  subsrciptionIdUser !: Subscription;
+  subsrciptionIdUser!: Subscription;
   selectedSemaine = 1;
-  user !: User;
+  user!: User;
   @Input() currentUser: User | null = null;
   maquettes: any[] = [];
   selectedMaquette: number | null = null;
@@ -51,24 +51,22 @@ export class PlanningGridComponent implements OnInit {
     private route: ActivatedRoute,
     private authService: AuthService,
     private userService: UserService,
-    public accessService: AccessService,
+    public accessService: AccessService
   ) {}
 
   ngOnInit(): void {
-    this.userService.currentUser$.pipe(
-            filter(user => user !== null)
-          ).subscribe(user => {
-            this.user = user;
-            console.log("User : " + user.role) // Peut être à enlever mtn ou à modifier
-          });
+    this.userService.currentUser$
+      .pipe(filter((user) => user !== null))
+      .subscribe((user) => {
+        this.user = user;
+        console.log('User : ' + user.role); // Peut être à enlever mtn ou à modifier
+      });
 
     const teacherIdParam = this.route.snapshot.paramMap.get('teacherId');
     if (teacherIdParam) {
-
       this.teacherId = +teacherIdParam;
       this.loadResourcesByTeacher(this.teacherId);
     } else {
-
       this.loadMaquettes();
     }
     this.loadPlanifications(this.selectedSemaine);
@@ -82,7 +80,7 @@ export class PlanningGridComponent implements OnInit {
       error: (err) => {
         this.error = 'Erreur lors du chargement des ressources';
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -94,7 +92,7 @@ export class PlanningGridComponent implements OnInit {
       error: (err) => {
         this.error = 'Erreur lors du chargement des ressources';
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -106,7 +104,7 @@ export class PlanningGridComponent implements OnInit {
       error: (err) => {
         this.error = 'Erreur lors du chargement des maquettes';
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -118,7 +116,7 @@ export class PlanningGridComponent implements OnInit {
       error: (err) => {
         this.error = 'Erreur lors du chargement des ressources par maquette';
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -139,7 +137,7 @@ export class PlanningGridComponent implements OnInit {
         this.error = 'Erreur lors du chargement des planifications';
         this.loading = false;
         console.error('Erreur:', err);
-      }
+      },
     });
   }
 
@@ -149,37 +147,42 @@ export class PlanningGridComponent implements OnInit {
   }
 
   getRessourcePlanification(ressourceId: number): Planification | undefined {
-    return this.planifications.find(p => p.ressourceId === ressourceId);
+    return this.planifications.find((p) => p.ressourceId === ressourceId);
   }
 
   getHeuresTotal(planification: Planification): number {
-    return planification.nbHeuresCM + planification.nbHeuresTD + planification.nbHeuresTP;
+    return (
+      planification.nbHeuresCM +
+      planification.nbHeuresTD +
+      planification.nbHeuresTP
+    );
   }
 
   deletePlanification(ressourceId: number): void {
     const planification = this.getRessourcePlanification(ressourceId);
     if (!planification) {
-      alert("Aucune planification trouvée pour cette ressource.");
+      alert('Aucune planification trouvée pour cette ressource.');
       return;
     }
 
-    if (!confirm("Êtes-vous sûr de vouloir supprimer cette planification ?")) {
+    if (!confirm('Êtes-vous sûr de vouloir supprimer cette planification ?')) {
       return;
     }
 
     this.error = null;
     this.loading = true;
 
-    this.planificationService.delete(planification.id)
-      .pipe(finalize(() => this.loading = false))
+    this.planificationService
+      .delete(planification.id)
+      .pipe(finalize(() => (this.loading = false)))
       .subscribe({
         next: () => {
           this.loadPlanifications(this.selectedSemaine);
         },
         error: (err) => {
-          this.error = "Erreur lors de la suppression de la planification";
-          console.error("Erreur:", err);
-        }
+          this.error = 'Erreur lors de la suppression de la planification';
+          console.error('Erreur:', err);
+        },
       });
   }
 
@@ -192,12 +195,12 @@ export class PlanningGridComponent implements OnInit {
     if (confirm('Êtes-vous sûr de vouloir supprimer cette ressource ?')) {
       this.ressourceService.delete(id).subscribe({
         next: () => {
-          this.ressources = this.ressources.filter(r => r.id !== id);
+          this.ressources = this.ressources.filter((r) => r.id !== id);
         },
-        error: err => {
+        error: (err) => {
           this.error = 'Erreur lors de la suppression';
           console.error('Erreur:', err);
-        }
+        },
       });
     }
   }
