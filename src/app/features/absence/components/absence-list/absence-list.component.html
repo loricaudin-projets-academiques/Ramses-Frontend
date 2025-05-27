@@ -5,147 +5,214 @@
       <h1 class="text-2xl font-bold">Absences</h1>
     </div>
     <div>
-      <p>Nombre d'absences : {{ absences.length }} </p>
-      <p>Nombre d'absences injustifiés: {{ nbAbsencesInjustifies }} </p>
+      <p>Nombre d'absences : {{ absences.length }}</p>
+      <p>Nombre d'absences injustifiés: {{ nbAbsencesInjustifies }}</p>
     </div>
 
     <!-- @if (user.role == "ADMIN") { -->
     <div class="flex flex-row gap-2">
-      <button 
-        [routerLink]="['/absences/new']" 
+      <button
+        [routerLink]="['/absences/new']"
         class="mt-4 md:mt-0 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
-        aria-label="Créer une nouvelle Absence">
+        aria-label="Créer une nouvelle Absence"
+      >
         Nouvelle Absence
       </button>
       <button
         (click)="onValidSelection()"
         class="mt-4 md:mt-0 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded"
         aria-label="Valider les justificatifs des absences selectionées"
-        id="AdminABSSelectionValidButton" hidden>
+        id="AdminABSSelectionValidButton"
+        hidden
+      >
         Valider justificatif
       </button>
       <button
         class="mt-4 md:mt-0 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded"
         aria-label="Refuser les justificatifs des absences selectionées"
-        id="AdminABSSelectionRefuseButton" hidden>
+        id="AdminABSSelectionRefuseButton"
+        hidden
+      >
         Refuser justificatif
       </button>
       <button
         (click)="onDeleteSelection()"
         class="mt-4 md:mt-0 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded"
         aria-label="Supprimer les absences selectionées"
-        id="AdminABSSelectionDeleteButton" hidden>
+        id="AdminABSSelectionDeleteButton"
+        hidden
+      >
         Supprimer
       </button>
     </div>
-  <!-- } -->
+    <!-- } -->
   </div>
 
   <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-4">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
+        <svg
+          class="w-5 h-5 text-gray-600"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"
+          ></path>
         </svg>
         <h2 class="text-lg font-semibold text-gray-900">Filtres actifs</h2>
-        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+        <span
+          class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full"
+        >
           {{ filters.length }}
         </span>
       </div>
       <button
         *ngIf="filters.length > 0"
         (click)="clearAllFilters()"
-        class="text-sm text-red-600 hover:text-red-800 font-medium">
+        class="text-sm text-red-600 hover:text-red-800 font-medium"
+      >
         Supprimer tous
       </button>
     </div>
-    
+
     <!-- Liste des filtres actifs -->
     <div class="flex flex-wrap gap-2 mb-3">
       <div
         *ngFor="let filter of filters"
-        class="flex items-center gap-2 bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+        class="flex items-center gap-2 bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+      >
         <span>{{ filter.label }}</span>
         <button
           (click)="removeFilter(filter.id)"
-          class="hover:bg-blue-200 rounded-full p-0.5">
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          class="hover:bg-blue-200 rounded-full p-0.5"
+        >
+          <svg
+            class="w-3 h-3"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
           </svg>
         </button>
       </div>
     </div>
-    
+
     <!-- Bouton ajouter filtre -->
     <button
       (click)="showAddFilter = !showAddFilter"
-      class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+      class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+    >
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 4v16m8-8H4"
+        ></path>
       </svg>
       Ajouter un filtre
     </button>
   </div>
-  
+
   <!-- Formulaire d'ajout de filtre -->
-  <div *ngIf="showAddFilter" class="bg-gray-50 rounded-lg border border-gray-200 p-4 mb-4">
+  <div
+    *ngIf="showAddFilter"
+    class="bg-gray-50 rounded-lg border border-gray-200 p-4 mb-4"
+  >
     <h3 class="text-md font-semibold text-gray-900 mb-3">Nouveau filtre</h3>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
       <!-- Sélection du champ -->
       <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Champ</label>
+        <label class="block text-sm font-medium text-gray-700 mb-1"
+          >Champ</label
+        >
         <select
           [(ngModel)]="newFilter.field"
           (ngModelChange)="onFieldChange()"
-          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        >
           <option value="">Sélectionner un champ</option>
-          <option *ngFor="let field of filterableFields" [value]="field.value">{{ field.label }}</option>
+          <option *ngFor="let field of filterableFields" [value]="field.value">
+            {{ field.label }}
+          </option>
         </select>
       </div>
-      
+
       <!-- Saisie de la valeur -->
       <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Recherche</label>
+        <label class="block text-sm font-medium text-gray-700 mb-1"
+          >Recherche</label
+        >
         <input
           type="text"
           [(ngModel)]="newFilter.value"
           (ngModelChange)="onFilterValueChange()"
           [disabled]="!newFilter.field"
           placeholder="Tapez pour filtrer en temps réel..."
-          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100">
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100"
+        />
       </div>
-      
+
       <!-- Boutons d'action -->
       <div class="flex items-end gap-2">
         <button
           (click)="addFilter()"
           [disabled]="!newFilter.field || !newFilter.value.trim()"
-          class="bg-green-600 hover:bg-green-700 disabled:bg-gray-300 text-white px-4 py-2 rounded-md font-medium transition-colors">
+          class="bg-green-600 hover:bg-green-700 disabled:bg-gray-300 text-white px-4 py-2 rounded-md font-medium transition-colors"
+        >
           Ajouter
         </button>
         <button
           (click)="cancelAddFilter()"
-          class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md font-medium transition-colors">
+          class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md font-medium transition-colors"
+        >
           Annuler
         </button>
       </div>
     </div>
-    
+
     <!-- Aperçu du filtre en cours -->
-    <div *ngIf="newFilter.field && newFilter.value" class="mt-3 p-2 bg-blue-50 border border-blue-200 rounded-md">
+    <div
+      *ngIf="newFilter.field && newFilter.value"
+      class="mt-3 p-2 bg-blue-50 border border-blue-200 rounded-md"
+    >
       <p class="text-sm text-blue-800">
-        <span class="font-medium">Aperçu:</span> Filtrage sur "{{ getFieldLabel(newFilter.field) }}" contenant "{{ newFilter.value }}"
+        <span class="font-medium">Aperçu:</span> Filtrage sur "{{
+          getFieldLabel(newFilter.field)
+        }}" contenant "{{ newFilter.value }}"
       </p>
     </div>
   </div>
 
   <!-- Spinner de chargement -->
   <div *ngIf="loading" class="flex justify-center py-4">
-    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" aria-label="Chargement"></div>
+    <div
+      class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"
+      aria-label="Chargement"
+    ></div>
   </div>
 
   <!-- Message d'erreur -->
-  <div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+  <div
+    *ngIf="error"
+    class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4"
+  >
     {{ error }}
   </div>
 
@@ -156,50 +223,78 @@
         <thead class="bg-gray-50">
           <tr>
             <!-- Admin -->
-            @if (this.accessService.checkPermission(this.user.id, AccessEnum.default) | async){
-              <th></th>
+            @if (this.accessService.checkPermission(this.user.id,
+            AccessEnum.default) | async){
+            <th></th>
             }
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
               User
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
               Group
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
               Date debut
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
               Date fin
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
               Motif
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
               Statut
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
               Lien justificatif
             </th>
             <!-- Admin -->
-            @if (this.accessService.checkPermission(this.user.id, AccessEnum.default) | async) {
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Actions
-              </th>
+            @if (this.accessService.checkPermission(this.user.id,
+            AccessEnum.default) | async) {
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Actions
+            </th>
             }
-          <!-- } -->
+            <!-- } -->
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
-            <app-absence *ngFor="let absence of filteredAbsences" [absence]="absence" [user]="user" (delete)="onDelete($event)" (check)="onChecked()"></app-absence>
+          <app-absence
+            *ngFor="let absence of filteredAbsences"
+            [absence]="absence"
+            [user]="user"
+            (delete)="onDelete($event)"
+            (check)="onChecked()"
+          ></app-absence>
         </tbody>
       </table>
     </div>
   </div>
 
   <!-- Message vide si aucune absence -->
-  <div *ngIf="!loading && filteredAbsences.length === 0" class="text-center py-8 text-gray-500">
+  <div
+    *ngIf="!loading && filteredAbsences.length === 0"
+    class="text-center py-8 text-gray-500"
+  >
     <div *ngIf="newFilter.field && newFilter.value">
-      Aucune absence trouvée pour "{{ newFilter.value }}" dans {{ getFieldLabel(newFilter.field) }}
+      Aucune absence trouvée pour "{{ newFilter.value }}" dans
+      {{ getFieldLabel(newFilter.field) }}
     </div>
     <div *ngIf="filters.length > 0 && (!newFilter.field || !newFilter.value)">
       Aucune absence trouvée avec les filtres appliqués.

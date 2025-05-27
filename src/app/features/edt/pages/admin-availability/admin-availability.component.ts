@@ -7,6 +7,9 @@ import { Availability } from '../../model/availabilitie.type';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeNode } from 'primeng/api';
 import { CommonModule } from '@angular/common';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-admin-availability',
@@ -24,6 +27,7 @@ export class AdminAvailabilityComponent implements OnInit {
   public selectedDay = "";
   public selectedTeacherId = "";
   public availability: WritableSignal<Availability[]> = signal([]);
+  public exportFormat: string = "CSV"
 public data = computed((): TreeNode[] => {
   const data = this.availability();
   const filtered = this.selectedDay ? data.filter(d => d.day === this.selectedDay) : data;
@@ -94,7 +98,34 @@ public data = computed((): TreeNode[] => {
     })
   }
   public export() {
-    throw new Error('Method not implemented.');
+    const columns = ['Enseignant', ...this.days.flatMap(day =>
+      this.timeSlots.map(slot => `${this.dayTranslations[day]} ${slot}`)
+    )];
+
+    const rows = this.data().map(node => {
+      const row: any = {};
+      row['Enseignant'] = node.data.user;
+      this.days.forEach(day => {
+        this.timeSlots.forEach(slot => {
+          const key = `${day}_${slot}`;
+          row[`${this.dayTranslations[day]} ${slot}`] = node.data[key] || '';
+        });
+      });
+      return row;
+    });
+
+    const csvContent = [
+      columns.join(';'),
+      ...rows.map(row => columns.map(col => row[col]).join(';'))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.setAttribute('download', 'disponibilites_enseignants.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
   private matchesTimeSlot(slot: string, start: Date, end: Date): boolean {
     const slotRanges: Record<string, [number, number]> = {
@@ -120,5 +151,64 @@ public data = computed((): TreeNode[] => {
     Friday: 'Ven'
   };
 
+  public exportSelected() {
+    console.log(this.exportFormat)
+    if (this.exportFormat === 'CSV') {
+      this.export();
+    } else if (this.exportFormat === 'PDF') {
+      this.exportPDF();
+    } else if (this.exportFormat === 'XLS') {
+      this.exportXLS();
+    }
+  }
 
+  public exportPDF() {
+    const columns = ['Enseignant', ...this.days.flatMap(day =>
+      this.timeSlots.map(slot => `${this.dayTranslations[day]} ${slot}`)
+    )];
+
+    const rows = this.data().map(node => {
+      const row: any[] = [];
+      row.push(node.data.user);
+      this.days.forEach(day => {
+        this.timeSlots.forEach(slot => {
+          const key = `${day}_${slot}`;
+          row.push(node.data[key] || '-');
+        });
+      });
+      return row;
+    });
+
+    const doc = new jsPDF();
+    autoTable(doc, {
+      head: [columns],
+      body: rows,
+      styles: { fontSize: 8 },
+      headStyles: { fillColor: [41, 128, 185] }
+    });
+    doc.save('disponibilites_enseignants.pdf');
+  }
+
+  public exportXLS() {
+    const columns = ['Enseignant', ...this.days.flatMap(day =>
+      this.timeSlots.map(slot => `${this.dayTranslations[day]} ${slot}`)
+    )];
+
+    const rows = this.data().map(node => {
+      const row: any = {};
+      row['Enseignant'] = node.data.user;
+      this.days.forEach(day => {
+        this.timeSlots.forEach(slot => {
+          const key = `${day}_${slot}`;
+          row[`${this.dayTranslations[day]} ${slot}`] = node.data[key] || '';
+        });
+      });
+      return row;
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(rows, { header: columns });
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Disponibilites');
+    XLSX.writeFile(workbook, 'disponibilites_enseignants.xlsx');
+  }
 }

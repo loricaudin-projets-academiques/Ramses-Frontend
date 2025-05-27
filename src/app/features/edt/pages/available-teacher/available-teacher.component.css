@@ -1,3 +1,8 @@
+:host{
+    width: 100%;
+}
+
+
 /* Conteneur principal */
 .availability-container {
     /* max-width: 900px; */
@@ -8,7 +13,7 @@
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     text-align: center;
-    width: 80%;
+    width: 90%;
     height: 90%;
 }
 

@@ -1,18 +1,24 @@
 <section>
-    <div>
-        <a [routerLink]="['/edt/edit-edt']">Edit EDT</a>
-    </div>
-    @if(isTeacher()){
-    <div>
-        <a [routerLink]="['/edt/available-teacher']">Available Teacher</a>
-    </div>
-    }
+  <div>
+    <a [routerLink]="['/edt/edit-edt']">Edit EDT</a>
+  </div>
+  <div>
+    <a [routerLink]="['/edt/available-teacher']">Available Teacher</a>
+  </div>
+  
 
-    <div>
-        <a [routerLink]="['/edt/room-monitoring']">Room Monitoring</a>
-    </div>
+  <div>
+    <a [routerLink]="['/edt/room-monitoring']">Room Monitoring</a>
+  </div>
 
-    <div>
-        <a [routerLink]="['/edt/admin-availability']">Admin Availability</a>
-    </div>
+  <div>
+    <a [routerLink]="['/edt/admin-availability']">Admin Availability</a>
+  </div>
+  <div>
+    <a [routerLink]="['/edt/stats']">Statistiques</a>
+  </div>
+  <div>
+    <a [routerLink]="['/edt/tickets']">Gestion des tickets (admin)</a>
+  </div>
+  
 </section>
