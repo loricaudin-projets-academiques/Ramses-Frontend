@@ -1,10 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-<<<<<<<< HEAD:src/app/features/edt/pages/main-edt/main-edt.component.spec.ts
 import { MainEdtComponent } from './main-edt.component';
-========
-import { EditEdtComponent } from './edt.component';
->>>>>>>> develop:src/app/features/edt/pages/edt/edt.component.spec.ts
+import { EditEdtComponent } from 'app/edt/pages/edit-edt/edit-edt.component';
 
 describe('MainEdtComponent', () => {
   let component: EditEdtComponent;
