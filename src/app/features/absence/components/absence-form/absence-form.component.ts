@@ -15,9 +15,12 @@ import { UserService } from '../../../users/services/user.service';
 import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
 import { Option } from '../../../../shared/components/common-form/models/option';
 import { OptionsService } from '../../../../shared/services/options.service';
-import { filter } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { RoleService } from 'app/features/users/services/roles.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
+import { AccessService } from 'app/features/users/services/access.service';
+
 
 @Component({
   selector: 'app-absence-form',
@@ -32,12 +35,14 @@ export class AbsenceFormComponent
 {
   optionsTeacher: Option[] = [];
   @Input() absence?: Absence;
-
+  userId: string | undefined;
+  hasAccess?: boolean;
   constructor(
     private optionsService: OptionsService,
     private absenceService: AbsenceService,
     private userService: UserService,
     private roleService: RoleService,
+    private accessService: AccessService,
     private router: Router
   ) {
     super();
@@ -49,92 +54,110 @@ export class AbsenceFormComponent
 
   // Initialisation des champs pour CommonFormComponent
   async initializeFields() {
-    const teacherRole = await this.roleService
-      .getRoleByName('Professeur')
-      .toPromise();
+    let teacherRole;
+    this.roleService.getRoleByName("Professeur").subscribe(data => {
+      teacherRole = data;
+    });
     this.optionsTeacher = await this.optionsService.getUserOptions(teacherRole);
-    const optionsRole = await this.roleService.getAllRoles().toPromise();
-    this.userService.currentUser$
-      .pipe(filter((value) => value !== null))
-      .subscribe((user) => {
-        this.fields.push({
-          name: 'abs-id',
-          type: InputType.Select,
-          label: 'User absent',
-          required: true,
-          default: user.id,
-          detectChanges: false,
-          options: this.optionsTeacher,
-        });
-        // Champ texte date abs debut
-        this.fields.push({
-          name: 'abs-dateD',
-          type: InputType.Date,
-          label: "Date du premier jour d'absence",
-          required: true,
-          default: '',
-          detectChanges: false,
-        });
+    this.userService.currentUser$.pipe(
+      filter(value => value !== null)
+      ).subscribe(async user => {
+  try {
+    const hasAccess = await firstValueFrom(
+      this.accessService.checkPermission(user.id, AccessEnum.creation_absence)
+    );
+    
+    this.hasAccess = hasAccess;
+    console.log(hasAccess);
+    console.log("celui du form");
+    console.log(this.hasAccess);
 
-        // Champ texte date abs fin
-        this.fields.push({
-          name: 'abs-dateF',
-          type: InputType.Date,
-          label: "Date du dernier jour d'absence",
-          required: true,
-          default: '',
-          detectChanges: false,
-        });
-
-        // Motif abs
-        // Options pour le champ select
-        const motifOptions = Object.values(Motif).map((motif) => ({
-          id: motif,
-          name: motif,
-        }));
-
-        this.fields.push({
-          name: 'abs-motif',
-          type: InputType.Select,
-          label: "Motif de l'absence",
-          required: true,
-          options: motifOptions,
-          default: Motif.MALADIE,
-          detectChanges: false,
-        });
-
-        // Champ justificatifs
-        this.fields.push({
-          name: 'abs-justificatif',
-          type: InputType.File,
-          label: "Justificatif de l'absence",
-          required: false,
-          default: '',
-          detectChanges: true,
-        });
-
-        // Options pour le champ select
-        const optionsStatus = Object.values(Statut).map((statut) => ({
-          id: statut,
-          name: statut,
-        }));
-
-        // Champ select Statut
-        this.fields.push({
-          name: 'abs-statut',
-          type: InputType.Select,
-          label: "Statut de l'absence",
-          required: true,
-          default: Statut.PENDING,
-          options: optionsStatus,
-          detectChanges: false,
-        });
-        this.nbInputs = this.fields.length;
+    if (this.hasAccess) {
+      this.fields.push({
+        name: 'abs-id',
+        type: InputType.Select,
+        label: 'User absent',
+        required: true,
+        default: user.id,
+        detectChanges: false,
+        options: this.optionsTeacher
       });
+
+      const optionsStatus = Object.values(Statut).map((statut) => ({
+        id: statut,
+        name: statut,
+      }));
+
+      // Champ select Statut
+      this.fields.push({
+        name: 'abs-statut',
+        type: InputType.Select,
+        label: 'Statut de l\'absence',
+        required: true,
+        default: Statut.PENDING,
+        options: optionsStatus,
+        detectChanges: false
+      });
+    } else {
+      this.userId = user.id;
+    }
+
+    // Champ texte date abs debut
+    this.fields.push({
+      name: 'abs-dateD',
+      type: InputType.Date,
+      label: 'Date du premier jour d\'absence',
+      required: true,
+      default: '',
+      detectChanges: false
+    });
+
+    // Champ texte date abs fin
+    this.fields.push({
+      name: 'abs-dateF',
+      type: InputType.Date,
+      label: "Date du dernier jour d'absence",
+      required: true,
+      default: '',
+      detectChanges: false,
+    });
+
+    // Motif abs
+    const motifOptions = Object.values(Motif).map((motif) => ({
+      id: motif,
+      name: motif,
+    }));
+
+    this.fields.push({
+      name: 'abs-motif',
+      type: InputType.Select,
+      label: "Motif de l'absence",
+      required: true,
+      options: motifOptions,
+      default: Motif.MALADIE,
+      detectChanges: false,
+    });
+
+    // Champ justificatifs
+    this.fields.push({
+      name: 'abs-justificatif',
+      type: InputType.File,
+      label: 'Justificatif de l\'absence',
+      required: false,
+      default: '',
+      detectChanges: true
+    });
+    
+    this.nbInputs = this.fields.length;
+    
+  } catch (error) {
+    console.error('Erreur lors de la vérification des permissions:', error);
+  }
+});
   }
 
   // Soumission du formulaire
-  onSubmit(formGroup: FormGroup): void {
+  async onSubmit(formGroup: FormGroup): Promise<void> {
     if (formGroup.invalid) {
       console.error(
         'Le formulaire est invalide. Veuillez vérifier les champs.'
@@ -160,13 +183,11 @@ export class AbsenceFormComponent
       Justifié: AbsenceStatus.VALIDEE,
       'En attente': AbsenceStatus.EN_ATTENTE,
     };
-
-    const statusForm =
-      statusMapping[cleanedValues['statut']] || AbsenceStatus.EN_ATTENTE;
-
+    
+    const statusForm = statusMapping[cleanedValues['statut']] || AbsenceStatus.EN_ATTENTE;
     // Construire un objet conforme au modèle `Absence`
     const absence: Absence = {
-      userId: cleanedValues['id'],
+      userId: cleanedValues['id'] !== undefined ? cleanedValues['id'] : this.userId,
       dateDebut: new Date(cleanedValues['dateD']),
       dateFin: new Date(cleanedValues['dateF']),
       justification: cleanedValues['motif'] || null,

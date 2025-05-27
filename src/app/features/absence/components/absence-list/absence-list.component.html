@@ -4,12 +4,12 @@
     <div>
       <h1 class="text-2xl font-bold">Absences</h1>
     </div>
+    @if(!hasAdminAccess) {
     <div>
       <p>Nombre d'absences : {{ absences.length }}</p>
       <p>Nombre d'absences injustifiés: {{ nbAbsencesInjustifies }}</p>
     </div>
-
-    <!-- @if (user.role == "ADMIN") { -->
+    } 
     <div class="flex flex-row gap-2">
       <button
         [routerLink]="['/absences/new']"
@@ -28,6 +28,7 @@
         Valider justificatif
       </button>
       <button
+        (click)="onRefusSelection()"
         class="mt-4 md:mt-0 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded"
         aria-label="Refuser les justificatifs des absences selectionées"
         id="AdminABSSelectionRefuseButton"
@@ -45,9 +46,9 @@
         Supprimer
       </button>
     </div>
-    <!-- } -->
   </div>
 
+  @if(hasAdminAccess) {
   <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-4">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
@@ -186,28 +187,8 @@
         </button>
       </div>
     </div>
-
-    <!-- Aperçu du filtre en cours -->
-    <div
-      *ngIf="newFilter.field && newFilter.value"
-      class="mt-3 p-2 bg-blue-50 border border-blue-200 rounded-md"
-    >
-      <p class="text-sm text-blue-800">
-        <span class="font-medium">Aperçu:</span> Filtrage sur "{{
-          getFieldLabel(newFilter.field)
-        }}" contenant "{{ newFilter.value }}"
-      </p>
-    </div>
   </div>
-
-  <!-- Spinner de chargement -->
-  <div *ngIf="loading" class="flex justify-center py-4">
-    <div
-      class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"
-      aria-label="Chargement"
-    ></div>
-  </div>
-
+  }
   <!-- Message d'erreur -->
   <div
     *ngIf="error"
@@ -222,24 +203,18 @@
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
           <tr>
-            <!-- Admin -->
-            @if (this.accessService.checkPermission(this.user.id,
-            AccessEnum.default) | async){
-            <th></th>
+            @if (hasAdminAccess) {
+              <th></th>
             }
-            <th
-              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-            >
-              User
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              ÉLEVE
             </th>
-            <th
-              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-            >
-              Group
-            </th>
-            <th
-              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-            >
+            @if (hasAdminAccess) {
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Group
+              </th>
+            }
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               Date debut
             </th>
             <th
@@ -262,26 +237,13 @@
             >
               Lien justificatif
             </th>
-            <!-- Admin -->
-            @if (this.accessService.checkPermission(this.user.id,
-            AccessEnum.default) | async) {
-            <th
-              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-            >
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               Actions
             </th>
-            }
-            <!-- } -->
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
-          <app-absence
-            *ngFor="let absence of filteredAbsences"
-            [absence]="absence"
-            [user]="user"
-            (delete)="onDelete($event)"
-            (check)="onChecked()"
-          ></app-absence>
+            <app-absence *ngFor="let absence of filteredAbsences" [absence]="absence" [user]="user" [hasAdminAccess]="hasAdminAccess" (delete)="onDelete($event)" (valid)="onValid($event)" (refus)="onRefus($event)" (check)="onChecked()" ></app-absence>
         </tbody>
       </table>
     </div>

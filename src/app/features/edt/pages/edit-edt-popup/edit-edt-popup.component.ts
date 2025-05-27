@@ -300,6 +300,8 @@ export class EditEdtPopupComponent implements OnInit {
   addModifInDatabase() {
     const old_id = +this.popupData.id;
     if (this.new_lesson && this.new_lesson.roomId) {
+      this.new_lesson.startTime.setHours(this.new_lesson.startTime.getHours()-2)
+      this.new_lesson.endTime.setHours(this.new_lesson.endTime.getHours()-2)
       this.lessonService.postLesson(this.new_lesson).subscribe((lesson) => {
         const newTicket = {
           description: this.description,

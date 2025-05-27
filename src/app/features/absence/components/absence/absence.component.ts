@@ -15,8 +15,11 @@ import { Statut } from '../../models/Statut';
 export class AbsenceComponent {
   @Input() absence!: Absence;
   @Input() user !: User;
+  @Input() hasAdminAccess!: boolean;
   
   @Output() delete = new EventEmitter<number>();
+  @Output() valid = new EventEmitter<number>();
+  @Output() refus = new EventEmitter<number>();
   @Output() check = new EventEmitter<number>();
   fileUrl: string | null = null;
 
@@ -42,6 +45,12 @@ export class AbsenceComponent {
 
   onDelete() {
     this.delete.emit(this.absence.id);
+  }
+  onValid() {
+    this.valid.emit(this.absence.id);
+  }
+  onRefus() {
+    this.refus.emit(this.absence.id);
   }
   onChecked() {
     this.check.emit();
