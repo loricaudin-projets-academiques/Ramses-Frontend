@@ -24,3 +24,9 @@
 .backgroundYellow {
     background-color: #FFE48A;
 }
+
+.backgroundDisabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}

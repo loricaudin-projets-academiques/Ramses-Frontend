@@ -1,0 +1,136 @@
+<nav class="w-64 min-h-full bg-white border-r border-gray-200 p-4 shadow-md">
+  <ul class="space-y-2">
+    <!-- Dashboard - visible to all roles -->
+    <li>
+      <a
+        routerLink="/notes"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-chart-line mr-2"></i>
+        Dashboard
+      </a>
+    </li>
+
+    <!-- Add Note - visible to teachers, staff, and admin -->
+    <li *ngIf="isTeacher || isStaff || isAdmin">
+      <a
+        routerLink="/notes/add"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-plus mr-2"></i>
+        Ajouter une note
+      </a>
+    </li>
+
+    <!-- Tracking - visible to all users -->
+    <li>
+      <a
+        routerLink="/notes/tracking"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-clock-rotate-left mr-2"></i>
+        Suivi des rendus
+      </a>
+    </li>
+
+    <!-- Generate Report - visible to staff and admin only -->
+    <li *ngIf="isStaff || isAdmin">
+      <a
+        routerLink="/notes/studyReport"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-file-alt mr-2"></i>
+        Générer un rapport
+      </a>
+    </li>
+    <!-- Note Statistics - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/statistics"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-chart-bar mr-2"></i>
+        Statistiques des notes administrateur
+      </a>
+    </li>
+
+    <!-- Admin Dashboard - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/admin-dashboard"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-clipboard-list mr-2"></i>
+        Tableau de bord administrateur
+      </a>
+    </li>
+
+    <!-- Semester End Date Management - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/semester-end-date"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-calendar-check mr-2"></i>
+        Dates limites de rendu des notes
+      </a>
+    </li>
+
+    <!-- Professor Submission Statistics - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/professor-submission-stats"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-clock mr-2"></i>
+        Temps de rendu des professeurs
+      </a>
+    </li>
+
+    <!-- Extension Request - visible to teachers and admin -->
+    <li *ngIf="isTeacher || isAdmin">
+      <a
+        routerLink="/notes/extension-request"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-calendar-plus mr-2"></i>
+        Demander une extension
+      </a>
+    </li>
+
+    <!-- Extension History - visible to teachers and admin -->
+    <li *ngIf="isTeacher || isAdmin">
+      <a
+        routerLink="/notes/extension-history"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-history mr-2"></i>
+        Historique des extensions
+      </a>
+    </li>
+
+    <!-- Extension Approval - visible to admin only -->
+    <li *ngIf="isAdmin">
+      <a
+        routerLink="/notes/extension-approval"
+        routerLinkActive="bg-gray-100 border-l-4 border-primary text-primary font-semibold"
+        class="flex items-center px-3 py-2 rounded-l-md text-gray-700 hover:bg-gray-50 transition-colors"
+      >
+        <i class="fa-solid fa-check-circle mr-2"></i>
+        Approuver les extensions
+      </a>
+    </li>
+
+  </ul>
+</nav>
