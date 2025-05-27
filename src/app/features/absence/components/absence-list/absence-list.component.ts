@@ -6,7 +6,7 @@ import { Absence, AbsenceStatus } from '../../models/absence.model';
 import { RouterModule } from '@angular/router';
 import { User } from '../../../users/models/user';
 import { UserService } from '../../../users/services/user.service';
-import { filter } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMultiSuppressionAbsenceComponent } from '../dialog-multi-suppression-absence/dialog-multi-suppression-absence.component';
 import { AbsenceComponent } from '../absence/absence.component';
@@ -68,17 +68,19 @@ export class AbsenceListComponent implements OnInit {
   ngOnInit(): void {
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
-    ).subscribe(user => {
+    ).subscribe(async user => {
       this.user = user;
       // Admin
-      this.accessService.checkPermission(user.id, AccessEnum.creation_absence).subscribe(hasAccess => {
-        this.hasAdminAccess = hasAccess;
-        if (!hasAccess) {
-          this.loadAbsencesByUser(this.user.id);
-        } else {
-          this.loadAbsences();
-        }
-      });
+      const hasAccess = await firstValueFrom(
+        this.accessService.checkPermission(user.id, AccessEnum.creation_absence)
+      );
+          
+      this.hasAdminAccess = hasAccess;
+      if (!hasAccess) {
+        this.loadAbsencesByUser(this.user.id);
+      } else {
+        this.loadAbsences();
+      }
     });
   }
 

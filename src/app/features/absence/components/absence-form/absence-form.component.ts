@@ -36,7 +36,7 @@ export class AbsenceFormComponent
   optionsTeacher: Option[] = [];
   @Input() absence?: Absence;
   userId: string | undefined;
-
+  hasAccess?: boolean;
   constructor(
     private optionsService: OptionsService,
     private absenceService: AbsenceService,
@@ -61,74 +61,82 @@ export class AbsenceFormComponent
     this.optionsTeacher = await this.optionsService.getUserOptions(teacherRole);
     this.userService.currentUser$.pipe(
       filter(value => value !== null)
-    ).subscribe(async user =>  {
-      const hasAccess = await firstValueFrom(this.accessService.checkPermission(user.id, AccessEnum.creation_absence)).then((res) => { return res });
-      if (hasAccess) {
-          this.fields.push({
-            name: 'abs-id',
-            type: InputType.Select,
-            label: 'User absent',
-            required: true,
-            default: user.id,
-            detectChanges: false,
-            options:this.optionsTeacher
-          });
+      ).subscribe(async user => {
+  try {
+    const hasAccess = await firstValueFrom(
+      this.accessService.checkPermission(user.id, AccessEnum.creation_absence)
+    );
+    
+    this.hasAccess = hasAccess;
+    console.log(hasAccess);
+    console.log("celui du form");
+    console.log(this.hasAccess);
 
-          const optionsStatus = Object.values(Statut).map((statut) => ({
-            id: statut,
-            name: statut,
-          }));
-
-          // Champ select Statut
-          this.fields.push({
-              name: 'abs-statut',
-              type: InputType.Select,
-              label: 'Statut de l\'absence',
-              required: true,
-              default: Statut.PENDING,
-              options: optionsStatus,
-              detectChanges: false
-            });
-      } else {
-        this.userId = user.id;
-      }
-
-      // Champ texte date abs debut
+    if (this.hasAccess) {
       this.fields.push({
-        name: 'abs-dateD',
-        type: InputType.Date,
-        label: 'Date du premier jour d\'absence',
+        name: 'abs-id',
+        type: InputType.Select,
+        label: 'User absent',
         required: true,
-        default: '',
-        detectChanges: false
+        default: user.id,
+        detectChanges: false,
+        options: this.optionsTeacher
       });
 
-        // Champ texte date abs fin
-        this.fields.push({
-          name: 'abs-dateF',
-          type: InputType.Date,
-          label: "Date du dernier jour d'absence",
-          required: true,
-          default: '',
-          detectChanges: false,
-        });
+      const optionsStatus = Object.values(Statut).map((statut) => ({
+        id: statut,
+        name: statut,
+      }));
 
-        // Motif abs
-        // Options pour le champ select
-        const motifOptions = Object.values(Motif).map((motif) => ({
-          id: motif,
-          name: motif,
-        }));
+      // Champ select Statut
+      this.fields.push({
+        name: 'abs-statut',
+        type: InputType.Select,
+        label: 'Statut de l\'absence',
+        required: true,
+        default: Statut.PENDING,
+        options: optionsStatus,
+        detectChanges: false
+      });
+    } else {
+      this.userId = user.id;
+    }
 
-        this.fields.push({
-          name: 'abs-motif',
-          type: InputType.Select,
-          label: "Motif de l'absence",
-          required: true,
-          options: motifOptions,
-          default: Motif.MALADIE,
-          detectChanges: false,
-        });
+    // Champ texte date abs debut
+    this.fields.push({
+      name: 'abs-dateD',
+      type: InputType.Date,
+      label: 'Date du premier jour d\'absence',
+      required: true,
+      default: '',
+      detectChanges: false
+    });
+
+    // Champ texte date abs fin
+    this.fields.push({
+      name: 'abs-dateF',
+      type: InputType.Date,
+      label: "Date du dernier jour d'absence",
+      required: true,
+      default: '',
+      detectChanges: false,
+    });
+
+    // Motif abs
+    const motifOptions = Object.values(Motif).map((motif) => ({
+      id: motif,
+      name: motif,
+    }));
+
+    this.fields.push({
+      name: 'abs-motif',
+      type: InputType.Select,
+      label: "Motif de l'absence",
+      required: true,
+      options: motifOptions,
+      default: Motif.MALADIE,
+      detectChanges: false,
+    });
 
     // Champ justificatifs
     this.fields.push({
@@ -140,9 +148,12 @@ export class AbsenceFormComponent
       detectChanges: true
     });
     
-    this.nbInputs = this.fields.length
-
-    })
+    this.nbInputs = this.fields.length;
+    
+  } catch (error) {
+    console.error('Erreur lors de la vérification des permissions:', error);
+  }
+});
   }
 
   // Soumission du formulaire
