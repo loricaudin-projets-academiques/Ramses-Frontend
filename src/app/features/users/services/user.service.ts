@@ -1,9 +1,5 @@
 import { Injectable } from '@angular/core';
-<<<<<<< HEAD
-import { BehaviorSubject, catchError, map, Observable, of, switchMap, tap } from 'rxjs';
-=======
 import { BehaviorSubject, catchError, first, firstValueFrom, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
->>>>>>> develop
 import { AuthService } from '../../../core/services/auth.service';
 import { BaseapiService } from '../../../shared/services/baseapi.service';
 import { User } from '../models/user';

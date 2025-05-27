@@ -15,10 +15,13 @@ import { UserService } from '../../../users/services/user.service';
 import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
 import { Option } from '../../../../shared/components/common-form/models/option';
 import { OptionsService } from '../../../../shared/services/options.service';
-import { filter } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { monitorEventLoopDelay } from 'perf_hooks';
 import { ActivatedRoute } from '@angular/router';
+import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
+
 
 @Component({
   selector: 'app-absence-edit',
@@ -39,6 +42,7 @@ export class AbsenceEditComponent
     private absenceService: AbsenceService,
     private userService: UserService,
     private router: Router,
+    private accessService: AccessService,
     private route: ActivatedRoute
   ) {
     super();
@@ -62,28 +66,45 @@ export class AbsenceEditComponent
 
   // Initialisation des champs pour CommonFormComponent
   async initializeFields() {
-    this.userService.currentUser$
-      .pipe(filter((value) => value !== null))
-      .subscribe((user) => {
-        // Motif abs
+    this.userService.currentUser$.pipe(
+      filter(value => value !== null)
+    ).subscribe(async user =>  {
+
+      const hasAccess = await firstValueFrom(this.accessService.checkPermission(user.id, AccessEnum.creation_absence)).then((res) => { return res });
+      if (hasAccess) {
         // Options pour le champ select
-        const motifOptions = Object.values(Motif).map((motif) => ({
-          id: motif,
-          name: motif,
-        }));
-        this.fields.push({
-          name: 'abs-motif',
-          type: InputType.Select,
-          label: "Motif de l'absence",
-          required: true,
-          options: motifOptions,
-          default: this.absence.justification
-            ? motifOptions.find(
-                (option) => option.name === this.absence?.justification
-              )?.name
-            : Motif.MALADIE,
-          detectChanges: false,
-        });
+    const optionsStatus = Object.entries(Statut).map(([key, statut]) => ({
+      id: key,
+      name: statut,
+    }));
+    // Champ select Statut
+    const selected = optionsStatus.find(option => option.id === this.absence.status);
+    this.fields.push({
+        name: 'abs-statut',
+        type: InputType.Select,
+        label: 'Statut de l\'absence',
+        required: true,
+        options: optionsStatus,
+        default: selected?.id,
+        detectChanges: false
+      });
+    }
+    // Motif abs
+    // Options pour le champ select
+    const motifOptions = Object.values(Motif).map((motif) => ({
+      id: motif,
+      name: motif,
+    }));
+    this.fields.push({
+      name: 'abs-motif',
+      type: InputType.Select,
+      label: 'Motif de l\'absence',
+      required: true,
+      options: motifOptions,
+      default: this.absence.justification ? motifOptions.find(option => 
+        option.name === this.absence?.justification)?.name : Motif.MALADIE,
+      detectChanges: false
+    });
 
         // Champ justificatifs
         this.fields.push({
@@ -95,26 +116,9 @@ export class AbsenceEditComponent
           detectChanges: true,
         });
 
-        // Options pour le champ select
-        const optionsStatus = Object.entries(Statut).map(([key, statut]) => ({
-          id: key,
-          name: statut,
-        }));
-        // Champ select Statut
-        const selected = optionsStatus.find(
-          (option) => option.id === this.absence.status
-        );
-        this.fields.push({
-          name: 'abs-statut',
-          type: InputType.Select,
-          label: "Statut de l'absence",
-          required: true,
-          options: optionsStatus,
-          default: selected?.id,
-          detectChanges: false,
-        });
-        this.nbInputs = this.fields.length;
-      });
+    
+      this.nbInputs = this.fields.length
+    })
   }
 
   // Soumission du formulaire
