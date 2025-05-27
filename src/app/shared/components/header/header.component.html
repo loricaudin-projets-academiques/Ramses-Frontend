@@ -31,7 +31,7 @@
         </button>
       </div>
       <!-- TODO insérer un access Admin-->
-      @if (this.accessService.checkPermission(currentUser.id, AccessEnum.default)| async) {
+      @if (this.accessService.checkPermission(currentUser.id, AccessEnum.admin)| async) {
         <button class="text-black hover:text-gray-700" [routerLink]="['/admin']">
           <i class="fas fa-gear fa-lg hover:animate-spin"></i>
         </button>
@@ -49,52 +49,61 @@
     class="rounded-lg p-4 w-full hidden md:block"
   >
     <div class="flex justify-center gap-4">
-      <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-         [routerLink]="['/stages']">
-        Stages/Alternances
-      </a>
-      <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-         [routerLink]="['/planning', currentUser.id ]">
-        Planning
-      </a>
-      <!-- TODO insérer un access Elève-->
-      @if (this.accessService.checkPermission(currentUser.id, AccessEnum.default)| async) {
+      @if(this.accessService.checkPermission(currentUser.id, AccessEnum.stage_alternance)| async){
+        <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+          [routerLink]="['/stages']">
+          Stages/Alternances
+        </a>
+      }
+      @if(this.accessService.checkPermission(currentUser.id, AccessEnum.planning)| async){
+        <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+          [routerLink]="['/planning', currentUser.id ]">
+          Planning
+        </a>
+      }
+      @if (this.accessService.checkPermission(currentUser.id, AccessEnum.notes)| async) {
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
            [routerLink]="['/notes']">
           Notes
         </a>
+      }
+      @if(this.accessService.checkPermission(currentUser.id, AccessEnum.RGPD)| async){
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-           [routerLink]="['/rgpd']">
+          [routerLink]="['/rgpd']">
           RGPD
         </a>
+      }
+      @if (this.accessService.checkPermission(currentUser.id, AccessEnum.edt)| async) {
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-           [routerLink]="['/edt']">
+          [routerLink]="['/edt']">
           Emploi du temps
         </a>
+      }
+      @if (this.accessService.checkPermission(currentUser.id, AccessEnum.validate)| async) {
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-           [routerLink]="['/schedule/validated/professor', currentUser.id, 'all']">
+          [routerLink]="['/schedule/validated/professor', currentUser.id, 'all']">
           Validate
         </a>
       }
       <!-- TODO insérer un access Admin-->
-      @else if (this.accessService.checkPermission(currentUser.id, AccessEnum.default)| async) {
-        <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-           [routerLink]="['/planning']">
-          Planning
-        </a>
+      @if (this.accessService.checkPermission(currentUser.id, AccessEnum.validate_admin)| async) {
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
            [routerLink]="['/schedule/validate']">
           Validate Admin
         </a>
+      }
+      @if(this.accessService.checkPermission(currentUser.id, AccessEnum.ressource)| async){
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
            [routerLink]="['/ressource']">
           Ressource
         </a>
       }
-      <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
-         [routerLink]="['/absences']">
-        Absences
-      </a>
+      @if(this.accessService.checkPermission(currentUser.id, AccessEnum.absence) | async) {
+        <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
+           [routerLink]="['/absences']">
+          Absences
+        </a>
+      }
     </div>
   </div>
 
