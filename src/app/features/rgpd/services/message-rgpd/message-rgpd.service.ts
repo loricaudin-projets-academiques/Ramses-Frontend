@@ -31,7 +31,7 @@ export class MessageRgpdService extends BaseapiService {
       }).pipe(
         map((data: any) => {
           if (data.state) {
-            let nbOrder: number = 1;
+            let nbOrder = 1;
             data.value.forEach((message: any) => {
               this.messages.push({
                 id: message.id,
@@ -39,7 +39,8 @@ export class MessageRgpdService extends BaseapiService {
                 message: message.message,
                 sender: message.senderId,
                 receiver: message.receiverId,
-                createdAt: message.createdAt
+                createdAt: message.createdAt,
+                sendByWho: message.sendByWho
               });
               nbOrder++;
             });
@@ -90,7 +91,8 @@ export class MessageRgpdService extends BaseapiService {
       message: message.message,
       sender: message.senderId,
       receiver: message.receiverId,
-      createdAt: message.createdAt
+      createdAt: message.createdAt,
+      sendByWho: message.sendByWho
     });
   }
 
