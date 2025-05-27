@@ -25,7 +25,7 @@ export class ResourceListsComponent implements OnInit, OnDestroy {
 	constructor(
 		private groupService: GroupService,
 		private roomService: RoomService,
-		
+		private userService: UserService,
 		private dynamicScheduleService: DynamicScheduleService,
 		private currentScheduleService: CurrentScheduleService,
 	) {}
