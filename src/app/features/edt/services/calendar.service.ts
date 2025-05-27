@@ -14,6 +14,7 @@ export class CalendarService extends BaseapiService {
 
   // Appeler le backend pour récupérer les événements
   getCalendarEvents(user: { id: number; roleName: string }): Observable<any[]> {
+    //todo role
     return this.http.get<any[]>(`${this.baseUrl}/calendar/events`, {
       params: { id: user.id, role: user.roleName },
       headers: this.headers,

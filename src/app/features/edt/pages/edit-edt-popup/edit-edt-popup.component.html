@@ -28,11 +28,12 @@
       id="room"
       *ngIf="popupData.type != ticketType.DELETE && isRoomInfoVisible == true"
     >
-      <p>
-        Déplacer le cours au {{ start_new_lesson | date : "dd/MM/yyyy" }} de
-        {{ start_new_lesson | date : "HH:mm" }} à
-        {{ end_new_lesson | date : "HH:mm" }}
-      </p>
+<p>
+  Déplacer le cours au {{ start_new_lesson | minusHours:2 | date: "dd/MM/yyyy" }} de
+  {{ start_new_lesson | minusHours:2 | date: "HH:mm" }} à
+  {{ end_new_lesson | minusHours:2 | date: "HH:mm" }}
+</p>
+
       Type de salle :
       <select [(ngModel)]="popupData.room_type" (change)="onRoomTypeChange()">
         @for (roomType of classeTypes; track $index) {

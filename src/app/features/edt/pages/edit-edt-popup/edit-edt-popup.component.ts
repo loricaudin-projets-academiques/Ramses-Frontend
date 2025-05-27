@@ -16,14 +16,15 @@ import { Group } from 'app/features/groups/models/group';
 import { Lesson } from '../../models/lesson';
 import { LessonService } from '../../services/lesson.service';
 import { TicketsService } from '../../services/tickets.service';
+import { MinusHoursPipe } from './min-hours.pipe';
 
 @Component({
   selector: 'app-edit-edt-popup',
   standalone: true,
-  imports: [FormsModule, CommonModule, FullCalendarModule],
+  imports: [FormsModule, CommonModule, FullCalendarModule, MinusHoursPipe],
   templateUrl: './edit-edt-popup.component.html',
   styleUrl: './edit-edt-popup.component.css',
-  providers: [DatePipe],
+  providers: [DatePipe, ],
 })
 export class EditEdtPopupComponent implements OnInit {
   public ticketType = TicketType;
@@ -136,9 +137,6 @@ export class EditEdtPopupComponent implements OnInit {
   }
 
   ngOnInit() {
-    console.log(this.popupData);
-    console.log(this.popupData.room?.id);
-    console.log('aaaaaaaaaaaaa');
     this.room = this.popupData.room;
   }
 
@@ -156,7 +154,6 @@ export class EditEdtPopupComponent implements OnInit {
   }
 
   getDisponibility() {
-    console.log('TTTTTT', this.popupData);
     this.getRooms();
     // this.room = this.popupData.room
     this.startWeek.setDate(this.startWeek.getDate());
@@ -279,9 +276,7 @@ export class EditEdtPopupComponent implements OnInit {
   }
 
   addModifInDatabase() {
-    console.log('IIIIIIII', this.popupData);
     const old_id = +this.popupData.id;
-    console.log('OOOLLLLDD', old_id);
     if (this.new_lesson && this.new_lesson.roomId) {
       this.lessonService.postLesson(this.new_lesson).subscribe((lesson) => {
         const newTicket = {
@@ -292,7 +287,6 @@ export class EditEdtPopupComponent implements OnInit {
           old_lesson_id: old_id,
           new_lesson_id: lesson.id,
         };
-        console.log('ooooooooooooooooooooo', newTicket);
         this.ticketService.postTicket(newTicket).subscribe();
       });
       this.closePopup();
