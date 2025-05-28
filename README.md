@@ -1,39 +1,35 @@
-# Frontend RAMSES2
+# RAMSES 12 - Front-End
 
-## Branches
+Projet réalisé dans le cadre de la SAÉ S6.A.01 - Évolution d'une application
 
-- Main : Branche principale du projet.
-- Develop : Branche du projet mis en communs.
-- SA/dev : Branch du module Stages et Alternances.
-- Notes/dev : Branches du Module de notes.
-- EDT/dev : Branche du module des Emplois Du Temps.
-- Mails/dev : Branche du module de Mails.
-- Users/dev : Nranche  du module de gestion des utilisateurs.
-- Absences/dev : Branche du module d'Absences.
-- RE/dev : Branche du module Ressources Enseignants.
-## Fichiers de RA2
-- [Suivi des tâches](https://univlyon1fr-my.sharepoint.com/:x:/g/personal/samba-ndojh_ndiaye_365_univ-lyon1_fr/Ed8weQhiR7NGtUJUkjnjxGMB7MNOf1HtiTb2LI-uczBS7Q?rtime=0QfeCjJR3Ug)
-- [Présentation](readmefiles/Diapo%20Oral.pptx)
-- [Rapport](readmefiles/Dossier%20technique%20RAMSES%202%20(BUT3-RA2).pdf)
-### Groupes projet
-- Cyril D. (Chef Global et Mails)
-- Jason G. (Chef Global et SA)
-- Axel R. et Erwan C. (Chefs EDT)
-- Lucas, Mathis et Nahil (Membres EDT et RGPD)
-- Sami A. et Anis O. (Chef RE)
-- Enzo et Touhami (Membres RE)
-- Benjamin D. (Chef Mails)
-- Djibril F. (Membre Mails)
-- Emmanuel A. et Thimothée A. (Chefs Notes)
-- Emmanuel A. (Chef Users et Admin)
-- Clément C. et Victor V. (Membres Notes)
-- Evan B. (Chef SA)
-- Lina L. et Khanison (Membres SA)
+Projet initial réalisé par le BUT3 RA2, avancé par le BUT3 RA1 (2024-2025)
 
+## Équipe projet
 
-### Lead développeur global
-- Emmanuel ARDOIN
+| Étudiant               | Module / Poste                 | Éventuel pseudo        |
+| :---------------------:|:------------------------------:|:----------------------:|
+| Corentin ALBERT        | EDT                            |                        |
+| Loric AUDIN            | Users                          |                        |
+| Gatta BA               | Stages & Alternances           | byodd                  |
+| Thomas BIABIANY        | Stages & Alternances - Mailing | claquetteuuuh          |
+| Christopher BONDIER    | Notes                          | Nuggets                |
+| Lomé BORDES            | Absences                       |                        |
+| Yacine BOUANANI        | Notes                          |                        |
+| Mehdi BOURBON          | EDT - Mailing - Chef de projet |                        |
+| Astrid DÉLÉPINE        | EDT                            |                        |
+| David DOUANGMARATH     | Absences                       |                        |
+| Abd-El-Rahmen GHERIBI  | Mailing - Ressources           |                        |
+| Hugo MAYRAND           | Absences                       |                        |
+| Camille MORFIN         | Ressources                     |                        |
+| Baptiste ROUSSELOT     | RGPD                           | photo de profil tortue |
+| Eliott SAUVAGET        | Users                          | p2203596               |
+| Valentin SONNEY        | EDT                            |                        |
+| Rayan TAIL             | Stages & Alternances           | Nid77                  |
+| TEWELDE HABTAY Felmon  | Notes                          |                        |
+| Baptiste TRICOT        | Absences                       |                        |
 
+- Lomé + David ont fait tous leurs commits ensemble (problème de PC)
+- Loric + Eliott ont travaillé ensemble sur les rôles (deux commits environ)
 
 ## Sommaire
 1. [Applications conseillées](#applications-conseillées)
@@ -44,19 +40,21 @@
 6. [Commandes](#commandes)
 7. [Conseils et utilisation du projet](#conseils-et-utilisation-du-projet-pour-les-prochains-qui-reprendront-le-projet)
    <br>7.1. [Template de page](#1-template-de-pag)
-   <br>7.1. [Formulaire](#2-générateur-de-formulaire-pas-encore-optimal)
-   <br>7.1. [Table](#3-générateur-de-table)
+   <br>7.2. [Formulaire](#2-générateur-de-formulaire-pas-encore-optimal)
+   <br>7.3. [Table](#3-générateur-de-table)
 
 ## Applications conseillées
-<a name="app-cons"></a>
-- **IDE** : JetBrain (Intellij IDEA, WebStorm, ...) avec la licence étudiante (gratuite).
+
+- **IDE** : JetBrains (IntelliJ IDEA, WebStorm, ...) avec la licence étudiante (gratuite).
 - **Git** : Git Fork pour une visualisation graphique.
+- **Postman** : Pour faire des requêtes HTTP (GET, POST, ...)
 
 ## Prérequis
-<a name="prerequis"></a>
+
 - Git
 - Node version >= 18
 - Angular : `npm install -g @angular/cli`
+
 ## Clonage
 
 <a name="clonage"></a>
@@ -88,7 +86,7 @@ npm install
 ## Conseils et utilisation du projet pour les prochains qui reprendront le projet.
 <a name="conseils"></a>
 
-#### Si besoin demandez à Emmanuel Ardoin
+#### Si besoin demandez à la RA1
 
 ### 1. Template de page
 
