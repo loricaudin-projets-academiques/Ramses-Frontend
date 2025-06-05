@@ -4,5 +4,6 @@ export interface MessageRgpdModel {
     message: string,
     sender: string,
     receiver: number,
-    createdAt: Date
+    createdAt: Date,
+    sendByWho: string
 }
