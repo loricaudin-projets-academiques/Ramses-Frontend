@@ -54,7 +54,7 @@
           Stages/Alternances
         </a>
       }
-      @if(hasAccessPlanning | async){
+      @if(hasAccessPlanning){
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
           [routerLink]="['/planning', currentUser.id ]">
           Planning
@@ -66,13 +66,13 @@
           Notes
         </a>
       }
-      @if(hasAccessRGPD | async){
+      @if(hasAccessRGPD){
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
           [routerLink]="['/rgpd']">
           RGPD
         </a>
       }
-      @if (hasAccessEdt | async) {
+      @if (hasAccessEdt) {
         <a class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200"
           [routerLink]="['/edt']">
           Emploi du temps
