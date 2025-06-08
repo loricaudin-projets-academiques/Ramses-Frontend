@@ -1,0 +1,65 @@
+:host{
+    background-color: red;
+}
+.popupBackground{
+    background-color: black;
+    position: fixed;
+    top:0%;
+    opacity: 50%;
+    width:100vw;
+    height:100vh;
+}
+.popupAbsence {
+    height: 55%;
+    width: 55%;
+    /*min-width: 1100px;*/
+    background-color: white;
+    display: grid;
+    grid-template: 8vh auto 3vh / 100%;
+    padding: 1%;
+    padding-top: 3vh;
+    padding-bottom: 6vh;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 10px 10px 15px rgb(0, 0, 0, 0.25), -10px -10px 15px rgb(0, 0, 0, 0.25);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: 0.5s animationEnter ease-in;
+}
+
+.popupAbsence mat-dialog-content{
+    display:flex;
+    flex-direction: column;
+    gap:2vh;
+}
+
+.popupAbsence mat-dialog-actions{
+    display:flex;
+    justify-content: flex-end;
+    flex-direction: row;
+    gap:1vw;
+}
+
+.popupAbsence mat-dialog-actions button{
+    border-radius: 5px;
+    text-align: center;
+    padding: 8px;
+    color: white;
+}
+
+.popupAbsence mat-dialog-actions button#no{
+    background-color: white;
+    border: 1px black solid;
+    color:black
+}
+
+.popupAbsence mat-dialog-actions button#yes{
+    background-color: green;
+    border: 1px black solid;
+}
+
+.popupAbsence ul{
+    list-style: disc;
+}

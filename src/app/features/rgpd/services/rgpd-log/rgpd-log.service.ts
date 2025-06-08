@@ -13,7 +13,7 @@ export class RgpdLogService extends BaseapiService {
     super();
   }
 
-  public fetchAllRgpdLogByUser(userId: number): Observable<RgpdLogModel[]> {
+  public fetchAllRgpdLogByUser(userId: string): Observable<RgpdLogModel[]> {
     if (this.rgpdLogList.length <= 0) {
       return this.http.get<any[]>(`${this.baseUrl}/rgpd-log/${userId}`, {
         headers: this.headers
@@ -39,7 +39,7 @@ export class RgpdLogService extends BaseapiService {
     }
   }
 
-  public fetchRgpdLogToCancelOperationn(userId: number): Observable<RgpdLogModel[]> {
+  public fetchRgpdLogToCancelOperationn(userId: string): Observable<RgpdLogModel[]> {
     const rgpdLogCancelOperation: RgpdLogModel[] = [];
     return this.http.get<any[]>(`${this.baseUrl}/rgpd-log/to-cancel-operation/${userId}`, {
       headers: this.headers

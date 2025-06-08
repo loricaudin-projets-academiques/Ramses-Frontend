@@ -1,0 +1,19 @@
+<div class="flex mx-auto w-10/12 mt-5 gap-4">
+  <div class="calendar-container w-full">
+    <h2>Modification de l'emploi du temps</h2>
+    <full-calendar
+      #calendar
+      (datesSet)="onDateSet($event)"
+      [options]="calendarOptions"
+    ></full-calendar>
+  </div>
+
+  <div class="popup" *ngIf="isPopupVisible">
+    <div class="popup-content">
+      <app-edit-edt-popup
+        [popupData]="popupData"
+        (closepopupEmitter)="isPopupVisible = false"
+      ></app-edit-edt-popup>
+    </div>
+  </div>
+</div>

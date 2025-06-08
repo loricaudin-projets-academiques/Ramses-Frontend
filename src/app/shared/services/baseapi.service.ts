@@ -12,9 +12,10 @@ export class BaseapiService {
       this.baseUrl,
       'https://cas.univ-lyon1.fr',
       'http://localhost:4200',
+      'https://ramses-frontend.vercel.app/'
     ],
   });
+
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   constructor() {}
-
-
 }

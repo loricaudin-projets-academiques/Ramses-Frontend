@@ -1,62 +1,6 @@
-<app-background-animation></app-background-animation>
-<div class="container mx-auto p-4">
-  <div class="max-w-lg mx-auto bg-gray-50 p-4 m-4 rounded-lg shadow-lg">
-    <h1 class="text-2xl font-bold mb-6">Modification d'une absence</h1>
-    <form [formGroup]="absenceForm" (ngSubmit)="onSubmit()" class="space-y-4">
-      <!-- Champ Utilisateur (User ID) -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700">ID Utilisateur</label>
-        <input type="number" formControlName="userId" placeholder="ID de l'utilisateur"
-               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-      </div>
-      <!-- Champ Date Debut -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Date de début</label>
-        <input type="date" formControlName="dateDebut"
-               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-      </div>
-      <!-- Champ Date Fin -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Date de fin</label>
-        <input type="date" formControlName="dateFin"
-               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-      </div>
-      <!-- Champ Justification -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Justification</label>
-        <textarea formControlName="justification" rows="3" placeholder="Entrez le motif de l'absence"
-                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
-      </div>
-      <!-- Champ Statut -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Statut</label>
-        <select formControlName="status"
-                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-          <option value="PENDING">En attente</option>
-          <option value="JUSTIFIED">Justifiée</option>
-          <option value="UNJUSTIFIED">Non justifiée</option>
-        </select>
-      </div>
-      <!-- Champ Lien Justificatif -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Lien justificatif</label>
-        <input type="text" formControlName="justificationURL" placeholder="URL du justificatif"
-               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-      </div>
-      <!-- Affichage d'une éventuelle erreur -->
-      <div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-        {{ error }}
-      </div>
-      <!-- Boutons Annuler et Enregistrer -->
-      <div class="flex justify-end space-x-3 pt-4">
-        <button type="button" [routerLink]="['/absences']" class="px-4 py-2 text-gray-700 bg-gray-300 rounded hover:bg-gray-400">
-          Annuler
-        </button>
-        <button type="submit" [disabled]="absenceForm.invalid || loading"
-                class="px-4 py-2 text-white bg-blue-500 rounded hover:bg-blue-600 disabled:bg-blue-300">
-          {{ loading ? 'Mise à jour...' : 'Mettre à jour' }}
-        </button>
-      </div>
-    </form>
-  </div>
+<div class="form-container">
+  <h2 class="form-title">Modification d'une absence</h2>
+  @if (nbInputs != 0 && nbInputs == fields.length) {
+    <app-common-form entityName="abs" submitValue="Ajouter" (inputChanged)="onInputChange($event)" (pushResultToParent)="onSubmit($event)" [fields]="fields"></app-common-form>
+  }
 </div>

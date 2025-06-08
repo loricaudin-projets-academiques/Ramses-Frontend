@@ -1,0 +1,19 @@
+/* Custom styles for extension history component */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fix for percentage display when there are no requests */
+.text-sm:empty::before {
+  content: '0%';
+  color: #6b7280;
+}

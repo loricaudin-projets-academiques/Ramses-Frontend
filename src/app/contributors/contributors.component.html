@@ -1,0 +1,42 @@
+<section id="our-team" class=" inset-0 -z-10 h-full w-full bg-white bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] py-12">
+    <div class="container mx-auto px-4">
+        <h1 class="text-3xl font-bold text-center mb-8 text-primary">Contributeurs</h1>
+        <h2 class="text-3xl font-bold text-center mb-8 text-primary">RA1 03/2025 - 05/2025</h2>
+        <div 
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div *ngFor="let etu of contributors_RA1"
+              class="bg-gray-100 relative shadow-xl overflow-hidden hover:shadow-2xl group rounded-xl p-5 transition-all duration-500 transform">
+              <div class="flex items-center gap-4">
+                <img 
+                    [src]="etu.photo_url !== '' ? etu.photo_url : 'https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.2035572282.1717360495&semt=ais_hybrid&w=740'"
+                    class="w-32 group-hover:w-36 group-hover:h-36 h-32 object-center object-cover rounded-full transition-all duration-500 delay-500 transform" alt="photo de profil"
+                />
+                <div class="w-fit transition-all transform duration-500">
+                  <h1 class="text-gray-600 font-bold">
+                    {{ etu.prenom +" "+ etu.nom }}
+                  </h1>
+                  <p class="text-gray-400">{{ etu.role }}</p>
+                </div>
+              </div>
+            </div>            
+        </div>
+        <h2 class="text-3xl font-bold text-center mb-8 text-primary pt-20">RA2 09/2024 - 03/2025</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div *ngFor="let etu of contributors_RA2"
+              class="bg-gray-100 relative shadow-xl overflow-hidden hover:shadow-2xl group rounded-xl p-5 transition-all duration-500 transform">
+              <div class="flex items-center gap-4">
+                <img 
+                    [src]="etu.photo_url !== '' ? etu.photo_url : 'https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?ga=GA1.1.2035572282.1717360495&semt=ais_hybrid&w=740'"
+                    class="w-32 group-hover:w-36 group-hover:h-36 h-32 object-center object-cover rounded-full transition-all duration-500 delay-500 transform" alt="toto"
+                />
+                <div class="w-fit transition-all transform duration-500">
+                  <h1 class="text-gray-600 font-bold">
+                    {{ etu.prenom +" "+ etu.nom }}
+                  </h1>
+                  <p class="text-gray-400">{{ etu.role }}</p>
+                </div>
+              </div>
+            </div>            
+        </div>
+    </div>
+</section>

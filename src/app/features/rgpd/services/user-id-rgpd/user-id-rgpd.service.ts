@@ -10,15 +10,15 @@ export class UserIdRgpdService {
 
   constructor(private userService: UserService) { }
 
-  private userIdSubject: BehaviorSubject<number> = new BehaviorSubject<number>(-1);
-  private userId$: Observable<number> = this.userIdSubject.asObservable();
+  private userIdSubject: BehaviorSubject<string> = new BehaviorSubject<string>("");
+  private userId$: Observable<string> = this.userIdSubject.asObservable();
 
-  getUserId(): Observable<number> {
+  getUserId(): Observable<string> {
     return this.userId$;
   }
 
   setUserId(): void {
-    if (this.userIdSubject.getValue() <= 0) {
+    if (this.userIdSubject.getValue() === "") {
       this.userService.currentUser$.pipe(
         filter(user => user !== null)
       ).subscribe(user => {
@@ -29,7 +29,7 @@ export class UserIdRgpdService {
     }
   }
 
-  setUserIdWithOtherId(id: number): void {
+  setUserIdWithOtherId(id: string): void {
     this.userIdSubject.next(id);
   }
 

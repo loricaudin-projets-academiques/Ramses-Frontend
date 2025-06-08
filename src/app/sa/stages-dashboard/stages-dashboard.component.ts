@@ -1,18 +1,19 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { BackgroundAnimationComponent } from '@shared/background-animation/background-animation.component';
 import { User } from '../../features/users/models/user';
-import { Role } from '../../features/users/models/role';
+import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-stages-dashboard',
   standalone: true,
-  imports: [BackgroundAnimationComponent, RouterLink, RouterOutlet, CommonModule],
+  imports: [RouterLink, RouterOutlet, CommonModule],
   templateUrl: './stages-dashboard.component.html',
-  styleUrls: ['./stages-dashboard.component.css']
+  styleUrls: ['./stages-dashboard.component.css'],
 })
 export class StagesDashboardComponent {
+  AccessEnum = AccessEnum;
   @Input() currentUser: User | null = null;
-  protected readonly Role = Role;
+  constructor(public accessService: AccessService) {}
 }

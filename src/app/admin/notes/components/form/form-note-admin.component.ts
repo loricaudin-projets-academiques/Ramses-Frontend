@@ -9,6 +9,7 @@ import {Option} from "../../../../shared/components/common-form/models/option";
 import {Role} from "../../../../features/users/models/role";
 import {NoteAdminService} from "../../services/note-admin.service";
 import {NoteService} from "../../../../features/notes/services/note.service";
+import { RoleService } from 'app/features/users/services/roles.service';
 
 @Component({
   selector: 'app-form-note-admin',
@@ -24,19 +25,23 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
   optionsTeachers: Option[] = []
   optionsSubject: Option[] = []
   @Input() note?:Note;
+  teacherRole: Role | undefined;
+
   constructor(
     private optionsService: OptionsService,
     private notesAdminService: NoteAdminService,
-    private noteService: NoteService
+    private noteService: NoteService,
+    private roleService: RoleService
   ) {
     super();
   }
+
   onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
     this.noteService.onInputChange(event.form, event.input, this.fields, this.optionsSubject);
   }
   async createFields() {
     this.optionsGroup = await this.optionsService.getGroupOptions();
-    this.optionsTeachers = await this.optionsService.getUserOptions(Role.TEACHER)
+    this.optionsTeachers = await this.optionsService.getUserOptions();
     this.optionsSubject = await this.optionsService.getResourceApogeeOptions();
     let resourceIds;
     if (this.note) {
@@ -150,6 +155,8 @@ export class FormNoteAdminComponent extends AbstractFormComponent implements OnI
 
   }
   async ngOnInit() {
+    this.teacherRole = await this.roleService.getRoleByName("Professeur").toPromise()
+
     if (this.note) {
       this.submitValue = 'Modifier';
     }

@@ -1,9 +1,11 @@
-import {ApplicationConfig, importProvidersFrom, provideZoneChangeDetection} from '@angular/core';
+import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
-import {HttpInterceptorFn, provideHttpClient, withInterceptors} from "@angular/common/http";
+import { HttpInterceptorFn, provideHttpClient, withInterceptors } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeng/themes/aura';
 
 const withCredentialsInterceptor: HttpInterceptorFn = (req, next) => {
   const credentialsReq = req.clone({
@@ -19,6 +21,16 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([withCredentialsInterceptor])
     ),
-    importProvidersFrom(FormsModule, ReactiveFormsModule)
+    importProvidersFrom(FormsModule, ReactiveFormsModule),
+    provideAnimationsAsync(),
+    providePrimeNG({
+      theme: {
+        preset: Aura,
+        options: {
+        darkModeSelector: ''
+      }
+      },
+      
+    })
   ]
 };

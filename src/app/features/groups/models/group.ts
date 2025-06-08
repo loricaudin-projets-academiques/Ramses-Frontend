@@ -11,4 +11,5 @@ export interface Group {
   students?: User[]
   notes?: Note[]
   resourceModules?: ResourceApogee[]
+  notesDeadline?: string
 }

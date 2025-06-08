@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, map, Observable, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, first, firstValueFrom, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { AuthService } from '../../../core/services/auth.service';
 import { BaseapiService } from '../../../shared/services/baseapi.service';
 import { User } from '../models/user';
+import { Role } from '../models/role';
+import { RoleService } from './roles.service';
 
 @Injectable({
   providedIn: 'root',
@@ -10,11 +12,13 @@ import { User } from '../models/user';
 export class UserService extends BaseapiService {
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   currentUser$ = this.currentUserSubject.asObservable();
-  constructor() {
+  constructor(
+    private readonly roleService: RoleService,
+  ) {
     super();
   }
   private userUrl = this.baseUrl + '/user';
-  getCurrentUser() {
+  getCurrentUser(): User | null {
     return this.currentUserSubject.value;
   }
 
@@ -41,14 +45,14 @@ export class UserService extends BaseapiService {
       });
   }
 
-  getOrCreateUser(user: any): Observable<User> {
-    return this.http.post<User>(`${this.userUrl}/getorcreate`, user, {
-      headers: this.headers,
+  getConnectedUser(user: {casId: string}): Observable<User> {
+    return this.http.post<User>(`${this.userUrl}/get-connected-user`, user, {
+      headers: this.headers
     });
   }
 
   updateUserProfileDescription(
-    id: number,
+    id: string,
     description: string
   ): Observable<User> {
     return this.http.put<User>(`${this.userUrl}/${id}`, {
@@ -56,9 +60,16 @@ export class UserService extends BaseapiService {
     });
   }
 
-  getUsersByRole(role: string): Observable<User[]> {
-    
-    return this.http.get<User[]>(`${this.userUrl}/${role}`);
+  getUsersByRole(roleName: string): Observable<User[]> {
+    return this.roleService.getRoleByName(roleName).pipe(
+      switchMap(res => this.http.get<User[]>(`${this.userUrl}/role/${res.id}`)),
+      catchError(err => {
+        // Gère l'erreur et retourne un observable vide
+        console.error(err);
+        return of([]);
+      })
+    );
   }
+
 }
 

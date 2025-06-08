@@ -1,0 +1,100 @@
+<div class="p-8 max-w-4xl mx-auto bg-white rounded-2xl shadow-lg space-y-8">
+  <div class="text-center space-y-2">
+    <h1 class="text-3xl font-bold text-gray-800">
+      <i class="fas fa-file-pdf text-blue-600 mr-2"></i>Génération des fiches de poursuite d'études
+    </h1>
+    <p class="text-gray-600 text-sm">
+      Importez un fichier <strong>Excel ou CSV</strong> issu d’Apogée pour générer automatiquement
+      les fiches de poursuite d’études de vos étudiants.
+    </p>
+  </div>
+
+  <div class="bg-blue-50 p-4 rounded-xl">
+    <h2 class="text-lg font-semibold text-blue-800 mb-3 text-center">Comment ça marche ?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white p-3 rounded-lg shadow-sm flex flex-col items-center text-center">
+        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-lg mb-2">1</div>
+        <h3 class="font-medium text-gray-800 mb-1">Préparez votre fichier</h3>
+        <p class="text-gray-600 text-xs">Assurez-vous que votre fichier Excel contient toutes les données nécessaires d'Apogée.</p>
+      </div>
+      <div class="bg-white p-3 rounded-lg shadow-sm flex flex-col items-center text-center">
+        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-lg mb-2">2</div>
+        <h3 class="font-medium text-gray-800 mb-1">Importez le fichier</h3>
+        <p class="text-gray-600 text-xs">Cliquez sur la zone de dépôt ci-dessous pour sélectionner votre fichier Excel ou CSV.</p>
+      </div>
+      <div class="bg-white p-3 rounded-lg shadow-sm flex flex-col items-center text-center">
+        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-lg mb-2">3</div>
+        <h3 class="font-medium text-gray-800 mb-1">Téléchargez ou envoyez</h3>
+        <p class="text-gray-600 text-xs">Cliquez sur "Générer les rapports" pour télécharger un fichier ZIP ou utilisez "Envoyer par email" si vous préférez.</p>
+      </div>
+    </div>
+  </div>
+
+  <label
+    for="file-upload"
+    class="flex flex-col items-center justify-center border-2 border-dashed border-blue-300 rounded-xl p-6 cursor-pointer hover:bg-blue-50 transition-colors duration-200 bg-blue-50"
+  >
+    <div class="text-blue-500 mb-3">
+      <i class="fas fa-file-excel text-4xl"></i>
+    </div>
+    <input
+      id="file-upload"
+      type="file"
+      accept=".csv, .xls, .xlsx"
+      (change)="onFileSelected($event)"
+      hidden
+    />
+    <span class="text-blue-700 font-medium mb-2">
+      {{ selectedFileName || 'Cliquez ici pour sélectionner un fichier' }}
+    </span>
+    <span class="text-gray-500 text-xs">
+      Formats acceptés: .xls, .xlsx, .csv
+    </span>
+  </label>
+
+  @if (errorMessage) {
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg flex items-center">
+      <i class="fas fa-exclamation-circle mr-2"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+  }
+
+  @if (successMessage) {
+    <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg flex items-center">
+      <i class="fas fa-check-circle mr-2"></i>
+      <span>{{ successMessage }}</span>
+    </div>
+  }
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <button
+      class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl shadow hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+      [disabled]="isButtonDisabled || isGenerating"
+      (click)="generateReport()"
+    >
+      @if (isGenerating) {
+        <div class="flex items-center justify-center">
+          <div class="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white mr-3"></div>
+          <span>Génération en cours...</span>
+        </div>
+      } @else {
+        <i class="fas fa-download mr-2"></i> Télécharger les rapports
+      }
+    </button>
+
+    <button
+      class="w-full bg-green-600 text-white font-semibold py-3 rounded-xl shadow hover:bg-green-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+      [disabled]="isButtonDisabled || isGenerating"
+      (click)="sendReportsByEmail()"
+    >
+      @if (isGenerating) {
+        <div class="flex items-center justify-center">
+          <div class="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white mr-3"></div>
+          <span>Envoi en cours...</span>
+        </div>
+      } @else {
+        <i class="fas fa-envelope mr-2"></i> Envoyer par email
+      }
+    </button>
+  </div>
+</div>

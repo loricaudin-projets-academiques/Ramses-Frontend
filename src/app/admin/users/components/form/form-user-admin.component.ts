@@ -1,109 +1,110 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {User} from "../../../../features/users/models/user";
-import {InputType} from "../../../../shared/components/common-form/models/TypeInput";
-import {Role} from "../../../../features/users/models/role";
-import {OptionsService} from "../../../../shared/services/options.service";
-import {Option} from "../../../../shared/components/common-form/models/option";
-import {FormGroup} from "@angular/forms";
-import {UserAdminService} from "../../services/user-admin.service";
-import {CommonFormComponent} from "../../../../shared/components/common-form/common-form.component";
-import {AbstractFormComponent} from "../../../../shared/components/common-form/AbstractFormComponent";
+import { Component, Input, OnInit } from '@angular/core';
+import { User } from '../../../../features/users/models/user';
+import { InputType } from '../../../../shared/components/common-form/models/TypeInput';
+import { OptionsService } from '../../../../shared/services/options.service';
+import { Option } from '../../../../shared/components/common-form/models/option';
+import { FormGroup } from '@angular/forms';
+import { UserAdminService } from '../../services/user-admin.service';
+import { CommonFormComponent } from '../../../../shared/components/common-form/common-form.component';
+import { AbstractFormComponent } from '../../../../shared/components/common-form/AbstractFormComponent';
+import { AccessService } from 'app/features/users/services/access.service';
+import { AccessEnum } from 'app/features/users/models/access.enum';
 
 @Component({
   selector: 'app-form-user-admin',
   standalone: true,
-  imports: [
-    CommonFormComponent
-  ],
+  imports: [CommonFormComponent],
   templateUrl: './form-user-admin.component.html',
-  styleUrl: './form-user-admin.component.css'
+  styleUrl: './form-user-admin.component.css',
 })
-export class FormUserAdminComponent extends AbstractFormComponent implements OnInit {
+export class FormUserAdminComponent
+  extends AbstractFormComponent
+  implements OnInit
+{
   optionsRole: Option[] = [];
   optionsGroup: Option[] = [];
   optionsSecondRole: Option[] = [];
-  @Input() user?:User;
+  @Input() user?: User;
   constructor(
     private optionsService: OptionsService,
     private userAdminService: UserAdminService,
+    private accessService: AccessService
   ) {
     super();
   }
 
-  onInputChange(event: { form: FormGroup, input: HTMLInputElement }) {
-    this.userAdminService.onInputChange(event.form, event.input, this.fields, this.optionsSecondRole);
+  onInputChange(event: { form: FormGroup; input: HTMLInputElement }) {
+    this.userAdminService.onInputChange(event.form, event.input, this.fields);
   }
 
   async createFields() {
-    this.optionsRole = this.optionsService.getRoleOptions();
+    let hasAccessHavingGroup = false;
+    if (this.user) {
+      this.accessService
+        .checkPermission(this.user.id, AccessEnum.default)
+        .subscribe((hasAccess) => {
+          hasAccessHavingGroup = hasAccess;
+        });
+    }
+    this.optionsRole = await this.optionsService.getRoleOptions();
     this.optionsGroup = await this.optionsService.getGroupOptions();
-    this.optionsSecondRole = await this.optionsService.getSecondRoleOptions();
-    const tmpSecondRole = this.user ? this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(<string>this.user?.role.toLowerCase())) : this.optionsSecondRole.filter(value => value.name.toLowerCase().includes(Role.STUDENT.toLowerCase()))
     this.fields = [
       {
-        name: "user-casId",
+        name: 'user-casId',
         type: InputType.Text,
-        label: "Identifiant Universitaire",
+        label: 'Identifiant Universitaire',
         required: true,
         default: this.user ? this.user.casId : '',
         detectChanges: false,
       },
       {
-        name: "user-lastName",
+        name: 'user-lastName',
         type: InputType.Text,
-        label: "Nom de famille",
+        label: 'Nom de famille',
         required: true,
         default: this.user ? this.user.lastName : '',
         detectChanges: false,
       },
       {
-        name: "user-firstName",
+        name: 'user-firstName',
         type: InputType.Text,
-        label: "Prénom",
+        label: 'Prénom',
         required: true,
         default: this.user ? this.user.firstName : '',
         detectChanges: false,
       },
       {
-        name: "user-email",
+        name: 'user-email',
         type: InputType.Text,
-        label: "E-Mail",
+        label: 'E-Mail',
         required: true,
         default: this.user ? this.user.email : '',
         detectChanges: false,
       },
       {
-        name: "user-role",
+        name: 'user-role',
         type: InputType.Select,
-        label: "Role",
+        label: 'Role',
         required: true,
-        default: this.user ? this.user.role : Role.STUDENT,
+        default: this.user ? this.user.role : [],
         options: this.optionsRole,
         detectChanges: true,
       },
       {
-        name: "user-secondRoleId",
+        name: 'user-groupId',
         type: InputType.Select,
-        label: "Deuxième rôle",
-        required: false,
-        default: this.user ? this.user.secondRole?.id : '',
-        options: tmpSecondRole,
-        detectChanges: false,
-      },
-      {
-        name: "user-groupId",
-        type: InputType.Select,
-        label: "Groupe",
+        label: 'Groupe',
         required: false,
         default: this.user ? this.user.group?.id : '',
         options: this.optionsGroup,
         detectChanges: false,
-        hide: this.user ? this.user.role != Role.STUDENT : false,
+
+        hide: hasAccessHavingGroup,
       },
       {
         name: 'user-dateBorn',
         type: InputType.Date,
-        label: "Date de naissance",
+        label: 'Date de naissance',
         required: false,
         default: this.user ? this.user.dateBorn : null,
         detectChanges: false,
@@ -111,57 +112,66 @@ export class FormUserAdminComponent extends AbstractFormComponent implements OnI
       {
         name: 'user-resourceCode',
         type: InputType.Number,
-        label: "Code ressource (EDT)",
+        label: 'Code ressource (EDT)',
         required: false,
         default: this.user ? this.user.resourceCode : '',
         detectChanges: false,
-      }
+      },
     ];
-    this.nbInputs = this.fields.length
+    this.nbInputs = this.fields.length;
   }
   async resetFields(form: FormGroup) {
-    const {roleOptions, secondRoleOptions, groupOptions} = await this.userAdminService.resetInputs(form, this.fields);
-    this.optionsRole = roleOptions;
-    this.optionsSecondRole = secondRoleOptions;
+    const { groupOptions } = await this.userAdminService.resetInputs(
+      form,
+      this.fields
+    );
     this.optionsGroup = groupOptions;
   }
 
   onSubmit(form: FormGroup) {
     if (form.valid) {
-      this.errorMessage.emit(undefined)
+      this.errorMessage.emit(undefined);
       this.successMessage.emit(undefined);
       this.changeLoading.emit(true);
-      const cleanedValues = Object.entries(form.value).reduce((acc, [key, value]) => {
-        const newKey = key.replace(/^user-/, '');
-        acc[newKey] = value;
-        return acc;
-      }, {} as Record<string, any>);
-      let observable ;
+      const cleanedValues = Object.entries(form.value).reduce(
+        (acc, [key, value]) => {
+          const newKey = key.replace(/^user-/, '');
+          acc[newKey] = value;
+          return acc;
+        },
+        {} as Record<any, any>
+      );
+      let observable;
       if (this.type == 'create') {
-        observable = this.userAdminService.createUser(cleanedValues)
+        observable = this.userAdminService.createUser(cleanedValues);
       } else if (this.type == 'update' && this.user) {
-        observable = this.userAdminService.updateUserById(this.user.id, cleanedValues)
+        observable = this.userAdminService.updateUserById(
+          this.user.id,
+          cleanedValues
+        );
       }
       if (observable) {
         observable.subscribe({
-          next: async user => {
-            this.errorMessage.emit(undefined)
-            this.successMessage.emit(`Utilisateur ${user.firstName} ${user.lastName} (${user.id}) ${this.type == 'create' ? 'crée' : 'modifié'} avec succes.`);
+          next: async (user) => {
+            this.errorMessage.emit(undefined);
+            this.successMessage.emit(
+              `Utilisateur ${user.firstName} ${user.lastName} (${user.id}) ${
+                this.type == 'create' ? 'crée' : 'modifié'
+              } avec succes.`
+            );
             this.changeLoading.emit(false);
-            this.updated.emit(user)
+            this.updated.emit(user);
             await this.resetFields(form);
-
           },
-          error: error => {
-            this.errorMessage.emit(error.error.message)
+          error: (error) => {
+            this.errorMessage.emit(error.error.message);
             this.changeLoading.emit(false);
-          }
+          },
         });
       }
     } else {
-      this.errorMessage.emit('Formulaire invalide')
+      this.errorMessage.emit('Formulaire invalide');
     }
-
   }
   async ngOnInit() {
     if (this.user) {

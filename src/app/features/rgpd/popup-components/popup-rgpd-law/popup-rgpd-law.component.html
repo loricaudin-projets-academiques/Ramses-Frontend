@@ -1,7 +1,7 @@
 <div class="containerPopup">
 
     <div class="containerCenter" [ngClass]="{'title' : true, 'headerColor' : true}">
-        <p>Vos droits selon selon le règlement Général sur la Protection des Données (RGPD)</p>
+        <p>Vos droits : Le règlement Général sur la Protection des Données (RGPD)</p>
     </div>
 
     <div class="containerTextRgpd">
@@ -157,8 +157,18 @@
     <div class="containerCenter" [ngClass]="{'borderButton' : true}">
         <app-rgpd-button [name]="'Retour'" [color]="false" (click)="onClickBack()"></app-rgpd-button>
         <div class="containerButton">
-            <app-rgpd-button [name]="'<< Précédent'" [color]="true" (click)="onClickBefore()"></app-rgpd-button>
-            <app-rgpd-button [name]="'Suivant >>'" [color]="true" (click)="onClickNext()"></app-rgpd-button>
+                       <app-rgpd-button 
+                [name]="'<< Précédent'" 
+                [color]="true" 
+                (click)="onClickBefore()"                 
+                [disabled]="numPagination === 1">
+            </app-rgpd-button>
+            <app-rgpd-button 
+                [name]="'Suivant >>'" 
+                [color]="true"
+                [disabled]="numPagination === tabPagination.length"
+                (click)="onClickNext()">
+            </app-rgpd-button>
         </div>
     </div>
 </div>

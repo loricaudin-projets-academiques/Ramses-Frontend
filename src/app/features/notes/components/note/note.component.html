@@ -1,118 +1,224 @@
 @if (note && editing) {
-  <form [formGroup]="noteEditFormGroup" (ngSubmit)="onSubmit()">
-    <div class="max-w-3xl mx-auto bg-yellow-50 border border-yellow-200 shadow-md rounded-lg overflow-hidden p-6 m-6">
-      <h2 class="text-2xl font-semibold text-gray-800">
-        <!-- Note Title -->
-        Note pour le sujet :
-        <input class="text-yellow-600" type="text" formControlName="subject" id="noteEdit-Title">
-      </h2>
+  <form [formGroup]="noteEditFormGroup" (ngSubmit)="onSubmit()" class="animate-fadeIn">
+    <div class="max-w-3xl mx-auto bg-white border border-gray-200 shadow-lg rounded-xl overflow-hidden p-8 m-6 transition-all duration-300 hover:shadow-xl note-card">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+          <i class="fas fa-edit mr-3 text-blue-500"></i>
+          Modifier la note
+        </h2>
+      </div>
 
-      <div class="mt-4">
-        <p class="text-gray-700">
-          <span class="font-semibold">Date du test :</span>
-          <input type="date" formControlName="dateStart" id="noteEdit-DateStart">
-        </p>
-        <p class="text-gray-700">
-          <span class="font-semibold">Date de dépôt :</span>
-          <input type="date" formControlName="dateDepot" id="noteEdit-DateDepot">
-        </p>
+      <div class="space-y-6">
+        <div class="form-group">
+          <label for="noteEdit-Title" class="block text-sm font-medium text-gray-700 mb-1">Sujet</label>
+          <input
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100 text-gray-700"
+            type="text"
+            formControlName="subject"
+            id="noteEdit-Title"
+            readonly
+            placeholder="Entrez le sujet">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="form-group">
+            <label for="noteEdit-DateStart" class="block text-sm font-medium text-gray-700 mb-1">Date du test</label>
+            <input
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              [ngClass]="{'border-red-500': testDateDeadlineError}"
+              type="date"
+              formControlName="dateStart"
+              id="noteEdit-DateStart"
+              (change)="onDateChange()">
+            @if (testDateDeadlineError) {
+              <p class="mt-1 text-sm text-red-600">La date du test ne peut pas être après la date limite de rendu des notes</p>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="noteEdit-DateDepot" class="block text-sm font-medium text-gray-700 mb-1">Date de dépôt</label>
+            <div class="flex items-center space-x-2">
+              <input
+                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg bg-gray-100 text-gray-700"
+                type="date"
+                formControlName="dateDepot"
+                id="noteEdit-DateDepot"
+                readonly
+                >
+              <a
+                *ngIf="isTeacherOrAdmin"
+                [routerLink]="['/notes', note.id, 'extension-request']"
+                class="inline-flex items-center px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors duration-300"
+              >
+                <i class="fas fa-calendar-plus mr-1"></i>
+                Demander une extension
+              </a>
+            </div>
+          </div>
+        </div>
 
         @if (details) {
-          <div class="mt-4 bg-yellow-100 border-l-4 border-yellow-300 p-3 rounded">
-            <p class="text-gray-700">
-              <span class="font-medium">Description :</span>
-              <input type="text" class="w-full sm:w-auto flex-grow border border-gray-300 rounded p-2" formControlName="description" id="noteEdit-Description" size="50">
-            </p>
+          <div class="form-group">
+            <label for="noteEdit-Description" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <textarea
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              formControlName="description"
+              id="noteEdit-Description"
+              rows="3"
+              placeholder="Ajoutez une description (optionnel)"></textarea>
           </div>
         }
 
-
-        <div class="mt-4">
-          <p class="text-gray-700">
-            <span class="font-semibold">Statut de la remise :</span>
-            <input type="checkbox" name="" id="" formControlName="estDepose" [checked]="note.isDeposited" (change)="flipDepositCheck()">
-            @if (!note.isDeposited) {
-              <span class="text-red-500 font-bold">Non déposé</span>
-            } @else {
-              <span class="text-green-500 font-bold">Dépôt effectué</span>
-            }
-          </p>
+        <div class="form-group">
+          <div class="flex items-center">
+            <input
+              type="checkbox"
+              id="estDepose"
+              formControlName="estDepose"
+              [checked]="note.isDeposited"
+              (change)="flipDepositCheck()"
+              class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+            <label for="estDepose" class="ml-2 block text-sm font-medium text-gray-700">
+              Marquer comme déposé
+            </label>
+          </div>
+          <div class="mt-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium"
+                  [ngClass]="note.isDeposited ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'">
+              <span class="mr-1.5 flex-shrink-0 w-2 h-2 rounded-full"
+                    [ngClass]="note.isDeposited ? 'bg-green-500' : 'bg-red-500'"></span>
+              {{ note.isDeposited ? 'Déposé' : 'Non déposé' }}
+            </span>
+          </div>
         </div>
 
-
-        <div class="mt-6 flex items-center gap-4">
-          @if (note.linkTomuss) {
-            <a [href]="note.linkTomuss" class="text-yellow-600 hover:text-yellow-800 underline" target="_blank">Voir sur Tomuss</a>
-          }
-        </div>
+        @if (note.linkTomuss) {
+          <div class="form-group">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Lien Tomuss</label>
+            <a [href]="note.linkTomuss"
+               class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors"
+               target="_blank">
+              <i class="fas fa-external-link-alt mr-2"></i>
+              Voir sur Tomuss
+            </a>
+          </div>
+        }
       </div>
 
-        <button id="submit-note" type="submit" class="px-6 py-3 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold rounded-lg shadow transition-all duration-200">
-          Modifier
+      <div class="mt-8 flex justify-end space-x-4">
+        <button type="button"
+                (click)="toggleEditing()"
+                class="inline-flex items-center px-6 py-3 bg-gray-500 hover:bg-gray-600 text-white font-medium rounded-lg shadow transition-all duration-200">
+          <i class="fas fa-times mr-2"></i>
+          Annuler
         </button>
-
+        <button id="submit-note"
+                type="submit"
+                class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow transition-all duration-200">
+          <i class="fas fa-save mr-2"></i>
+          Enregistrer les modifications
+        </button>
+      </div>
     </div>
   </form>
 }
 
-
-<!--===========================================-->
-<!--===== NORMAL =====-->
-<!--===========================================-->
-
-
 @if (note && !editing) {
-  <div class="max-w-3xl mx-auto bg-yellow-50 border border-yellow-200 shadow-md rounded-lg overflow-hidden p-6 m-6">
-    <a [routerLink]="['/note', note.id, 'edit']">
-      <span >Modifier <i class="fas fa-edit"></i></span>
-    </a>
-    <h2 class="text-2xl font-semibold text-gray-800">
-      Note pour le sujet : <span class="text-yellow-600">{{ note.subject }}</span>
-    </h2>
+  <div class="max-w-3xl mx-auto bg-white border border-gray-200 shadow-lg rounded-xl overflow-hidden p-8 m-6 transition-all duration-300 hover:shadow-xl animate-fadeIn note-card">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">
+        <i class="fas fa-book-open mr-3 text-blue-500"></i>
+        {{ note.subject.label }}
+      </h2>
 
-    <div class="mt-4">
-      <p class="text-gray-700">
-        <span class="font-semibold">Date du test :</span> {{ note.testDateTime | date }}
-      </p>
-      <p class="text-gray-700">
-        <span class="font-semibold">Date de dépôt :</span> {{ note.depositDateTime | date }}
-      </p>
+      <button (click)="toggleEditing()"
+              class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow transition-colors duration-200">
+        <i class="fas fa-edit mr-2"></i>
+        Modifier
+      </button>
+    </div>
 
-      @if (details) {
-        <div class="mt-4 bg-yellow-100 border-l-4 border-yellow-300 p-3 rounded">
-          <p class="text-gray-700">
-            <span class="font-medium">Description :</span> {{ note.description || 'Aucune description' }}
-          </p>
+    <div class="bg-gray-50 rounded-xl p-6 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-full bg-blue-100 text-blue-500">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-500">Date du test</p>
+            <p class="text-base font-semibold text-gray-900">{{ note.testDateTime | date:'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-full bg-blue-100 text-blue-500">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Date de dépôt</p>
+              <p class="text-base font-semibold text-gray-900">{{ note.depositDateTime | date:'dd/MM/yyyy' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      @if (details && note.description) {
+        <div class="border-t border-gray-200 pt-4 mt-4">
+          <div class="flex items-start">
+            <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-full bg-blue-100 text-blue-500">
+              <i class="fas fa-align-left"></i>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-500">Description</p>
+              <p class="text-base text-gray-700 mt-1">{{ note.description || 'Aucune description' }}</p>
+            </div>
+          </div>
         </div>
       }
 
-      <div class="mt-4">
-        <p class="text-gray-700">
-          <span class="font-semibold">Statut de la remise :</span>
-          @if (!note.isDeposited) {
-            <span class="text-red-500 font-bold">Non déposé</span>
-          } @else {
-            <span class="text-green-500 font-bold">Dépôt effectué</span>
-          }
-        </p>
+      <div class="border-t border-gray-200 pt-4 mt-4">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-full status-indicator"
+               [ngClass]="note.isDeposited ? 'bg-green-100 text-green-500' : 'bg-red-100 text-red-500'">
+            <i [class]="note.isDeposited ? 'fas fa-check' : 'fas fa-times'"></i>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-500">Statut de la remise</p>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium mt-1"
+                  [ngClass]="note.isDeposited ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'">
+              <span class="mr-1.5 flex-shrink-0 w-2 h-2 rounded-full"
+                    [ngClass]="note.isDeposited ? 'bg-green-500' : 'bg-red-500'"></span>
+              {{ note.isDeposited ? 'Déposé' : 'Non déposé' }}
+            </span>
+          </div>
+        </div>
       </div>
 
-      <div class="mt-4">
-        <p class="text-gray-700">
-          <span class="font-semibold">Professeur assigné :</span>
-          <span class="text-gray-800">{{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }}</span>
-        </p>
-      </div>
-
-      <div class="mt-6 flex items-center gap-4">
-        @if (note.linkTomuss) {
-          <a [href]="note.linkTomuss"
-             class="text-yellow-600 hover:text-yellow-800 underline"
-             target="_blank">
-            Voir sur Tomuss
-          </a>
-        }
+      <div class="border-t border-gray-200 pt-4 mt-4">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-full bg-blue-100 text-blue-500">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-500">Professeur assigné</p>
+            <p class="text-base font-semibold text-gray-900">
+              {{ note.assignedTeacher.firstName | titlecase }} {{ note.assignedTeacher.lastName | titlecase }}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
+
+    @if (note.linkTomuss) {
+      <div class="flex justify-end">
+        <a [href]="note.linkTomuss"
+           class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors"
+           target="_blank">
+          <i class="fas fa-external-link-alt mr-2"></i>
+          Voir sur Tomuss
+        </a>
+      </div>
+    }
   </div>
 }

@@ -1,0 +1,35 @@
+<div class="containerD">
+    @if(isAdmin() || isProf() ){
+
+    <div class="menu">
+        @if(isProf() || isDeleg()){
+
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/edit-edt']">Modification EDT</a>
+        </div>
+        }
+        @if(isDeleg()){
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/available-teacher']">Vos disponibilité</a>
+        </div>
+        }
+        @if(isAdmin()){
+        <div class="title">
+
+            <h2>Admin</h2>
+        </div>
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/stats']">Statistiques</a>
+        </div>
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/tickets']">Gestion des tickets</a>
+        </div>
+        <div class="content" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a [routerLink]="['/edt/admin-availability']">Gestion disponibilité </a>
+        </div>
+        }
+    </div>
+    }
+
+    <router-outlet></router-outlet>
+</div>

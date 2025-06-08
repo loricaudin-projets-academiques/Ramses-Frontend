@@ -1,0 +1,65 @@
+<tr>
+    @if (hasAdminAccess) {
+        <td><input type="checkbox" name="selectCheckABS" (click)="onChecked()" class="text-align-center"></td>
+    }
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.user?.firstName }} {{ absence.user?.lastName }}
+    </td>
+    @if (hasAdminAccess) {
+        <td class="px-6 py-4 whitespace-nowrap">
+            {{ absence.user?.group?.name }}
+        </td>
+    }
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.dateDebut | date: 'dd/MM/yyyy' }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.dateFin | date: 'dd/MM/yyyy' }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ absence.justification }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        {{ getStatutLabel(absence.status) }}
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        @if (absence.justificationURL === null) {
+            <p>Aucun justificatif</p>
+        } @else {
+        <a [href]="fileUrl" target="_blank" class="text-blue-500 hover:underline">
+            Visualiser le justificatif
+        </a>
+        }
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+        @if(!hasAdminAccess) {
+            <button 
+                [routerLink]="['/absences/edit', absence.id]"
+                class="text-blue-600 hover:text-blue-900">
+                Éditer
+                </button>
+        } @else {
+            <button
+                (click)="onValid()"
+                class="mt-4 mr-2 md:mt-0 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded"
+                aria-label="Valider les justificatifs des absences selectionées"
+                id="AdminABSSelectionValidButton">
+                Valider justificatif
+            </button>
+            <button
+                (click)="onRefus()"
+                class="mt-4 mr-2 md:mt-0 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded"
+                aria-label="Refuser les justificatifs des absences selectionées"
+                id="AdminABSSelectionRefuseButton">
+                Refuser justificatif
+            </button>
+            <button
+                (click)="onDelete()"
+                class="mt-4 md:mt-0 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded"
+                aria-label="Supprimer les absences selectionées"
+                id="AdminABSSelectionDeleteButton">
+                Supprimer
+            </button>
+        }
+    </td>
+</tr>

@@ -1,0 +1,38 @@
+.containerD{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.menu{
+    width: 130px;
+    min-width: 130px;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 0;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 0 25px 25px 0;
+}
+
+.content{
+    padding: 20px 0 20px 10px;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.title{
+    padding: 20px 0 20px 10px;
+    font-weight: 600;
+    font-size: 18px;
+    cursor: default;
+    color: rgb(161 98 7);
+}
+
+.content:hover{
+    transform: scale(1.1);
+    color: rgb(218, 191, 154);
+}
+
+.menu .content.active a {
+  color: rgb(228, 182, 118);
+}

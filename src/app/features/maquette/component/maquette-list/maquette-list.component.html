@@ -1,13 +1,55 @@
 <div class="container mx-auto p-4">
-    <div class="flex justify-between items-center mb-6">
-      <h1 class="text-2xl font-bold">Liste des Maquettes</h1>
+  <!--Ajouter une année et un semestre-->
+    <div class="inline-flex rounded-md shadow-xs mb-5" role="group">
       <button 
-        [routerLink]="['/maquettes/new']" 
-        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
-        Nouvelle Maquette
+        type="button" 
+        class="px-4 py-2 text-sm font-medium border border-gray-200 rounded-s-lg focus:z-10 focus:ring-2 bg-gray-500 border-gray-400 text-white hover:text-white hover:bg-gray-400 focus:ring-blue-500 focus:text-white"
+        [routerLink]="['/years']"
+      >
+        Liste des années
+      </button>
+      <button type="button" class="px-4 py-2 text-sm font-medium border border-gray-200 rounded-e-lg focus:z-10 focus:ring-2 bg-gray-500 border-gray-400 text-white hover:text-white hover:bg-gray-400 focus:ring-blue-500 focus:text-white"
+      [routerLink]="['/semesters']">
+        Liste des semestres
       </button>
     </div>
-  
+
+    <div class="flex justify-between items-center mb-6">
+      <div class="flex flex-row gap-4">      
+        <h1 class="text-2xl font-bold">Liste des Maquettes</h1>
+        <button (click)="downloadData()" class="px-4 py-2 text-white rounded-md bg-yellow-100 hover:bg-yellow-200 text-yellow-700">
+          <i class="fa fa-download"></i>
+        </button>
+      </div>
+      <div class="rounded-md shadow-xs mb-5 gap-4 flex flex-col items-end" role="group">
+        <div class="inline-flex rounded-md shadow-xs" role="group">
+          <button 
+            (click)="onDownloadModel()"
+            class="px-4 py-2 text-sm font-medium border border-gray-200 rounded-s-lg focus:z-10 focus:ring-2 bg-gray-500 border-gray-400 text-white hover:text-white hover:bg-gray-400 focus:ring-blue-500 focus:text-white"
+          >
+            <i class="fa-solid fa-file-export"></i>
+            Exporter modèle
+          </button>
+          <button
+            (click)="fileInput.click()"
+            class="px-4 py-2 text-sm font-medium border border-gray-200 rounded-e-lg focus:z-10 focus:ring-2 bg-gray-500 border-gray-400 text-white hover:text-white hover:bg-gray-400 focus:ring-blue-500 focus:text-white"
+          >
+            <i class="fa fa-file-import"></i>
+            Importer un fichier
+          </button>
+          <input #fileInput type="file" accept=".xlsx, .xls" (change)="onFileSelected($event)" hidden />          
+        </div>
+        <button 
+          [routerLink]="['/maquettes/new']" 
+          class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded w-fit">
+          Nouvelle Maquette
+        </button>
+      </div>
+    </div>
+
+    <!-- Ajout de l'écoute de l'événement filterChanged -->
+    <app-maquette-filtre (filterChanged)="onFilterChanged($event)"></app-maquette-filtre>
+
     <!-- Loading spinner -->
     <div *ngIf="loading" class="flex justify-center py-4">
       <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
@@ -20,13 +62,13 @@
   
     <!-- Maquettes list -->
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <div *ngFor="let maquette of maquettes" 
-           class="bg-white rounded-lg shadow p-4">
+      <div *ngFor="let maquette of filteredMaquettes" 
+          class="bg-white rounded-lg shadow p-4">
         <div class="flex justify-between items-start">
           <div>
             <h2 class="text-xl font-semibold mb-2">{{ maquette.formation }}</h2>
-            <p class="text-gray-600">Année: {{ maquette.annee }}</p>
-            <p class="text-gray-600">Semestre: {{ maquette.semestre }}</p>
+            <p class="text-gray-600">Année: {{ getYearByMaquetteId(maquette.id)?.year?.startYear | date:"yyyy" }} - {{ getYearByMaquetteId(maquette.id)?.year?.endYear | date:"yyyy" }}</p>
+            <p class="text-gray-600">Semestre: {{ getSemesterByMaquetteId(maquette.id)?.semester?.semesterNumber }}</p>
           </div>
           <div class="flex space-x-2">
             <a
@@ -52,8 +94,9 @@
     </div>
   
     <!-- Empty state -->
-    <div *ngIf="!loading && maquettes.length === 0" 
-         class="text-center py-8 text-gray-500">
-      Aucune maquette n'a été créée.
+    <div *ngIf="!loading && filteredMaquettes.length === 0" 
+        class="text-center py-8 text-gray-500">
+      Aucune maquette ne correspond aux filtres sélectionnés.
     </div>
   </div>
+  

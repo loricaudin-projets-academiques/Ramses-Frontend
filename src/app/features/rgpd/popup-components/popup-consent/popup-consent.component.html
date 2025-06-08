@@ -1003,8 +1003,18 @@
     <div class="containerCenter" [ngClass]="{'borderButton' : true}">
         <app-rgpd-button [name]="'Retour'" [color]="false" (click)="onClickBack()"></app-rgpd-button>
         <div class="containerButton">
-            <app-rgpd-button [name]="'<< Précédent'" [color]="true" (click)="onClickBefore()"></app-rgpd-button>
-            <app-rgpd-button [name]="'Suivant >>'" [color]="true" (click)="onClickNext()"></app-rgpd-button>
+            <app-rgpd-button 
+                [name]="'<< Précédent'" 
+                [color]="true" 
+                [disabled]="numPagination === 1"
+                (click)="onClickBefore()">
+            </app-rgpd-button>
+            <app-rgpd-button 
+                [name]="'Suivant >>'" 
+                [color]="true" 
+                (click)="onClickNext()" 
+                [disabled]="numPagination === tabPagination.length">
+            </app-rgpd-button>
             <app-rgpd-button [name]="'Gérer Consentement'" [color]="true"
                 (click)="onClickManageConsent()"></app-rgpd-button>
 

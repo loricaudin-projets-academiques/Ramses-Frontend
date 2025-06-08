@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RessourceService } from '../../service/ressource.service';
-import { BackgroundAnimationComponent } from '../../../../shared/background-animation/background-animation.component';
 import { User } from '../../../users/models/user';
 import { UserService } from '../../../users/services/user.service';
 import { UserAdminService } from '../../../../admin/users/services/user-admin.service';
@@ -11,7 +10,7 @@ import { UserAdminService } from '../../../../admin/users/services/user-admin.se
 @Component({
   selector: 'app-ressource-edit',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, BackgroundAnimationComponent],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './ressource-edit.component.html',
   styleUrls: []
 })
@@ -20,7 +19,7 @@ export class RessourceEditComponent implements OnInit {
   isEditing = false;
   loading = false;
   error: string | null = null;
-  teachers: User[] = []; 
+  teachers: User[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -48,7 +47,7 @@ export class RessourceEditComponent implements OnInit {
       this.isEditing = true;
       this.loadRessource(+id);
     }
-    this.userService.getUsersByRole('TEACHER').subscribe({
+    this.userService.getUsersByRole('Professeur').subscribe({
       next: (data) => {
         this.teachers = data;
       },
@@ -92,7 +91,7 @@ export class RessourceEditComponent implements OnInit {
       this.ressourceService.update(id, ressourceData).subscribe({
         next: () => {
           this.loading = false;
-          this.router.navigate(['/planning']);
+          this.router.navigate(['/ressource']);
         },
         error: (err) => {
           this.loading = false;

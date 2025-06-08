@@ -17,7 +17,7 @@ import {FormUserAdminComponent} from "../form/form-user-admin.component";
 })
 export class EditUserAdminComponent extends AdminAbstractComponent implements OnInit {
   user: User | undefined;
-  id: number | null = null;
+  id: string | null = null;
   constructor(
   ) {
     super();
@@ -61,11 +61,11 @@ export class EditUserAdminComponent extends AdminAbstractComponent implements On
     this.userService.currentUser$.pipe(
       filter(user => user !== null)
     ).subscribe(user => {
-      this.adminService.checkPermissions(user);
+      // this.adminService.checkPermissions(user);
       const userId = this.activatedRoute.snapshot.paramMap.get('id');
       if (userId) {
-        this.id = parseInt(userId);
-        if (isNaN(this.id)) {
+        this.id = userId;
+        if (!this.id || this.id === "") {
           this.id = null;
           this.errorMessage = 'Mauvais ID';
           this.loading = false;

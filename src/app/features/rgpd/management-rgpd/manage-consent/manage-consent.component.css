@@ -1,12 +1,12 @@
 .headerColor {
-    background-color: #FFE17D;
+    background-color: #FFE985;
 }
 
 .darkYellowCercleDecoration {
     height: 300px;
     width: 300px;
     border-radius: 100%;
-    background-color: #FFE17D;
+    background-color: #FFE985;
     position: absolute;
     bottom: 40px;
     left: -150px;
@@ -43,7 +43,7 @@
     width: 100%;
     background-color: #FFF5D3;
     display: grid;
-    grid-template: 100% / 60% 40%;
+    grid-template: 100% / 65% 35%;
     justify-content: center;
     align-items: center;
     border-radius: 5px;

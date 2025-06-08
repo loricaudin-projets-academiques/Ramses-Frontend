@@ -1,0 +1,17 @@
+export enum AccessEnum {
+    default = "",
+    absence = "absence",
+    stage_alternance = "stage alternance",
+    planning = "planning",
+    notes = "notes",
+    RGPD = "RGPD",
+    edt = "edt",
+    validate = "validate",
+    validate_admin = "validate admin",
+    admin = "admin",
+    ressource = "ressource",
+    creation_absence = "création absence",
+    acceptation_absence = "acceptation absence",
+    rejet_absence = "rejet absence",
+    liste_enseignants = "liste enseignants",
+}  

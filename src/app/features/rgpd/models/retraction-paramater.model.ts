@@ -1,6 +1,6 @@
 export interface RetractionParameterModel {
     id: number;
-    name: String;
-    route: String;
+    name: string;
+    route: string;
     isClicked: boolean;
 }

@@ -16,22 +16,22 @@ export class MessageListComponent {
   messages !: MessageRgpdModel[];
 
   @Input()
-  userId !: number;
+  userId !: string;
 
   @Input()
-  state: boolean = false;
+  state = false;
 
   @Output()
   resetNotifMessage = new EventEmitter<void>;
 
-  timer: number = 0;
-  incrementationTimer: number = 600;
+  timer = 0;
+  incrementationTimer = 600;
 
   @ViewChild('scrollChat') private chatBox!: ElementRef;
   constructor(private messageRgpdService: MessageRgpdService) { }
 
   ngOnInit(): void {
-    this.messageRgpdService.fetchNotifViewResetForUser(this.userId).subscribe(data => { });
+    // this.messageRgpdService.fetchNotifViewResetForUser(this.userId).subscribe(data => { });
     setTimeout(() => {
       this.resetNotifMessage.emit();
     }, 400)

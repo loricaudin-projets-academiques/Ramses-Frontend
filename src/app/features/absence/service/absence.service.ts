@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Absence } from '../models/absence.model';
@@ -7,19 +7,29 @@ import { Field } from '../../../shared/components/common-form/models/field';
 import { Role } from '../../users/models/role';
 import { OptionsService } from '../../../shared/services/options.service';
 import { BaseapiService } from '../../../shared/services/baseapi.service';
+import { RoleService } from 'app/features/users/services/roles.service';
 
 
 @Injectable({
   providedIn: 'root'
 })
-export class AbsenceService extends BaseapiService{
+export class AbsenceService extends BaseapiService implements OnInit {
   
   private apiUrl = this.baseUrl + "/absences";
+  teacherRole: Role | undefined;
+  adminRole: Role | undefined;
+  staffRole: Role | undefined;
 
   constructor(
- 
+    private roleService: RoleService,
     private optionsService: OptionsService,
   ) {super(); }
+
+  async ngOnInit() {
+    this.adminRole = await this.roleService.getRoleByName("Admin").toPromise()
+    this.staffRole = await this.roleService.getRoleByName("Staff").toPromise()
+    this.teacherRole = await this.roleService.getRoleByName("Professeur").toPromise()
+  }
 
   // Créer une nouvelle absence
   createAbsence(absence: Absence): Observable<Absence> {
@@ -46,7 +56,7 @@ export class AbsenceService extends BaseapiService{
     return this.http.get<Absence[]>(this.apiUrl);
   }
 
-  getAbsencesByUserId(userId: number): Observable<Absence[]> {
+  getAbsencesByUserId(userId: string): Observable<Absence[]> {
     return this.http.get<Absence[]>(`${this.apiUrl}/user/${userId}`);
   }
 
@@ -77,12 +87,12 @@ export class AbsenceService extends BaseapiService{
 
   // Approuver une absence
   approveAbsence(id: number): Observable<Absence> {
-    return this.http.patch<Absence>(`${this.apiUrl}/${id}/approve`, {});
+    return this.http.put<Absence>(`${this.apiUrl}/${id}/status`, {status:"JUSTIFIED"});
   }
 
   // Refuser une absence
-  rejectAbsence(id: number, reason?: string): Observable<Absence> {
-    return this.http.patch<Absence>(`${this.apiUrl}/${id}/reject`, { reason });
+  rejectAbsence(id: number): Observable<Absence> {
+    return this.http.put<Absence>(`${this.apiUrl}/${id}/status`, { status:"UNJUSTIFIED" });
   }
 
   // Annuler une absence
@@ -93,24 +103,24 @@ export class AbsenceService extends BaseapiService{
   onInputChange(form: FormGroup, input: HTMLInputElement, fields: Field[]) {
     switch (input.id) {
       case "abs-role":
-        if (input.value.toLowerCase() === Role.STUDENT.toLowerCase()) {
+        if (input.value.toLowerCase() === this.teacherRole?.name.toLowerCase()) {
         
-          this.optionsService.getUserOptions(Role.STUDENT).then((options) => {
+          this.optionsService.getUserOptions().then((options) => {
             fields[0].options = options;
           });
         } 
-        if (input.value.toLowerCase() === Role.TEACHER.toLowerCase()){
-          this.optionsService.getUserOptions(Role.TEACHER).then((options) => {
+        if (input.value.toLowerCase() === this.teacherRole?.name.toLowerCase()){
+          this.optionsService.getUserOptions().then((options) => {
             fields[0].options = options; 
           });
         }
-        if (input.value.toLowerCase() === Role.ADMIN.toLowerCase()){
-          this.optionsService.getUserOptions(Role.ADMIN).then((options) => {
+        if (input.value.toLowerCase() === this.adminRole?.name.toLowerCase()){
+          this.optionsService.getUserOptions().then((options) => {
             fields[0].options = options; 
           });
         }
-        if (input.value.toLowerCase() === Role.STAFF.toLowerCase()){
-          this.optionsService.getUserOptions(Role.STAFF).then((options) => {
+        if (input.value.toLowerCase() === this.staffRole?.name.toLowerCase()){
+          this.optionsService.getUserOptions().then((options) => {
             fields[0].options = options; 
           });
         }

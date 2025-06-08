@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import {EMPTY, Observable} from "rxjs";
 import {Note} from "../../../features/notes/models/note";
 import {BaseapiService} from "../../../shared/services/baseapi.service";
@@ -8,6 +8,7 @@ import {Option} from "../../../shared/components/common-form/models/option";
 import {OptionsService} from "../../../shared/services/options.service";
 import {Role} from "../../../features/users/models/role";
 import {GroupService} from "../../../features/groups/services/group.service";
+import { RoleService } from 'app/features/users/services/roles.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,13 +18,18 @@ import {GroupService} from "../../../features/groups/services/group.service";
 // TODO - FIX LES ROUTES ET LE BACKEND POUR TOUT AVOIR DANS UN CONTROLLER ADMIN
 //
 //
-export class NoteAdminService extends BaseapiService {
+export class NoteAdminService extends BaseapiService implements OnInit {
+  teacherRole: Role | undefined;
 
   constructor(
     private optionsService: OptionsService,
-    private groupService: GroupService
+    private groupService: GroupService,
+    private roleService: RoleService
   ) {
     super();
+  }
+  async ngOnInit() {
+    this.teacherRole = await this.roleService.getRoleByName("Professeur").toPromise()
   }
   private adminUrl = this.baseUrl + "/admin";
 
@@ -46,6 +52,12 @@ export class NoteAdminService extends BaseapiService {
     })
   }
 
+  getNotesByGroupId(id:number):Observable<any> {
+    return this.http.get<Note[]>(`${this.adminUrl}/notes/group/${id}`, {
+      headers: this.headers
+    })
+  }
+
   getNoteById(id: number | null){
     if (id) {
       return this.http.get<Note>(`${this.adminUrl}/note/${id}`, {
@@ -62,13 +74,23 @@ export class NoteAdminService extends BaseapiService {
     });
   }
 
+  /**
+   * Sends a reminder email for a specific note
+   * @param noteId The ID of the note to send a reminder for
+   */
+  sendNoteReminder(noteId: number): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/notes-reminder/note/${noteId}`, {}, {
+      headers: this.headers
+    });
+  }
+
   async resetInputs(form: FormGroup, fields: Field[]): Promise<{
     optionsTeachers: Option[],
     groupOptions: Option[],
     optionsSubject: Option[],
   }> {
     const optionsGroup = await this.optionsService.getGroupOptions();
-    const optionsTeachers = await this.optionsService.getUserOptions(Role.TEACHER)
+    const optionsTeachers = await this.optionsService.getUserOptions(this.teacherRole)
     const optionsSubject = await this.optionsService.getResourceApogeeOptions();
 
     fields[6].options = optionsTeachers;

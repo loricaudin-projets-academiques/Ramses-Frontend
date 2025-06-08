@@ -1,6 +1,6 @@
 <app-template-table [headers]="headers">
-  @if (users.length > 0) {
-    @for (user of users; track user.id) {
+  @if (filteredUsers.length > 0) {
+    @for (user of filteredUsers; track user.id) {
       <tr class="bg-white border-b last:border-none hover:bg-yellow-100">
         <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
           {{user.casId}}
@@ -11,22 +11,11 @@
         <td class="px-6 py-4">
           {{ user.email }}
         </td>
-        <td class="px-6 py-4 text-left">
+        <!-- <td class="px-6 py-4 text-left">
           <div>
             <span><strong>Principal:</strong> {{ user.role | titlecase }}</span>
           </div>
-          @if (user.secondRole) {
-            <div>
-              <span>
-                <strong>Second: </strong>
-                <a class="text-blue-500 hover:underline"
-                   [routerLink]="['/admin/second-role', user.secondRole.id, 'show']">
-                  {{ user.secondRole.name | titlecase }}
-                </a>
-              </span>
-            </div>
-          }
-        </td>
+        </td> -->
         <td class="px-6 py-4">
           @if (user.group) {
             <a class="text-blue-500 hover:underline"
